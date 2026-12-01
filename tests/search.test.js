@@ -476,8 +476,15 @@ test("template: on a phone the visitor can switch between List, Table and Map", 
   assert.match(templateHtml, /var asTable = MODE === "table";/);            // the table is not switched off on a narrow screen
   assert.doesNotMatch(templateHtml, /\.split__list \.tablewrap \{ display: none; \}/);
   assert.doesNotMatch(templateHtml, /id="sheetHandle"/);                    // the old bottom sheet is gone
-  assert.match(templateHtml, /function defaultMode\(\) \{ return isPhone\(\) \? "table" : "cards"; \}/);   // phones open on the Table
-  assert.match(templateHtml, /useMode\(defaultMode\(\)\);/);
+});
+
+test("template: phones and computers both open on the Table, and the map is built only when it can be seen", () => {
+  assert.match(templateHtml, /var MODE = "table"/);
+  assert.match(templateHtml, /id="results" data-mode="table"/);
+  assert.match(templateHtml, /data-mode="table" aria-pressed="true"/);
+  assert.match(templateHtml, /data-view="table" aria-pressed="true"/);
+  assert.match(templateHtml, /if \(m === "cards" && !isPhone\(\)\) ensureMap\(\);/);
+  assert.match(templateHtml, /if \(!MAPPED\) initMap\(\);/);                  // nothing else builds the map at load
 });
 
 test("template: phone rows, table call buttons and map pop-ups all file a call tap", () => {

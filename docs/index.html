@@ -851,15 +851,15 @@
 </header>
 
 <div class="wrap">
-  <main class="results" id="results" data-mode="cards">
+  <main class="results" id="results" data-mode="table">
     <div class="split">
       <nav class="nbindex" id="nbindex" aria-label="Neighborhoods" hidden></nav>
       <div class="split__list">
         <div class="results__bar">
           <div class="results__count"><b id="count">0</b> <span id="countWord">listings</span><span class="results__priced" id="pricedCount"></span></div>
           <div class="seg" id="modeToggle" role="group" aria-label="Show listings as">
-            <button type="button" data-mode="cards" aria-pressed="true">Cards</button>
-            <button type="button" data-mode="table" aria-pressed="false">Table</button>
+            <button type="button" data-mode="cards" aria-pressed="false">Cards</button>
+            <button type="button" data-mode="table" aria-pressed="true">Table</button>
           </div>
           <label class="sort">Sort
             <select id="sort" aria-label="Sort">
@@ -2528,7 +2528,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = LakewoodSe
     var loaded = false, failed = 0;
     tiles.on("tileload", function () { loaded = true; });
     tiles.on("tileerror", function () { failed++; if (!loaded && failed >= 3) streetFallback(); });
-    setTimeout(function () { if (!loaded && !streetLayer) streetFallback(); }, 4000);
+    setTimeout(function () { if (!loaded && !streetLayer && mapEl.offsetWidth) streetFallback(); }, 4000);
     window.addEventListener("resize", function () { MAP.invalidateSize(); });
     MAP.on("popupopen", function (e) {
       [].forEach.call(e.popup.getElement().querySelectorAll("[data-pick]"), function (b) {
@@ -2698,19 +2698,15 @@ if (typeof module !== "undefined" && module.exports) module.exports = LakewoodSe
   }
 
   // ---- view mode: Cards (a compact list on a phone) or a dense Table ----
-  var MODE = "cards", chosenMode = null, lastRows = [], lastSplit = 0, lastTableArgs = [[], -1, ""];
+  var MODE = "table", lastRows = [], lastSplit = 0, lastTableArgs = [[], -1, ""];
   var tablewrap = document.getElementById("tablewrap"), nbindex = document.getElementById("nbindex"),
       modeToggle = document.getElementById("modeToggle"), pricedBtn = document.getElementById("pricedBtn");
   function isPhone() { return window.innerWidth <= 860; }
-  // a phone opens on the Table, a computer on Cards (owner, 2026-12-01); what the visitor picks then stays
-  function defaultMode() { return isPhone() ? "table" : "cards"; }
-  function useMode(m) {
+  // phones and computers both open on the Table (owner, 2026-12-01); MODE and the HTML say so
+  function setMode(m) {
     MODE = m; resultsEl.setAttribute("data-mode", m);
     [].forEach.call(modeToggle.querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-mode") === m ? "true" : "false"); });
-  }
-  useMode(defaultMode());
-  function setMode(m) {
-    chosenMode = m; useMode(m);
+    if (m === "cards" && !isPhone()) ensureMap();            // the map is beside the cards: build it now that it can be seen
     lastFitKey = null;
     render();
     if (m === "cards" && MAP) setTimeout(function () { MAP.invalidateSize(); if (selectedId) selectListing(selectedId, false); }, 40);
@@ -2820,7 +2816,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = LakewoodSe
     var v = onMap() ? "map" : MODE;
     [].forEach.call(viewbar.querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-view") === v ? "true" : "false"); });
   }
-  // the map is only built when it is first shown, so a phone that never opens it loads no map pictures
+  // the map is only built when it is first shown (a map built while hidden cannot load its pictures), so nobody loads it unseen
   function ensureMap() {
     if (MAP || !MAPPED) return;
     initMap(); initShulPins();
@@ -2869,8 +2865,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = LakewoodSe
   window.addEventListener("resize", function () {
     if (isPhone() === wasPhone) { if (MAP) MAP.invalidateSize(); return; }
     wasPhone = isPhone();
-    if (!chosenMode) useMode(defaultMode());
-    if (!wasPhone) { document.body.classList.remove("phonemap"); ensureMap(); }
+    if (!wasPhone) { document.body.classList.remove("phonemap"); if (MODE === "cards") ensureMap(); }
     render(); paintViewbar();
     if (MAP) MAP.invalidateSize();
   });
@@ -2907,7 +2902,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = LakewoodSe
     });
   }
 
-  if (!isPhone() || !MAPPED) { initMap(); initShulPins(); }     // a phone builds the map when Map is first tapped
+  if (!MAPPED) initMap();                      // no map script: say so now. Otherwise the map is built when first shown
   paintViewbar();
 
   // ---- header meta ----

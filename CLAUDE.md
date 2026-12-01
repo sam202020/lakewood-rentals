@@ -185,7 +185,7 @@ Design canvas with the options: https://claude.ai/artifact/Aj253LKTFAR3uJnCsaatT
 - **Computer:** one slim sticky top bar: "Lakewood NJ Area Rentals", the search box, 55+, filter drop-downs (Type, Bedrooms, Max rent,
   Landlord pays, More), a **Price listed** pill and no "Source" button (owner removed it, 2026-11-22). The unofficial-site notice, links, OpenStreetMap credit, Masa U'Matan's phone number and the
   light/dark switch are a small fine-print block at the end of the cards / table (`#fineprint`); there is no masthead or footer.
-  Below it the map on the left (sticky) and cards on the right; a **Cards | Table** switch. Table = dense rows (where, type, bd, ba,
+  A **Cards | Table** switch; the page **opens on the Table** (owner, 2026-12-01, computers and phones). Cards shows the map on the left (sticky) and cards on the right. The map is built only when first shown (built while hidden, its pictures never load). Table = dense rows (where, type, bd, ba,
   rent, notes, call) with a neighbourhood list with counts on the left; clicking a row opens its full text and a "Show on map" button.
 - **Cards:** big bd/ba numbers, the rent or "Ask for price" (about half of listings give no rent), neighbourhood + type, a quiet
   outline call button (not a green block). The selected card shows its whole description.
@@ -194,7 +194,7 @@ Design canvas with the options: https://claude.ai/artifact/Aj253LKTFAR3uJnCsaatT
   neighbourhood 0.15 mi, two places averaged = half their spread + 0.1, town only = 1 mi) shows how unsure the selected spot is.
 - **Phone (design P1, owner 2026-12-01; replaced the full-screen map with a bottom sheet):** the header (name and list date, search, location,
   chips Beds / Rent / Type / 55+ / More) sticks, with the name line scrolling away. A bar fixed at the bottom switches **List | Table | Map**, and a phone **opens on the
-  Table** (owner, 2026-12-01; desktop users like it; computers still open on Cards). The **List** is compact rows with a large call button.
+  Table** too. The **List** is compact rows with a large call button.
   Tapping a row in either opens the full text, every number and "Show on map". The phone Table has Where (type and notes underneath), Bd, Ba, Rent and a
   call button, no sideways scrolling, sortable headers. The map is built only when first opened; the phone's Back button closes it. A chip
   opens just its filter group and then shows the choice ("3+ bd"); keep the five chips on one line.
