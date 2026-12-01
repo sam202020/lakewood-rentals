@@ -470,6 +470,23 @@ test("template: phone layout has a search bar outside the filters, and a filters
   assert.match(templateHtml, /\[hidden\] \{ display: none !important; \}/);   // flex rules must not defeat `hidden`
 });
 
+test("template: on a phone the visitor can switch between List, Table and Map", () => {
+  const bar = templateHtml.slice(templateHtml.indexOf('<nav class="viewbar"'), templateHtml.indexOf("</nav>", templateHtml.indexOf('<nav class="viewbar"')));
+  for (const view of ["cards", "table", "map"]) assert.match(bar, new RegExp(`data-view="${view}"`));
+  assert.match(templateHtml, /var asTable = MODE === "table";/);            // the table is not switched off on a narrow screen
+  assert.doesNotMatch(templateHtml, /\.split__list \.tablewrap \{ display: none; \}/);
+  assert.doesNotMatch(templateHtml, /id="sheetHandle"/);                    // the old bottom sheet is gone
+  assert.match(templateHtml, /function defaultMode\(\) \{ return isPhone\(\) \? "table" : "cards"; \}/);   // phones open on the Table
+  assert.match(templateHtml, /useMode\(defaultMode\(\)\);/);
+});
+
+test("template: phone rows, table call buttons and map pop-ups all file a call tap", () => {
+  for (const cls of ["prow__call", "tcall", "call"])
+    assert.ok(templateHtml.includes(`<a class="${cls}" href="' + telHref(`), cls);
+  assert.match(templateHtml, /class="prow__call" href="' \+ telHref\(first\) \+ '"' \+ areaAttr\(x\)/);
+  assert.match(templateHtml, /class="tcall" href="' \+ telHref\(first\) \+ '"' \+ areaAttr\(x\)/);
+});
+
 test("template: the notice that this is an unofficial index of the Masa U'Matan list, with its links, stays on the page", () => {
   const fine = templateHtml.slice(templateHtml.indexOf('<div class="fineprint"'), templateHtml.indexOf("</main>"));
   assert.match(fine, /Masa U&rsquo;Matan/);

@@ -535,7 +535,8 @@
   :root[data-theme="dark"] .seg button[aria-pressed="true"] { color: #10231A; }
   .results__priced { color: var(--muted); }
   @media (min-width: 861px) { .results__priced:not(:empty)::before { content: " \00b7  "; } }
-  .sheet__handle { display: none; }
+  .titlebar { display: contents; }
+  .listday, .rowbreak, .pchip, .viewbar { display: none; }
   .nbindex { display: none; }
   .tablewrap[hidden] { display: none; }
   .mappane__note {
@@ -603,52 +604,107 @@
     .results[data-mode="table"] .mappane { display: none; }
     .results[data-mode="table"] .split { grid-template-columns: 230px minmax(0, 1fr); grid-template-areas: "idx list"; }
     .results[data-mode="table"] .nbindex { display: block; grid-area: idx; position: sticky; top: calc(var(--barh, 60px) + 12px); max-height: calc(100vh - var(--barh, 60px) - 24px); overflow-y: auto; }
-    .results[data-mode="table"] .grid { display: none; }
     .card__desc { -webkit-line-clamp: 3; line-clamp: 3; font-size: 13.5px; }
     .card--on .card__desc { -webkit-line-clamp: unset; line-clamp: unset; display: block; overflow: visible; }
     .mappane { top: calc(var(--barh, 60px) + 12px); height: calc(100vh - var(--barh, 60px) - 24px); }
   }
 
-  /* ---- phone: the map fills the screen, the listings are a sheet you drag up ---- */
+  /* ---- phone (design P1, owner 2026-12-01): the list is the screen; Table and Map are one tap away in the bar at the bottom ---- */
   @media (max-width: 860px) {
-    html, body { height: 100%; overflow: hidden; }
+    body { padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
     .pricedbtn { display: none; }
-    .brand { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); }   /* still the page's heading */
-    .topbar__main { position: relative; flex-wrap: nowrap; padding: 9px 12px; gap: 6px; }
-    .combo { position: static; flex: 1; max-width: none; }
-    .sugg { left: 8px; right: 8px; top: calc(100% - 4px); }     /* suggestions use the whole screen width, not just the box's */
+    /* the header sticks; only the name-and-date line scrolls away */
+    .topbar { top: calc(-1 * var(--titleh, 0px)); margin-top: 0; }
+    .topbar__main { position: relative; flex-wrap: wrap; padding: 0 12px 9px; gap: 8px 6px; }
+    .titlebar { display: flex; flex: 1 0 100%; justify-content: space-between; align-items: baseline; gap: 10px; padding-top: 9px; }
+    .brand { font-size: 17px; margin: 0; }
+    .listday { display: inline; font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .combo { order: 1; flex: 1 1 0; position: relative; max-width: none; }
+    .searchbar .search { min-height: 46px; }
+    .near__locate { order: 2; min-width: 46px; justify-content: center; }
+    .rowbreak { display: block; order: 3; flex: 1 0 100%; height: 0; margin-top: -8px; }
+    .topbar .pchip, .topbar .age55, .topbar .fbtn { order: 4; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px; padding: 0 8px; font-size: 13.5px; font-weight: 600; flex: 1 0 auto; }
+    .topbar .fbtn .fcount { display: none; }                      /* the chips already say what is chosen */
+    .topbar .pchip.on, .topbar .fbtn.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); }
+    .sugg { left: -4px; right: auto; width: calc(100vw - 16px); }     /* suggestions use the whole screen width, not just the box's */
     .sugg__town { white-space: normal; text-align: right; }
     .srcpop { right: 8px; left: 8px; width: auto; }
-    .wrap { position: fixed; left: 0; right: 0; top: var(--barh, 60px); bottom: 0; padding: 0; display: block; max-width: none; }
-    .results { padding: 0; height: 100%; }
-    .split { display: block; position: relative; height: 100%; }
-    .mappane { position: absolute; inset: 0; height: auto; min-height: 0; max-height: none; gap: 0; }
-    #map { border: 0; border-radius: 0; }
-    .mappane__note { bottom: calc(var(--sheet, 300px) + 10px); }
-    .split__list {
-      position: absolute; left: 0; right: 0; bottom: 0; height: var(--sheet, 300px); z-index: 20;
-      display: flex; flex-direction: column; background: var(--paper); border-radius: 18px 18px 0 0;
-      box-shadow: 0 -6px 24px rgba(28,31,29,.22); transition: height .22s ease;
-    }
-    .split__list.dragging { transition: none; }
-    .sheet__handle { display: flex; justify-content: center; padding: 9px 0 4px; cursor: grab; touch-action: none; flex: none; }
-    .sheet__handle span { width: 40px; height: 5px; border-radius: 3px; background: var(--rule-strong); }
-    .results__bar { margin: 0; padding: 0 16px 8px; flex: none; touch-action: none; flex-wrap: nowrap; align-items: center; }
+    .filters { top: var(--ftop, var(--barh, 64px)); }
+    .filters .fgroup.off { display: none; }
+    .filters[data-only] { bottom: auto; max-height: calc(100vh - var(--ftop, 120px) - 20px); border-bottom: 1px solid var(--rule-strong); box-shadow: 0 12px 28px rgba(28,31,29,.25); }
+    .filters[data-only] .filters__reset { display: none; }
+    .wrap { display: block; padding: 0; max-width: none; }
+    .results { padding: 0; }
+    .split { display: block; }
+    .results__bar { margin: 0; padding: 7px 14px; flex-wrap: nowrap; align-items: center; }
     .results__count { min-width: 0; line-height: 1.35; }
     .results__count > b, #countWord { white-space: nowrap; }
     .results__priced { display: block; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .sort { flex: none; font-size: 0; gap: 0; }                 /* the word "Sort" gives way to the count; the menu says what it is */
-    .sort select { max-width: 46vw; font-size: 13px; }
-    .seg { display: none; }
-    .related { padding: 0 16px; }
-    .split__list .grid { flex: 1; min-height: 0; overflow-y: auto; padding: 0 12px 16px; grid-template-columns: 1fr; overscroll-behavior: contain; }
-    .split__list .tablewrap { display: none; }
-    .card__desc { font-size: 15px; line-height: 1.55; display: block; }
-    body.nomap { overflow: auto; height: auto; }
-    body.nomap .wrap { position: static; }
-    body.nomap .split__list { position: static; height: auto; box-shadow: none; }
-    body.nomap .split__list .grid { overflow: visible; }
+    .sort select { max-width: 46vw; font-size: 14px; min-height: 36px; }
+    .related { padding: 0 14px; }
+
+    /* List view: one compact row per listing; tap it for the full text */
+    .split .grid { display: flex; flex-direction: column; align-items: stretch; gap: 0; border-top: 1px solid var(--rule); }
+    .card.prow { display: grid; grid-template-columns: minmax(0, 1fr) 52px; gap: 0 12px; align-items: center; padding: 8px 14px; border-width: 0 0 1px; border-radius: 0; animation: none; }
+    .card.prow.card--on { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); border-color: var(--rule-strong); }
+    .card.prow.card--nopin { cursor: pointer !important; }
+    .prow__main { min-width: 0; }
+    .prow__top { display: flex; align-items: center; gap: 8px; }
+    .prow__price { font-size: 17px; font-weight: 800; }
+    .prow__price small { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .prow .card__ask { font-size: 14px; }
+    .prow__facts { font-size: 14px; line-height: 1.35; }
+    .prow .card__loc { margin: 0; font-size: 15px; line-height: 1.35; color: var(--accent-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .prow .card__desc { display: block; margin: 0; font-size: 13.5px; line-height: 1.4; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .prow .card__desc:empty { display: none; }
+    .prow.card--on .card__desc { white-space: normal; color: var(--ink); font-size: 15px; line-height: 1.55; }
+    .prow.card--on .card__loc { white-space: normal; }
+    .prow__call { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; }
+    .prow__more { grid-column: 1 / -1; display: none; flex-direction: column; gap: 10px; padding-top: 10px; }
+    .prow.card--on .prow__more { display: flex; }
+    .prow .card__calls .call, .showmap { min-height: 44px; font-size: 14px; }
+    .showmap { font: inherit; font-weight: 700; font-size: 14px; border: 1px solid var(--accent); color: var(--accent-ink); background: var(--card); border-radius: 8px; padding: 0 14px; cursor: pointer; }
+    .grid > .kwnote { padding: 10px 14px; }
+    .grid > .empty { margin: 14px; }
+    .fineprint { padding: 14px; }
+
+    /* Table view: Where, Bd, Ba, Rent and a call button fit the screen; type and notes sit under the place */
+    .tbl { table-layout: fixed; border-width: 1px 0; border-radius: 0; }
+    .tbl th { top: var(--stick, 0px); height: 44px; padding: 0 3px; vertical-align: middle; letter-spacing: .06em; }
+    .tbl th:nth-child(2), .tbl th:nth-child(3) { width: 38px; }
+    .tbl th:nth-child(4) { width: 68px; }
+    .tbl th:nth-child(5) { width: 58px; font-size: 0; }
+    .tbl th:first-child, .tbl td:first-child { padding-left: 12px; }
+    .tbl .thsort { min-height: 44px; gap: 2px; }
+    .tbl td { padding: 7px 3px; vertical-align: middle; }
+    .tbl .where b { display: block; line-height: 1.3; overflow-wrap: anywhere; }
+    .tbl .where small { display: block; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tbl .where .newtag { font-size: 10px; padding: 1px 4px; margin-right: 4px; }
+    .tbl .tcall { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--accent); color: var(--accent-ink); }
+    .tbl tr.detail td { padding: 12px; }
+    .tbl .detail__txt { flex-basis: 100%; }
+    .tbl .detail__in .call { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border: 1px solid var(--accent); border-radius: 8px; background: var(--card); font-size: 14px; }
+    .tbl .showmap { min-height: 44px; }
+
+    /* the switch that is always on screen */
+    .viewbar { display: flex; position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 35; gap: 2px; padding: 4px; border-radius: 999px; background: var(--ink); box-shadow: 0 6px 20px rgba(0,0,0,.35); }
+    .viewbar button { font: inherit; font-size: 15px; font-weight: 700; min-width: 82px; min-height: 44px; border: 0; border-radius: 999px; background: none; color: var(--paper); cursor: pointer; }
+    .viewbar button[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
+    body:has(#q:focus) .viewbar, body:has(.filters[data-open="true"]) .viewbar { display: none; }
+    body.nomap .viewbar [data-view="map"] { display: none; }
+
+    /* Map view: the map fills the screen under the header */
+    .mappane { display: none; }
+    body.phonemap { overflow: hidden; }
+    body.phonemap .mappane:not([hidden]) { display: flex; position: fixed; left: 0; right: 0; bottom: 0; top: var(--maptop, var(--barh, 64px)); height: auto; min-height: 0; max-height: none; gap: 0; z-index: 20; }
+    #map { border: 0; border-radius: 0; }
+    #map .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; }
+    #map .leaflet-bottom { bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
+    .mappane__note { bottom: calc(104px + env(safe-area-inset-bottom, 0px)); max-width: calc(100% - 20px); }
   }
+  @media (max-width: 860px) and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .prow__call { color: #10231A; } }
+  :root[data-theme="dark"] .prow__call { color: #10231A; }
   .fineprint { grid-column: 1 / -1; margin-top: 8px; padding: 14px 4px 4px; border-top: 1px solid var(--rule); font-size: 12.5px; color: var(--muted); }
   .fineprint p { margin: 0 0 8px; max-width: 70ch; } .fineprint a { font-weight: 600; } .fineprint strong { color: var(--ink); }
   .fineprint .themebtn { margin-left: 6px; }
@@ -692,7 +748,7 @@
 <!--__BODY__-->
 <header class="searchbar topbar" id="searchbar">
   <div class="topbar__main">
-    <h1 class="brand">Lakewood NJ Area Rentals</h1>
+    <div class="titlebar" id="titlebar"><h1 class="brand">Lakewood NJ Area Rentals</h1><span class="listday" id="listDay"></span></div>
     <div class="combo">
       <div class="search">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -710,6 +766,10 @@
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
       <span class="near__txt">My location</span>
     </button>
+    <span class="rowbreak" aria-hidden="true"></span>
+    <button type="button" class="chip pchip" data-group="beds" aria-expanded="false" aria-controls="filters">Beds</button>
+    <button type="button" class="chip pchip" data-group="rent" aria-expanded="false" aria-controls="filters">Rent</button>
+    <button type="button" class="chip pchip" data-group="type" aria-expanded="false" aria-controls="filters">Type</button>
     <button type="button" class="chip age55" id="age55Btn" aria-pressed="false"
             title="Only listings in 55+ communities (age-restricted)">55+<span class="age55__long"> communities</span></button>
   <aside class="filters" id="filters" data-open="false" aria-label="Filters">
@@ -750,7 +810,7 @@
     <button class="filters__done" id="filtersDone" type="button">Show listings</button>
   </aside>
     <button type="button" class="chip fbtn" id="filtersToggle" aria-expanded="false" aria-controls="filters">
-      Filters <span class="fcount" id="filterCount" hidden></span>
+      More <span class="fcount" id="filterCount" hidden></span>
     </button>
   </div>
   <div class="searchbar__sub" id="nearRow" hidden>
@@ -775,7 +835,6 @@
     <div class="split">
       <nav class="nbindex" id="nbindex" aria-label="Neighborhoods" hidden></nav>
       <div class="split__list">
-        <div class="sheet__handle" id="sheetHandle" role="button" tabindex="0" aria-label="Drag to show more or fewer listings"><span></span></div>
         <div class="results__bar">
           <div class="results__count"><b id="count">0</b> <span id="countWord">listings</span><span class="results__priced" id="pricedCount"></span></div>
           <div class="seg" id="modeToggle" role="group" aria-label="Show listings as">
@@ -825,6 +884,11 @@
     </div>
   </main>
 </div>
+<nav class="viewbar" id="viewbar" aria-label="Show the listings as">
+  <button type="button" data-view="cards" aria-pressed="false">List</button>
+  <button type="button" data-view="table" aria-pressed="true">Table</button>
+  <button type="button" data-view="map" aria-pressed="false">Map</button>
+</nav>
 
 
 <script id="payload" type="application/json">/*__DATA__*/null</script>
@@ -935,7 +999,7 @@
   var items = [], active = -1;
   // Phones have room for fewer words in the box.
   function setPlaceholder() {
-    q.placeholder = window.innerWidth <= 860 ? "Area or shul\u2026" : "Neighborhood, street, shul or keyword\u2026";
+    q.placeholder = window.innerWidth <= 860 ? "Area, street, shul or word\u2026" : "Neighborhood, street, shul or keyword\u2026";
   }
   setPlaceholder(); window.addEventListener("resize", setPlaceholder);
 
@@ -1172,19 +1236,45 @@
       d.querySelector(".fdrop__val").textContent = val;
       d.querySelector(".fdrop__btn").classList.toggle("on", !!val);
     });
+    var chip = {                                                  // phone chips show the choice in place of their name
+      beds: v.beds ? v.beds + " bd" : "Beds",
+      rent: v.rent ? "\u2264 $" + (S.rent / 1000) + "k" : "Rent",                  // short, so the chips stay on one line
+      type: S.types.size > 1 ? S.types.size + " types" : v.type || "Type"
+    };
+    pchips.forEach(function (b) {
+      var k = b.getAttribute("data-group");
+      b.textContent = chip[k]; b.classList.toggle("on", !!v[k]);
+    });
+    document.getElementById("filtersToggle").classList.toggle("on", !!(v.utils || v.more));
   }
 
-  // ---- phones: filters open in a sheet under the search bar ----
+  // ---- phones: filters open under the search bar: one group from its chip, or all of them from "More" ----
   var ft = document.getElementById("filtersToggle"), fbox = document.getElementById("filters"),
-      fdone = document.getElementById("filtersDone"), fcount = document.getElementById("filterCount");
-  function syncBar() { document.documentElement.style.setProperty("--barh", bar.offsetHeight + "px"); }
-  function setSheet(open) {
-    fbox.setAttribute("data-open", open ? "true" : "false");
-    ft.setAttribute("aria-expanded", open ? "true" : "false");
-    document.body.style.overflow = open && window.innerWidth <= 860 ? "hidden" : "";
-    if (open) { syncBar(); var y = bar.getBoundingClientRect().top; if (y > 0) window.scrollBy(0, y); }
+      fdone = document.getElementById("filtersDone"), fcount = document.getElementById("filterCount"),
+      titlebar = document.getElementById("titlebar"), pchips = [].slice.call(document.querySelectorAll(".pchip"));
+  function syncBar() {
+    var root = document.documentElement.style, h = bar.offsetHeight, th = window.innerWidth <= 860 ? titlebar.offsetHeight : 0;
+    root.setProperty("--barh", h + "px"); root.setProperty("--titleh", th + "px"); root.setProperty("--stick", (h - th) + "px");
+    if (document.body.classList.contains("phonemap")) root.setProperty("--maptop", bar.getBoundingClientRect().bottom + "px");
   }
-  ft.onclick = function () { setSheet(fbox.getAttribute("data-open") !== "true"); };
+  function setSheet(open, group) {
+    fbox.setAttribute("data-open", open ? "true" : "false");
+    if (open && group) fbox.setAttribute("data-only", group); else fbox.removeAttribute("data-only");
+    drops.forEach(function (d) { d.classList.toggle("off", !!(open && group) && d.getAttribute("data-drop") !== group); });
+    ft.setAttribute("aria-expanded", open && !group ? "true" : "false");
+    pchips.forEach(function (b) { b.setAttribute("aria-expanded", open && b.getAttribute("data-group") === group ? "true" : "false"); });
+    document.body.style.overflow = open && window.innerWidth <= 860 ? "hidden" : "";
+    if (open) { syncBar(); document.documentElement.style.setProperty("--ftop", bar.getBoundingClientRect().bottom + "px"); }
+  }
+  function sheetOpen() { return fbox.getAttribute("data-open") === "true"; }
+  ft.onclick = function () { setSheet(!(sheetOpen() && !fbox.hasAttribute("data-only"))); };
+  pchips.forEach(function (b) {
+    b.onclick = function () { var g = b.getAttribute("data-group"); setSheet(!(sheetOpen() && fbox.getAttribute("data-only") === g), g); };
+  });
+  document.addEventListener("click", function (e) {
+    if (sheetOpen() && fbox.hasAttribute("data-only") && !e.target.closest(".filters, .pchip")) setSheet(false);
+  });
+  q.addEventListener("focus", function () { if (sheetOpen()) setSheet(false); });
   fdone.onclick = function () { setSheet(false); };
   window.addEventListener("resize", function () { if (window.innerWidth > 860) setSheet(false); syncBar(); });
   syncBar();
@@ -1253,10 +1343,15 @@
   function telHref(p) { return "tel:+1" + p.replace(/\D/g, ""); }
   function areaAttr(x) { return ' data-area="' + esc(LakewoodSearch.callArea(x)) + '"'; }
 
+  function phoneIcon(n) {
+    return '<svg width="' + n + '" height="' + n + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 4h4l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 2 6a2 2 0 0 1 2-2z"/></svg>';
+  }
+
   function card(x) {
     var d = document.createElement("article");
     d.className = "card";
-    if (typeof x.lat === "number" && MAPPED) {
+    var phone = isPhone(), onMapToo = typeof x.lat === "number" && MAPPED;
+    if (onMapToo || phone) {                          // a phone row always opens to show its full text
       d.setAttribute("data-id", x.id); d.tabIndex = 0;
       d.addEventListener("click", function (e) {
         if (e.target.closest("a, button")) return;
@@ -1265,7 +1360,9 @@
         selectListing(x.id, true);
       });
       d.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target === d) { e.preventDefault(); selectListing(x.id, true); } });
-    } else if (MAPPED) d.className += " card--nopin";
+    }
+    if (!onMapToo && MAPPED) d.className += " card--nopin";
+    if (x.id === selectedId) d.className += " card--on";
     var wk = /^\$([\d,]+)\/week$/.exec(x.rent_display || "");
     var price = x.rent != null
       ? '<div class="card__price"><b class="tnum">$' + x.rent.toLocaleString() + '</b><span>per month</span></div>'
@@ -1288,10 +1385,30 @@
 
     var calls = (x.phones || []).map(function (p) {
       return '<a class="call" href="' + telHref(p) + '"' + areaAttr(x) + '>' +
-        '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 4h4l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 2 6a2 2 0 0 1 2-2z"/></svg> ' +
+        phoneIcon(14) + " " +
         esc(p) + "</a>";
     }).join("");
     if (!calls) calls = '<span class="range__val">No phone listed &mdash; see PDF</span>';
+
+    if (phone) {
+      d.className += " prow";
+      var first = (x.phones || [])[0];
+      var short = x.rent != null ? '<b class="prow__price tnum">$' + x.rent.toLocaleString() + "</b>"
+        : wk ? '<b class="prow__price tnum">$' + wk[1] + "<small>/week</small></b>" : price;
+      var facts = "<b>" + esc(x.bedrooms || "?") + "</b> bd" + (x.baths ? " \u00b7 <b>" + esc(x.baths) + "</b> ba" : "") + " \u00b7 " +
+        esc(x.type.replace(" / Attached", "")) + (typeof x._dist === "number" ? " \u00b7 " + meta.shift() : "");
+      var extra = tags.slice(x._new ? 1 : 0);
+      d.innerHTML =
+        '<div class="prow__main"><div class="prow__top">' + short + (x._new ? '<span class="tag newtag">New</span>' : "") + "</div>" +
+        '<div class="prow__facts">' + facts + "</div>" +
+        '<h3 class="card__loc">' + esc(x.location || "Location in PDF") + "</h3>" +
+        '<p class="card__desc">' + esc(x.comments) + "</p></div>" +
+        (first ? '<a class="prow__call" href="' + telHref(first) + '"' + areaAttr(x) + ' aria-label="Call ' + esc(first) + " about " + esc(x.location || "this listing") + '">' + phoneIcon(22) + "</a>" : "") +
+        '<div class="prow__more">' + (meta.length ? '<div class="card__meta">' + meta.join("") + "</div>" : "") +
+        (extra.length ? '<div class="tags">' + extra.join("") + "</div>" : "") +
+        '<div class="card__calls">' + calls + (onMapToo ? '<button type="button" class="showmap" data-showmap="' + esc(x.id) + '">Show on map</button>' : "") + "</div></div>";
+      return d;
+    }
 
     d.innerHTML =
       '<div class="card__top">' + big + price + "</div>" +
@@ -1325,12 +1442,12 @@
       others.length ? others.length + " others below" : ""].filter(Boolean).join(" \u00b7 ");
     pricedBtn.setAttribute("aria-pressed", S.inclCall ? "false" : "true");
     document.getElementById("inclCall").checked = S.inclCall;
-    var asTable = MODE === "table" && !isPhone();
-    tablewrap.hidden = !asTable;
+    var asTable = MODE === "table";
+    tablewrap.hidden = !asTable; grid.hidden = asTable;
     grid.innerHTML = "";
     if (!all.length) {
-      mapRefresh([]);
-      tablewrap.hidden = true;
+      lastRows = []; mapRefresh([]);
+      tablewrap.hidden = true; grid.hidden = false;
       grid.innerHTML = '<div class="empty"><b>No matches</b>Try widening the rent range or clearing a filter.</div>';
       grid.appendChild(fine);
       return;
@@ -1340,7 +1457,7 @@
     var kw = (S.q || "").trim(), split = kw && others.length ? rows.length : -1;
     var head = !kw || !others.length ? "" : rows.length ? rows.length + (rows.length === 1 ? " listing mentions " : " listings mention ") + "\u201c" + kw + "\u201d"
       : "No listing mentions \u201c" + kw + "\u201d \u00b7 showing all " + others.length + " listings";
-    if (asTable) { lastTableArgs = [all, split, head]; tablewrap.innerHTML = tableHtml(all, split, head); tablewrap.appendChild(fine); refreshIndex(); mapRefresh(all); return; }
+    if (asTable) { lastTableArgs = [all, split, head]; tablewrap.innerHTML = tableHtml(all, split, head); tablewrap.appendChild(fine); if (!isPhone()) refreshIndex(); mapRefresh(all); return; }
     var frag = document.createDocumentFragment();
     if (head) frag.appendChild(kwNote(head, "kwhead"));
     all.slice(0, 400).forEach(function (x, i) {
@@ -1491,7 +1608,7 @@
     use.forEach(function (g) { pts.push([g.lat, g.lng]); });
     if (!pts.length) { MAP.setView(LAKEWOOD_CENTER, 13); return; }
     if (pts.length === 1) { MAP.setView(pts[0], 14); return; }                  // never closer than ~3 miles across: keep the surroundings in view
-    MAP.fitBounds(LF.latLngBounds(pts), { paddingTopLeft: [36, 36], paddingBottomRight: [36, 36 + sheetCover()], maxZoom: 14 });
+    MAP.fitBounds(LF.latLngBounds(pts), { paddingTopLeft: [36, 36], paddingBottomRight: [36, 36 + mapCover()], maxZoom: 14 });
   }
 
   function paintSelection(fly) {
@@ -1500,7 +1617,7 @@
       p.m.setIcon(pinIcon(p.g, on)); p.m.setZIndexOffset(on ? 1000 : 0);
     });
     [].forEach.call(grid.querySelectorAll(".card--on"), function (c) { c.classList.remove("card--on"); });
-    var card = grid.querySelector('.card[data-id="' + (window.CSS && CSS.escape ? CSS.escape(selectedId) : selectedId) + '"]');
+    var card = grid.querySelector('.card[data-id="' + cssId(selectedId) + '"]');
     if (card) card.classList.add("card--on");
     if (areaCircle) { MAP.removeLayer(areaCircle); areaCircle = null; }
     var p = pinFor(selectedId);
@@ -1511,23 +1628,35 @@
     // show the neighborhood in its surroundings (landmarks, main roads, borders), never zoomed in on the pin:
     // at least a mile and a half across, more when the circle is bigger
     var view = LF.latLng(p.g.lat, p.g.lng).toBounds(Math.max(LakewoodSearch.uncertaintyMiles(x) * 2 * 1609.34 * 1.4, 2400));
-    if (fly) MAP.flyToBounds(view, { paddingTopLeft: [20, 20], paddingBottomRight: [20, 20 + sheetCover()], maxZoom: 14, duration: 0.6 });
+    if (fly) MAP.flyToBounds(view, { paddingTopLeft: [20, 20], paddingBottomRight: [20, 20 + mapCover()], maxZoom: 14, duration: 0.6 });
     return p;
   }
 
-  /** Select a listing: highlight its card and pin, show where it is. `scroll` brings the card into view (a pin was clicked). */
+  /** Select a listing: highlight its card and pin, show where it is. `scroll` brings the card into view (a pin was clicked).
+   *  On a phone, tapping a row opens or closes it; the map is a view of its own. */
   function selectListing(id, fromCard, scroll) {
+    if (isPhone() && fromCard) return toggleRow(id);
     selectedId = id;
-    if (!MAP || (MODE === "table" && !isPhone())) return;
-    if (isPhone() && (sheetState === "full" || (scroll && sheetState === "peek"))) setSheetState("half");
+    if (isPhone() && scroll) mapPicked = true;
+    if (!MAP || (isPhone() ? !onMap() : MODE === "table")) return;
     MAP.invalidateSize();
     var p = paintSelection(true);
     if (p) setTimeout(function () { p.m.openPopup(); }, 650);
-    if (scroll) {
+    if (scroll && !isPhone()) {
       var card = grid.querySelector(".card--on");
       if (card) card.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }
   }
+  function toggleRow(id) {
+    var row = grid.querySelector('.card[data-id="' + cssId(id) + '"]'), was = row && row.getBoundingClientRect().top;
+    if (selectedId === id) clearSelection();
+    else {
+      clearSelection(); selectedId = id;
+      if (row) row.classList.add("card--on");
+    }
+    if (row) window.scrollBy(0, row.getBoundingClientRect().top - was);      // a row closing above must not move the tapped one
+  }
+  function cssId(id) { return window.CSS && CSS.escape ? CSS.escape(id) : id; }
   function clearSelection() {
     selectedId = null;
     if (areaCircle) { MAP.removeLayer(areaCircle); areaCircle = null; }
@@ -1546,20 +1675,25 @@
     }
   }
 
-  // ---- view mode (computer): Cards beside the map, or a dense Table ----
-  var MODE = "cards", lastRows = [], lastSplit = 0, lastTableArgs = [[], -1, ""];
+  // ---- view mode: Cards (a compact list on a phone) or a dense Table ----
+  var MODE = "cards", chosenMode = null, lastRows = [], lastSplit = 0, lastTableArgs = [[], -1, ""];
   var tablewrap = document.getElementById("tablewrap"), nbindex = document.getElementById("nbindex"),
       modeToggle = document.getElementById("modeToggle"), pricedBtn = document.getElementById("pricedBtn");
   function isPhone() { return window.innerWidth <= 860; }
-  function setMode(m) {
+  // a phone opens on the Table, a computer on Cards (owner, 2026-12-01); what the visitor picks then stays
+  function defaultMode() { return isPhone() ? "table" : "cards"; }
+  function useMode(m) {
     MODE = m; resultsEl.setAttribute("data-mode", m);
     [].forEach.call(modeToggle.querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-mode") === m ? "true" : "false"); });
+  }
+  useMode(defaultMode());
+  function setMode(m) {
+    chosenMode = m; useMode(m);
     lastFitKey = null;
     render();
     if (m === "cards" && MAP) setTimeout(function () { MAP.invalidateSize(); if (selectedId) selectListing(selectedId, false); }, 40);
   }
   modeToggle.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) setMode(b.getAttribute("data-mode")); });
-  window.addEventListener("resize", function () { if (MODE === "table") render(); });
 
   function tableHtml(rows, split, head) {
     function th(label, column, title) {
@@ -1571,21 +1705,32 @@
       return '<th aria-sort="' + (at < 0 ? "none" : isType ? "other" : asc ? "ascending" : "descending") + '"><button type="button" class="thsort' + (at < 0 ? "" : " on") +
         (onTop ? " thsort--type" : "") + '" data-sort="' + column + '" title="Sort by ' + title + '">' + label + '<span aria-hidden="' + (onTop ? "false" : "true") + '">' + arrow + "</span></button></th>";
     }
-    var h = '<table class="tbl"><thead><tr>' + th("Where", "loc", "location") + th("Type", "type", "type") + th("Bd", "beds", "bedrooms") +
-      th("Ba", "baths", "bathrooms") + th("Rent", "price", "rent") + th("Notes") + th("Call") + "</tr></thead><tbody>";
-    if (head) h += '<tr class="kwrow kwhead"><td colspan="7">' + esc(head) + "</td></tr>";
+    var phone = isPhone(), cols = phone ? 5 : 7;
+    var h = '<table class="tbl"><thead><tr>' + th("Where", "loc", "location") + (phone ? "" : th("Type", "type", "type")) + th("Bd", "beds", "bedrooms") +
+      th("Ba", "baths", "bathrooms") + th("Rent", "price", "rent") + (phone ? "" : th("Notes")) + th("Call") + "</tr></thead><tbody>";
+    if (head) h += '<tr class="kwrow kwhead"><td colspan="' + cols + '">' + esc(head) + "</td></tr>";
     rows.slice(0, 400).forEach(function (x, i) {
-      if (i === split && split > 0) h += '<tr class="kwrow kwdivider"><td colspan="7">' + (rows.length - split) + " other listings</td></tr>";
+      if (i === split && split > 0) h += '<tr class="kwrow kwdivider"><td colspan="' + cols + '">' + (rows.length - split) + " other listings</td></tr>";
       var wk = /^\$([\d,]+)\/week$/.exec(x.rent_display || ""), on = x.id === selectedId;
       var rent = x.rent != null ? "<b>$" + x.rent.toLocaleString() + "</b>" : wk ? "$" + wk[1] + "/wk" : '<span class="ask">Ask</span>';
       var phones = (x.phones || []).map(function (p) { return '<a class="call" href="' + telHref(p) + '"' + areaAttr(x) + '>' + esc(p) + "</a>"; }).join("<br>") || "&ndash;";
-      h += '<tr class="r' + (on ? " on" : "") + '" tabindex="0" data-id="' + esc(x.id) + '"><td><b>' + esc(x.location || "") + "</b>" + (x._new ? ' <span class="tag newtag">New</span>' : "") + "</td><td>" +
-        esc(x.type.replace(" / Attached", "")) + '</td><td class="n">' + esc(x.bedrooms || "–") + '</td><td class="n">' + esc(x.baths || "–") +
-        '</td><td class="n">' + rent + '</td><td class="note"><span>' + esc(x.comments) + "</span></td><td>" + phones + "</td></tr>";
+      var type = esc(x.type.replace(" / Attached", "")), first = (x.phones || [])[0];
+      var sizes = '<td class="n">' + esc(x.bedrooms || "–") + '</td><td class="n">' + esc(x.baths || "–") + '</td><td class="n">' + rent + "</td>";
+      h += '<tr class="r' + (on ? " on" : "") + '" tabindex="0" data-id="' + esc(x.id) + '">';
+      if (phone) {
+        var away = typeof x._dist === "number" ? (x._dist < 0.15 ? "Right here" : (x._dist < 10 ? x._dist.toFixed(1) : Math.round(x._dist)) + " mi") + " · " : "";
+        h += '<td class="where"><b>' + esc(x.location || "") + "</b><small>" + (x._new ? '<span class="tag newtag">New</span>' : "") + away + type +
+          (x.comments ? " · " + esc(x.comments) : "") + "</small></td>" + sizes + "<td>" +
+          (first ? '<a class="tcall" href="' + telHref(first) + '"' + areaAttr(x) + ' aria-label="Call ' + esc(first) + " about " + esc(x.location || "this listing") + '">' + phoneIcon(19) + "</a>" : "&ndash;") + "</td></tr>";
+      } else {
+        h += "<td><b>" + esc(x.location || "") + "</b>" + (x._new ? ' <span class="tag newtag">New</span>' : "") + "</td><td>" + type + "</td>" + sizes +
+          '<td class="note"><span>' + esc(x.comments) + "</span></td><td>" + phones + "</td></tr>";
+      }
       if (on) {
         var tg = (x._furnished ? ["Furnished"] : []).concat(x._tags.map(function (t) { return t[0]; })).join(" · ");
-        h += '<tr class="detail"><td colspan="7"><div class="detail__in"><div class="detail__txt">' + esc(x.comments) +
-          (tg ? '<div class="range__val">' + esc(tg) + "</div>" : "") + '</div>' +
+        h += '<tr class="detail"><td colspan="' + cols + '"><div class="detail__in"><div class="detail__txt">' + esc(x.comments) +
+          (phone ? '<div class="range__val">' + type + (x.utilities_included && x.utilities_included.length ? " · " + esc(x.utilities_included.join(", ")) + " included" : "") + "</div>" : "") +
+          (tg ? '<div class="range__val">' + esc(tg) + "</div>" : "") + '</div>' + (phone ? phones.replace(/<br>/g, "") : "") +
           (typeof x.lat === "number" && MAPPED ? '<button type="button" class="showmap" data-showmap="' + esc(x.id) + '">Show on map</button>' : "") + "</div></td></tr>";
       }
     });
@@ -1593,7 +1738,7 @@
   }
   tablewrap.addEventListener("click", function (e) {
     var sm = e.target.closest("[data-showmap]");
-    if (sm) { var id = sm.getAttribute("data-showmap"); selectedId = id; setMode("cards"); return; }
+    if (sm) { showOnMap(sm.getAttribute("data-showmap")); return; }
     var hs = e.target.closest("[data-sort]");
     if (hs) {                                                          // a column header: sort by it (again: reverse; third time: normal order)
       var column = hs.getAttribute("data-sort");
@@ -1604,10 +1749,14 @@
     if (e.target.closest("a")) return;
     var tr = e.target.closest("tr.r");
     if (!tr) return;
-    selectedId = selectedId === tr.getAttribute("data-id") ? null : tr.getAttribute("data-id");
-    tablewrap.innerHTML = tableHtml.apply(null, lastTableArgs); tablewrap.appendChild(fine);
+    var id = tr.getAttribute("data-id"), was = tr.getBoundingClientRect().top;
+    selectedId = selectedId === id ? null : id;
+    drawTable();
     if (selectedId) { var el = tablewrap.querySelector("tr.r.on"); if (el) el.focus({ preventScroll: true }); }
+    var now = isPhone() && tablewrap.querySelector('tr.r[data-id="' + cssId(id) + '"]');
+    if (now) window.scrollBy(0, now.getBoundingClientRect().top - was);     // a row closing above must not move the tapped one
   });
+  function drawTable() { tablewrap.innerHTML = tableHtml.apply(null, lastTableArgs); tablewrap.appendChild(fine); }
   tablewrap.addEventListener("keydown", function (e) {
     if ((e.key === "Enter" || e.key === " ") && e.target.matches("tr.r")) { e.preventDefault(); e.target.click(); }
   });
@@ -1641,46 +1790,68 @@
   // the fine print (source notice, links, light/dark) sits at the end of the cards or the table
   var fine = document.getElementById("fineprint");
 
-  // ---- phone: the listings are a sheet over the map; drag it (or tap the handle) between peek, half and full ----
-  var splitEl = document.querySelector(".split"), sheetEl = document.querySelector(".split__list"), handle = document.getElementById("sheetHandle");
-  var sheetState = "half", sheetNow = 0;
-  function sheetPx(st) { var H = splitEl.clientHeight || 600; return st === "peek" ? 104 : st === "half" ? Math.round(H * 0.46) : H - 6; }
-  function sheetCover() { return isPhone() ? sheetNow : 0; }            // pixels of map hidden behind the sheet
-  function paintSheet(px) {
-    sheetNow = px; document.documentElement.style.setProperty("--sheet", px + "px");
+  // ---- phone: List, Table and Map, switched by the bar at the bottom of the screen ----
+  var viewbar = document.getElementById("viewbar"), listScroll = 0, mapPicked = false, wasPhone = isPhone();
+  function onMap() { return document.body.classList.contains("phonemap"); }
+  function mapCover() { return isPhone() ? 90 : 0; }                    // pixels of map behind the switch
+  function paintViewbar() {
+    var v = onMap() ? "map" : MODE;
+    [].forEach.call(viewbar.querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-view") === v ? "true" : "false"); });
   }
-  function setSheetState(st) { sheetState = st; paintSheet(sheetPx(st)); }
-  function snapSheet() {
-    var best = "half", bd = 1e9;
-    ["peek", "half", "full"].forEach(function (st) { var d = Math.abs(sheetPx(st) - sheetNow); if (d < bd) { bd = d; best = st; } });
-    setSheetState(best);
+  // the map is only built when it is first shown, so a phone that never opens it loads no map pictures
+  function ensureMap() {
+    if (MAP || !MAPPED) return;
+    initMap(); initShulPins();
+    if (S.origin) mapOrigin(S.origin, nearLabel.textContent);
   }
-  (function () {
-    var startY = 0, startH = 0, moved = 0, dragging = false;
-    function down(e) {
-      if (!isPhone() || e.target.closest("select, button, a")) return;
-      dragging = true; moved = 0; startY = e.clientY; startH = sheetNow; sheetEl.classList.add("dragging");
-      try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) {}
+  function openMap() {
+    if (!MAPPED) return;
+    if (!onMap()) {
+      listScroll = window.scrollY; mapPicked = false;
+      try { history.pushState({ lrMap: 1 }, ""); } catch (e) {}          // the phone's Back button closes the map
+      document.body.classList.add("phonemap");
     }
-    function move(e) {
-      if (!dragging) return;
-      moved = Math.max(moved, Math.abs(e.clientY - startY));
-      var H = splitEl.clientHeight;
-      paintSheet(Math.max(84, Math.min(H - 6, startH + (startY - e.clientY))));
-    }
-    function up(e) {
-      if (!dragging) return;
-      dragging = false; sheetEl.classList.remove("dragging");
-      if (moved < 6 && e.currentTarget === handle) setSheetState(sheetState === "peek" ? "half" : sheetState === "half" ? "full" : "peek"); else snapSheet();
-    }
-    [handle, document.querySelector(".results__bar")].forEach(function (el) {
-      el.addEventListener("pointerdown", down); el.addEventListener("pointermove", move);
-      el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
-    });
-    handle.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSheetState(sheetState === "peek" ? "half" : sheetState === "half" ? "full" : "peek"); } });
-  })();
-  window.addEventListener("resize", function () { setSheetState(sheetState); if (MAP) MAP.invalidateSize(); });
-  setSheetState("half");
+    syncBar(); ensureMap(); MAP.invalidateSize(); mapRefresh(lastRows); paintViewbar();
+    if (selectedId) selectListing(selectedId, false);
+  }
+  function closeMap() {
+    if (!onMap()) return;
+    MAP.closePopup(); document.body.classList.remove("phonemap"); paintViewbar();
+    if (mapPicked && MODE === "table") drawTable();                     // open the listing picked on the map
+    var row = mapPicked && (MODE === "table" ? tablewrap.querySelector("tr.r.on") : grid.querySelector(".card--on"));
+    if (row) row.scrollIntoView({ block: "center" }); else window.scrollTo(0, listScroll);
+  }
+  function leaveMap() {
+    closeMap();
+    try { if (history.state && history.state.lrMap) history.back(); } catch (e) {}
+  }
+  function showOnMap(id) {
+    selectedId = id;
+    if (isPhone()) openMap(); else setMode("cards");
+  }
+  viewbar.addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (!b) return;
+    var v = b.getAttribute("data-view");
+    if (v === "map") return openMap();
+    leaveMap();
+    if (v !== MODE) { var top = Math.min(window.scrollY, titlebar.offsetHeight); setMode(v); window.scrollTo(0, top); }
+    paintViewbar();
+  });
+  grid.addEventListener("click", function (e) {
+    var sm = e.target.closest("[data-showmap]");
+    if (sm) showOnMap(sm.getAttribute("data-showmap"));
+  });
+  window.addEventListener("popstate", function (e) { if (!(e.state && e.state.lrMap)) closeMap(); });
+  try { history.scrollRestoration = "manual"; } catch (e) {}
+  window.addEventListener("resize", function () {
+    if (isPhone() === wasPhone) { if (MAP) MAP.invalidateSize(); return; }
+    wasPhone = isPhone();
+    if (!chosenMode) useMode(defaultMode());
+    if (!wasPhone) { document.body.classList.remove("phonemap"); ensureMap(); }
+    render(); paintViewbar();
+    if (MAP) MAP.invalidateSize();
+  });
 
 
   // shuls as landmarks: our own markers (from shuls.json, so more complete than any basemap), shown from zoom 14
@@ -1714,12 +1885,14 @@
     });
   }
 
-  initMap();
-  initShulPins();
+  if (!isPhone() || !MAPPED) { initMap(); initShulPins(); }     // a phone builds the map when Map is first tapped
+  paintViewbar();
 
   // ---- header meta ----
   document.getElementById("totalCount").textContent = L.length.toLocaleString();
   document.getElementById("listDate").textContent = DATA.list_date || "current list";
+  // the phone's top line: "List of Nov. 25"
+  document.getElementById("listDay").textContent = DATA.list_date ? "List of " + DATA.list_date.replace(/^[A-Za-z]+day,\s*/, "").replace(/,\s*\d{4}$/, "") : "";
   document.getElementById("kickerDate").textContent = DATA.list_date || "";
   var g = DATA.generated_at ? new Date(DATA.generated_at) : null;
   document.getElementById("genAt").textContent = g

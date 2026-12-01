@@ -179,7 +179,7 @@ by name, with their street and town ("shul · 958 E County Line Rd · Lakewood")
 - There is deliberately no "closest shul" tag on each listing: pins are neighbourhood-level, and in Lakewood nearly every
   listing is within a few blocks of a dozen shuls, so the tag would say nothing. Search "near <shul>" instead.
 
-## The layout and the map (owner picked design option A + Table + phone sheet, 2026-11-22)
+## The layout and the map (computer: option A + Table, 2026-11-22; phone: option P1, 2026-12-01)
 
 Design canvas with the options: https://claude.ai/artifact/Aj253LKTFAR3uJnCsaatTq (First version, Current, Options A/B/C, phone).
 - **Computer:** one slim sticky top bar: "Lakewood NJ Area Rentals", the search box, 55+, filter drop-downs (Type, Bedrooms, Max rent,
@@ -192,8 +192,12 @@ Design canvas with the options: https://claude.ai/artifact/Aj253LKTFAR3uJnCsaatT
 - **Map pins:** a rent pill ("$1.8k") for a priced listing, a hollow dot when no rent is listed, a number where several listings share a spot
   (popup lists them); zoomed out, pills shrink to dots. Always labelled "pins are approximate"; the dashed circle (`uncertaintyMiles`:
   neighbourhood 0.15 mi, two places averaged = half their spread + 0.1, town only = 1 mi) shows how unsure the selected spot is.
-- **Phone:** no masthead; the map fills the screen under the search row and the listings are a bottom sheet (peek / half / full; drag
-  the handle or tap it). Tapping a card shows it on the map (the map is padded so the pin is above the sheet).
+- **Phone (design P1, owner 2026-12-01; replaced the full-screen map with a bottom sheet):** the header (name and list date, search, location,
+  chips Beds / Rent / Type / 55+ / More) sticks, with the name line scrolling away. A bar fixed at the bottom switches **List | Table | Map**, and a phone **opens on the
+  Table** (owner, 2026-12-01; desktop users like it; computers still open on Cards). The **List** is compact rows with a large call button.
+  Tapping a row in either opens the full text, every number and "Show on map". The phone Table has Where (type and notes underneath), Bd, Ba, Rent and a
+  call button, no sideways scrolling, sortable headers. The map is built only when first opened; the phone's Back button closes it. A chip
+  opens just its filter group and then shows the choice ("3+ bd"); keep the five chips on one line.
 - **Never a map per card** (tried, too zoomed in). Selecting a card moves the map to its neighbourhood in its surroundings (at least ~1.5 mi).
 - **Shuls are markers on the map** (owner, 2026-11-23): all of `shuls.json` (payload field `shulpins`, including shuls merged into a neighbourhood in the
   drop-down) as small star markers from zoom 14, names from zoom 16; tapping one offers "Rentals within ½ mile" (sets the Near chip and the radius). They are
@@ -237,7 +241,7 @@ spot on the map; Enter or a click keeps it as the "Near" chip. Otherwise the wor
 
 ## Search box must say it finds shuls
 
-The placeholder reads "Neighborhood, street, shul or keyword..." ("Area or shul..." on a phone). The empty focused box lists the kinds of search
+The placeholder reads "Neighborhood, street, shul or keyword..." ("Area, street, shul or word..." on a phone). The empty focused box lists the kinds of search
 (Neighborhood, Street or intersection, Shul, Keyword; no "A", and no Chabad in the examples because nobody searches it). **Clicking one opens the list
 to choose from**, not an example typed for you: neighborhoods with listings (merged by the place they resolve to, so Hearthstn. and Hearthstone are one),
 streets and intersections with listings, all shuls (Lakewood first), or common words with their listing counts. Typing just "shul"/"synagogue"/"minyan"
@@ -327,7 +331,7 @@ Ask the owner before acting on any of these.
   non-Google map. Choices: rebuild from OpenStreetMap plus owner corrections (recommended), ask a lawyer, or accept the risk.
   Undecided; ask before harvesting shuls again.
 - **Masa U'Matan:** talk to them before promoting the site or taking money.
-- **UI options** (D1 desktop and P1 phone recommended, nothing built; the layout above stands):
+- **UI options** (P1 phone built 2026-12-01; the D1 desktop option is not built):
   <https://claude.ai/artifact/CEpEJsSekG2xFySqZbkjq9>
 - **Old names not saved yet** (from the Aug. 26 list; ask the owner where each is): Sunset Grove, Monmouth Manor, Gardens
   at Locust, Daniella Way, Brookhill (Brook Hill, or Brookhill Drive in Howell?), Kent (as in "Ford / Kent"),
