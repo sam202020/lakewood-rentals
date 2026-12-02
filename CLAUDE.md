@@ -276,6 +276,10 @@ picture `docs/og.png` is committed; redraw it with `python3 tools/build_og_image
 - **One grouping for the neighbourhood lists** (owner, 2026-11-26): see "The Neighborhood and Street lists". Never group the Table view's side
   list (biggest first) by the PDF's raw wording again; clicking a name there sorts by that neighbourhood, the same as picking it in the search box.
 
+- **Owner calls, 2026-12-02:** "Brookwood" on its own is Brookwood 1. "Flair" (Jackson) is pinned at the Bais Medrash of Flair (Google Maps, 4 Winchester Dr,
+  near Flair Ridge) and shows as "area & shul". "Harmony" is Harmony Road, Jackson, pinned where that road comes closest to the other Jackson listings (its
+  south end), not Harmony Farms or Harmony Hills; typing "harmony" now sorts by it.
+
 ## Table view: column headers sort (owner, 2026-11-26)
 
 Where, Type, Bd, Ba and Rent headers are buttons (`nextColumnSort`): the first click sorts the way people usually want (A-Z, most bedrooms/baths,
@@ -331,9 +335,7 @@ Ask the owner before acting on any of these.
 - **Weekly routine:** now runs Wednesdays at 5:00 and 9:00 AM New York time (changed 2026-12-02: the PDF was late). The Dec. 2
   list was published by a manual session. Check the first reports under the new schedule (Dec. 9): the 5:00 run may say "no new
   list yet" and the 9:00 run publish, or the reverse; see ROUTINE.md.
-- **Dec. 2 list, still to settle:** "Harmony" (Harmony Farms or Harmony Hills?) and "Brookwood, Jackson" (which Brookwood?) have no map
-  point; "Jackson, Flair" is pinned at Flair Ridge in Jackson (approximate, confirm); "Columbus So.Area" is Columbus Avenue South.
-  "Pine Lake Park, Manchester / Toms River" is how the PDF writes it ("PLP/TomsRiver"); the build warns because it names two towns.
+- **Dec. 2 list:** only "Pine Lake Park, Manchester / Toms River" still warns; it is how the PDF writes it ("PLP/TomsRiver"), so it stays.
 - **Google Maps data:** the launch review flagged that Google's terms may not allow collecting the shul list this way, shown on a
   non-Google map. Choices: rebuild from OpenStreetMap plus owner corrections (recommended), ask a lawyer, or accept the risk.
   Undecided; ask before harvesting shuls again.

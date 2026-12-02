@@ -244,9 +244,10 @@
   "source": "manual",
   "match": "1, Brookwood Parkway, Jackson Township, Ocean County, New Jersey, 08527, United States",
   "kind": "place/house",
-  "note": "Checked on Google Maps: matches the OSM pin.",
+  "note": "Checked on Google Maps: matches the OSM pin. Owner 2026-12-02: 'Brookwood' on its own (as in 'Brookwood, Jackson') is Brookwood 1.",
   "aka": [
-   "Brookwd 1"
+   "Brookwd 1",
+   "Brookwood"
   ]
  },
  "brookwood 2": {
@@ -2211,13 +2212,13 @@
   "hide": true
  },
  "flair": {
-  "name": "Flair Ridge",
-  "lat": 40.1146,
-  "lng": -74.27839,
+  "name": "Flair",
+  "lat": 40.11425,
+  "lng": -74.2746,
   "source": "manual",
-  "note": "Google Maps, checked 2026-12-02: APPROXIMATE: the only match for 'Flair' in Jackson is 'Flair Ridge Park Basketball Court'; confirm with the owner.",
+  "note": "Owner 2026-12-02: 'Flair' (Jackson) is pinned at the Bais Medrash of Flair, 4 Winchester Dr, near Flair Ridge. Google Maps, checked 2026-12-02: 'Bais Medrash of Flair' 40.1142471,-74.2745958.",
   "aka": [
-   "Flair"
+   "Flair Ridge"
   ]
  },
  "appolo squankum": {
@@ -2227,5 +2228,16 @@
   "source": "manual",
   "hide": true,
   "note": "Google Maps, checked 2026-11-26: intersection. The key is how a listing 'Appolo off Squankum' reads (off is dropped)."
+ },
+ "harmony": {
+  "name": "Harmony Road",
+  "lat": 40.1397,
+  "lng": -74.3,
+  "source": "manual",
+  "aka": [
+   "Harmony",
+   "Harmony Rd"
+  ],
+  "note": "Owner 2026-12-02: 'Harmony' is Harmony Rd, Jackson (Google Maps: Harmony Rd, Jackson 08527). Pinned at the point of the road closest to the other Jackson listings: its south end, about 0.7 mi from the middle of the Jackson area. Not Harmony Farms or Harmony Hills."
  }
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T16:31:57+00:00",
+  "generated_at": "2026-12-02T16:44:49+00:00",
   "list_date": "Wednesday, Dec. 2, 2026",
   "source_url": "https://masaumatan.com/MasaRentals.pdf",
   "source_site": "https://masaumatan.com",
@@ -60,13 +60,13 @@
       ],
       "furnished": true,
       "comments": "Beautifully redone home, furnished, close to Shuls. Brookwood/Harmony Farms area.",
-      "lat": 40.12604,
-      "lng": -74.29602,
+      "lat": 40.12611,
+      "lng": -74.29469,
       "geo": "town",
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "geo_area_miles": 2.6
+      "geo_area_miles": 2.5
     },
     {
       "id": "1A151_1008:9",
@@ -448,13 +448,13 @@
       ],
       "furnished": false,
       "comments": "Fully renovated home. Shul & Rav.",
-      "lat": 40.12604,
-      "lng": -74.29602,
+      "lat": 40.12611,
+      "lng": -74.29469,
       "geo": "town",
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "geo_area_miles": 2.6
+      "geo_area_miles": 2.5
     },
     {
       "id": "1HH136_988:6",
@@ -1470,13 +1470,13 @@
       ],
       "furnished": false,
       "comments": "Driveway, large backyard. Washer/dryer in basement. Near Sephardic & Ashkenaz shul.",
-      "lat": 40.12604,
-      "lng": -74.29602,
+      "lat": 40.12611,
+      "lng": -74.29469,
       "geo": "town",
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "geo_area_miles": 2.6
+      "geo_area_miles": 2.5
     },
     {
       "id": "U1HH154_1015:18",
@@ -1759,13 +1759,13 @@
       ],
       "furnished": false,
       "comments": "Near Hope Chapel & East Veterans. Near new BMG Jackson location. Available November.",
-      "lat": 40.12604,
-      "lng": -74.29602,
+      "lat": 40.12611,
+      "lng": -74.29469,
       "geo": "town",
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "geo_area_miles": 2.6
+      "geo_area_miles": 2.5
     },
     {
       "id": "11TT72_1049:10",
@@ -3263,13 +3263,13 @@
       "areas": [
         "Jackson"
       ],
-      "lat": 40.12604,
-      "lng": -74.29602,
+      "lat": 40.12611,
+      "lng": -74.29469,
       "geo": "town",
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "geo_area_miles": 2.6
+      "geo_area_miles": 2.5
     },
     {
       "id": "UA1123_954:6",
@@ -3783,12 +3783,10 @@
       ],
       "furnished": false,
       "comments": "Perfect condition. Many upgrades: extra soundproofing, parquet flooring. Available immediately.",
-      "lat": null,
-      "lng": null,
-      "geo": null,
-      "geo_unknown": [
-        "harmony"
-      ],
+      "lat": 40.1397,
+      "lng": -74.3,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0
     },
@@ -5522,8 +5520,8 @@
       ],
       "furnished": false,
       "comments": "Kosher kitchen, freshly painted, fenced-in yard. Double garage. Near shul & shopping.",
-      "lat": 40.1146,
-      "lng": -74.27839,
+      "lat": 40.11425,
+      "lng": -74.2746,
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
@@ -5704,13 +5702,13 @@
       ],
       "furnished": false,
       "comments": "One-of-a-kind estate-like house in sought- after Beverly Court/Rodeo Dr. off Hyson Road.",
-      "lat": 40.12604,
-      "lng": -74.29602,
+      "lat": 40.12611,
+      "lng": -74.29469,
       "geo": "town",
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "geo_area_miles": 2.6
+      "geo_area_miles": 2.5
     },
     {
       "id": "11HH79_1058:17",
@@ -5922,15 +5920,12 @@
       ],
       "furnished": true,
       "comments": "Fully-furnished ranch, near Shuls. In-ground pool. Available January 1 until June.",
-      "lat": 40.12604,
-      "lng": -74.29602,
-      "geo": "town",
-      "geo_unknown": [
-        "brookwood"
-      ],
+      "lat": 40.11532,
+      "lng": -74.24687,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0,
-      "geo_area_miles": 2.6
+      "geo_spread": 0
     },
     {
       "id": "1R090_893:20",
@@ -8030,8 +8025,8 @@
     },
     "jackson": {
       "name": "Jackson",
-      "lat": 40.12604,
-      "lng": -74.29602
+      "lat": 40.12611,
+      "lng": -74.29469
     },
     "jackson 21": {
       "name": "Jackson 21",
@@ -8874,14 +8869,19 @@
       "lng": -74.15808
     },
     "flair": {
-      "name": "Flair Ridge",
-      "lat": 40.1146,
-      "lng": -74.27839
+      "name": "Flair",
+      "lat": 40.11425,
+      "lng": -74.2746
     },
     "appolo squankum": {
       "name": "Squankum Rd & Appolo Rd",
       "lat": 40.10945,
       "lng": -74.20135
+    },
+    "harmony": {
+      "name": "Harmony Road",
+      "lat": 40.1397,
+      "lng": -74.3
     }
   },
   "picker": [
@@ -9077,7 +9077,8 @@
       "lng": -74.24687,
       "town": "Jackson",
       "aka": [
-        "Brookwd 1"
+        "Brookwd 1",
+        "Brookwood"
       ]
     },
     {
@@ -9318,13 +9319,15 @@
       "town": "Lakewood"
     },
     {
-      "name": "Flair Ridge",
-      "lat": 40.1146,
-      "lng": -74.27839,
+      "name": "Flair",
+      "lat": 40.11425,
+      "lng": -74.2746,
       "town": "Jackson",
       "aka": [
-        "Flair"
-      ]
+        "Flair Ridge",
+        "Bais Medrash of Flair"
+      ],
+      "shul": true
     },
     {
       "name": "Forest Park",
@@ -9355,6 +9358,16 @@
       "lat": 40.16561,
       "lng": -74.30564,
       "town": "Jackson"
+    },
+    {
+      "name": "Harmony Road",
+      "lat": 40.1397,
+      "lng": -74.3,
+      "town": "Jackson",
+      "aka": [
+        "Harmony",
+        "Harmony Rd"
+      ]
     },
     {
       "name": "Harvard Street",
@@ -9429,8 +9442,8 @@
     },
     {
       "name": "Jackson",
-      "lat": 40.12604,
-      "lng": -74.29602
+      "lat": 40.12611,
+      "lng": -74.29469
     },
     {
       "name": "Jackson 21",
@@ -13007,13 +13020,6 @@
       -74.25562,
       "Manchester",
       "1329 Fifth Ave"
-    ],
-    [
-      "Bais Medrash of Flair",
-      40.11425,
-      -74.2746,
-      "Jackson",
-      "4 Winchester Dr"
     ],
     [
       "Bais Medrash of Jackson",
