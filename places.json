@@ -1135,12 +1135,13 @@
   "lat": 40.07301,
   "lng": -74.23181,
   "source": "manual",
-  "match": "Prospect Vines, South Lakewood, Lakewood Township, Ocean County, New Jersey, United States",
-  "kind": "landuse/residential",
-  "note": "Checked on Google Maps (Prospect St); replaced OSM pin 40.06979,-74.23873.",
+  "match": "Prospect Street, Lakewood, NJ 08701",
+  "kind": "highway/residential",
+  "note": "Google Maps, checked 2026-12-02: Prospect St, Lakewood (40.07301, -74.23181). Owner 2026-12-02: Prospect is a street.",
   "aka": [
    "Prospect Street"
-  ]
+  ],
+  "street": "Prospect Street"
  },
  "prospect vines": {
   "name": "Prospect Vines",
@@ -1366,12 +1367,13 @@
  },
  "st katherine": {
   "name": "St Katherine",
-  "lat": 40.10926,
-  "lng": -74.24172,
+  "lat": 40.1091,
+  "lng": -74.24139,
   "source": "manual",
   "match": "Saint Katherine Place, Lakewood Township, Ocean County, New Jersey, 08701, United States",
   "kind": "highway/residential",
-  "note": "Checked on Google Maps: matches the OSM pin."
+  "note": "Google Maps, checked 2026-12-02: St Katherine Pl, Lakewood. Owner 2026-12-02: St. Katherine is a street.",
+  "street": "Saint Katherine Place"
  },
  "st nicholas": {
   "name": "St Nicholas",
@@ -2272,5 +2274,19 @@
   ],
   "note": "Google Maps, checked 2026-12-02: Rodeo Dr, Jackson, beside Beverly Ct. Named in an ad's description (the ad printed only 'Jackson').",
   "skip_center": true
+ },
+ "st katherine hope": {
+  "name": "Saint Katherine Place & Hope Chapel Road",
+  "lat": 40.10881,
+  "lng": -74.24078,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-02: intersection Hope Chapel Rd & St Katherine Pl. Owner: St. Katherine is a street."
+ },
+ "prospect mass": {
+  "name": "Prospect Street & Massachusetts Avenue",
+  "lat": 40.07338,
+  "lng": -74.22724,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-02: intersection Massachusetts Ave & Prospect St. Owner: Prospect is a street."
  }
 }

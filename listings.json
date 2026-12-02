@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T18:48:14+00:00",
+  "generated_at": "2026-12-02T19:25:38+00:00",
   "list_date": "Wednesday, Dec. 2, 2026",
   "source_url": "https://masaumatan.com/MasaRentals.pdf",
   "source_site": "https://masaumatan.com",
@@ -262,12 +262,12 @@
       ],
       "furnished": false,
       "comments": "Single-family home, freshly renovated. Nice fenced-in yard. Available immediately till July.",
-      "lat": 40.1065,
-      "lng": -74.24334,
+      "lat": 40.10881,
+      "lng": -74.24078,
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0.4
+      "geo_spread": 0
     },
     {
       "id": "11TT68_1039:10",
@@ -2759,12 +2759,12 @@
       ],
       "furnished": true,
       "comments": "Private room, fully furnished, for working guys, shared kitchen, etc. Torah-focused, working.",
-      "lat": 40.06333,
-      "lng": -74.23117,
+      "lat": 40.07338,
+      "lng": -74.22724,
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 1.3
+      "geo_spread": 0
     },
     {
       "id": "11T55_1016:19",
@@ -8417,8 +8417,8 @@
     },
     "st katherine": {
       "name": "St Katherine",
-      "lat": 40.10926,
-      "lng": -74.24172
+      "lat": 40.1091,
+      "lng": -74.24139
     },
     "st nicholas": {
       "name": "St Nicholas",
@@ -8909,6 +8909,16 @@
       "name": "Rodeo Drive",
       "lat": 40.14958,
       "lng": -74.30668
+    },
+    "st katherine hope": {
+      "name": "Saint Katherine Place & Hope Chapel Road",
+      "lat": 40.10881,
+      "lng": -74.24078
+    },
+    "prospect mass": {
+      "name": "Prospect Street & Massachusetts Avenue",
+      "lat": 40.07338,
+      "lng": -74.22724
     }
   },
   "picker": [
@@ -9865,6 +9875,12 @@
       "town": "Lakewood"
     },
     {
+      "name": "Saint Katherine Place & Hope Chapel Road",
+      "lat": 40.10881,
+      "lng": -74.24078,
+      "town": "Lakewood"
+    },
+    {
       "name": "Saratoga",
       "lat": 40.04615,
       "lng": -74.24265,
@@ -9931,8 +9947,8 @@
     },
     {
       "name": "St Katherine",
-      "lat": 40.10926,
-      "lng": -74.24172,
+      "lat": 40.1091,
+      "lng": -74.24139,
       "town": "Lakewood"
     },
     {

@@ -813,6 +813,22 @@ class OwnerNeighborhoodsNov26(unittest.TestCase):
         self.assertEqual((r["lat"], r["lng"]), (self.places["chateau park"]["lat"], self.places["chateau park"]["lng"]))
 
 
+class StKatherineAndProspect(unittest.TestCase):
+    """Owner, 2026-12-02: St. Katherine and Prospect are streets; "St. Katherine / Hope" and "Prospect / Mass." are intersections."""
+
+    def test_pinned_at_the_intersections_not_halfway_between_two_long_streets(self):
+        places = geo.load_places()
+        for text, want in (("St. Katherine / Hope", (40.10881, -74.24078)), ("Prospect / Mass.", (40.07338, -74.22724))):
+            g = geo.resolve(text, places)
+            self.assertEqual((g["lat"], g["lng"]), want, text)
+            self.assertEqual(g["precision"], "place")
+
+    def test_they_are_saved_as_streets(self):
+        places = geo.load_places()
+        self.assertEqual(places["st katherine"]["street"], "Saint Katherine Place")
+        self.assertEqual(places["prospect"]["street"], "Prospect Street")
+
+
 class DescriptionStreets(unittest.TestCase):
     """Owner, 2026-12-02: an ad that prints only a town and names its street in the description gets the street in its location."""
 
