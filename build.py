@@ -46,6 +46,13 @@ def locate(listings, places):
     """Put every listing on the map (in place); returns the town centres used for "Jackson"-style listings."""
     also = geo.load_neighborhood_also()
     for x in listings:
+        # an ad that gives only a town but names its street in the description: the street goes into the location
+        new_location, _ = geo.locate_by_description(x["location"], x.get("comments"), places)
+        if new_location:
+            x["location_printed"] = x["location"]
+            x["location"] = new_location
+        else:
+            x.pop("location_printed", None)
         areas = geo.listing_areas(x["location"], also, places)   # listed under each of these neighbourhoods too
         if areas:
             x["areas"] = areas
@@ -116,6 +123,17 @@ def make_data(listings, list_date, places, centers, seen):
     return data
 
 
+def description_warnings(listings, places):
+    """WARN lines for an ad whose location is just a town and whose description names a street that is not a saved place."""
+    out = []
+    for x in listings:
+        _, missing = geo.locate_by_description(x["location"], x.get("comments"), places)
+        if missing:
+            out.append(f"WARN: {x['location']!r} ({x['id']}): the description names {', '.join(missing)}, not in places.json - "
+                       "check it on Google Maps and add it, and the location will say it")
+    return out
+
+
 def list_warnings(data):
     """WARN lines for listings that are in neither the Neighborhood nor the Street list. The lists are grouped by the
     page's own script, so this runs it with Node (tools/check_lists.js)."""
@@ -179,7 +197,7 @@ def main():
         sys.exit(1)
 
     data = make_data(listings, list_date, places, centers, geo.load_neighborhoods_seen())
-    for line in list_warnings(data):
+    for line in description_warnings(listings, places) + list_warnings(data):
         print(line)
     geo.NEIGHBORHOODS_SEEN_FILE.write_text(
         json.dumps(sorted(n["name"] for n in data["neighborhoods"]), indent=2, ensure_ascii=False) + "\n")

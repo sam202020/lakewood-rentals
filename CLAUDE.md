@@ -91,6 +91,17 @@ build, so it follows the week's listings. Verify the result against Google Maps 
 "Howell / Heritage Pt." is pinned at Google Maps' Heritage Dr, Howell 07731 (place `heritage pt`, shown as "Heritage Point", also "Heritage Drive"). The owner is
 not sure whether the neighbourhood is called Heritage Point or Heritage Drive; Google has no "Heritage Point". Streets around it were added to `streets.json`.
 
+## A street in the description of a town-only ad goes into the location (owner, 2026-12-02)
+
+When an ad's location is just a town ("Toms River", "Jackson Area") and its description names the street, `geo.locate_by_description`
+writes it into the location: "Oakwood Hollow Lane, Toms River", "Beverly Court / Rodeo Drive, Jackson" (street(s), comma, town).
+The printed location is kept in the hidden field `location_printed`; the description is not changed.
+- Only streets that say where the home is: not after avoid / near / off / behind / far from ("Avoid Route 9." changes nothing).
+- Only a street saved in `places.json` (Google-checked) **in that town**. Otherwise the location stays as printed and the build
+  prints `WARN: 'Toms River' (id): the description names X, not in places.json`: check X on Google Maps, add it, rebuild.
+- Such a saved street has `"skip_center": true`, so it does not move where a plain "Toms River" / "Jackson" listing is pinned.
+- Only town-only locations for now; widen later if the owner asks (e.g. "Single home 3rd Avenue" under a neighbourhood).
+
 ## Not every listing location is a neighbourhood
 
 A vague phrase in a listing ("Prime Jackson Area", "Lakewood Area") is not a neighbourhood. It may get a guessed pin in

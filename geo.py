@@ -134,6 +134,65 @@ def listing_areas(location, also, places=None):
     return out
 
 
+# ---- a street named only in the description of an ad whose location is just a town (owner, 2026-12-02) ----
+
+_STREET_WORD = (r"(?:Street|St|Avenue|Ave|Road|Rd|Drive|Dr|Lane|Ln|Court|Ct|Boulevard|Blvd|Place|Pl|Way|Terrace|Circle|Cir)")
+_STREET_IN_TEXT = re.compile(
+    r"\b((?:(?:North|South|East|West|[NSEW]\.)\s+)?(?:\d+(?:st|nd|rd|th)|[A-Z][A-Za-z'\u2019]+(?:\s+[A-Z][A-Za-z'\u2019]+){0,2})\s+"
+    + _STREET_WORD + r")\b\.?")
+# a street named after these only says what is near, off, behind or to avoid, not where the home is
+_NOT_WHERE = re.compile(r"(avoid|far from|near|off|behind|by|from|across from|next to|close to|walk to|minutes? to)[\s,:;-]*$", re.I)
+
+
+def description_streets(comments):
+    """Street names in an ad's description that say where the home is ("Oakwood Hollow Lane.", "Beverly Court/Rodeo Dr. off
+    Hyson Road" -> Beverly Court, Rodeo Dr). A street after avoid / near / off / behind ... is left out."""
+    text = comments or ""
+    out = []
+    for m in _STREET_IN_TEXT.finditer(text):
+        if _NOT_WHERE.search(text[max(0, m.start() - 16):m.start()]):
+            continue
+        if m.group(1) not in out:
+            out.append(m.group(1))
+    return out
+
+
+def _saved_street(candidate, places, town):
+    """(key, entry) of a saved place in `town` for a described street, trying the name without leading words
+    ("Beautiful Maple Street" -> "Maple Street") and with its abbreviations spelled out; else None."""
+    words = candidate.split()
+    for i in range(len(words) - 1):
+        name = " ".join(words[i:])
+        for key in {normalize(name), normalize(expand_abbreviations(normalize(name)))}:
+            e = _known(places, key)
+            if e and towns.town_of(e["lat"], e["lng"]).lower() == town:
+                return key, e
+    return None
+
+
+def locate_by_description(location, comments, places):
+    """-> (new location or None, [described streets that are not saved places]).
+
+    Only for a location that is just a town ("Toms River", "Jackson Area"): each described street that is a saved place in
+    that town is written into the location, "Oakwood Hollow Lane, Toms River" / "Beverly Court / Rodeo Drive, Jackson".
+    Streets that are not saved yet are returned so the build can warn: they are added after a Google Maps check."""
+    town = normalize(location)
+    if town not in TOWN_NAMES:
+        return None, []
+    names, missing = [], []
+    for cand in description_streets(comments):
+        hit = _saved_street(cand, places, town)
+        if not hit:
+            missing.append(cand)
+            continue
+        name = display_name(*hit)
+        if name not in names:
+            names.append(name)
+    if not names:
+        return None, missing
+    return " / ".join(names) + ", " + re.sub(r"\s+Area$", "", location, flags=re.I).strip(), missing
+
+
 def looks_like_description(name):
     """Words from a listing's description that slipped into the location ("KITCHENETTE. PRIVATE"): all capitals and long.
     Such a thing is never a neighbourhood, so it is not kept in the saved name list."""
@@ -511,7 +570,8 @@ def town_centers(listings, places, min_listings=3):
     for t, p in pts.items():
         if len(p) < min_listings:
             p = [(e["lat"], e["lng"]) for k, e in places.items()
-                 if e.get("lat") is not None and not e.get("hide") and k not in TOWNS and towns.town_of(e["lat"], e["lng"]) == t]
+                 if e.get("lat") is not None and not e.get("hide") and not e.get("skip_center") and k not in TOWNS
+                 and towns.town_of(e["lat"], e["lng"]) == t]
         if len(p) < 2:
             continue
         lat = sum(a for a, _ in p) / len(p)

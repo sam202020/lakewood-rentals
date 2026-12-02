@@ -2239,5 +2239,38 @@
    "Harmony Rd"
   ],
   "note": "Owner 2026-12-02: 'Harmony' is Harmony Rd, Jackson (Google Maps: Harmony Rd, Jackson 08527). Pinned at the point of the road closest to the other Jackson listings: its south end, about 0.7 mi from the middle of the Jackson area. Not Harmony Farms or Harmony Hills."
+ },
+ "oakwood hollow lane": {
+  "name": "Oakwood Hollow Lane",
+  "lat": 40.00582,
+  "lng": -74.20522,
+  "source": "manual",
+  "aka": [
+   "Oakwood Hollow Ln"
+  ],
+  "note": "Google Maps, checked 2026-12-02: Oakwood Hollow Ln, Toms River. Named in an ad's description (the ad printed only 'Toms River').",
+  "skip_center": true
+ },
+ "beverly court": {
+  "name": "Beverly Court",
+  "lat": 40.15087,
+  "lng": -74.30652,
+  "source": "manual",
+  "aka": [
+   "Beverly Ct"
+  ],
+  "note": "Google Maps, checked 2026-12-02: Beverly Ct, Jackson. Named in an ad's description (the ad printed only 'Jackson').",
+  "skip_center": true
+ },
+ "rodeo drive": {
+  "name": "Rodeo Drive",
+  "lat": 40.14958,
+  "lng": -74.30668,
+  "source": "manual",
+  "aka": [
+   "Rodeo Dr"
+  ],
+  "note": "Google Maps, checked 2026-12-02: Rodeo Dr, Jackson, beside Beverly Ct. Named in an ad's description (the ad printed only 'Jackson').",
+  "skip_center": true
  }
 }

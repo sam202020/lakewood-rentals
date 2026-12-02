@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T16:44:49+00:00",
+  "generated_at": "2026-12-02T18:48:14+00:00",
   "list_date": "Wednesday, Dec. 2, 2026",
   "source_url": "https://masaumatan.com/MasaRentals.pdf",
   "source_site": "https://masaumatan.com",
@@ -1576,13 +1576,13 @@
       ],
       "furnished": true,
       "comments": "Furnished/unfurnished, ultra-modern kitchen, master suite, beautiful heated pool, long term.",
-      "lat": 40.02177,
-      "lng": -74.23717,
+      "lat": 40.01778,
+      "lng": -74.22919,
       "geo": "town",
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "geo_area_miles": 0.7
+      "geo_area_miles": 1.1
     },
     {
       "id": "UHH1172_1047:7",
@@ -3143,7 +3143,7 @@
       "bedrooms": "4",
       "bedrooms_num": 4,
       "baths": "2½",
-      "location": "Toms River",
+      "location": "Oakwood Hollow Lane, Toms River",
       "rent": 4200,
       "rent_period": "month",
       "negotiable": false,
@@ -3155,13 +3155,13 @@
       ],
       "furnished": false,
       "comments": "Oakwood Hollow Lane.",
-      "lat": 40.02177,
-      "lng": -74.23717,
-      "geo": "town",
+      "location_printed": "Toms River",
+      "lat": 40.00582,
+      "lng": -74.20522,
+      "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0,
-      "geo_area_miles": 0.7
+      "geo_spread": 0
     },
     {
       "id": "11HH74_1053:18",
@@ -4205,13 +4205,13 @@
       ],
       "furnished": false,
       "comments": "Nice private house with nice backyard.",
-      "lat": 40.02177,
-      "lng": -74.23717,
+      "lat": 40.01778,
+      "lng": -74.22919,
       "geo": "town",
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "geo_area_miles": 0.7
+      "geo_area_miles": 1.1
     },
     {
       "id": "1HH177_1056:4",
@@ -4284,13 +4284,13 @@
       ],
       "furnished": false,
       "comments": "Off North Maple. Private house on one acre.",
-      "lat": 40.02177,
-      "lng": -74.23717,
+      "lat": 40.01778,
+      "lng": -74.22919,
       "geo": "town",
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "geo_area_miles": 0.7
+      "geo_area_miles": 1.1
     },
     {
       "id": "1HH177_1056:7",
@@ -4479,13 +4479,13 @@
       ],
       "furnished": false,
       "comments": "4 rooms available by the room, or whole house at a better rate. Internet included. No contract.",
-      "lat": 40.02177,
-      "lng": -74.23717,
+      "lat": 40.01778,
+      "lng": -74.22919,
       "geo": "town",
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "geo_area_miles": 0.7
+      "geo_area_miles": 1.1
     },
     {
       "id": "U1AA177_1056:8",
@@ -5690,7 +5690,7 @@
       "bedrooms": "4",
       "bedrooms_num": 4,
       "baths": "3",
-      "location": "Jackson",
+      "location": "Beverly Court / Rodeo Drive, Jackson",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -5702,13 +5702,13 @@
       ],
       "furnished": false,
       "comments": "One-of-a-kind estate-like house in sought- after Beverly Court/Rodeo Dr. off Hyson Road.",
-      "lat": 40.12611,
-      "lng": -74.29469,
-      "geo": "town",
+      "location_printed": "Jackson",
+      "lat": 40.15022,
+      "lng": -74.3066,
+      "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0,
-      "geo_area_miles": 2.5
+      "geo_spread": 0.1
     },
     {
       "id": "11HH79_1058:17",
@@ -6921,6 +6921,10 @@
       "n": 0
     },
     {
+      "name": "Beverly Court",
+      "n": 1
+    },
+    {
       "name": "Blue River",
       "n": 1
     },
@@ -7202,7 +7206,7 @@
     },
     {
       "name": "Jackson",
-      "n": 9
+      "n": 8
     },
     {
       "name": "Jackson 21",
@@ -7377,6 +7381,10 @@
       "n": 2
     },
     {
+      "name": "Oakwood Hollow Lane",
+      "n": 1
+    },
+    {
       "name": "Ocean Avenue",
       "n": 1
     },
@@ -7459,6 +7467,10 @@
     {
       "name": "Rockwell",
       "n": 0
+    },
+    {
+      "name": "Rodeo Drive",
+      "n": 1
     },
     {
       "name": "Rose Ct.",
@@ -7578,7 +7590,7 @@
     },
     {
       "name": "Toms River",
-      "n": 5
+      "n": 4
     },
     {
       "name": "Topaz",
@@ -8465,8 +8477,8 @@
     },
     "toms river": {
       "name": "Toms River",
-      "lat": 40.02177,
-      "lng": -74.23717
+      "lat": 40.01778,
+      "lng": -74.22919
     },
     "topaz": {
       "name": "Topaz",
@@ -8882,6 +8894,21 @@
       "name": "Harmony Road",
       "lat": 40.1397,
       "lng": -74.3
+    },
+    "oakwood hollow lane": {
+      "name": "Oakwood Hollow Lane",
+      "lat": 40.00582,
+      "lng": -74.20522
+    },
+    "beverly court": {
+      "name": "Beverly Court",
+      "lat": 40.15087,
+      "lng": -74.30652
+    },
+    "rodeo drive": {
+      "name": "Rodeo Drive",
+      "lat": 40.14958,
+      "lng": -74.30668
     }
   },
   "picker": [
@@ -9026,6 +9053,15 @@
       "lat": 40.09201,
       "lng": -74.20026,
       "town": "Lakewood"
+    },
+    {
+      "name": "Beverly Court",
+      "lat": 40.15087,
+      "lng": -74.30652,
+      "town": "Jackson",
+      "aka": [
+        "Beverly Ct"
+      ]
     },
     {
       "name": "Blue River",
@@ -9667,6 +9703,15 @@
       "town": "Lakewood"
     },
     {
+      "name": "Oakwood Hollow Lane",
+      "lat": 40.00582,
+      "lng": -74.20522,
+      "town": "Toms River",
+      "aka": [
+        "Oakwood Hollow Ln"
+      ]
+    },
+    {
       "name": "Ocean Avenue",
       "lat": 40.08734,
       "lng": -74.18049,
@@ -9803,6 +9848,15 @@
       "lat": 40.033,
       "lng": -74.22672,
       "town": "Toms River"
+    },
+    {
+      "name": "Rodeo Drive",
+      "lat": 40.14958,
+      "lng": -74.30668,
+      "town": "Jackson",
+      "aka": [
+        "Rodeo Dr"
+      ]
     },
     {
       "name": "Rose Court",
@@ -9984,8 +10038,8 @@
     },
     {
       "name": "Toms River",
-      "lat": 40.02177,
-      "lng": -74.23717
+      "lat": 40.01778,
+      "lng": -74.22919
     },
     {
       "name": "Topaz",

@@ -674,8 +674,8 @@ class TownCentres(unittest.TestCase):
 
     def test_jackson_alone_is_the_average_of_the_jackson_places_not_the_township_centre(self):
         places = geo.load_places()
-        jackson_places = [e for k, e in places.items() if e.get("lat") is not None and not e.get("hide") and k not in geo.TOWNS
-                          and towns.town_of(e["lat"], e["lng"]) == "Jackson"]
+        jackson_places = [e for k, e in places.items() if e.get("lat") is not None and not e.get("hide") and not e.get("skip_center")
+                          and k not in geo.TOWNS and towns.town_of(e["lat"], e["lng"]) == "Jackson"]
         self.assertGreaterEqual(len(jackson_places), 3)
         centers = geo.town_centers([], places)             # no listings: falls back to the named places
         c = centers["Jackson"]
@@ -811,6 +811,51 @@ class OwnerNeighborhoodsNov26(unittest.TestCase):
     def test_near_chateau_is_chateau_park(self):
         r = geo.resolve("Near Chateau", self.places)
         self.assertEqual((r["lat"], r["lng"]), (self.places["chateau park"]["lat"], self.places["chateau park"]["lng"]))
+
+
+class DescriptionStreets(unittest.TestCase):
+    """Owner, 2026-12-02: an ad that prints only a town and names its street in the description gets the street in its location."""
+
+    def setUp(self):
+        self.places = geo.load_places()
+
+    def test_the_two_examples(self):
+        self.assertEqual(geo.locate_by_description("Toms River", "Oakwood Hollow Lane.", self.places)[0],
+                         "Oakwood Hollow Lane, Toms River")
+        text = "One-of-a-kind estate-like house in sought- after Beverly Court/Rodeo Dr. off Hyson Road."
+        self.assertEqual(geo.locate_by_description("Jackson", text, self.places)[0], "Beverly Court / Rodeo Drive, Jackson")
+
+    def test_a_street_after_avoid_near_or_off_is_not_where_the_home_is(self):
+        for text in ("Beautiful new short term, not far from Mordy's shteibel. Avoid Route 9.",
+                     "Great location, near Bergen Avenue.", "Quiet house off Hyson Road."):
+            self.assertEqual(geo.description_streets(text), [], text)
+
+    def test_only_an_ad_with_just_a_town_is_changed(self):
+        self.assertEqual(geo.locate_by_description("Ridge Area", "Rodeo Dr. newly renovated", self.places), (None, []))
+        self.assertEqual(geo.locate_by_description("Jackson Pines Rd.", "Beverly Court", self.places), (None, []))
+
+    def test_a_street_that_is_not_saved_only_warns(self):
+        new, missing = geo.locate_by_description("Howell", "Great home on Nowhere Street", self.places)
+        self.assertEqual((new, missing), (None, ["Nowhere Street"]))
+
+    def test_the_street_must_be_in_the_ads_own_town(self):
+        self.assertEqual(geo.locate_by_description("Toms River", "Rodeo Dr.", self.places)[0], None)    # Rodeo Drive is in Jackson
+
+    def test_leading_words_are_dropped_and_abbreviations_read(self):
+        self.assertEqual(geo.locate_by_description("Toms River", "Beautiful Oakwood Hollow Ln home", self.places)[0],
+                         "Oakwood Hollow Lane, Toms River")
+
+    def test_the_build_keeps_what_the_pdf_printed(self):
+        import build
+        rows = [{"id": "a", "location": "Toms River", "comments": "Oakwood Hollow Lane."}]
+        build.locate(rows, self.places)
+        self.assertEqual((rows[0]["location"], rows[0]["location_printed"]), ("Oakwood Hollow Lane, Toms River", "Toms River"))
+        self.assertEqual(rows[0]["geo"], "place")
+        self.assertAlmostEqual(rows[0]["lat"], self.places["oakwood hollow lane"]["lat"], places=4)
+
+    def test_saved_streets_do_not_shift_the_town_middle(self):
+        for key in ("oakwood hollow lane", "beverly court", "rodeo drive"):
+            self.assertTrue(self.places[key].get("skip_center"), key)
 
 
 class OwnerPlacements(unittest.TestCase):
