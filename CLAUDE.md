@@ -7,6 +7,11 @@ Tests: `npm run test:all` (Node search tests + Python tests). Build: `python3 bu
 
 - `python3 build.py` writes the live files (`docs/`, `listings.json`, `data/neighborhoods_seen.json`). Before building with `--pdf`,
   compare that PDF's date with `list_date` in `listings.json`: an older list silently overwrites newer data. Revert test rebuilds.
+- **Commits are made as the owner's GitHub account** (owner, 2026-12-02): this repo's local Git config sets `user.name sam202020` and
+  `user.email 25094884+sam202020@users.noreply.github.com` (GitHub's private no-reply address). The Mac's global Git identity belongs to
+  someone else (a student), so never commit with it: check `git var GIT_AUTHOR_IDENT` first, and set the two lines again in a fresh
+  clone. Earlier commits (Nov. 22 to Dec. 2) carry the student's name; the owner chose to leave them (rewriting a public history means
+  a force-push and was not asked for).
 - `business/` (domain, hosting, SEO and monetization plans) is local and untracked. The repo is public, so never commit it
   (no `git add -A` in a local session). Fresh clones and the cloud routine do not have it.
 
