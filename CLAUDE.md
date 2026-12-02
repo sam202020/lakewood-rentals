@@ -325,8 +325,13 @@ page says nothing about counting. `build.py` puts it in the page (`counter`). Ru
 ## Open items (as of 2026-11-26)
 
 Ask the owner before acting on any of these.
-- **Weekly routine:** it has not yet finished a run without help. A supervised manual run (it publishes) was proposed before the next
-  scheduled one, Wed Dec 2 just after midnight New York time.
+- **Weekly routine:** now runs Wednesdays at 5:00 and 9:00 AM New York time (changed 2026-12-02: the PDF was late). The Dec. 2
+  list was published by a manual session. Check the first reports under the new schedule (Dec. 9): the 5:00 run may say "no new
+  list yet" and the 9:00 run publish, or the reverse; see ROUTINE.md.
+- **Dec. 2 list, to fix** (from the build warnings): places not saved: "9th & Monmouth", "Appolooff Sqnkm." (Appolo off
+  Squankum), "Danieloff Marc Dr." (Daniel off Marc Dr.), "Columbus So.Area", "East End Avenue", "Harmony", "Jackson, Flair",
+  "Miller / Attaya", "Raintree / Alamitos", "Brookwood, Jackson" (which Brookwood?); the first four are in neither list. Two
+  listings have no readable type: Glen Avenue (`096_902:17`) and Brookwood, Jackson (`H999966__771144:`).
 - **Google Maps data:** the launch review flagged that Google's terms may not allow collecting the shul list this way, shown on a
   non-Google map. Choices: rebuild from OpenStreetMap plus owner corrections (recommended), ask a lawyer, or accept the risk.
   Undecided; ask before harvesting shuls again.
