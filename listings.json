@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T16:07:50+00:00",
+  "generated_at": "2026-12-02T16:24:23+00:00",
   "list_date": "Wednesday, Dec. 2, 2026",
   "source_url": "https://masaumatan.com/MasaRentals.pdf",
   "source_site": "https://masaumatan.com",
@@ -60,8 +60,8 @@
       ],
       "furnished": true,
       "comments": "Beautifully redone home, furnished, close to Shuls. Brookwood/Harmony Farms area.",
-      "lat": 40.12637,
-      "lng": -74.29654,
+      "lat": 40.12604,
+      "lng": -74.29602,
       "geo": "town",
       "geo_unknown": [],
       "geo_unverified": [],
@@ -448,8 +448,8 @@
       ],
       "furnished": false,
       "comments": "Fully renovated home. Shul & Rav.",
-      "lat": 40.12637,
-      "lng": -74.29654,
+      "lat": 40.12604,
+      "lng": -74.29602,
       "geo": "town",
       "geo_unknown": [],
       "geo_unverified": [],
@@ -1470,8 +1470,8 @@
       ],
       "furnished": false,
       "comments": "Driveway, large backyard. Washer/dryer in basement. Near Sephardic & Ashkenaz shul.",
-      "lat": 40.12637,
-      "lng": -74.29654,
+      "lat": 40.12604,
+      "lng": -74.29602,
       "geo": "town",
       "geo_unknown": [],
       "geo_unverified": [],
@@ -1759,8 +1759,8 @@
       ],
       "furnished": false,
       "comments": "Near Hope Chapel & East Veterans. Near new BMG Jackson location. Available November.",
-      "lat": 40.12637,
-      "lng": -74.29654,
+      "lat": 40.12604,
+      "lng": -74.29602,
       "geo": "town",
       "geo_unknown": [],
       "geo_unverified": [],
@@ -3263,8 +3263,8 @@
       "areas": [
         "Jackson"
       ],
-      "lat": 40.12637,
-      "lng": -74.29654,
+      "lat": 40.12604,
+      "lng": -74.29602,
       "geo": "town",
       "geo_unknown": [],
       "geo_unverified": [],
@@ -4103,12 +4103,10 @@
       ],
       "furnished": false,
       "comments": "Brand new magnificent 3600 square feet house, Kol Shimshon area. Fully upgraded throughout.",
-      "lat": 40.0985,
-      "lng": -74.21131,
+      "lat": 40.09947,
+      "lng": -74.21149,
       "geo": "place",
-      "geo_unknown": [
-        "9th"
-      ],
+      "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0
     },
@@ -5486,7 +5484,7 @@
       "bedrooms": "4",
       "bedrooms_num": 4,
       "baths": "2",
-      "location": "Danieloff Marc Dr.",
+      "location": "Daniel off Marc Dr.",
       "rent": 3200,
       "rent_period": "month",
       "negotiable": false,
@@ -5498,12 +5496,10 @@
       ],
       "furnished": false,
       "comments": "Ranch. Big backyard. Available January 1.",
-      "lat": null,
-      "lng": null,
-      "geo": null,
-      "geo_unknown": [
-        "danieloff marc dr"
-      ],
+      "lat": 40.07282,
+      "lng": -74.20952,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0
     },
@@ -5526,12 +5522,10 @@
       ],
       "furnished": false,
       "comments": "Kosher kitchen, freshly painted, fenced-in yard. Double garage. Near shul & shopping.",
-      "lat": 40.12637,
-      "lng": -74.29654,
-      "geo": "town",
-      "geo_unknown": [
-        "flair"
-      ],
+      "lat": 40.1146,
+      "lng": -74.27839,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
       "geo_area_miles": 2.6
@@ -5685,12 +5679,10 @@
       ],
       "furnished": false,
       "comments": "Newly renovated modern ranch. Study, play room. Unf. basement. Best neighborhood! Available im",
-      "lat": null,
-      "lng": null,
-      "geo": null,
-      "geo_unknown": [
-        "columbus so"
-      ],
+      "lat": 40.08789,
+      "lng": -74.23628,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0
     },
@@ -5713,8 +5705,8 @@
       ],
       "furnished": false,
       "comments": "One-of-a-kind estate-like house in sought- after Beverly Court/Rodeo Dr. off Hyson Road.",
-      "lat": 40.12637,
-      "lng": -74.29654,
+      "lat": 40.12604,
+      "lng": -74.29602,
       "geo": "town",
       "geo_unknown": [],
       "geo_unverified": [],
@@ -5931,8 +5923,8 @@
       ],
       "furnished": true,
       "comments": "Fully-furnished ranch, near Shuls. In-ground pool. Available January 1 until June.",
-      "lat": 40.12637,
-      "lng": -74.29654,
+      "lat": 40.12604,
+      "lng": -74.29602,
       "geo": "town",
       "geo_unknown": [
         "brookwood"
@@ -6089,12 +6081,10 @@
       ],
       "furnished": true,
       "comments": "Spacious furnished apartment. Extra dinette area with large window. Available immediately.",
-      "lat": null,
-      "lng": null,
-      "geo": null,
-      "geo_unknown": [
-        "east end avenue"
-      ],
+      "lat": 40.10242,
+      "lng": -74.20021,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0
     },
@@ -6409,7 +6399,7 @@
         "917-572-6858"
       ],
       "furnished": false,
-      "comments": "Beautiful apartment. Full-sizewindows. Stainless steel appliances. Laundry room, finished closets.",
+      "comments": "Beautiful apartment. Full-size windows. Stainless steel appliances. Laundry room, finished closets.",
       "lat": 40.04915,
       "lng": -74.19475,
       "geo": "place",
@@ -6467,14 +6457,12 @@
       ],
       "furnished": false,
       "comments": "Beautiful extra-large apartment in private custom house. Many upgrades. Available January 1.",
-      "lat": 40.09714,
-      "lng": -74.24621,
+      "lat": 40.09396,
+      "lng": -74.24624,
       "geo": "place",
-      "geo_unknown": [
-        "attaya"
-      ],
+      "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0.4
     },
     {
       "id": "11AA79_1058:11",
@@ -6483,7 +6471,7 @@
       "bedrooms": "2",
       "bedrooms_num": 2,
       "baths": "1½",
-      "location": "Appolooff Sqnkm.",
+      "location": "Appolo off Squankum",
       "rent": 2250,
       "rent_period": "month",
       "negotiable": false,
@@ -6495,12 +6483,10 @@
       ],
       "furnished": false,
       "comments": "Upgraded apartment. Custom closets. Available immediately.",
-      "lat": null,
-      "lng": null,
-      "geo": null,
-      "geo_unknown": [
-        "appolooff sqnkm"
-      ],
+      "lat": 40.10945,
+      "lng": -74.20135,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0
     },
@@ -6680,14 +6666,12 @@
       ],
       "furnished": false,
       "comments": "Available December.",
-      "lat": 40.0968,
-      "lng": -74.16462,
+      "lat": 40.09463,
+      "lng": -74.16135,
       "geo": "place",
-      "geo_unknown": [
-        "alamitos"
-      ],
+      "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0.5
     },
     {
       "id": "U1AA179_1059:6",
@@ -6903,7 +6887,7 @@
       "n": 1
     },
     {
-      "name": "Appolooff Sqnkm.",
+      "name": "Appolo off Squankum",
       "n": 1
     },
     {
@@ -7071,7 +7055,7 @@
       "n": 2
     },
     {
-      "name": "Danieloff Marc Dr.",
+      "name": "Daniel off Marc Dr.",
       "n": 1
     },
     {
@@ -8047,8 +8031,8 @@
     },
     "jackson": {
       "name": "Jackson",
-      "lat": 40.12637,
-      "lng": -74.29654
+      "lat": 40.12604,
+      "lng": -74.29602
     },
     "jackson 21": {
       "name": "Jackson 21",
@@ -8859,6 +8843,46 @@
       "name": "8th St & Monmouth Ave",
       "lat": 40.0985,
       "lng": -74.21131
+    },
+    "columbus": {
+      "name": "Columbus Avenue",
+      "lat": 40.09222,
+      "lng": -74.23451
+    },
+    "columbus so": {
+      "name": "Columbus Avenue South",
+      "lat": 40.08789,
+      "lng": -74.23628
+    },
+    "9th": {
+      "name": "9th Street",
+      "lat": 40.09898,
+      "lng": -74.21592
+    },
+    "9th monmouth": {
+      "name": "9th St & Monmouth Ave",
+      "lat": 40.09947,
+      "lng": -74.21149
+    },
+    "attaya": {
+      "name": "Attaya Road",
+      "lat": 40.09079,
+      "lng": -74.24627
+    },
+    "alamitos": {
+      "name": "Alamitos Drive",
+      "lat": 40.09247,
+      "lng": -74.15808
+    },
+    "flair": {
+      "name": "Flair Ridge",
+      "lat": 40.1146,
+      "lng": -74.27839
+    },
+    "appolo squankum": {
+      "name": "Squankum Rd & Appolo Rd",
+      "lat": 40.10945,
+      "lng": -74.20135
     }
   },
   "picker": [
@@ -8937,7 +8961,9 @@
       "lng": -74.20356,
       "town": "Lakewood",
       "aka": [
-        "Apollo Road"
+        "Apollo Road",
+        "Appolo off Squankum",
+        "Appolo Squankum"
       ]
     },
     {
@@ -9164,6 +9190,16 @@
       "town": "Lakewood"
     },
     {
+      "name": "Columbus Avenue South",
+      "lat": 40.08789,
+      "lng": -74.23628,
+      "town": "Lakewood",
+      "aka": [
+        "Columbus South",
+        "Columbus So"
+      ]
+    },
+    {
       "name": "Congress Street",
       "lat": 40.09183,
       "lng": -74.20638,
@@ -9215,7 +9251,10 @@
       "name": "Daniel Drive",
       "lat": 40.07282,
       "lng": -74.20952,
-      "town": "Lakewood"
+      "town": "Lakewood",
+      "aka": [
+        "Daniel off Marc Dr"
+      ]
     },
     {
       "name": "Dewey Avenue",
@@ -9245,7 +9284,10 @@
       "name": "East End",
       "lat": 40.10242,
       "lng": -74.20021,
-      "town": "Lakewood"
+      "town": "Lakewood",
+      "aka": [
+        "East End Avenue"
+      ]
     },
     {
       "name": "Elmwood Village",
@@ -9275,6 +9317,15 @@
       "lat": 40.0486,
       "lng": -74.2094,
       "town": "Lakewood"
+    },
+    {
+      "name": "Flair Ridge",
+      "lat": 40.1146,
+      "lng": -74.27839,
+      "town": "Jackson",
+      "aka": [
+        "Flair"
+      ]
     },
     {
       "name": "Forest Park",
@@ -9379,8 +9430,8 @@
     },
     {
       "name": "Jackson",
-      "lat": 40.12637,
-      "lng": -74.29654
+      "lat": 40.12604,
+      "lng": -74.29602
     },
     {
       "name": "Jackson 21",

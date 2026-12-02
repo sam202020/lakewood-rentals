@@ -142,5 +142,11 @@ class RunTogetherWordsFromNov25(unittest.TestCase):
         self.assertEqual(segment.fix_glued("R\u2019Jacobovits\u2019s Shul"), "R\u2019Jacobovits\u2019s Shul")
 
 
+class RunTogetherWordsFromDec2(unittest.TestCase):
+    def test_full_sizewindows_and_insulation(self):
+        self.assertEqual(segment.fix_glued("Full-sizewindows."), "Full-size windows.")
+        self.assertEqual(segment.fix_glued("tiles, vinyl, insulation."), "tiles, vinyl, insulation.")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -137,7 +137,9 @@
   "source": "manual",
   "note": "Google Maps, checked 2026-11-26: Appolo Rd, Lakewood.",
   "aka": [
-   "Apollo Road"
+   "Apollo Road",
+   "Appolo off Squankum",
+   "Appolo Squankum"
   ]
  },
  "arlington": {
@@ -543,7 +545,10 @@
   "source": "manual",
   "match": "East End Avenue, Lakewood Township, Ocean County, New Jersey, 08701, United States",
   "kind": "highway/residential",
-  "note": "Checked on Google Maps: matches the OSM pin."
+  "note": "Checked on Google Maps: matches the OSM pin.",
+  "aka": [
+   "East End Avenue"
+  ]
  },
  "enclave": {
   "name": "Enclave at the Fairways (55+)",
@@ -1633,7 +1638,10 @@
   "lat": 40.07282,
   "lng": -74.20952,
   "source": "manual",
-  "note": "Google Maps, checked 2026-11-26: Daniel Dr."
+  "note": "Google Maps, checked 2026-11-26: Daniel Dr.",
+  "aka": [
+   "Daniel off Marc Dr"
+  ]
  },
  "blue river": {
   "name": "Blue River",
@@ -2141,5 +2149,83 @@
   "source": "manual",
   "note": "Google Maps, checked 2026-11-26: intersection.",
   "hide": true
+ },
+ "columbus": {
+  "name": "Columbus Avenue",
+  "lat": 40.09222,
+  "lng": -74.23451,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-02: Columbus Ave. A street: offered from streets.json (its whole line), so this saved point is not a suggestion of its own.",
+  "hide": true
+ },
+ "columbus so": {
+  "name": "Columbus Avenue South",
+  "lat": 40.08789,
+  "lng": -74.23628,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-02: Columbus Ave S ('Columbus So.Area' in the list). Stays a suggestion of its own: 'Columbus So.' alone matches several Columbus streets.",
+  "aka": [
+   "Columbus South",
+   "Columbus So"
+  ]
+ },
+ "9th": {
+  "name": "9th Street",
+  "lat": 40.09898,
+  "lng": -74.21592,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-02: 9th St. A street: offered from streets.json (its whole line), so this saved point is not a suggestion of its own.",
+  "aka": [
+   "9th Street"
+  ],
+  "hide": true
+ },
+ "9th monmouth": {
+  "name": "9th St & Monmouth Ave",
+  "lat": 40.09947,
+  "lng": -74.21149,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-02: intersection. A street: offered from streets.json (its whole line), so this saved point is not a suggestion of its own.",
+  "hide": true
+ },
+ "attaya": {
+  "name": "Attaya Road",
+  "lat": 40.09079,
+  "lng": -74.24627,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-02: Attaya Rd. A street: offered from streets.json (its whole line), so this saved point is not a suggestion of its own.",
+  "aka": [
+   "Attaya Road"
+  ],
+  "hide": true
+ },
+ "alamitos": {
+  "name": "Alamitos Drive",
+  "lat": 40.09247,
+  "lng": -74.15808,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-02: Alamitos Dr, near Raintree. A street: offered from streets.json (its whole line), so this saved point is not a suggestion of its own.",
+  "aka": [
+   "Alamitos Drive"
+  ],
+  "hide": true
+ },
+ "flair": {
+  "name": "Flair Ridge",
+  "lat": 40.1146,
+  "lng": -74.27839,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-02: APPROXIMATE: the only match for 'Flair' in Jackson is 'Flair Ridge Park Basketball Court'; confirm with the owner.",
+  "aka": [
+   "Flair"
+  ]
+ },
+ "appolo squankum": {
+  "name": "Squankum Rd & Appolo Rd",
+  "lat": 40.10945,
+  "lng": -74.20135,
+  "source": "manual",
+  "hide": true,
+  "note": "Google Maps, checked 2026-11-26: intersection. The key is how a listing 'Appolo off Squankum' reads (off is dropped)."
  }
 }

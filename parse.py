@@ -114,6 +114,10 @@ ABBREVIATIONS = [
     (r"\bBrookwd\.?(?=\s|/|,|\d|$)",   "Brookwood",  re.I),
     # owner: a listing "outside Brookwood" belongs to Brookwood
     (r"\bOutside\s+(?=Brookwood\b)",   "",           re.I),
+    (r"\bSqnkm\.?(?=\s|/|,|$)",         "Squankum",   re.I),
+    # the PDF glues "off" to the name before it ("Danieloff Marc Dr." is "Daniel off Marc Dr."); 5+ letters first, so
+    # names like Cutoff, Kickoff or Playoff are left alone
+    (r"\b([A-Z][a-z]{4,})off(?=\s+[A-Z])", r"\1 off",   0),
 ]
 
 

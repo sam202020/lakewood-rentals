@@ -298,7 +298,9 @@ If the codes ever change shape, the tags disappear and the order falls back to t
 
 ## Location spelling
 
-`parse.tidy_location` spells out abbreviations in location names; "Brookwd" is "Brookwood" and "Outside Brookwood 1" is "Brookwood 1" (owner).
+`parse.tidy_location` spells out abbreviations in location names; "Brookwd" is "Brookwood", "Sqnkm." is "Squankum" and "Outside Brookwood 1" is
+"Brookwood 1" (owner). The PDF glues "off" to the name before it: "Danieloff Marc Dr." is "Daniel off Marc Dr." (the rule needs 5+ letters first, so
+Cutoff or Kickoff are left alone). `geo.normalize` drops "off", so "Daniel off Marc Dr." is found by its `aka` on Daniel Drive.
 
 ## Visit and call-tap counts (owner approved, 2026-11-26)
 
@@ -328,10 +330,10 @@ Ask the owner before acting on any of these.
 - **Weekly routine:** now runs Wednesdays at 5:00 and 9:00 AM New York time (changed 2026-12-02: the PDF was late). The Dec. 2
   list was published by a manual session. Check the first reports under the new schedule (Dec. 9): the 5:00 run may say "no new
   list yet" and the 9:00 run publish, or the reverse; see ROUTINE.md.
-- **Dec. 2 list, to fix** (from the build warnings): places not saved: "9th & Monmouth", "Appolooff Sqnkm." (Appolo off
-  Squankum), "Danieloff Marc Dr." (Daniel off Marc Dr.), "Columbus So.Area", "East End Avenue", "Harmony", "Jackson, Flair",
-  "Miller / Attaya", "Raintree / Alamitos", "Brookwood, Jackson" (which Brookwood?); the first four are in neither list. Two
-  listings have no readable type: Glen Avenue (`096_902:17`) and Brookwood, Jackson (`H999966__771144:`).
+- **Dec. 2 list, still to settle:** "Harmony" (Harmony Farms or Harmony Hills?) and "Brookwood, Jackson" (which Brookwood?) have no map
+  point; "Jackson, Flair" is pinned at Flair Ridge in Jackson (approximate, confirm); "Columbus So.Area" is Columbus Avenue South. Two listings
+  have no readable type code: Glen Avenue (`096_902:17`, "Entire house") and Brookwood, Jackson (`H999966__771144:`): trace them in the PDF.
+  "Pine Lake Park, Manchester / Toms River" (`11HH79_1058:17`) looks malformed: check the PDF.
 - **Google Maps data:** the launch review flagged that Google's terms may not allow collecting the shul list this way, shown on a
   non-Google map. Choices: rebuild from OpenStreetMap plus owner corrections (recommended), ask a lawyer, or accept the risk.
   Undecided; ask before harvesting shuls again.

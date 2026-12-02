@@ -116,6 +116,26 @@ class Abbreviations(unittest.TestCase):
         self.assertEqual(loc("Forest tr"), "Forest tr")
 
 
+class OffAndSquankum(unittest.TestCase):
+    """Dec. 2, 2026 list: the PDF glues "off" to the name before it."""
+
+    def test_glued_off_is_split(self):
+        self.assertEqual(loc("Danieloff Marc Dr."), "Daniel off Marc Dr.")
+        self.assertEqual(loc("Appolooff Sqnkm."), "Appolo off Squankum")
+
+    def test_names_that_end_in_off_are_left_alone(self):
+        for name in ("Cutoff Road", "Kickoff Lane", "Playoff Court", "Daniel off Marc Dr."):
+            self.assertEqual(loc(name), name)
+
+    def test_these_places_are_found(self):
+        places = geo.load_places()
+        for text in ("Daniel off Marc Dr.", "Appolo off Squankum", "9th & Monmouth", "Columbus So.Area", "Jackson, Flair",
+                     "Miller / Attaya", "Raintree / Alamitos", "East End Avenue"):
+            g = geo.resolve(P.tidy_location(text), places)
+            self.assertEqual(g["unknown"], [], text)
+            self.assertIsNotNone(g["lat"], text)
+
+
 class General(unittest.TestCase):
     def test_idempotent(self):
         for raw in ["ClubatJackson21", "MackenzieareaTR", "Lkwd.Comm.Area", "LutzknearWestgt.",
