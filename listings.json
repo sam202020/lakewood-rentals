@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T16:24:23+00:00",
+  "generated_at": "2026-12-02T16:31:57+00:00",
   "list_date": "Wednesday, Dec. 2, 2026",
   "source_url": "https://masaumatan.com/MasaRentals.pdf",
   "source_site": "https://masaumatan.com",
@@ -2976,12 +2976,12 @@
       "geo_spread": 0
     },
     {
-      "id": "096_902:17",
-      "type": "Other",
+      "id": "1HH096_902:17",
+      "type": "House",
       "utilities_included": [],
-      "bedrooms": "1",
-      "bedrooms_num": 1,
-      "baths": "5",
+      "bedrooms": "5",
+      "bedrooms_num": 5,
+      "baths": "1½",
       "location": "Glen Avenue",
       "rent": null,
       "rent_period": "month",
@@ -5527,8 +5527,7 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0,
-      "geo_area_miles": 2.6
+      "geo_spread": 0
     },
     {
       "id": "CfHH1172_1047:8",
@@ -5905,8 +5904,8 @@
       "geo_spread": 0
     },
     {
-      "id": "H999966__771144:",
-      "type": "Other",
+      "id": "H996_714:6",
+      "type": "House",
       "utilities_included": [],
       "bedrooms": "3",
       "bedrooms_num": 3,

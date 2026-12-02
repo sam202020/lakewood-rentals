@@ -331,6 +331,37 @@ class CodeWithoutUnderscore(unittest.TestCase):
         self.assertEqual((x["bedrooms"], x["baths"]), ("1", "1"))
 
 
+class Dec2Rows(unittest.TestCase):
+    """Dec. 2, 2026 list: a code printed in pieces, and a code printed twice over itself."""
+
+    def test_glen_avenue_code_in_pieces(self):
+        """"1" and "096_902:17" on the first line, the type letters "HH" below: 5 bedrooms, 1½ baths, a House."""
+        x = P.parse_row(words(("1", 84.9, 576.5), ("096_902:17", 85.9, 576.5), ("Entire", 403.9, 579.0),
+                              ("house", 428.6, 579.0), ("HH", 85.4, 582.2), ("5", 100.3, 582.0), ("1½", 113.7, 582.1),
+                              ("347-743-9103", 322.3, 584.3), ("(cid:2)", 228.6, 585.4), ("GlenAvenue", 148.0, 587.6)), 4, 27)
+        self.assertEqual(x["id"], "1HH096_902:17")
+        self.assertEqual(x["type"], "House")
+        self.assertEqual((x["bedrooms"], x["baths"]), ("5", "1½"))
+        self.assertEqual(x["location"], "Glen Avenue")
+
+    def test_type_letters_read_before_a_code_without_letters_are_kept(self):
+        x = P.parse_row(words(("HH", 85.0, 582.2), ("1096_902:17", 85.9, 576.5), ("5", 100.3, 582.0), ("2", 113.7, 582.1),
+                              ("347-743-9103", 322.3, 584.3), ("Ridge", 148.0, 587.6)), 4, 1)
+        self.assertEqual(x["type"], "House")
+
+    def test_a_code_printed_twice_over_itself(self):
+        x = P.parse_row(words(("H999966__771144::66", 85.4, 153.0), ("3", 98.6, 153.0), ("2", 119.0, 152.9),
+                              ("646-251-2759", 322.3, 155.1), ("Fully-furnished", 386.9, 155.3), ("ranch,", 436.4, 155.3),
+                              ("Brookwood,Jksn.", 137.2, 158.0)), 8, 1)
+        self.assertEqual(x["id"], "H996_714:6")
+        self.assertEqual(x["type"], "House")
+        self.assertEqual((x["bedrooms"], x["baths"]), ("3", "2"))
+
+    def test_ordinary_codes_are_not_undoubled(self):
+        for code in ("11TT75_1054:14", "1HH154_1016:8", "U1166_1035:19", "11HH79_1058:17", "1A076_862:5"):
+            self.assertEqual(P._undouble(code), code)
+
+
 class OwnerTypoCorrections(unittest.TestCase):
     def test_no_contract(self):
         self.assertTrue(P.clean_comment("whole house at a better rate. Internet included. No contact.").endswith("Internet included. No contract."))

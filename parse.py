@@ -301,6 +301,16 @@ def _digits(s):
     return sum(c.isdigit() for c in s)
 
 
+def _undouble(t):
+    """A code the PDF drew twice on top of itself: "H999966__771144::66" is "H996_714:6" (every character after the first
+    letters is doubled)."""
+    for k in range(4):
+        tail = t[k:]
+        if len(tail) >= 8 and len(tail) % 2 == 0 and all(tail[i] == tail[i + 1] for i in range(0, len(tail), 2)):
+            return t[:k] + tail[::2]
+    return t
+
+
 def parse_row(words, page_no=0, row_no=0):
     """One listing from the words lying inside its row. `words` are pdfplumber word dicts
     (text, x0, x1, top, bottom). Returns a listing dict, or None if it is not a listing."""
@@ -309,16 +319,23 @@ def parse_row(words, page_no=0, row_no=0):
     code, type_letters, br_extra, bed_tail = "", "", "", ""
     cols = {k: [] for k in ("br", "baths", "loc", "rent", "wepay", "hud", "phone", "comments")}
     phone_chunks, extra_comments = [], []
+    prefix = None            # a code printed in pieces: "1", then "096_902:17", with "HH" on the line below
     for w in words:
         t = w["text"]
+        if w["x0"] < 125 and not CODE_RE.match(t) and CODE_RE.match(_undouble(t)):
+            t = _undouble(t)                                  # the code printed twice over itself
         cx = (w["x0"] + w["x1"]) / 2
+        if (w["x0"] < 92 and re.fullmatch(r"[Uu]?\d{1,2}", t) and not code and prefix is None
+                and any(abs(o["top"] - w["top"]) < 2 and 0 < o["x0"] - w["x0"] < 4 and CODE_LOOSE.match(o["text"]) for o in words)):
+            prefix = w                                        # the code column, not the bedrooms (which start at x 97)
+            continue
         m = CODE_LOOSE.match(t) if w["x0"] < 200 else None
         if m and not code:
             b = m.group("b")
             code = t[:m.start("b")] + b[:2]
             br_extra = b[2:]
             bed_tail = m.group("tail")
-            type_letters = m.group("type").upper()
+            type_letters = m.group("type").upper() or type_letters      # the type letters may have been read first
             continue
         bare = CODE_BARE.match(t) if w["x0"] < 97 and not code else None     # only in the code column
         if bare:
@@ -389,7 +406,7 @@ def parse_row(words, page_no=0, row_no=0):
     # bedrooms / baths: the small number tokens at the left, in reading order (banner rows shift them
     # sideways, so fixed x positions are not reliable). "5" then "2½" = 5 bd, 2½ ba; a lone number is
     # the bedrooms unless it sits in the baths column, or the bedroom digit was glued onto the code.
-    nums = sorted((w for w in words if w["x0"] < 135 and re.fullmatch(r"\d{1,2}\+?[½¼¾]?|\d?[½¼¾]", w["text"])),
+    nums = sorted((w for w in words if w is not prefix and w["x0"] < 135 and re.fullmatch(r"\d{1,2}\+?[½¼¾]?|\d?[½¼¾]", w["text"])),
                   key=lambda w: w["x0"])
     br, baths = "", ""
     if br_extra:
@@ -419,6 +436,8 @@ def parse_row(words, page_no=0, row_no=0):
     rent_display = (f"${rent_num:,}/week" if weekly and rent_num else
                     f"${rent_num:,}/mo" if rent_num else
                     "Call to discuss" if call_to_discuss else "Contact for rent")
+    if prefix is not None and code and type_letters and not CODE_RE.match(code):
+        code = prefix["text"] + type_letters + code                 # "1" + "HH" + "096_902:17"
     return {
         "id": code or f"p{page_no}r{row_no}",
         "type": derive_type_letters(type_letters) if derive_type_letters(type_letters) != "Other" else type_from_description(comments),

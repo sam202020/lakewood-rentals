@@ -47,7 +47,8 @@ guessing listing boundaries from the code text: codes come with the type letters
 ("CfHH1114_932:15"), the bedroom digit glued on ("..._1049:103"), type letters on a separate line, phone numbers
 shattered into single characters or glued to the next word, and ad banners that carry phantom codes.
 `_parse_page_by_text` is only a fallback for a page with no cell rectangles.
-A code can also lack its underscore ("RCF916:9", `CODE_BARE`), and a few rows print only the type letter with no code at all (such a row has no
+A code can be printed in pieces (a lone "1", then "096_902:17", with the type letters "HH" on the line below: `1HH096_902:17`; the lone
+digit is the code's prefix, not the bedrooms) or twice over itself ("H999966__771144::66" is `H996_714:6`, `_undouble`). A code can also lack its underscore ("RCF916:9", `CODE_BARE`), and a few rows print only the type letter with no code at all (such a row has no
 issue number, so it cannot be dated). Typos in the list that the owner asked to correct live in `DESCRIPTION_TYPOS` (narrow, one wording each:
 "Internet included. No contact" is "No contract").
 
@@ -331,9 +332,8 @@ Ask the owner before acting on any of these.
   list was published by a manual session. Check the first reports under the new schedule (Dec. 9): the 5:00 run may say "no new
   list yet" and the 9:00 run publish, or the reverse; see ROUTINE.md.
 - **Dec. 2 list, still to settle:** "Harmony" (Harmony Farms or Harmony Hills?) and "Brookwood, Jackson" (which Brookwood?) have no map
-  point; "Jackson, Flair" is pinned at Flair Ridge in Jackson (approximate, confirm); "Columbus So.Area" is Columbus Avenue South. Two listings
-  have no readable type code: Glen Avenue (`096_902:17`, "Entire house") and Brookwood, Jackson (`H999966__771144:`): trace them in the PDF.
-  "Pine Lake Park, Manchester / Toms River" (`11HH79_1058:17`) looks malformed: check the PDF.
+  point; "Jackson, Flair" is pinned at Flair Ridge in Jackson (approximate, confirm); "Columbus So.Area" is Columbus Avenue South.
+  "Pine Lake Park, Manchester / Toms River" is how the PDF writes it ("PLP/TomsRiver"); the build warns because it names two towns.
 - **Google Maps data:** the launch review flagged that Google's terms may not allow collecting the shul list this way, shown on a
   non-Google map. Choices: rebuild from OpenStreetMap plus owner corrections (recommended), ask a lawyer, or accept the risk.
   Undecided; ask before harvesting shuls again.
