@@ -45,14 +45,14 @@ def previous_count():
 def locate(listings, places):
     """Put every listing on the map (in place); returns the town centres used for "Jackson"-style listings."""
     also = geo.load_neighborhood_also()
+    street_index = geo.load_street_index()
     for x in listings:
+        printed = x["location"]
         # an ad that gives only a town but names its street in the description: the street goes into the location
         new_location, _ = geo.locate_by_description(x["location"], x.get("comments"), places)
         if new_location:
-            x["location_printed"] = x["location"]
             x["location"] = new_location
-        else:
-            x.pop("location_printed", None)
+        x.pop("location_printed", None)
         areas = geo.listing_areas(x["location"], also, places)   # listed under each of these neighbourhoods too
         if areas:
             x["areas"] = areas
@@ -67,6 +67,12 @@ def locate(listings, places):
         if geo.looks_like_address(x["location"]):   # an address is never a neighbourhood: remember where it was mapped
             e = places.get(geo.normalize(x["location"])) or {}
             x["geo_neighborhood"] = e.get("neighborhood")
+        # the title people read: a listing with a street is "Street, Town" (owner, 2026-12-02); the pin above used the printed text
+        title, from_description = geo.standard_location(x["location"], x.get("comments"), places, street_index)
+        if title and title != printed:
+            x["location"], x["location_printed"] = title, printed
+        if from_description:                      # a street only the description names: listed under it too
+            x["areas"] = list(dict.fromkeys(x.get("areas", []) + from_description))
 
     # "Jackson" / "Toms River" alone mean the Jewish area there (the average of the places named in that town), not the township centre
     centers = geo.town_centers(listings, places)

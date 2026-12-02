@@ -193,6 +193,115 @@ def locate_by_description(location, comments, places):
     return " / ".join(names) + ", " + re.sub(r"\s+Area$", "", location, flags=re.I).strip(), missing
 
 
+# ---- standard titles: a listing that has a street gets "Street, Town" (owner, 2026-12-02) ----
+
+_STREET_END = re.compile(r"\b(street|avenue|road|drive|lane|court|boulevard|place|way|terrace|circle|parkway|highway)$", re.I)
+_AREA_END = re.compile(r"\s+Area$", re.I)
+_SPELL_STREET = [(re.compile(r"\b" + a + r"\b\.?", re.I), b) for a, b in
+                 (("Ave", "Avenue"), ("St", "Street"), ("Rd", "Road"), ("Dr", "Drive"), ("Ln", "Lane"), ("Ct", "Court"),
+                  ("Blvd", "Boulevard"), ("Pl", "Place"), ("Rt", "Route"))]
+
+
+def _spell_street(name):
+    name = re.sub(r"^E\.? (?=\d)", "East ", re.sub(r"^W\.? (?=\d)", "West ", name))
+    name = re.sub(r"\b(E|W)\.? (?=\d)", lambda m: "East " if m.group(1) == "E" else "West ", name)
+    for rx, word in _SPELL_STREET:
+        name = rx.sub(word, name)
+    return re.sub(r"\s+", " ", name).strip()
+
+
+def _is_street_name(name):
+    return bool(_STREET_END.search(name) or re.match(r"(?:[NSEW]\.? )?\d+(?:st|nd|rd|th)\b", name, re.I) or re.match(r"(route|rt)\b", name, re.I))
+
+
+def load_street_index(path=None):
+    """{normalized full street name: [(name, town)]} from streets.json, for streets that are not saved places."""
+    try:
+        data = json.loads(pathlib.Path(path or pathlib.Path(__file__).parent / "streets.json").read_text())
+    except (OSError, ValueError):
+        return {}
+    out = {}
+    for s in data.get("streets", []):
+        out.setdefault(normalize(s[0]), []).append((s[0], data["towns"][s[1]]))
+    return out
+
+
+def _street_part(part, places, town, index):
+    """What a printed part is, if it is a street: {"name": full street name, "town": its town}; else None."""
+    base = _AREA_END.sub("", part).strip()
+    key = normalize(base)
+    e = _known(places, key)
+    if e:
+        name = e.get("street") or display_name(key, e)
+        if e.get("street") or _is_street_name(name):
+            return {"name": _spell_street(name), "town": towns.town_of(e["lat"], e["lng"])}
+        return None
+    full = normalize(expand_abbreviations(key))
+    if full != key or _is_street_name(base):                     # the ad wrote the street word: "Aumack Rd.", "3rd Avenue"
+        hits = [h for h in (index or {}).get(full, []) if not town or h[1].lower() == town.lower()]
+        hits = [h for h in hits if h[1] == "Lakewood"] or hits if not town else hits
+        if len(hits) == 1:
+            return {"name": hits[0][0], "town": hits[0][1]}
+    return None
+
+
+def standard_location(location, comments, places, index=None):
+    """The title a listing shows when it has a street (in its location or in its description): "Medina Road, Lakewood",
+    "Ridge Avenue Area, Lakewood", "Central Avenue & Monterey Avenue, Lakewood", "3rd Avenue, Pine Lake Park, Manchester".
+    Streets first (two streets are an intersection, "A & B"), then neighbourhoods as printed, then the town. None if the
+    listing has no street, or is an address (those stay as printed). -> (title, streets taken from the description) or (None, [])."""
+    if not location or looks_like_address(location):
+        return None, []
+    parts = [p.strip() for p in re.split(r"\s*/\s*|,\s*", location) if p.strip()]
+    town, rest = None, []
+    for p in parts:
+        base = _AREA_END.sub("", p).strip().lower()
+        if base in TOWN_NAMES:
+            town = town or base.title()
+        else:
+            rest.append(p)
+    streets, others, area = [], [], False
+    i = 0
+    while i < len(rest):
+        p = rest[i]
+        # two parts that are a saved intersection together ("Ridge / Negba St.")
+        pair = _known(places, normalize(p + " " + rest[i + 1])) if i + 1 < len(rest) else None
+        pair = pair or (_known(places, normalize(rest[i + 1] + " " + p)) if i + 1 < len(rest) else None)
+        whole = _known(places, normalize(p)) if "&" in p else None
+        for e in (pair, whole):
+            if e and re.search(r"&|/|^Between", e.get("label") or e.get("name") or ""):
+                name = (e.get("name") if str(e.get("name")).startswith("Between") else e.get("label") or e.get("name"))
+                streets.append({"name": _spell_street(display_name("", {"name": name}).replace(" / ", " & ")), "town": towns.town_of(e["lat"], e["lng"])})
+                area = area or bool(_AREA_END.search(rest[i + (1 if e is pair else 0)]))
+                i += 2 if e is pair else 1
+                break
+        else:
+            s = _street_part(p, places, town, index)
+            if s:
+                streets.append(s)
+                area = area or bool(_AREA_END.search(p))
+            else:
+                others.append(p)
+            i += 1
+    t = town or (streets[0]["town"] if streets else None)
+    added = []
+    for cand in description_streets(comments):
+        hit = _street_part(cand, places, t or "Lakewood", index) or _saved_street_pair(cand, places, t or "Lakewood")
+        if hit and hit["name"] not in [s["name"] for s in streets]:
+            streets.append(hit)
+            added.append(hit["name"])
+    if not streets:
+        return None, []
+    t = t or streets[0]["town"] or "Lakewood"
+    group = " & ".join(s["name"] for s in streets) + (" Area" if area else "")
+    return ", ".join([group] + others + [t]), added
+
+
+def _saved_street_pair(candidate, places, town):
+    hit = _saved_street(candidate, places, town.lower())
+    return {"name": display_name(*hit), "town": town} if hit else None
+
+
 def looks_like_description(name):
     """Words from a listing's description that slipped into the location ("KITCHENETTE. PRIVATE"): all capitals and long.
     Such a thing is never a neighbourhood, so it is not kept in the saved name list."""
@@ -205,7 +314,7 @@ def neighborhood_counts(listings, seen=None):
     has none this week - the permanent record of names, which only grows. The page's lists show current places only."""
     counts = {}
     for x in listings:
-        for k in listed_names(x.get("location")):
+        for k in listed_names(x.get("location_printed") or x.get("location")):
             counts[k] = counts.get(k, 0) + 1
     for name in seen or ():
         counts.setdefault(name, 0)

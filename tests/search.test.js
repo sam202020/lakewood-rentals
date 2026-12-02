@@ -1472,3 +1472,15 @@ test("a street word with a usual street is offered once, even when the street is
     assert.equal(items.filter((i) => i.name === want && (i.town || "Lakewood") === "Lakewood").length, 1, q);
   }
 });
+
+test("titles: a listing is grouped by what the PDF printed, so the lists do not depend on the standard title", () => {
+  const rows = [L({ id: "c", location: "Central Avenue & Monterey Circle, Lakewood", location_printed: "Central / Monterey" }),
+                L({ id: "m", location: "Medina Road, Lakewood", location_printed: "Medina Rd." }),
+                L({ id: "t", location: "3rd Avenue, Pine Lake Park, Manchester", location_printed: "Pine Lake Park, Manchester", areas: ["3rd Avenue"] })];
+  const { ids, listings, g } = pageLists(rows);
+  assert.deepEqual(S.unlisted(listings, g).map((x) => x.id), []);
+  assert.deepEqual(ids("st", "Medina Road"), ["m"]);
+  assert.ok(ids("nb", "Pine Lake Park").includes("t"));
+  assert.ok(Object.keys(g).length === 2);
+  assert.ok(g.st.concat(g.nb).some((e) => Object.keys(e.ids).includes("c")));
+});

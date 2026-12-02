@@ -96,16 +96,27 @@ build, so it follows the week's listings. Verify the result against Google Maps 
 "Howell / Heritage Pt." is pinned at Google Maps' Heritage Dr, Howell 07731 (place `heritage pt`, shown as "Heritage Point", also "Heritage Drive"). The owner is
 not sure whether the neighbourhood is called Heritage Point or Heritage Drive; Google has no "Heritage Point". Streets around it were added to `streets.json`.
 
-## A street in the description of a town-only ad goes into the location (owner, 2026-12-02)
+## Titles: a listing with a street is "Street, Town" (owner, 2026-12-02)
 
-When an ad's location is just a town ("Toms River", "Jackson Area") and its description names the street, `geo.locate_by_description`
-writes it into the location: "Oakwood Hollow Lane, Toms River", "Beverly Court / Rodeo Drive, Jackson" (street(s), comma, town).
-The printed location is kept in the hidden field `location_printed`; the description is not changed.
-- Only streets that say where the home is: not after avoid / near / off / behind / far from ("Avoid Route 9." changes nothing).
-- Only a street saved in `places.json` (Google-checked) **in that town**. Otherwise the location stays as printed and the build
-  prints `WARN: 'Toms River' (id): the description names X, not in places.json`: check X on Google Maps, add it, rebuild.
-- Such a saved street has `"skip_center": true`, so it does not move where a plain "Toms River" / "Jackson" listing is pinned.
-- Only town-only locations for now; widen later if the owner asks (e.g. "Single home 3rd Avenue" under a neighbourhood).
+`geo.standard_location` (called from `build.locate`) rewrites the location a card shows whenever the listing has a street, in its
+location or its description. The PDF's own text stays in the hidden field `location_printed`; **the pin, the neighbourhood and
+street lists and `neighborhoods_seen.json` all use the printed text**, so they do not depend on the title.
+- Format: street(s), then neighbourhoods as printed, then the town. "Medina Rd." is "Medina Road, Lakewood"; "Ridge Area" is
+  "Ridge Avenue Area, Lakewood" (the word Area stays); a printed "Whitewater Ct. / Toms River" is "Whitewater Court, Toms River".
+- **Two streets are an intersection, written "A & B"**: "Central / Monterey" is "Central Avenue & Monterey Circle, Lakewood". A saved
+  intersection entry in `places.json` ("Sunset & James") supplies its own name ("Ridge / Bergen" is "Between Ridge Avenue & Bergen Avenue").
+- Street plus neighbourhood: "3rd Avenue, Pine Lake Park, Manchester".
+- **What is a street:** a saved place whose name has a street word or number ("Medina Road", "10th Street", "Route 88"), or whose
+  entry has `"street": "<full name>"` for names saved without the suffix: Squankum Road, Monterey Circle, Hope Chapel Road, Leonard
+  Street, Miller Road, Saint Nicholas Avenue, East End Avenue, Shonny Court, Saint Katherine Place, Prospect Street. A name with
+  neither is a neighbourhood and stays as printed (Arlington, Clifton, Harfield, Topaz, Locust, Oak Glen, Brook Hill, and Ramtown,
+  which is a town). Add `"street"` only when the owner says a name is a street.
+- Addresses ("415 Laurel Ave.") and listings with no street stay as printed.
+- **Streets in the description:** a street that says where the home is (not after avoid / near / off / behind / far from: "Avoid
+  Route 9." changes nothing) is added to the title and to the listing's `areas`, so the lists count it under that street. A town-only
+  ad (`geo.locate_by_description`) also gets its pin from a *saved* street in that town (`"skip_center": true` on such an entry keeps it
+  from moving where a plain "Toms River" / "Jackson" listing is pinned); a description street not saved yet is a build `WARN`:
+  check it on Google Maps, add it, rebuild.
 
 ## Not every listing location is a neighbourhood
 

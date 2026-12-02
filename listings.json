@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T19:25:38+00:00",
+  "generated_at": "2026-12-02T19:31:05+00:00",
   "list_date": "Wednesday, Dec. 2, 2026",
   "source_url": "https://masaumatan.com/MasaRentals.pdf",
   "source_site": "https://masaumatan.com",
@@ -17,7 +17,7 @@
       "bedrooms": "5",
       "bedrooms_num": 5,
       "baths": "2½",
-      "location": "Whitewater Ct. / Toms River",
+      "location": "Whitewater Court, Toms River",
       "rent": 4000,
       "rent_period": "month",
       "negotiable": false,
@@ -34,7 +34,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Whitewater Ct. / Toms River"
     },
     {
       "id": "UH1166_1038:4",
@@ -80,7 +81,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "Ridge Area",
+      "location": "Ridge Avenue Area, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -97,7 +98,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Ridge Area"
     },
     {
       "id": "1A155_1017:2",
@@ -250,7 +252,7 @@
       "bedrooms": "4",
       "bedrooms_num": 4,
       "baths": "3",
-      "location": "St. Katherine / Hope",
+      "location": "Saint Katherine Place & Hope Chapel Road, Lakewood",
       "rent": 3500,
       "rent_period": "month",
       "negotiable": false,
@@ -267,7 +269,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "St. Katherine / Hope"
     },
     {
       "id": "11TT68_1039:10",
@@ -384,7 +387,7 @@
       "bedrooms": "3",
       "bedrooms_num": 3,
       "baths": "2",
-      "location": "New Central Ave.",
+      "location": "New Central Avenue, Lakewood",
       "rent": 2850,
       "rent_period": "month",
       "negotiable": false,
@@ -401,7 +404,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "New Central Ave."
     },
     {
       "id": "1HH074_858:4",
@@ -854,7 +858,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "7th & Princeton",
+      "location": "7th Street & Princeton Avenue, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -871,7 +875,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "7th & Princeton"
     },
     {
       "id": "1A136_988:5",
@@ -911,7 +916,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "7th & Princeton",
+      "location": "7th Street & Princeton Avenue, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -928,7 +933,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "7th & Princeton"
     },
     {
       "id": "1AA058_829:13",
@@ -996,7 +1002,7 @@
       "bedrooms": "2",
       "bedrooms_num": 2,
       "baths": "2",
-      "location": "Sunset & James",
+      "location": "Sunset Avenue & James Street, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -1013,7 +1019,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Sunset & James"
     },
     {
       "id": "1AA035_785:18",
@@ -1027,7 +1034,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "Congress Street",
+      "location": "Congress Street, Lakewood",
       "rent": 1400,
       "rent_period": "month",
       "negotiable": false,
@@ -1044,7 +1051,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Congress Street"
     },
     {
       "id": "11A72_1048:13",
@@ -1173,7 +1181,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "Squankum / Appolo",
+      "location": "Squankum Road & Appolo Road, Lakewood",
       "rent": 1400,
       "rent_period": "month",
       "negotiable": false,
@@ -1190,7 +1198,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Squankum / Appolo"
     },
     {
       "id": "1A070_848:15",
@@ -1204,7 +1213,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "Route 88 & Clover",
+      "location": "Route 88 & Clover, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -1221,7 +1230,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Route 88 & Clover"
     },
     {
       "id": "11A52_1009:16",
@@ -1230,7 +1240,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "Brook Hill / Somerst",
+      "location": "Somerset Avenue, Brook Hill, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -1247,7 +1257,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0.6
+      "geo_spread": 0.6,
+      "location_printed": "Brook Hill / Somerst"
     },
     {
       "id": "1A172_1049:3",
@@ -1318,7 +1329,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "East End / Leonard",
+      "location": "East End Avenue & Leonard Street, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -1335,7 +1346,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0.1
+      "geo_spread": 0.1,
+      "location_printed": "East End / Leonard"
     },
     {
       "id": "1A118_942:14",
@@ -1344,7 +1356,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "Ocean Avenue",
+      "location": "Ocean Avenue, Lakewood",
       "rent": 1000,
       "rent_period": "month",
       "negotiable": false,
@@ -1361,7 +1373,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Ocean Avenue"
     },
     {
       "id": "1R105_916:9",
@@ -1375,7 +1388,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "Central / Monterey",
+      "location": "Central Avenue & Monterey Circle, Lakewood",
       "rent": 750,
       "rent_period": "month",
       "negotiable": false,
@@ -1392,7 +1405,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0.4
+      "geo_spread": 0.4,
+      "location_printed": "Central / Monterey"
     },
     {
       "id": "1R172_1049:4",
@@ -1591,7 +1605,7 @@
       "bedrooms": "4",
       "bedrooms_num": 4,
       "baths": "2½",
-      "location": "Jackson, Dunhill Rd.",
+      "location": "Dunhill Road, Jackson",
       "rent": 3500,
       "rent_period": "month",
       "negotiable": false,
@@ -1608,7 +1622,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Jackson, Dunhill Rd."
     },
     {
       "id": "UHH1172_1047:9",
@@ -1695,7 +1710,7 @@
       "bedrooms": "5",
       "bedrooms_num": 5,
       "baths": "3½",
-      "location": "Cross & Mass.",
+      "location": "Cross Street & Massachusetts Avenue, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -1712,7 +1727,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Cross & Mass."
     },
     {
       "id": "U1HH172_1047:17",
@@ -2065,7 +2081,7 @@
       "bedrooms": "5",
       "bedrooms_num": 5,
       "baths": "3½",
-      "location": "Oak & Vine",
+      "location": "Oak Street & Vine Avenue, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -2082,7 +2098,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Oak & Vine"
     },
     {
       "id": "11HH73_1049:16",
@@ -2117,7 +2134,7 @@
       "bedrooms": "5",
       "bedrooms_num": 5,
       "baths": "3",
-      "location": "Central Avenue",
+      "location": "Central Avenue, Lakewood",
       "rent": 3250,
       "rent_period": "month",
       "negotiable": false,
@@ -2134,7 +2151,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Central Avenue"
     },
     {
       "id": "1HH108_920:18",
@@ -2143,7 +2161,7 @@
       "bedrooms": "4",
       "bedrooms_num": 4,
       "baths": "1½",
-      "location": "Marc Drive",
+      "location": "Marc Drive, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -2160,7 +2178,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Marc Drive"
     },
     {
       "id": "U1R173_1050:11",
@@ -2174,7 +2193,7 @@
       "bedrooms": "2",
       "bedrooms_num": 2,
       "baths": "2",
-      "location": "Shady Ln.",
+      "location": "Shady Lane, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -2191,7 +2210,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Shady Ln."
     },
     {
       "id": "1R174_1052:8",
@@ -2236,7 +2256,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "Sunset / James Area",
+      "location": "Sunset Avenue & James Street Area, Lakewood",
       "rent": 1500,
       "rent_period": "month",
       "negotiable": false,
@@ -2253,7 +2273,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Sunset / James Area"
     },
     {
       "id": "11A73_1051:15",
@@ -2262,7 +2283,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "James Street",
+      "location": "James Street, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -2279,7 +2300,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "James Street"
     },
     {
       "id": "1A172_1049:7",
@@ -2293,7 +2315,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "Shonny / Irene Court",
+      "location": "Shonny Court & Irene Court, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -2310,7 +2332,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0.1
+      "geo_spread": 0.1,
+      "location_printed": "Shonny / Irene Court"
     },
     {
       "id": "11A73_1051:10",
@@ -2411,7 +2434,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "Dewey Ave.",
+      "location": "Dewey Avenue, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -2428,7 +2451,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Dewey Ave."
     },
     {
       "id": "U1AA173_1050:2",
@@ -2530,7 +2554,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "Lawrence Avenue",
+      "location": "Lawrence Avenue, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -2547,7 +2571,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Lawrence Avenue"
     },
     {
       "id": "1A090_890:18",
@@ -2592,7 +2617,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "14th Street Area",
+      "location": "14th Street Area, Lakewood",
       "rent": 1650,
       "rent_period": "month",
       "negotiable": false,
@@ -2609,7 +2634,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "14th Street Area"
     },
     {
       "id": "1A115_936:7",
@@ -2685,7 +2711,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "Marc Drive",
+      "location": "Marc Drive, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -2702,7 +2728,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Marc Drive"
     },
     {
       "id": "UA1174_1053:6",
@@ -2747,7 +2774,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1½",
-      "location": "Prospect / Mass.",
+      "location": "Prospect Street & Massachusetts Avenue, Lakewood",
       "rent": 650,
       "rent_period": "month",
       "negotiable": false,
@@ -2764,7 +2791,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Prospect / Mass."
     },
     {
       "id": "11T55_1016:19",
@@ -2851,7 +2879,7 @@
       "bedrooms": "4",
       "bedrooms_num": 4,
       "baths": "2",
-      "location": "South Lake Dr.",
+      "location": "South Lake Drive, Lakewood",
       "rent": 3300,
       "rent_period": "month",
       "negotiable": false,
@@ -2868,7 +2896,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "South Lake Dr."
     },
     {
       "id": "UHH1174_1053:7",
@@ -2877,7 +2906,7 @@
       "bedrooms": "3",
       "bedrooms_num": 3,
       "baths": "2",
-      "location": "Jackson Pines Rd.",
+      "location": "Jackson Pines Road, Jackson",
       "rent": 4000,
       "rent_period": "month",
       "negotiable": false,
@@ -2895,7 +2924,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Jackson Pines Rd."
     },
     {
       "id": "UHH1174_1053:9",
@@ -2956,7 +2986,7 @@
       "bedrooms": "5",
       "bedrooms_num": 5,
       "baths": "5",
-      "location": "Pine Lake Park, Manchester",
+      "location": "3rd Avenue, Pine Lake Park, Manchester",
       "rent": 4000,
       "rent_period": "month",
       "negotiable": false,
@@ -2973,7 +3003,11 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Pine Lake Park, Manchester",
+      "areas": [
+        "3rd Avenue"
+      ]
     },
     {
       "id": "1HH096_902:17",
@@ -2982,7 +3016,7 @@
       "bedrooms": "5",
       "bedrooms_num": 5,
       "baths": "1½",
-      "location": "Glen Avenue",
+      "location": "Glen Avenue, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -2999,7 +3033,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Glen Avenue"
     },
     {
       "id": "U1TT175_1054:5",
@@ -3060,7 +3095,7 @@
       "bedrooms": "3",
       "bedrooms_num": 3,
       "baths": "1½",
-      "location": "Rose Ct.",
+      "location": "Rose Court, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -3078,7 +3113,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Rose Ct."
     },
     {
       "id": "U1HH162_1028:19",
@@ -3155,13 +3191,13 @@
       ],
       "furnished": false,
       "comments": "Oakwood Hollow Lane.",
-      "location_printed": "Toms River",
       "lat": 40.00582,
       "lng": -74.20522,
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Toms River"
     },
     {
       "id": "11HH74_1053:18",
@@ -3283,7 +3319,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "Spruce St.Area",
+      "location": "Spruce Street, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -3300,7 +3336,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Spruce St.Area"
     },
     {
       "id": "1A105_915:9",
@@ -3314,7 +3351,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "Oak & Vine",
+      "location": "Oak Street & Vine Avenue, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -3331,7 +3368,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Oak & Vine"
     },
     {
       "id": "11A54_1013:17",
@@ -3345,7 +3383,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "Ridge / Negba St.",
+      "location": "Ridge Avenue & Negba Street, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -3363,7 +3401,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Ridge / Negba St."
     },
     {
       "id": "1R165_1033:3",
@@ -3403,7 +3442,7 @@
       "bedrooms": "3",
       "bedrooms_num": 3,
       "baths": "2",
-      "location": "East End",
+      "location": "East End Avenue, Lakewood",
       "rent": 2250,
       "rent_period": "month",
       "negotiable": false,
@@ -3420,7 +3459,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "East End"
     },
     {
       "id": "11AA75_1054:18",
@@ -3429,7 +3469,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "Cedar Court",
+      "location": "Cedar Court, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -3446,7 +3486,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Cedar Court"
     },
     {
       "id": "U1AA176_1055:9",
@@ -3455,7 +3496,7 @@
       "bedrooms": "3",
       "bedrooms_num": 3,
       "baths": "2",
-      "location": "Medina Rd.",
+      "location": "Medina Road, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -3472,7 +3513,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Medina Rd."
     },
     {
       "id": "U1AA176_1055:4",
@@ -3481,7 +3523,7 @@
       "bedrooms": "2",
       "bedrooms_num": 2,
       "baths": "1",
-      "location": "High St.",
+      "location": "High Street, Lakewood",
       "rent": 1800,
       "rent_period": "month",
       "negotiable": false,
@@ -3498,7 +3540,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "High St."
     },
     {
       "id": "U1AA176_1055:7",
@@ -3574,7 +3617,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "5th & Lexington",
+      "location": "5th Street & Lexington Avenue, Lakewood",
       "rent": 1100,
       "rent_period": "month",
       "negotiable": false,
@@ -3591,7 +3634,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "5th & Lexington"
     },
     {
       "id": "11A75_1055:20",
@@ -3605,7 +3649,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "St. Nicholas / Central",
+      "location": "Saint Nicholas Avenue & Central Avenue, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -3622,7 +3666,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0.2
+      "geo_spread": 0.2,
+      "location_printed": "St. Nicholas / Central"
     },
     {
       "id": "U1A163_1030:15",
@@ -3771,7 +3816,7 @@
       "bedrooms": "4",
       "bedrooms_num": 4,
       "baths": "2½",
-      "location": "Harmony",
+      "location": "Harmony Road, Jackson",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -3788,7 +3833,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Harmony"
     },
     {
       "id": "11HH75_1054:16",
@@ -3931,7 +3977,7 @@
       "bedrooms": "5",
       "bedrooms_num": 5,
       "baths": "3½",
-      "location": "Oak & Vine",
+      "location": "Oak Street & Vine Avenue, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -3948,7 +3994,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Oak & Vine"
     },
     {
       "id": "U1HH176_1055:11",
@@ -3957,7 +4004,7 @@
       "bedrooms": "4",
       "bedrooms_num": 4,
       "baths": "2½",
-      "location": "Clearsteam",
+      "location": "Clearstream Road, Jackson",
       "rent": 3200,
       "rent_period": "month",
       "negotiable": false,
@@ -3974,7 +4021,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Clearsteam"
     },
     {
       "id": "U1HH176_1055:13",
@@ -3983,7 +4031,7 @@
       "bedrooms": "5",
       "bedrooms_num": 5,
       "baths": "2½",
-      "location": "W. County Ln. / Hope",
+      "location": "W. County Line Road & Hope Chapel Road, Jackson",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -4000,7 +4048,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0.8
+      "geo_spread": 0.8,
+      "location_printed": "W. County Ln. / Hope"
     },
     {
       "id": "U11TT76_1055:14",
@@ -4063,7 +4112,7 @@
       "bedrooms": "3",
       "bedrooms_num": 3,
       "baths": "2½",
-      "location": "Rose Ct. / Locust",
+      "location": "Rose Court, Locust, Lakewood",
       "rent": 3000,
       "rent_period": "month",
       "negotiable": false,
@@ -4080,7 +4129,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0.4
+      "geo_spread": 0.4,
+      "location_printed": "Rose Ct. / Locust"
     },
     {
       "id": "U11TT77_1056:17",
@@ -4089,7 +4139,7 @@
       "bedrooms": "6",
       "bedrooms_num": 6,
       "baths": "3½",
-      "location": "9th & Monmouth",
+      "location": "9th Street & Monmouth Avenue, Lakewood",
       "rent": 6500,
       "rent_period": "month",
       "negotiable": false,
@@ -4106,7 +4156,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "9th & Monmouth"
     },
     {
       "id": "U1HH177_1056:18",
@@ -4141,7 +4192,7 @@
       "bedrooms": "7",
       "bedrooms_num": 7,
       "baths": "5",
-      "location": "Case Road Area",
+      "location": "Case Road Area, Lakewood",
       "rent": 4900,
       "rent_period": "month",
       "negotiable": true,
@@ -4158,7 +4209,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Case Road Area"
     },
     {
       "id": "11TT73_1051:9",
@@ -4384,7 +4436,7 @@
       "bedrooms": "2",
       "bedrooms_num": 2,
       "baths": "1½",
-      "location": "Sunset & James",
+      "location": "Sunset Avenue & James Street, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -4401,7 +4453,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Sunset & James"
     },
     {
       "id": "1A131_977:15",
@@ -4441,7 +4494,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "",
-      "location": "14th & Lexington",
+      "location": "14th Street & Lexington Avenue, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -4458,7 +4511,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "14th & Lexington"
     },
     {
       "id": "U1RR177_1056:19",
@@ -4546,7 +4600,7 @@
       "bedrooms": "2",
       "bedrooms_num": 2,
       "baths": "3",
-      "location": "Park Ave.",
+      "location": "Park Avenue, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -4563,7 +4617,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Park Ave."
     },
     {
       "id": "U1AA178_1057:12",
@@ -4629,7 +4684,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "Medina Rd.",
+      "location": "Medina Road, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -4646,7 +4701,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Medina Rd."
     },
     {
       "id": "1AA119_945:14",
@@ -4660,7 +4716,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "Manetta / Ridge",
+      "location": "Manetta Avenue & Ridge Avenue, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -4677,7 +4733,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Manetta / Ridge"
     },
     {
       "id": "1AA127_963:3",
@@ -4738,7 +4795,7 @@
       "bedrooms": "3",
       "bedrooms_num": 3,
       "baths": "2",
-      "location": "Yesodei Court",
+      "location": "Yesodei Court, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -4755,7 +4812,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Yesodei Court"
     },
     {
       "id": "1A114_932:16",
@@ -4888,7 +4946,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "10th St. / Yeshiva",
+      "location": "10th Street, Yeshiva, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -4905,7 +4963,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0.5
+      "geo_spread": 0.5,
+      "location_printed": "10th St. / Yeshiva"
     },
     {
       "id": "1A091_895:7",
@@ -4945,7 +5004,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "Laurel / Rt.88",
+      "location": "Laurel Avenue & Route 88, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -4962,7 +5021,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Laurel / Rt.88"
     },
     {
       "id": "1A097_905:1",
@@ -4976,7 +5036,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "Harvard Street",
+      "location": "Harvard Street, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -4993,7 +5053,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Harvard Street"
     },
     {
       "id": "1A112_930:2",
@@ -5038,7 +5099,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "Ridge Area",
+      "location": "Ridge Avenue Area, Lakewood",
       "rent": 850,
       "rent_period": "month",
       "negotiable": false,
@@ -5055,7 +5116,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Ridge Area"
     },
     {
       "id": "1H142_996:15",
@@ -5064,7 +5126,7 @@
       "bedrooms": "3",
       "bedrooms_num": 3,
       "baths": "2",
-      "location": "Hope / New Central",
+      "location": "Hope Chapel Road, New Central, Lakewood",
       "rent": 2900,
       "rent_period": "month",
       "negotiable": false,
@@ -5081,7 +5143,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0.9
+      "geo_spread": 0.9,
+      "location_printed": "Hope / New Central"
     },
     {
       "id": "U11TT79_1059:15",
@@ -5090,7 +5153,7 @@
       "bedrooms": "3",
       "bedrooms_num": 3,
       "baths": "2½",
-      "location": "Wyndham 2",
+      "location": "Wyndham Place, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -5107,7 +5170,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Wyndham 2"
     },
     {
       "id": "U1HH179_1059:16",
@@ -5168,7 +5232,7 @@
       "bedrooms": "5",
       "bedrooms_num": 5,
       "baths": "3½",
-      "location": "Squankum / Harvard",
+      "location": "Squankum Road & Harvard Street, Lakewood",
       "rent": 4300,
       "rent_period": "month",
       "negotiable": false,
@@ -5185,7 +5249,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0.1
+      "geo_spread": 0.1,
+      "location_printed": "Squankum / Harvard"
     },
     {
       "id": "11TT07_919:11",
@@ -5194,7 +5259,7 @@
       "bedrooms": "2",
       "bedrooms_num": 2,
       "baths": "1½",
-      "location": "Cov.:Princeton",
+      "location": "Coventry Drive & Princeton Avenue, Lakewood",
       "rent": 2475,
       "rent_period": "month",
       "negotiable": false,
@@ -5211,7 +5276,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Cov.:Princeton"
     },
     {
       "id": "U11TT78_1057:11",
@@ -5325,7 +5391,7 @@
       "bedrooms": "3",
       "bedrooms_num": 3,
       "baths": "2½",
-      "location": "Wyndham 2",
+      "location": "Wyndham Place, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -5342,7 +5408,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Wyndham 2"
     },
     {
       "id": "11TT78_1057:3",
@@ -5351,7 +5418,7 @@
       "bedrooms": "3",
       "bedrooms_num": 3,
       "baths": "2",
-      "location": "Daniel Drive",
+      "location": "Daniel Drive, Lakewood",
       "rent": 2750,
       "rent_period": "month",
       "negotiable": false,
@@ -5368,7 +5435,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Daniel Drive"
     },
     {
       "id": "11TT78_1057:4",
@@ -5456,7 +5524,7 @@
       "bedrooms": "7",
       "bedrooms_num": 7,
       "baths": "4½",
-      "location": "Yesodei Court",
+      "location": "Yesodei Court, Lakewood",
       "rent": 4500,
       "rent_period": "month",
       "negotiable": false,
@@ -5473,7 +5541,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Yesodei Court"
     },
     {
       "id": "CfHH1098_905:18",
@@ -5482,7 +5551,7 @@
       "bedrooms": "4",
       "bedrooms_num": 4,
       "baths": "2",
-      "location": "Daniel off Marc Dr.",
+      "location": "Daniel Drive, Lakewood",
       "rent": 3200,
       "rent_period": "month",
       "negotiable": false,
@@ -5499,7 +5568,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Daniel off Marc Dr."
     },
     {
       "id": "1HH031_779:11",
@@ -5534,7 +5604,7 @@
       "bedrooms": "5",
       "bedrooms_num": 5,
       "baths": "2½",
-      "location": "Sunset & James",
+      "location": "Sunset Avenue & James Street, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -5551,7 +5621,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Sunset & James"
     },
     {
       "id": "U1HH161_1027:14",
@@ -5638,7 +5709,7 @@
       "bedrooms": "5",
       "bedrooms_num": 5,
       "baths": "3½",
-      "location": "Cross / Massachusts",
+      "location": "Cross Street & Massachusetts Avenue, Lakewood",
       "rent": 4200,
       "rent_period": "month",
       "negotiable": false,
@@ -5655,7 +5726,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 1.0
+      "geo_spread": 1.0,
+      "location_printed": "Cross / Massachusts"
     },
     {
       "id": "11HH79_1058:15",
@@ -5690,7 +5762,7 @@
       "bedrooms": "4",
       "bedrooms_num": 4,
       "baths": "3",
-      "location": "Beverly Court / Rodeo Drive, Jackson",
+      "location": "Beverly Court & Rodeo Drive, Jackson",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -5702,13 +5774,13 @@
       ],
       "furnished": false,
       "comments": "One-of-a-kind estate-like house in sought- after Beverly Court/Rodeo Dr. off Hyson Road.",
-      "location_printed": "Jackson",
       "lat": 40.15022,
       "lng": -74.3066,
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0.1
+      "geo_spread": 0.1,
+      "location_printed": "Jackson"
     },
     {
       "id": "11HH79_1058:17",
@@ -5828,7 +5900,7 @@
       "bedrooms": "5",
       "bedrooms_num": 5,
       "baths": "3½",
-      "location": "Ridge",
+      "location": "Ridge Avenue, Lakewood",
       "rent": 4500,
       "rent_period": "month",
       "negotiable": false,
@@ -5845,7 +5917,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Ridge"
     },
     {
       "id": "U11TT79_1059:13",
@@ -6001,7 +6074,7 @@
       "bedrooms": "2",
       "bedrooms_num": 2,
       "baths": "1",
-      "location": "Case Road Area",
+      "location": "Case Road Area, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -6018,7 +6091,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Case Road Area"
     },
     {
       "id": "1A128_967:14",
@@ -6032,7 +6106,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "Arlington / Melville",
+      "location": "Melville Avenue, Arlington, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -6049,7 +6123,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0.4
+      "geo_spread": 0.4,
+      "location_printed": "Arlington / Melville"
     },
     {
       "id": "1A164_1031:1",
@@ -6063,7 +6138,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "East End Avenue",
+      "location": "East End Avenue, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -6080,7 +6155,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "East End Avenue"
     },
     {
       "id": "1A108_919:14",
@@ -6125,7 +6201,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "Glen Ave.",
+      "location": "Glen Avenue, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -6142,7 +6218,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Glen Ave."
     },
     {
       "id": "1A179_1058:8",
@@ -6151,7 +6228,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "Ridge / Brook Hill",
+      "location": "Ridge Avenue, Brook Hill, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -6168,7 +6245,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0.9
+      "geo_spread": 0.9,
+      "location_printed": "Ridge / Brook Hill"
     },
     {
       "id": "11A79_1058:10",
@@ -6182,7 +6260,7 @@
       "bedrooms": "2",
       "bedrooms_num": 2,
       "baths": "1",
-      "location": "14th Street Area",
+      "location": "14th Street Area, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -6200,7 +6278,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "14th Street Area"
     },
     {
       "id": "Cf1A178_1057:3",
@@ -6209,7 +6288,7 @@
       "bedrooms": "2",
       "bedrooms_num": 2,
       "baths": "1",
-      "location": "Daniel Drive",
+      "location": "Daniel Drive, Lakewood",
       "rent": 1600,
       "rent_period": "month",
       "negotiable": false,
@@ -6226,7 +6305,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Daniel Drive"
     },
     {
       "id": "U1A179_1059:17",
@@ -6328,7 +6408,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "Brook / Ridge / E.7th",
+      "location": "Brook Road & Ridge Avenue & East 7th Street, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -6345,7 +6425,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Brook / Ridge / E.7th"
     },
     {
       "id": "11AA75_1052:14",
@@ -6439,7 +6520,7 @@
       "bedrooms": "3",
       "bedrooms_num": 3,
       "baths": "1",
-      "location": "Miller / Attaya",
+      "location": "Miller Road & Attaya Road, Lakewood",
       "rent": 2250,
       "rent_period": "month",
       "negotiable": false,
@@ -6456,7 +6537,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0.4
+      "geo_spread": 0.4,
+      "location_printed": "Miller / Attaya"
     },
     {
       "id": "11AA79_1058:11",
@@ -6465,7 +6547,7 @@
       "bedrooms": "2",
       "bedrooms_num": 2,
       "baths": "1½",
-      "location": "Appolo off Squankum",
+      "location": "Squankum Road & Appolo Road, Lakewood",
       "rent": 2250,
       "rent_period": "month",
       "negotiable": false,
@@ -6482,7 +6564,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Appolo off Squankum"
     },
     {
       "id": "11AA79_1058:12",
@@ -6517,7 +6600,7 @@
       "bedrooms": "3",
       "bedrooms_num": 3,
       "baths": "1",
-      "location": "Cross / Massachusts",
+      "location": "Cross Street & Massachusetts Avenue, Lakewood",
       "rent": 2200,
       "rent_period": "month",
       "negotiable": false,
@@ -6534,7 +6617,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 1.0
+      "geo_spread": 1.0,
+      "location_printed": "Cross / Massachusts"
     },
     {
       "id": "U1AA179_1059:1",
@@ -6543,7 +6627,7 @@
       "bedrooms": "2",
       "bedrooms_num": 2,
       "baths": "2",
-      "location": "Ridge Area",
+      "location": "Ridge Avenue Area, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -6561,7 +6645,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Ridge Area"
     },
     {
       "id": "U1AA179_1059:2",
@@ -6570,7 +6655,7 @@
       "bedrooms": "3",
       "bedrooms_num": 3,
       "baths": "1",
-      "location": "Sunset & James",
+      "location": "Sunset Avenue & James Street, Lakewood",
       "rent": 1850,
       "rent_period": "month",
       "negotiable": false,
@@ -6587,7 +6672,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Sunset & James"
     },
     {
       "id": "U1AA179_1059:3",
@@ -6596,7 +6682,7 @@
       "bedrooms": "3",
       "bedrooms_num": 3,
       "baths": "2",
-      "location": "Yesodei Court",
+      "location": "Yesodei Court, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -6613,7 +6699,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Yesodei Court"
     },
     {
       "id": "U1AA179_1059:4",
@@ -6622,7 +6709,7 @@
       "bedrooms": "3",
       "bedrooms_num": 3,
       "baths": "2",
-      "location": "Williams St.",
+      "location": "Williams Street, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -6639,7 +6726,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Williams St."
     },
     {
       "id": "U1AA179_1059:52",
@@ -6648,7 +6736,7 @@
       "bedrooms": "3",
       "bedrooms_num": 3,
       "baths": "2½",
-      "location": "Raintree / Alamitos",
+      "location": "Alamitos Drive, Raintree, Lakewood",
       "rent": 2000,
       "rent_period": "month",
       "negotiable": false,
@@ -6665,7 +6753,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0.5
+      "geo_spread": 0.5,
+      "location_printed": "Raintree / Alamitos"
     },
     {
       "id": "U1AA179_1059:6",
@@ -6700,7 +6789,7 @@
       "bedrooms": "3",
       "bedrooms_num": 3,
       "baths": "2",
-      "location": "N. Oakland / Ridge",
+      "location": "North Oakland Street & Ridge Avenue, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -6717,7 +6806,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0.6
+      "geo_spread": 0.6,
+      "location_printed": "N. Oakland / Ridge"
     },
     {
       "id": "U1AA179_1059:14",
@@ -6726,7 +6816,7 @@
       "bedrooms": "3",
       "bedrooms_num": 3,
       "baths": "1½",
-      "location": "James St.Area",
+      "location": "James Street, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -6743,7 +6833,8 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "James St.Area"
     },
     {
       "id": "U1AA179_1059:9",
@@ -6922,7 +7013,7 @@
     },
     {
       "name": "Beverly Court",
-      "n": 1
+      "n": 0
     },
     {
       "name": "Blue River",
@@ -7206,7 +7297,7 @@
     },
     {
       "name": "Jackson",
-      "n": 8
+      "n": 9
     },
     {
       "name": "Jackson 21",
@@ -7382,7 +7473,7 @@
     },
     {
       "name": "Oakwood Hollow Lane",
-      "n": 1
+      "n": 0
     },
     {
       "name": "Ocean Avenue",
@@ -7470,7 +7561,7 @@
     },
     {
       "name": "Rodeo Drive",
-      "n": 1
+      "n": 0
     },
     {
       "name": "Rose Ct.",
@@ -7590,7 +7681,7 @@
     },
     {
       "name": "Toms River",
-      "n": 4
+      "n": 5
     },
     {
       "name": "Topaz",

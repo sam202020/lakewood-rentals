@@ -805,7 +805,7 @@ var LakewoodSearch = (function () {
       return (byName[raw] = found);
     }
     (listings || []).forEach(function (x) {
-      namedPlaces(x.location).concat(x.areas || []).forEach(function (raw) {
+      namedPlaces(x.location_printed || x.location).concat(x.areas || []).forEach(function (raw) {
         (raw ? groupsFor(raw) : []).forEach(function (g) {
           if (!g.ids[x.id]) { g.ids[x.id] = true; g.n++; }
         });

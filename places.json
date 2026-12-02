@@ -549,7 +549,8 @@
   "note": "Checked on Google Maps: matches the OSM pin.",
   "aka": [
    "East End Avenue"
-  ]
+  ],
+  "street": "East End Avenue"
  },
  "enclave": {
   "name": "Enclave at the Fairways (55+)",
@@ -662,7 +663,8 @@
   "source": "manual",
   "match": "North Hope Chapel Road, Lakewood Township, Ocean County, New Jersey, 07831, United States",
   "kind": "highway/secondary",
-  "note": "Checked on Google Maps (Hope Chapel Rd); replaced OSM pin 40.10729,-74.24202."
+  "note": "Checked on Google Maps (Hope Chapel Rd); replaced OSM pin 40.10729,-74.24202.",
+  "street": "Hope Chapel Road"
  },
  "hope chapel": {
   "name": "Hope Chapel",
@@ -806,7 +808,8 @@
   "source": "manual",
   "match": "Leonard Street, Lakewood Township, Ocean County, New Jersey, 08701, United States",
   "kind": "highway/residential",
-  "note": "Checked on Google Maps: matches the OSM pin."
+  "note": "Checked on Google Maps: matches the OSM pin.",
+  "street": "Leonard Street"
  },
  "lexington": {
   "name": "Lexington Ave",
@@ -921,7 +924,8 @@
   "note": "Checked on Google Maps: matches the OSM pin.",
   "aka": [
    "Miller Road"
-  ]
+  ],
+  "street": "Miller Road"
  },
  "monmouth views": {
   "name": "Monmouth Views",
@@ -939,7 +943,8 @@
   "source": "manual",
   "match": "Monterey Circle, A Country Place, Lakewood Township, Ocean County, New Jersey, 08701, Unit",
   "kind": "highway/residential",
-  "note": "Checked on Google Maps: matches the OSM pin."
+  "note": "Checked on Google Maps: matches the OSM pin.",
+  "street": "Monterey Circle"
  },
  "n apple": {
   "name": "N Apple",
@@ -1166,7 +1171,7 @@
   "source": "manual",
   "match": "Ramtown-Greenville Road, Howell Township, Monmouth County, New Jersey, 07731, United State",
   "kind": "highway/tertiary",
-  "note": "Checked on Google Maps (Ramtown, Howell); replaced OSM pin 40.10698,-74.16408."
+  "note": "Checked on Google Maps (Ramtown, Howell); replaced OSM pin 40.10698,-74.16408. Owner 2026-12-02: Ramtown is a town (area), not a street."
  },
  "regency estates": {
   "name": "Regency Estates",
@@ -1298,7 +1303,8 @@
   "source": "manual",
   "match": "Shonny Court, Lakewood Township, Ocean County, New Jersey, 07831, United States",
   "kind": "highway/residential",
-  "note": "Checked on Google Maps: matches the OSM pin."
+  "note": "Checked on Google Maps: matches the OSM pin.",
+  "street": "Shonny Court"
  },
  "sims": {
   "name": "Sims",
@@ -1363,7 +1369,8 @@
   "source": "manual",
   "match": "Squankum Road, Lakewood Township, Ocean County, New Jersey, 07831, United States",
   "kind": "highway/primary",
-  "note": "Checked on Google Maps (Squankum Rd); replaced OSM pin 40.10996,-74.20087."
+  "note": "Checked on Google Maps (Squankum Rd); replaced OSM pin 40.10996,-74.20087.",
+  "street": "Squankum Road"
  },
  "st katherine": {
   "name": "St Katherine",
@@ -1382,7 +1389,8 @@
   "source": "manual",
   "match": "Saint Nicholas Avenue, A Country Place, Lakewood Township, Ocean County, New Jersey, 08701",
   "kind": "highway/residential",
-  "note": "Checked on Google Maps: matches the OSM pin."
+  "note": "Checked on Google Maps: matches the OSM pin.",
+  "street": "Saint Nicholas Avenue"
  },
  "stamford meadows": {
   "name": "Stamford Meadows",

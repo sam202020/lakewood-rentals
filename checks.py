@@ -75,7 +75,7 @@ def check(listings, previous_count=None):
         warnings.append(f"{len(notype)} listing(s) have no recognised type letter: {', '.join(notype[:6])}")
     for x in listings:
         where = f"{x.get('id', '?')}"
-        loc_text = x.get("location") or ""
+        loc_text = x.get("location_printed") or x.get("location") or ""      # the PDF's own text, not the standard title
         if LEFTOVER.search(loc_text):
             warnings.append(f"unexpanded abbreviation in location {loc_text!r} ({where}) - add a rule in parse.py")
         elif len(loc_text) > 36 or GLUED_WORD.search(loc_text):

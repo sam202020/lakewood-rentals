@@ -829,6 +829,70 @@ class StKatherineAndProspect(unittest.TestCase):
         self.assertEqual(places["prospect"]["street"], "Prospect Street")
 
 
+class StandardTitles(unittest.TestCase):
+    """Owner, 2026-12-02: a listing that has a street (in its location or its description) is titled "Street, Town"."""
+
+    def setUp(self):
+        self.places = geo.load_places()
+        self.index = geo.load_street_index()
+
+    def title(self, location, comments=""):
+        return geo.standard_location(location, comments, self.places, self.index)[0]
+
+    def test_one_street(self):
+        self.assertEqual(self.title("Medina Rd."), "Medina Road, Lakewood")
+        self.assertEqual(self.title("Whitewater Ct. / Toms River"), "Whitewater Court, Toms River")
+        self.assertEqual(self.title("Jackson, Dunhill Rd."), "Dunhill Road, Jackson")
+
+    def test_area_stays_after_the_street(self):
+        self.assertEqual(self.title("Ridge Area"), "Ridge Avenue Area, Lakewood")
+        self.assertEqual(self.title("Sunset / James Area"), "Sunset Avenue & James Street Area, Lakewood")
+
+    def test_two_streets_are_an_intersection(self):
+        self.assertEqual(self.title("Central / Monterey"), "Central Avenue & Monterey Circle, Lakewood")
+        self.assertEqual(self.title("Sunset & James"), "Sunset Avenue & James Street, Lakewood")
+        self.assertEqual(self.title("Prospect / Mass."), "Prospect Street & Massachusetts Avenue, Lakewood")
+        self.assertEqual(self.title("St. Katherine / Hope"), "Saint Katherine Place & Hope Chapel Road, Lakewood")
+
+    def test_street_then_neighbourhood_then_town(self):
+        self.assertEqual(self.title("Pine Lake Park, Manchester", "Single home 3rd Avenue. Finished basement."),
+                         "3rd Avenue, Pine Lake Park, Manchester")
+        self.assertEqual(self.title("Rose Ct. / Locust"), "Rose Court, Locust, Lakewood")
+
+    def test_neighbourhoods_towns_and_addresses_stay_as_printed(self):
+        for location in ("Raintree", "Arlington", "Clifton / Bais Sholom", "Harfield, Jackson", "Howell / Ramtown", "Topaz Area / Jackson",
+                         "415 Laurel Ave.", "22 Enclave Blvd."):
+            self.assertIsNone(self.title(location), location)
+
+    def test_a_street_after_near_or_avoid_does_not_count(self):
+        self.assertIsNone(self.title("Raintree", "Great location, near Bergen Avenue. Avoid Route 9."))
+
+    def test_the_streets_the_owner_named(self):
+        for key, street in (("squankum", "Squankum Road"), ("monterey", "Monterey Circle"), ("hope", "Hope Chapel Road"),
+                            ("leonard", "Leonard Street"), ("miller", "Miller Road"), ("st nicholas", "Saint Nicholas Avenue"),
+                            ("east end", "East End Avenue"), ("shonny", "Shonny Court"), ("st katherine", "Saint Katherine Place"),
+                            ("prospect", "Prospect Street")):
+            self.assertEqual(self.places[key]["street"], street, key)
+        self.assertNotIn("street", self.places["ramtown"])               # a town, not a street
+
+    def test_the_build_keeps_the_printed_text_and_the_pin(self):
+        import build
+        rows = [{"id": "a", "location": "Central / Monterey", "comments": ""}, {"id": "b", "location": "Raintree", "comments": ""}]
+        printed_pin = geo.resolve("Central / Monterey", self.places)
+        build.locate(rows, self.places)
+        self.assertEqual((rows[0]["location"], rows[0]["location_printed"]), ("Central Avenue & Monterey Circle, Lakewood", "Central / Monterey"))
+        self.assertEqual((rows[0]["lat"], rows[0]["lng"]), (printed_pin["lat"], printed_pin["lng"]))
+        self.assertEqual(rows[1]["location"], "Raintree")
+        self.assertNotIn("location_printed", rows[1])
+
+    def test_a_street_only_the_description_names_is_listed_under_that_street(self):
+        import build
+        rows = [{"id": "a", "location": "Pine Lake Park, Manchester", "comments": "Single home 3rd Avenue."}]
+        build.locate(rows, self.places)
+        self.assertEqual(rows[0]["location"], "3rd Avenue, Pine Lake Park, Manchester")
+        self.assertIn("3rd Avenue", rows[0]["areas"])
+
+
 class DescriptionStreets(unittest.TestCase):
     """Owner, 2026-12-02: an ad that prints only a town and names its street in the description gets the street in its location."""
 
@@ -839,7 +903,8 @@ class DescriptionStreets(unittest.TestCase):
         self.assertEqual(geo.locate_by_description("Toms River", "Oakwood Hollow Lane.", self.places)[0],
                          "Oakwood Hollow Lane, Toms River")
         text = "One-of-a-kind estate-like house in sought- after Beverly Court/Rodeo Dr. off Hyson Road."
-        self.assertEqual(geo.locate_by_description("Jackson", text, self.places)[0], "Beverly Court / Rodeo Drive, Jackson")
+        self.assertEqual(geo.locate_by_description("Jackson", text, self.places)[0], "Beverly Court / Rodeo Drive, Jackson")   # for the pin
+        self.assertEqual(geo.standard_location("Jackson", text, self.places)[0], "Beverly Court & Rodeo Drive, Jackson")
 
     def test_a_street_after_avoid_near_or_off_is_not_where_the_home_is(self):
         for text in ("Beautiful new short term, not far from Mordy's shteibel. Avoid Route 9.",
