@@ -876,7 +876,7 @@
           <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</span>
           To list your property, or once a unit is rented, contact Masa U&rsquo;Matan at 732-364-9392. Updated <span id="genAt">&mdash;</span>.
           <button class="themebtn" id="themebtn" type="button">Light / dark</button><span id="kickerDate" hidden></span></p>
-          <p><span id="countLine" hidden>Visits and call taps are counted anonymously, without cookies.</span>
+          <p><span id="countLine" hidden>Visits, call taps and map opens are counted anonymously, without cookies.</span>
           <b id="countNote" hidden>Not counting this device (add #count to the address to count it again).</b></p>
         </div>
       </div>
@@ -1310,7 +1310,8 @@
     try { localStorage.setItem("lr-theme", next); } catch (e) {}
   };
 
-  // ---- anonymous counts (GoatCounter, no cookies): visits and call taps on the public site only ----
+  // ---- anonymous counts (GoatCounter, no cookies): visits, call taps and map opens on the public site only ----
+  var countEvent = function () {};
   // A device that opened the site with #nocount is never counted (the owner switches off each of theirs); #count undoes it.
   (function () {
     var code = DATA.counter || "";
@@ -1348,6 +1349,16 @@
       if (!a || flag() === "t" || !(window.goatcounter && window.goatcounter.count)) return;
       window.goatcounter.count({ path: "call: " + (a.getAttribute("data-area") || "unknown"), title: "Call tap", event: true });
     }, true);
+    // other events (the map being opened). The counter script loads on its own time, so wait a little for it; a device
+    // that is not counted, or a copy of the page that is not the public site, never gets the script and sends nothing.
+    countEvent = function (path, title) {
+      var tries = 0;
+      (function send() {
+        if (flag() === "t") return;
+        if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: path, title: title, event: true });
+        else if (tries++ < 10) setTimeout(send, 600);
+      })();
+    };
   })();
 
   // ---- filtering ----
@@ -1815,6 +1826,9 @@
   function ensureMap() {
     if (MAP || !MAPPED) return;
     initMap(); initShulPins();
+    // once per visit, the first time the map is on screen: how many visitors use the map decides when its script should
+    // load (owner, 2026-12-08). On a phone that is a tap on Map; on a computer it is choosing Cards, where the map sits beside them.
+    countEvent("map: " + (isPhone() ? "phone" : "computer"), "Map opened");
     if (S.origin) mapOrigin(S.origin, nearLabel.textContent);
   }
   function openMap() {

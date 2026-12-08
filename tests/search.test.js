@@ -1386,6 +1386,16 @@ test("counting: the page loads the counter only through countsHere, pinned with 
   assert.doesNotMatch(call, /href|phone/i);
 });
 
+test("counting: the map being opened is counted once per visit, as phone or computer, and nothing else is sent", () => {
+  const ensure = templateHtml.slice(templateHtml.indexOf("function ensureMap()"), templateHtml.indexOf("function openMap()"));
+  assert.match(ensure, /if \(MAP \|\| !MAPPED\) return;/);                  // built once, so counted once
+  assert.match(ensure, /countEvent\("map: " \+ \(isPhone\(\) \? "phone" : "computer"\), "Map opened"\)/);
+  assert.equal(templateHtml.split("countEvent(").length - 1, 1);            // the only event besides the call tap
+  const helper = templateHtml.slice(templateHtml.indexOf("countEvent = function (path, title)"), templateHtml.indexOf("// ---- filtering ----"));
+  assert.match(helper, /if \(flag\(\) === "t"\) return;/);                    // a device that opted out sends nothing
+  assert.match(helper, /window\.goatcounter\.count\(\{ path: path, title: title, event: true \}\)/);
+});
+
 // ---- owner, 2026-11-26: abbreviations, areas that are also streets, 55+, addresses, nothing left out ----
 const pageLists = (rows) => {
   const data = pagePayload();

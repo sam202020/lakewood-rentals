@@ -351,7 +351,7 @@ If the codes ever change shape, the tags disappear and the order falls back to t
 "Brookwood 1" (owner). The PDF glues "off" to the name before it: "Danieloff Marc Dr." is "Daniel off Marc Dr." (the rule needs 5+ letters first, so
 Cutoff or Kickoff are left alone). `geo.normalize` drops "off", so "Daniel off Marc Dr." is found by its `aka` on Daniel Drive.
 
-## Visit and call-tap counts (owner approved, 2026-11-26)
+## Visit, call-tap and map-open counts (owner approved, 2026-11-26)
 
 Counting is **on** (since 2026-11-26): site code `lakewoodnjrentals`, dashboard <https://lakewoodnjrentals.goatcounter.com>.
 Cookie-free GoatCounter. The site code (the `xxxx` of `xxxx.goatcounter.com`) goes in `data/analytics.json`; empty = nothing is counted and the
@@ -362,6 +362,10 @@ page says nothing about counting. `build.py` puts it in the page (`counter`). Ru
   (`#count` undoes it; private windows and cleared browser data forget it). Never test the live site in a way that counts.
 - Events: one "Call tap" per tap on a call link (cards, table, map pop-ups), filed as `call: <area>` (`callArea`). Never send a phone number, a
   street address, names or search text. A tap is not a completed call.
+- **Map opens** (owner, 2026-12-08): one "Map opened" event per visit, the first time the map is built (`ensureMap`), filed as `map: phone`
+  (a tap on Map) or `map: computer` (choosing Cards, where the map sits beside them). Purpose: the share of visits that use the map decides
+  whether Leaflet should load with the page (now), in the background after the list, or only on tap. Compare with visits after a few
+  weeks; if it is low on phones, load on tap. Sent through `countEvent`, which waits for the counter script and sends nothing else.
 - `count.v5.js` is pinned with an integrity hash; if GoatCounter changes the file the browser refuses it and counting stops silently.
 
 ## The built page and the tests (launch review, 2026-11-26)
