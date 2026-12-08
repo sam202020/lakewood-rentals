@@ -303,7 +303,8 @@ Added 2026-12-08 (the rest of plan §5.2):
   stay before the page script, which reads it as `LF`), and the Google Fonts stylesheet loads with `media="print" onload` (text shows in
   the system font first). After: performance 100, first paint 2.5 s -> 1.4 s, largest paint 3.2 s -> 1.4 s, layout shift 0 -> 0.007 (the
   font swap; fine under 0.1). Not done: loading Leaflet only when the map is opened (needs the map start-up made asynchronous).
-- Search Console is verified (DNS record) and the sitemap was submitted 2026-11-26. Read it in the owner's Chrome (Claude in Chrome);
+- Search Console is verified (DNS record) and the sitemap was submitted 2026-11-26; Bing Webmaster Tools is set up (owner, 2026-12-08).
+  Next look at Search Console: 2026-12-22 (reminder set), to decide on the §5.3 pages. Read it in the owner's Chrome (Claude in Chrome);
   the built-in browser is not signed in to Google.
 
 ## Owner neighbourhood calls (2026-11-26)
