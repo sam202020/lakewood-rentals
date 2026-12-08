@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the static Lakewood NJ Area Rentals site.
 
-  python3 build.py            # fetch live PDF, parse, write docs/index.html (+ sitemap.xml, robots.txt)
+  python3 build.py            # fetch live PDF, parse, write docs/index.html (+ sitemap.xml, robots.txt, 404.html)
   python3 build.py --pdf X    # use a local PDF file instead of fetching
 
 Safety: the parsed listings go through checks.py before anything is written.
@@ -214,6 +214,7 @@ def main():
     # for search engines, next to the page
     (OUT.parent / "sitemap.xml").write_text(seo.sitemap(list_date))
     (OUT.parent / "robots.txt").write_text(seo.robots())
+    (OUT.parent / "404.html").write_text(seo.not_found_page())
     print(f"built {OUT}  ({len(listings)} listings, list_date={list_date!r}, "
           f"{len(warnings)} warning{'s' if len(warnings) != 1 else ''})")
 

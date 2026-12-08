@@ -290,6 +290,21 @@ picture `docs/og.png` is committed; redraw it with `python3 tools/build_og_image
 `seo.SITE_URL`, which a test ties to `docs/CNAME`. Next steps (neighbourhood and topic pages) are in
 `business/domain-hosting-seo-plan.md` §5.3.
 
+Added 2026-12-08 (the rest of plan §5.2):
+- `seo.head_tags()` also writes two `theme-color` tags (the top bar's colour, light and dark; the theme switch repaints them) and one
+  `application/ld+json` block: schema.org `WebSite` with the name, address, description and list date. **No `ItemList` of listings**
+  (Google has no rental result to feed; revisit with the §5.3 pages).
+- `build.py` writes `docs/404.html` from `seo.not_found_page()`: self-contained, `noindex`, absolute links back to `/`.
+- **No quoted string in the page's script may start with a slash.** Google's crawler read the rent suffixes as links and tried
+  `/wk` and `/mo` (Search Console "Not found (404)", Dec. 2026), so they are `LakewoodSearch.PER_WEEK` / `PER_MONTH`, written with the
+  slash escaped; `tests/test_seo.py` fails on any new one, comments included.
+- **Speed (PageSpeed Insights, phone, 2026-12-08: performance 90, accessibility / best practices / SEO 100).** It flagged two things holding
+  up the first paint, both changed: the Leaflet `<script>` moved from the head to the end of the body, just before the payload (it must
+  stay before the page script, which reads it as `LF`), and the Google Fonts stylesheet loads with `media="print" onload` (text shows in
+  the system font first). Not done: loading Leaflet only when the map is opened (needs the map start-up made asynchronous).
+- Search Console is verified (DNS record) and the sitemap was submitted 2026-11-26. Read it in the owner's Chrome (Claude in Chrome);
+  the built-in browser is not signed in to Google.
+
 ## Owner neighbourhood calls (2026-11-26)
 
 - **Chestnut** and **Locust** are streets, but people mean them as neighbourhoods ("near Chestnut"): each is its own neighbourhood entry,
@@ -376,7 +391,7 @@ Ask the owner before acting on any of these.
   under either. Proposed: treat it as "right here" for each place it names. Awaiting the owner.
 - **Pins to confirm:** "Red Oak" is Red Oak Drive, 1.8 mi from the Ridge it is paired with ("Red Oak / Ridge"); "Cov.:Princeton" read as Coventry;
   "Tamarind Park" pinned at Tamarind Rd.
-- **Owner to-dos:** check the WhatsApp link preview; add the site to Google Search Console and submit the sitemap; open the site with
+- **Owner to-dos:** check the WhatsApp link preview; open the site with
   `#nocount` on each own device; answer the monetization plan's questions.
 - **Later:** neighborhood tags on listings (reminder 2026-12-07), paid map provider (domain plan checklist 11), neighborhood and topic
-  pages for search engines (domain plan §5.3), a "page not found" page.
+  pages for search engines (domain plan §5.3).

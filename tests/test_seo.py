@@ -38,12 +38,49 @@ class SeoText(unittest.TestCase):
         self.assertIn("Sitemap: https://lakewoodnjrentals.com/sitemap.xml", seo.robots())
 
 
+    def test_theme_colour_and_site_level_structured_data(self):
+        import json, re
+        tags = seo.head_tags(236, "Wednesday, Nov. 25, 2026")
+        self.assertIn('<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">', tags)
+        self.assertIn('<meta name="theme-color" content="#1C1F18" media="(prefers-color-scheme: dark)">', tags)
+        block = re.search(r'<script type="application/ld\+json">(.*?)</script>', tags, re.S).group(1)
+        data = json.loads(block)
+        self.assertEqual((data["@type"], data["name"], data["url"]), ("WebSite", "Lakewood NJ Area Rentals", seo.SITE_URL))
+        self.assertEqual(data["dateModified"], "2026-11-25")
+        self.assertNotIn("ItemList", block)             # no list of listings (plan 5.2)
+        # text from the PDF cannot close the script block
+        self.assertNotIn("</script><", seo.json_ld(1, "</script><b>"))
+
+    def test_not_found_page_leads_back_and_stays_out_of_search(self):
+        page = seo.not_found_page()
+        self.assertTrue(page.startswith("<!doctype html>"))
+        self.assertIn('<meta name="robots" content="noindex">', page)
+        self.assertIn('href="/"', page)                 # absolute: the missing address can be at any depth
+        self.assertIn('href="/favicon.svg"', page)
+        self.assertNotIn("<script", page)
+        self.assertIn("Masa U&rsquo;Matan", page)
+
+
 class SeoFiles(unittest.TestCase):
     def test_built_page_has_the_tags(self):
         page = (ROOT / "docs" / "index.html").read_text()
         self.assertNotIn("__SEO__", page)
         self.assertEqual(page.count('rel="canonical"'), 1)
         self.assertIn('property="og:image"', page)
+
+    def test_built_files_next_to_the_page(self):
+        self.assertEqual((ROOT / "docs" / "404.html").read_text(), seo.not_found_page())
+        page = (ROOT / "docs" / "index.html").read_text()
+        self.assertEqual(page.count('type="application/ld+json"'), 1)
+        self.assertEqual(page.count('name="theme-color"'), 3)       # two tags, and the selector in the theme switch
+
+    def test_no_quoted_text_in_the_page_looks_like_a_link(self):
+        """Google tried /wk and /mo as pages (Search Console, Dec. 2026): a quoted string starting with a slash in the
+        page's script reads as a link. Rent suffixes are written with the slash escaped."""
+        import re
+        page = (ROOT / "docs" / "index.html").read_text()
+        scripts = "".join(re.findall(r"<script(?![^>]*application/(?:ld\+)?json)[^>]*>(.*?)</script>", page, re.S))
+        self.assertEqual(re.findall(r"""["']/[A-Za-z][A-Za-z0-9_-]*["']""", scripts), [])
 
     def test_share_picture_is_1200_by_630_and_small(self):
         raw = (ROOT / "docs" / "og.png").read_bytes()

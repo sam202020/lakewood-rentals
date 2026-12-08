@@ -1484,3 +1484,9 @@ test("titles: a listing is grouped by what the PDF printed, so the lists do not 
   assert.ok(Object.keys(g).length === 2);
   assert.ok(g.st.concat(g.nb).some((e) => Object.keys(e.ids).includes("c")));
 });
+
+test("rent suffixes still read /wk and /mo (the slash is only escaped in the source)", () => {
+  assert.equal(S.PER_WEEK, "/wk");
+  assert.equal(S.PER_MONTH, "/mo");
+  assert.equal(S.rentLabel(L({ rent: null, rent_display: "$450/week" })), "$450/wk");
+});

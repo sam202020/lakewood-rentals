@@ -518,6 +518,11 @@ var LakewoodSearch = (function () {
     return x.rent != null || /^\$[\d,]+\/week$/.test(x.rent_display || "");
   }
 
+  // Written with the slash escaped: Google's crawler reads a quoted slash-word in a page's script as a link and tried
+  // the "wk" and "mo" suffixes as pages (Search Console listed both as "Not found (404)", Dec. 2026). A test guards
+  // this, comments included, so don't quote them with their slash here either.
+  var PER_WEEK = "\u002Fwk", PER_MONTH = "\u002Fmo";
+
   /** "$1,800" -> "$1.8k", "$450/week" -> "$450/wk", call-for-price -> "Call". */
   function rentLabel(x) {
     if (x.rent != null) {
@@ -525,7 +530,7 @@ var LakewoodSearch = (function () {
       return x.rent >= 1000 ? "$" + (Math.round(k * 10) / 10) + "k" : "$" + x.rent;
     }
     var wk = /^\$([\d,]+)\/week$/.exec(x.rent_display || "");
-    return wk ? "$" + wk[1] + "/wk" : "Call";
+    return wk ? "$" + wk[1] + PER_WEEK : "Call";
   }
 
   /** Listings with a point, grouped by that point: [{lat, lng, rows: [...]}]. Neighbourhood pins are shared by many listings. */
@@ -973,6 +978,8 @@ var LakewoodSearch = (function () {
     unlisted: unlisted,
     uncertaintyMiles: uncertaintyMiles,
     rentLabel: rentLabel,
+    PER_WEEK: PER_WEEK,
+    PER_MONTH: PER_MONTH,
     hasPrice: hasPrice,
     groupByPoint: groupByPoint,
     pathMiles: pathMiles,
