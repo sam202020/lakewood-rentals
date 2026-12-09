@@ -147,7 +147,7 @@ class ShippedPlaces(unittest.TestCase):
         for key in ("westgate", "sunset", "sunset james", "oak vine", "villas", "twin oaks",
                     "yeshiva", "the 70", "the 70 phase i", "the 70 phase ii", "brook hill",
                     "stamford meadows", "sterling place", "beaver crossings", "chateau park", "regency estates",
-                    "clearstream", "woods", "chesterfield", "cov governors", "glen avenue", "957 w county ln", "kol shimshon", "new england village", "bais shalom",
+                    "clearstream", "woods", "red oak", "white oak", "chesterfield", "cov governors", "glen avenue", "957 w county ln", "kol shimshon", "new england village", "bais shalom",
                     "club 21 jackson", "harmony hills jackson", "ridge", "ridge negba st", "brook ridge e 7th", "ridge bergen",
                     "belz shlav aleph", "belz shlav beis", "belz shlav gimel",
                     "prime jackson", "55+community", "fairways", "enclave", "chestnut", "chestnut gardens", "cross", "cross mass", "brook", "evergreen gardens"):
@@ -610,6 +610,19 @@ class Dec9ListPlaces(unittest.TestCase):
         row = [p for p in picker if p["name"] == "The Woods"]
         self.assertEqual(len(row), 1)
         self.assertTrue(row[0]["shul"])
+
+    def test_red_oak_is_the_development_off_ridge_not_red_oak_drive(self):
+        """Owner 2026-12-09: Red Oak and White Oak are developments off Ridge by Gefen Drive and Shemen Court; Red Oak Drive is in
+        Raintree, somewhere else. Which development has which name is not known, so both sit between the two streets."""
+        for name in ("Red Oak", "White Oak", "Red Oak / Ridge"):
+            g = geo.resolve(name, self.places)
+            self.assertEqual(g["unknown"], [], name)
+            self.assertEqual(g["spread"], 0, name)                 # one pin, never averaged with the middle of Ridge
+            self.assertLess(geo.haversine_miles(g["lat"], g["lng"], 40.09991, -74.18328), 0.15, name)      # Gefen Drive
+            self.assertLess(geo.haversine_miles(g["lat"], g["lng"], 40.09901, -74.18056), 0.15, name)      # Shemen Court
+            self.assertGreater(geo.haversine_miles(g["lat"], g["lng"], 40.10085, -74.16773), 0.5, name)    # Red Oak Drive
+        picker = geo.picker_entries(self.places)
+        self.assertEqual([p["name"] for p in picker if p["name"].startswith("Red Oak")], ["Red Oak"])
 
     def test_other_spellings_find_the_saved_place(self):
         self.at("Glen Area", self.places["glen avenue"]["lat"], self.places["glen avenue"]["lng"])

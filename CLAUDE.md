@@ -405,8 +405,11 @@ Ask the owner before acting on any of these.
   "Cov.:Downing", Belz (as in "Vine Park / Belz"), Satmar (as in "Rockwell / Satmar").
 - **A list row's own listings do not always sort first:** one pinned between two places ("Prospect / Mass.") can rank low
   under either. Proposed: treat it as "right here" for each place it names. Awaiting the owner.
-- **Pins to confirm:** "Red Oak" is Red Oak Drive, 1.8 mi from the Ridge it is paired with ("Red Oak / Ridge"); "Cov.:Princeton" read as Coventry;
-  "Tamarind Park" pinned at Tamarind Rd.
+- **Red Oak and White Oak** (owner, 2026-12-09): two developments off Ridge Avenue by Gefen Drive and Shemen Court, names people give them.
+  **Not Red Oak Drive** (that is in Raintree). Nobody knows yet which development is which, so both names are pinned between the two streets
+  (0.16 mi apart), marked APPROXIMATE; "Red Oak / Ridge" is that one pin. Fix the two pins when someone says which is which.
+- **Pins to confirm:** "Tamarind Park" pinned at Tamarind Rd. ("Cov.:Princeton" read as Coventry is settled: the owner confirmed "Cov.:" means
+  Coventry, 2026-12-09.)
 - **Owner to-dos:** check the WhatsApp link preview; open the site with
   `#nocount` on each own device; answer the monetization plan's questions.
 - **Later:** neighborhood tags on listings (reminder 2026-12-07), paid map provider (domain plan checklist 11), neighborhood and topic

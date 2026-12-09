@@ -2034,14 +2034,33 @@
   "hide": true
  },
  "red oak": {
+  "name": "Red Oak",
+  "lat": 40.09946,
+  "lng": -74.18192,
+  "source": "manual",
+  "note": "Owner 2026-12-09: Red Oak and White Oak are two developments off Ridge Avenue, by Gefen Drive and Shemen Court (Google: 'Shemen St'); which is which is not known (owner does not know; nothing found on Google Maps or the web). APPROXIMATE: pinned between the two streets, 0.16 mi apart (Google Maps, checked 2026-12-09: Gefen Dr 40.09991,-74.18328; Shemen St 40.09901,-74.18056). NOT Red Oak Drive, which is in Raintree (owner)."
+ },
+ "red oak ridge": {
+  "name": "Red Oak",
+  "lat": 40.09946,
+  "lng": -74.18192,
+  "source": "manual",
+  "hide": true,
+  "note": "'Red Oak / Ridge' (Aug. 26, 2026 list) is Red Oak, the development off Ridge Avenue (owner 2026-12-09): one pin, not the average of Red Oak and the middle of Ridge."
+ },
+ "white oak": {
+  "name": "White Oak",
+  "lat": 40.09946,
+  "lng": -74.18192,
+  "source": "manual",
+  "note": "Owner 2026-12-09: Red Oak and White Oak are two developments off Ridge Avenue, by Gefen Drive and Shemen Court (Google: 'Shemen St'); which is which is not known (owner does not know; nothing found on Google Maps or the web). APPROXIMATE: pinned between the two streets, 0.16 mi apart (Google Maps, checked 2026-12-09: Gefen Dr 40.09991,-74.18328; Shemen St 40.09901,-74.18056)."
+ },
+ "red oak drive": {
   "name": "Red Oak Drive",
   "lat": 40.10085,
   "lng": -74.16773,
   "source": "manual",
-  "note": "Google Maps, checked 2026-11-26: Red Oak Dr. Saved from the Aug. 26 list (owner: every place is kept). A street: offered from streets.json (its whole line), so this saved point is not a suggestion of its own.",
-  "aka": [
-   "Red Oak Drive"
-  ],
+  "note": "Google Maps, checked 2026-11-26: Red Oak Dr, in Raintree. A street: offered from streets.json (its whole line). Not the 'Red Oak' development (owner 2026-12-09).",
   "hide": true
  },
  "roselle court": {

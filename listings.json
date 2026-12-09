@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T10:49:52+00:00",
+  "generated_at": "2026-12-09T10:58:53+00:00",
   "list_date": "Wednesday, Dec. 9, 2026",
   "source_url": "https://masaumatan.com/MasaRentals.pdf",
   "source_site": "https://masaumatan.com",
@@ -8608,6 +8608,21 @@
       "lng": -74.19331
     },
     "red oak": {
+      "name": "Red Oak",
+      "lat": 40.09946,
+      "lng": -74.18192
+    },
+    "red oak ridge": {
+      "name": "Red Oak",
+      "lat": 40.09946,
+      "lng": -74.18192
+    },
+    "white oak": {
+      "name": "White Oak",
+      "lat": 40.09946,
+      "lng": -74.18192
+    },
+    "red oak drive": {
       "name": "Red Oak Drive",
       "lat": 40.10085,
       "lng": -74.16773
@@ -9764,6 +9779,12 @@
       "town": "Howell"
     },
     {
+      "name": "Red Oak",
+      "lat": 40.09946,
+      "lng": -74.18192,
+      "town": "Lakewood"
+    },
+    {
       "name": "Regency Estates",
       "lat": 40.06667,
       "lng": -74.22197,
@@ -10051,6 +10072,12 @@
       "aka": [
         "Bais Medrash Of Westgate"
       ]
+    },
+    {
+      "name": "White Oak",
+      "lat": 40.09946,
+      "lng": -74.18192,
+      "town": "Lakewood"
     },
     {
       "name": "Whitewater Court",
