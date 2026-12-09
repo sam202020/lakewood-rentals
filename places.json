@@ -586,7 +586,7 @@
   "source": "manual",
   "match": "Glen Avenue, A Country Place, Lakewood Township, Ocean County, New Jersey, 08701, United S",
   "kind": "highway/residential",
-  "note": "Checked on Google Maps: matches the OSM pin. 'Glen Area' (Dec. 9, 2026 list) is read as Glen Avenue: TO CONFIRM with the owner.",
+  "note": "Checked on Google Maps: matches the OSM pin. Owner 2026-12-09: 'Glen Area' is Glen Avenue.",
   "aka": [
    "Glen"
   ]
@@ -2374,7 +2374,7 @@
   "lat": 40.03743,
   "lng": -74.18442,
   "source": "manual",
-  "note": "Google Maps, checked 2026-12-09: Chesterfield Ct, Lakewood, the only Chesterfield Google shows in Lakewood. The ad says only 'Chesterfield': TO CONFIRM with the owner that it means this street.",
+  "note": "Owner 2026-12-09: 'Chesterfield' is Chesterfield Court. Google Maps, checked 2026-12-09: Chesterfield Ct, Lakewood, the only Chesterfield Google shows in Lakewood.",
   "aka": [
    "Chesterfield"
   ]
@@ -2384,7 +2384,7 @@
   "lat": 40.10937,
   "lng": -74.20763,
   "source": "manual",
-  "note": "Google Maps, checked 2026-12-09: Governors Rd, Lakewood, beside Coventry Drive. Printed 'Cov.:Governors', read as Coventry: Governors Road (as 'Cov.:Princeton' was): TO CONFIRM with the owner.",
+  "note": "Owner 2026-12-09: 'Cov.:Governors' is Governors Road in Coventry. Google Maps, checked 2026-12-09: Governors Rd, Lakewood, beside Coventry Drive.",
   "aka": [
    "Cov.:Governors"
   ]

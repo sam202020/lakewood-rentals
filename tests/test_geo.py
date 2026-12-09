@@ -147,7 +147,7 @@ class ShippedPlaces(unittest.TestCase):
         for key in ("westgate", "sunset", "sunset james", "oak vine", "villas", "twin oaks",
                     "yeshiva", "the 70", "the 70 phase i", "the 70 phase ii", "brook hill",
                     "stamford meadows", "sterling place", "beaver crossings", "chateau park", "regency estates",
-                    "clearstream", "woods", "957 w county ln", "kol shimshon", "new england village", "bais shalom",
+                    "clearstream", "woods", "chesterfield", "cov governors", "glen avenue", "957 w county ln", "kol shimshon", "new england village", "bais shalom",
                     "club 21 jackson", "harmony hills jackson", "ridge", "ridge negba st", "brook ridge e 7th", "ridge bergen",
                     "belz shlav aleph", "belz shlav beis", "belz shlav gimel",
                     "prime jackson", "55+community", "fairways", "enclave", "chestnut", "chestnut gardens", "cross", "cross mass", "brook", "evergreen gardens"):
@@ -599,8 +599,8 @@ class Dec9ListPlaces(unittest.TestCase):
         self.at("Chestnut Estates", 40.05401, -74.21431)
         self.at("Presidential Estates", 40.05997, -74.21734)
         self.at("Regent Place", 40.08766, -74.22828)
-        self.at("Chesterfield", 40.03743, -74.18442)            # Chesterfield Court: to confirm with the owner
-        self.at("Cov.:Governors", 40.10937, -74.20763)          # Governors Road in Coventry: to confirm with the owner
+        self.at("Chesterfield", 40.03743, -74.18442)            # Chesterfield Court (owner, 2026-12-09)
+        self.at("Cov.:Governors", 40.10937, -74.20763)          # Governors Road in Coventry (owner, 2026-12-09)
 
     def test_woods_is_the_area_of_the_woods_shul(self):
         """Owner 2026-12-09. The shul and the area are one row in the search, not two."""

@@ -392,8 +392,8 @@ Ask the owner before acting on any of these.
   the corners Kennedy & Squankum, Squankum & Monmouth, Princeton & E. 9th, Vermont & Locust, Woodbine & Locust; misprints "Squankm", "Monm." and
   "Saratogaoffthe 70" are corrected in `parse.tidy_location`. "Woods" is the area of The Woods Shul, 1 Stonewall Ct (owner, 2026-12-09), saved as "The Woods". **Still unknown:** "Wilson" in
   "Wilson / Yesodei Ct." (no Wilson street in Lakewood and the owner does not know it; the listing is pinned at Yesodei Court).
-  **To confirm with the owner:** "Chesterfield" read as Chesterfield Court (the only one in Lakewood), "Cov.:Governors" read as Governors Road
-  in Coventry, "Glen Area" read as Glen Avenue.
+  **Owner confirmed (2026-12-09):** "Chesterfield" is Chesterfield Court, "Cov.:Governors" is Governors Road in Coventry ("Cov.:" before a
+  street means Coventry), and "Glen Area" is Glen Avenue.
 - **A corner the street data cannot find:** OpenStreetMap names the block of 9th Street at Princeton plain "9th Street", so "Princeton & E.9th"
   matches no crossing. Its `places.json` entry is `"list_only": true` with the printed text as `aka`: it puts the listing in the Street list
   and is never a typed suggestion (the same flag the 55+ row uses).
