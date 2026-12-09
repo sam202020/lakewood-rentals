@@ -201,6 +201,7 @@ def clean_comment(s):
     s = segment.rejoin_split_words(s)                         # "P artly" -> "Partly" (a stray space after the first letter)
     s = segment.join_hyphenated(s)                            # "learn- ing" -> "learning" (a line break in the PDF)
     s = segment.fix_glued(s)                                  # "locationneareverything" -> "location near everything"
+    s = segment.split_around_digits(s)                        # "minimum2months" -> "minimum 2 months"
     s = re.sub(r"(?<=[A-Za-z]{2}[.,;:])(?=[A-Za-z0-9])", " ", s)   # "Av.imm." -> "Av. imm."
     s = abbrev.expand(s)                                      # "Av. imm." -> "Available immediately" (Masa U'Matan charges by the word)
     for w in _GLUE:

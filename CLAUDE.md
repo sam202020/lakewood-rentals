@@ -345,6 +345,12 @@ rises about one a week (checked on the Aug. 26, Nov. 18 and Nov. 25 lists). `iss
 first too (in nearest-first, listings at the same spot that name the picked place come before the others, then newest). This week's ads get a "New this week" tag (cards) / "New" (table). Nothing is stored between weeks, so the weekly routine needs no change.
 If the codes ever change shape, the tags disappear and the order falls back to the list order: check this when that happens.
 
+## Numbers glued into a description
+
+The PDF sometimes drops the spaces around a number ("short term, minimum2months"). `segment.split_around_digits` (called from
+`parse.clean_comment`) puts them back only when the letters beside the number are a word in the word list, so "1st", "13th", "3BR",
+"10x12", prices and codes are untouched. A word it misses (not in `data/words_core.txt`) stays glued: add the word there.
+
 ## Location spelling
 
 `parse.tidy_location` spells out abbreviations in location names; "Brookwd" is "Brookwood", "Sqnkm." is "Squankum" and "Outside Brookwood 1" is

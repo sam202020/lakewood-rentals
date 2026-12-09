@@ -82,6 +82,34 @@ def fix_glued(text):
     return re.sub(r"[A-Za-z]{6,}", one, text)
 
 
+def split_around_digits(text):
+    """Put back the spaces the PDF dropped around a number: "minimum2months" -> "minimum 2 months", "2bedrooms" ->
+    "2 bedrooms", "20people" -> "20 people". Only when the letters on that side are a word in the word list, 3+ letters
+    (4+ when only one side has letters), so "1st", "13th", "3BR", "55+", "10x12" and codes are left exactly as they were."""
+    vocab = vocabulary()
+
+    def known(w, least):
+        return len(w) >= least and w.lower() in vocab
+
+    def both(m):
+        left, num, right = m.group(1), m.group(2), m.group(3)
+        if known(left, 3) and known(right, 3):
+            return left + " " + num + " " + right
+        return m.group(0)
+
+    def after(m):
+        num, right = m.group(1), m.group(2)
+        return num + " " + right if known(right, 4) else m.group(0)
+
+    def before(m):
+        left, num = m.group(1), m.group(2)
+        return left + " " + num if known(left, 4) else m.group(0)
+
+    text = re.sub(r"(?<![A-Za-z0-9])([A-Za-z]{3,})(\d+)([A-Za-z]{3,})(?![A-Za-z0-9])", both, text)
+    text = re.sub(r"(?<![A-Za-z0-9$#/.:_-])(\d+)([A-Za-z]{4,})(?![A-Za-z0-9])", after, text)
+    return re.sub(r"(?<![A-Za-z0-9])([A-Za-z]{4,})(\d+)(?![A-Za-z0-9.:/_-])", before, text)
+
+
 def rejoin_split_words(text):
     """Put back a word the PDF broke after its first letter: "P artly-furnished" -> "Partly-furnished", "I nternet" ->
     "Internet", "2 s huls" -> "2 shuls", "o r" -> "or". Only when the joined word is a real word and what follows the space

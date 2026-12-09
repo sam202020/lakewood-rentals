@@ -148,5 +148,25 @@ class RunTogetherWordsFromDec2(unittest.TestCase):
         self.assertEqual(segment.fix_glued("tiles, vinyl, insulation."), "tiles, vinyl, insulation.")
 
 
+
+class SpacesAroundNumbers(unittest.TestCase):
+    """Owner 2026-12-09: a Brook Hill ad read "short term, minimum2months"."""
+
+    def test_a_number_glued_between_two_words_is_spaced(self):
+        self.assertEqual(segment.split_around_digits("short term, minimum2months."), "short term, minimum 2 months.")
+        self.assertEqual(segment.split_around_digits("2bedrooms and 20people"), "2 bedrooms and 20 people")
+
+    def test_ordinals_sizes_prices_and_codes_are_left_alone(self):
+        for text in ["1st floor", "13th St", "3BR", "55+", "10x12", "4x4", "$2500month", "1100sqft", "rt9", "2nd",
+                     "732-555-0101", "Available1/15", "3mo."]:
+            self.assertEqual(segment.split_around_digits(text), text)
+
+    def test_the_real_ad_reads_properly(self):
+        import parse
+        self.assertEqual(
+            parse.clean_comment("Furn.apt.perfectforChoson/Kallah,shortterm, minimum2months.WD,microwave.Av.imm."),
+            "Furnished apartment perfect for Choson/Kallah, short term, minimum 2 months. Washer/dryer, microwave. Available immediately.")
+
+
 if __name__ == "__main__":
     unittest.main()
