@@ -1596,3 +1596,41 @@ test("notes: copying all notes gives plain text, listed ones first and the gone 
     "Raintree - House, 4 bd, 2½ ba, $3,500/mo - 917-555-0144 (last on the list of Dec. 2)",
     "  rented?"].join("\n"));
 });
+
+// ---- owner, 2026-12-09: a listing listed under a place is "right here" for it, and says how ----
+test("picking a place puts its own listings first: On a street, in its area, In a neighbourhood", () => {
+  const rows = [
+    L({ id: "street", location: "Ridge Avenue, Lakewood", location_printed: "Ridge Ave.", lat: 40.0979, lng: -74.2013 }),
+    L({ id: "area", location: "Ridge Avenue Area, Lakewood", location_printed: "Ridge Area", lat: 40.0979, lng: -74.2013 }),
+    L({ id: "corner", location: "Brook Road & Ridge Avenue & East 7th Street, Lakewood", location_printed: "Brook / Ridge / E.7th", lat: 40.09834, lng: -74.1895 }),
+    L({ id: "between", location: "Between Ridge Avenue & Bergen Avenue, Lakewood", location_printed: "Ridge / Bergen", lat: 40.095, lng: -74.2008 }),
+    L({ id: "other", location: "Dewey Avenue, Lakewood", location_printed: "Dewey Ave.", lat: 40.0985, lng: -74.2014 }),
+  ];
+  const { listings, g } = pageLists(rows);
+  S.markListed(listings, g);
+  for (const [list, name] of [["st", "Ridge Avenue"], ["nb", "Ridge"]]) {                  // the street's row and the neighbourhood's row
+    const origin = Object.assign({}, g[list].find((e) => e.name === name).item);
+    const out = S.search(listings, Object.assign(S.defaultState(), { origin, sort: "distance" }));
+    const label = (id) => S.placeLabel(out.find((x) => x.id === id), origin.name);
+    assert.equal(out[out.length - 1].id, "other", name);                  // pinned nearer than the corner, but not listed under Ridge
+    assert.deepEqual(out.slice(0, 4).map((x) => x._dist), [0, 0, 0, 0], name);
+    assert.equal(label("street"), "On Ridge Avenue", name);
+    assert.equal(label("corner"), "On Ridge Avenue", name);               // at the junction of three streets: on Ridge Avenue
+    assert.equal(label("area"), "Ridge Avenue area", name);               // the printed text says Area
+    assert.equal(label("between"), "Ridge Avenue area", name);            // "Between Ridge Avenue & Bergen Avenue": in the area
+    assert.equal(label("other"), "");                                     // not listed there: the plain distance label
+  }
+});
+
+test("a neighbourhood listing says In <name>; a printed Area says <name> area; a corner says At", () => {
+  const rows = [L({ id: "a", location: "Brook Hill", location_printed: "Brook Hill", lat: 40.1, lng: -74.19 }),
+                L({ id: "b", location: "Brook Hill Area", location_printed: "Brook Hill Area", lat: 40.1, lng: -74.19 }),
+                L({ id: "c", location: "Route 9 & James Street, Lakewood", location_printed: "Rt.9 / James St.", lat: 40.09, lng: -74.2 })];
+  const { listings, g } = pageLists(rows);
+  S.markListed(listings, g);
+  const at = (id, name) => S.placeLabel(listings.find((x) => x.id === id), name);
+  assert.equal(at("a", "Brook Hill"), "In Brook Hill");
+  assert.equal(at("b", "Brook Hill"), "Brook Hill area");
+  assert.equal(at("c", "James Street"), "On James Street");
+  assert.equal(S.placeLabel(listings[0], "Ridge"), "");
+});

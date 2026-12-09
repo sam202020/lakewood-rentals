@@ -60,8 +60,21 @@ var LakewoodSearch = (function () {
     return !!n && (x.areas || []).some(function (a) { return a.toLowerCase() === n; });
   }
 
+  /** How a listing relates to a place it is listed under (set by markListed): {rel: "on" | "at" | "area" | "in", name}, or null. */
+  function listedAt(x, name) {
+    return (x._at && x._at[String(name || "").toLowerCase()]) || null;
+  }
+
+  /** What a card says about a listing that is listed under the picked place (owner, 2026-12-09): "On Ridge Avenue" when the
+   *  listing is on the street, "Ridge Avenue area" when it says area, "In Brook Hill" for a neighbourhood. "" if not listed there. */
+  function placeLabel(x, originName) {
+    var a = listedAt(x, originName);
+    if (!a) return "";
+    return a.rel === "on" ? "On " + a.name : a.rel === "at" ? "At " + a.name : a.rel === "area" ? a.name + " area" : "In " + a.name;
+  }
+
   function originMiles(origin, x) {
-    if (inArea(x, origin.name)) return 0;                       // it is in that neighbourhood, wherever its pin is
+    if (inArea(x, origin.name) || listedAt(x, origin.name)) return 0;   // it is listed under that place, wherever its pin is
     return origin.paths && origin.paths.length
       ? pathMiles(x.lat, x.lng, origin.paths)
       : distanceMiles(origin.lat, origin.lng, x.lat, x.lng);
@@ -406,7 +419,7 @@ var LakewoodSearch = (function () {
     var near = String(S.origin && S.origin.name || "").toLowerCase();
     listings.forEach(function (x) {
       x._dist = S.origin && hasCoords(x) ? originMiles(S.origin, x) : null;
-      x._own = !!near && (inArea(x, near) || String(x.location || "").toLowerCase().indexOf(near) !== -1);   // it names the picked place
+      x._own = !!near && (inArea(x, near) || !!listedAt(x, near) || String(x.location || "").toLowerCase().indexOf(near) !== -1);   // it names the picked place
     });
     return sortRows(listings.filter(function (x) { return match(x, S); }), S.sort);
   }
@@ -777,9 +790,12 @@ var LakewoodSearch = (function () {
   /** Every place a location names, "Area" dropped: the listing is listed under each (as geo.listed_names). A town written
    *  after a name ("Whitewater Ct. / Toms River") only says where that place is. */
   var LATER_TOWN = /^(lakewood|jackson|toms river|howell|manchester|brick)$/i;
+  function namedParts(location) {
+    return String(location || "").split(/\s*\/\s*|,\s*/).map(function (p) { return { name: p.replace(/\s+Area$/i, "").trim(), area: /\s+Area$/i.test(p) }; })
+      .filter(function (p, i) { return p.name && (i === 0 || !LATER_TOWN.test(p.name)); });
+  }
   function namedPlaces(location) {
-    return String(location || "").split(/\s*\/\s*|,\s*/).map(function (p) { return p.replace(/\s+Area$/i, "").trim(); })
-      .filter(function (p, i) { return p && (i === 0 || !LATER_TOWN.test(p)); });
+    return namedParts(location).map(function (p) { return p.name; });
   }
 
   var STREET_NAME = /\b(street|st|avenue|ave|drive|dr|road|rd|lane|ln|court|ct|boulevard|blvd|place|pl|way|terrace|circle|route|rt)\.?$/i;
@@ -788,15 +804,18 @@ var LakewoodSearch = (function () {
    *  Only places with a current listing appear. resolve(name) = the place a name stands for, or null; areaStreets =
    *  {street name: area name} for streets people also mean as an area, which go in both lists. Names meaning the same
    *  place merge; a listing counts once under every place it names and every area it also belongs to.
-   *  -> { nb: [{name, town, item, n, ids}], st: [...] }, each sorted by name. */
+   *  -> { nb: [{name, town, item, n, ids}], st: [...] }, each sorted by name. ids[listing id] = {rel, name}: how that
+   *  listing relates to the place: "on" a street, "at" a corner, in its "area" (the printed text says Area, or "Between"), or "in" a
+   *  neighbourhood (name = what a card says: the street's own name for a street, the row's name otherwise). */
   function placeGroups(listings, resolve, areaStreets) {
     var byName = {}, groups = { nb: {}, st: {} };
     function groupsFor(raw) {
       if (byName.hasOwnProperty(raw)) return byName[raw];
       var it = resolve(raw), found = [];
-      function add(cls, item) {
+      function add(cls, item, streetLike) {
         var key = item.name + "|" + (item.town || "");
-        found.push(groups[cls][key] || (groups[cls][key] = { name: item.name, town: item.town, item: item, n: 0, ids: {} }));
+        var g = groups[cls][key] || (groups[cls][key] = { name: item.name, town: item.town, item: item, n: 0, ids: {} });
+        found.push({ g: g, street: streetLike ? it.name : "", cross: it.kind === "cross" || /&/.test(raw) });
       }
       if (it) {
         var area = areaStreets && (it.town || "Lakewood") === "Lakewood" && areaStreets.hasOwnProperty(it.name) && areaStreets[it.name];
@@ -805,16 +824,21 @@ var LakewoodSearch = (function () {
           var asArea = {};
           Object.keys(it).forEach(function (k) { asArea[k] = it[k]; });
           asArea.name = area;
-          add("st", it);
-          add("nb", asArea);
-        } else if (cls) add(cls, it);
+          add("st", it, true);
+          add("nb", asArea, true);
+        } else if (cls) add(cls, it, cls === "st");
       }
       return (byName[raw] = found);
     }
     (listings || []).forEach(function (x) {
-      namedPlaces(x.location_printed || x.location).concat(x.areas || []).forEach(function (raw) {
-        (raw ? groupsFor(raw) : []).forEach(function (g) {
-          if (!g.ids[x.id]) { g.ids[x.id] = true; g.n++; }
+      var between = /^between\b/i.test(x.location || "");           // "Between Ridge Avenue & Bergen Avenue": in the area of both
+      var parts = namedParts(x.location_printed || x.location).concat((x.areas || []).map(function (a) { return { name: a, area: false }; }));
+      parts.forEach(function (p) {
+        (p.name ? groupsFor(p.name) : []).forEach(function (f) {
+          if (f.g.ids[x.id]) return;
+          var rel = p.area || between ? "area" : f.street ? (f.cross ? "at" : "on") : "in";
+          f.g.ids[x.id] = { rel: rel, name: f.street || f.g.name };
+          f.g.n++;
         });
       });
     });
@@ -831,6 +855,16 @@ var LakewoodSearch = (function () {
   function listGroups(data, listings, streets, shuls) {
     return placeGroups(listings, function (name) { return placeForName(name, data.picker, streets, shuls, data.preferred || {}); },
       data.area_streets || {});
+  }
+
+  /** Tell every listing which places it is listed under (x._at, by lower-case row name), so picking a row puts its own listings
+   *  first as "right here" (owner, 2026-12-09). Call once with the groups from listGroups. */
+  function markListed(listings, groups) {
+    var byId = {};
+    (listings || []).forEach(function (x) { byId[x.id] = x; x._at = {}; });
+    groups.nb.concat(groups.st).forEach(function (g) {
+      Object.keys(g.ids).forEach(function (id) { if (byId[id]) byId[id]._at[g.name.toLowerCase()] = g.ids[id]; });
+    });
   }
 
   /** Listings that are in neither list (the build warns about them). */
@@ -1092,6 +1126,8 @@ var LakewoodSearch = (function () {
     placeForName: placeForName,
     placeGroups: placeGroups,
     namedPlaces: namedPlaces,
+    markListed: markListed,
+    placeLabel: placeLabel,
     decodeStreets: decodeStreets,
     decodeShuls: decodeShuls,
     listGroups: listGroups,

@@ -1238,7 +1238,7 @@
   // neighbourhoods and streets with their listing counts: one grouping for the browse lists and the Table view's side list
   var groupsCache = null;
   function placeGroupsNow() {
-    if (!groupsCache) groupsCache = LakewoodSearch.listGroups(DATA, L, STREETS, SHULS);
+    if (!groupsCache) { groupsCache = LakewoodSearch.listGroups(DATA, L, STREETS, SHULS); LakewoodSearch.markListed(L, groupsCache); }
     return groupsCache;
   }
   function browseItems(key) {
@@ -1586,8 +1586,10 @@
     var big = '<div class="big">' + esc(x.bedrooms || "?") + "<small>bd</small>" +
               (x.baths ? esc(x.baths) + "<small>ba</small>" : "") + "</div>";
     var meta = [];
+    var listedIn = LakewoodSearch.placeLabel(x, S.origin && S.origin.name);
     if (typeof x._dist === "number")
-      meta.push(x._dist < 0.15 ? '<span class="card__dist">Right here</span>'
+      meta.push(listedIn ? '<span class="card__dist">' + esc(listedIn) + "</span>"
+        : x._dist < 0.15 ? '<span class="card__dist">Right here</span>'
         : '<span class="card__dist"><b>' + (x._dist < 10 ? x._dist.toFixed(1) : Math.round(x._dist)) + "</b> mi away</span>");
     if (x.utilities_included && x.utilities_included.length)
       meta.push("<span><b>" + x.utilities_included.map(function (u) { return u[0]; }).join("") + "</b> included</span>");
@@ -1636,6 +1638,7 @@
   }
 
   function render() {
+    if (S.origin) placeGroupsNow();                                // which listings are listed under the picked place
     if (S.mine && !mineCount()) S.mine = false;                    // nothing saved any more: back to the whole list
     paintMine();
     document.getElementById("minebar").hidden = !S.mine;
@@ -1937,7 +1940,7 @@
       var sizes = '<td class="n">' + esc(x.bedrooms || "–") + '</td><td class="n">' + esc(x.baths || "–") + '</td><td class="n">' + rent + "</td>";
       h += '<tr class="r' + (on ? " on" : "") + '" tabindex="0" data-id="' + esc(x.id) + '">';
       if (phone) {
-        var away = typeof x._dist === "number" ? (x._dist < 0.15 ? "Right here" : (x._dist < 10 ? x._dist.toFixed(1) : Math.round(x._dist)) + " mi") + " · " : "";
+        var away = typeof x._dist === "number" ? (LakewoodSearch.placeLabel(x, S.origin && S.origin.name) || (x._dist < 0.15 ? "Right here" : (x._dist < 10 ? x._dist.toFixed(1) : Math.round(x._dist)) + " mi")) + " · " : "";
         h += '<td class="where"><b><span class="starmark" data-starmark="' + esc(x.id) + '"' + (x._star ? "" : " hidden") + ">\u2605 </span>" + esc(x.location || "") + "</b><small>" + (x._new ? '<span class="tag newtag">New</span>' : "") + away + type +
           (x.comments ? " · " + esc(x.comments) : "") + "</small>" + noteLine(x) + "</td>" + sizes + "<td>" +
           (first ? '<a class="tcall" href="' + telHref(first) + '"' + areaAttr(x) + ' aria-label="Call ' + esc(first) + " about " + esc(x.location || "this listing") + '">' + phoneIcon(19) + "</a>" : "&ndash;") + "</td></tr>";

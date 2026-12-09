@@ -144,6 +144,12 @@ written after a name does not count) plus its `areas`, matches each to a place w
 merges names that mean the same place. "Ridge / Negba St." is listed under Ridge and under Negba Street.
 - **The lists show only places with a current listing** (owner, 2026-11-26). Never show "0 listings" rows.
 - **Typing still finds every saved place**, listing or not, and sorts nearest-first from it (owner, 2026-11-26).
+- **A listing counted under a place is "right here" for it** (owner, 2026-12-09). `markListed` gives each listing `_at` (the rows it is
+  listed under), `originMiles` makes its distance 0 for that place wherever its pin is, so picking a row (or typing the place) puts
+  the row's own listings first, and the card says how it relates (`placeLabel`): **"On Ridge Avenue"** when the listing is on the
+  street (a street named, or a corner of streets; a corner row says "At"), **"Ridge Avenue area"** when it says Area or is "Between
+  A & B", and **"In Brook Hill"** for a neighbourhood. A street always uses its own name (the "Ridge" neighbourhood row still says
+  "On Ridge Avenue"). A listing that is only physically near, within 0.15 mi, still says "Right here". The pin does not move.
 - **Every listing must be in at least one of the two lists.** A name that matches nothing is silently dropped, so
   `build.py` prints a `WARN` naming such listings (`tools/check_lists.js`, needs Node). Fix them with a place, another
   spelling or one of the rules here.
@@ -433,8 +439,9 @@ Ask the owner before acting on any of these.
 - **Old names not saved yet** (from the Aug. 26 list; ask the owner where each is): Sunset Grove, Monmouth Manor, Gardens
   at Locust, Daniella Way, Brookhill (Brook Hill, or Brookhill Drive in Howell?), Kent (as in "Ford / Kent"),
   "Cov.:Downing", Belz (as in "Vine Park / Belz"), Satmar (as in "Rockwell / Satmar").
-- **A list row's own listings do not always sort first:** one pinned between two places ("Prospect / Mass.") can rank low
-  under either. Proposed: treat it as "right here" for each place it names. Awaiting the owner.
+- **"Brook" counts under Brook Hill, not Brook Road:** the printed "Brook / Ridge / E.7th" is listed under Brook Hill (and now says "In Brook
+  Hill") because `placeForName("Brook")` takes the first prefix match. Proposed: prefer a place whose own name or `aka` equals the printed
+  name. Awaiting the owner.
 - **Red Oak and White Oak** (owner, 2026-12-09): two developments off Ridge Avenue by Gefen Drive and Shemen Court, names people give them.
   **Not Red Oak Drive** (that is in Raintree). Nobody knows yet which development is which, so both names are pinned between the two streets
   (0.16 mi apart), marked APPROXIMATE; "Red Oak / Ridge" is that one pin. Fix the two pins when someone says which is which.
