@@ -147,7 +147,7 @@ class ShippedPlaces(unittest.TestCase):
         for key in ("westgate", "sunset", "sunset james", "oak vine", "villas", "twin oaks",
                     "yeshiva", "the 70", "the 70 phase i", "the 70 phase ii", "brook hill",
                     "stamford meadows", "sterling place", "beaver crossings", "chateau park", "regency estates",
-                    "clearsteam", "957 w county ln", "kol shimshon", "new england village", "bais shalom",
+                    "clearstream", "957 w county ln", "kol shimshon", "new england village", "bais shalom",
                     "club 21 jackson", "harmony hills jackson", "ridge", "ridge negba st", "brook ridge e 7th", "ridge bergen",
                     "belz shlav aleph", "belz shlav beis", "belz shlav gimel",
                     "prime jackson", "55+community", "fairways", "enclave", "chestnut", "chestnut gardens", "cross", "cross mass", "brook", "evergreen gardens"):

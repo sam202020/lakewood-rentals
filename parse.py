@@ -115,6 +115,8 @@ ABBREVIATIONS = [
     # owner: a listing "outside Brookwood" belongs to Brookwood
     (r"\bOutside\s+(?=Brookwood\b)",   "",           re.I),
     (r"\bSqnkm\.?(?=\s|/|,|$)",         "Squankum",   re.I),
+    # a misprint in the PDF (owner, 2026-12-09): the street is Clearstream Road in Jackson
+    (r"\bClearsteam\b",                 "Clearstream", re.I),
     # the PDF glues "off" to the name before it ("Danieloff Marc Dr." is "Daniel off Marc Dr."); 5+ letters first, so
     # names like Cutoff, Kickoff or Playoff are left alone
     (r"\b([A-Z][a-z]{4,})off(?=\s+[A-Z])", r"\1 off",   0),

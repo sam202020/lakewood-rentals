@@ -348,7 +348,8 @@ If the codes ever change shape, the tags disappear and the order falls back to t
 ## Location spelling
 
 `parse.tidy_location` spells out abbreviations in location names; "Brookwd" is "Brookwood", "Sqnkm." is "Squankum" and "Outside Brookwood 1" is
-"Brookwood 1" (owner). The PDF glues "off" to the name before it: "Danieloff Marc Dr." is "Daniel off Marc Dr." (the rule needs 5+ letters first, so
+"Brookwood 1" (owner). It also corrects a misprint the owner named: "Clearsteam" is "Clearstream" (2026-12-09; the place is
+`clearstream` in places.json with the misprint as an `aka`, so older data and anyone typing it still find it). The PDF glues "off" to the name before it: "Danieloff Marc Dr." is "Daniel off Marc Dr." (the rule needs 5+ letters first, so
 Cutoff or Kickoff are left alone). `geo.normalize` drops "off", so "Daniel off Marc Dr." is found by its `aka` on Daniel Drive.
 
 ## Visit, call-tap and map-open counts (owner approved, 2026-11-26)
