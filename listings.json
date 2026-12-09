@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T10:37:38+00:00",
+  "generated_at": "2026-12-09T10:44:28+00:00",
   "list_date": "Wednesday, Dec. 9, 2026",
   "source_url": "https://masaumatan.com/MasaRentals.pdf",
   "source_site": "https://masaumatan.com",
@@ -3670,7 +3670,7 @@
       "bedrooms": "6",
       "bedrooms_num": 6,
       "baths": "3½",
-      "location": "Squankum Road, Monm., Lakewood",
+      "location": "Squankum Road & Monmouth Avenue, Lakewood",
       "rent": 6500,
       "rent_period": "month",
       "negotiable": false,
@@ -3682,15 +3682,13 @@
       ],
       "furnished": false,
       "comments": "Brand new magnificent 3600 square feet house, Kol Shimshon area. Fully upgraded throughout.",
-      "lat": 40.10518,
-      "lng": -74.20526,
+      "lat": 40.09882,
+      "lng": -74.21137,
       "geo": "place",
-      "geo_unknown": [
-        "monm"
-      ],
+      "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Squankum / Monm."
+      "location_printed": "Squankum / Monmouth"
     },
     {
       "id": "U1HH177_1056:18",
@@ -5837,7 +5835,7 @@
       "bedrooms": "2",
       "bedrooms_num": 2,
       "baths": "1",
-      "location": "Chesterfield",
+      "location": "Chesterfield Court, Lakewood",
       "rent": 1400,
       "rent_period": "month",
       "negotiable": false,
@@ -5849,14 +5847,13 @@
       ],
       "furnished": false,
       "comments": "Vinyl flooring in bedrooms, married couple only.",
-      "lat": null,
-      "lng": null,
-      "geo": null,
-      "geo_unknown": [
-        "chesterfield"
-      ],
+      "lat": 40.03743,
+      "lng": -74.18442,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Chesterfield"
     },
     {
       "id": "1AA180_1060:4",
@@ -5891,7 +5888,7 @@
       "bedrooms": "3",
       "bedrooms_num": 3,
       "baths": "2",
-      "location": "Vermont & Locust",
+      "location": "Vermont Avenue & Locust Street, Lakewood",
       "rent": 1900,
       "rent_period": "month",
       "negotiable": false,
@@ -5906,11 +5903,10 @@
       "lat": 40.04684,
       "lng": -74.20966,
       "geo": "place",
-      "geo_unknown": [
-        "vermont"
-      ],
+      "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Vermont & Locust"
     },
     {
       "id": "11AA80_1060:10",
@@ -5919,7 +5915,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "Vermont & Locust",
+      "location": "Vermont Avenue & Locust Street, Lakewood",
       "rent": 1000,
       "rent_period": "month",
       "negotiable": false,
@@ -5934,11 +5930,10 @@
       "lat": 40.04684,
       "lng": -74.20966,
       "geo": "place",
-      "geo_unknown": [
-        "vermont"
-      ],
+      "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Vermont & Locust"
     },
     {
       "id": "11A80_1060:11",
@@ -5973,7 +5968,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "Glen Area",
+      "location": "Glen Avenue Area, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -5985,14 +5980,13 @@
       ],
       "furnished": false,
       "comments": "Ground-level one-room studio apartment. [Could be used as office.] Available January 1.",
-      "lat": null,
-      "lng": null,
-      "geo": null,
-      "geo_unknown": [
-        "glen"
-      ],
+      "lat": 40.09307,
+      "lng": -74.2375,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Glen Area"
     },
     {
       "id": "1A180_1060:8",
@@ -6038,7 +6032,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "Princeton & E.9th",
+      "location": "Princeton Avenue & East 9th Street, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -6050,14 +6044,13 @@
       ],
       "furnished": true,
       "comments": "Beautiful upgraded furnished apartment.",
-      "lat": 40.10167,
-      "lng": -74.20981,
+      "lat": 40.09971,
+      "lng": -74.20944,
       "geo": "place",
-      "geo_unknown": [
-        "e 9th"
-      ],
+      "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Princeton & E.9th"
     },
     {
       "id": "1A116_938:4",
@@ -6103,7 +6096,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "Kennedy / Squankm",
+      "location": "East Kennedy Boulevard & Squankum Road, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -6115,15 +6108,13 @@
       ],
       "furnished": true,
       "comments": "New upgraded furnished apartment on cul de sac. 3 month minimum. Available immediately.",
-      "lat": null,
-      "lng": null,
-      "geo": null,
-      "geo_unknown": [
-        "kennedy",
-        "squankm"
-      ],
+      "lat": 40.10587,
+      "lng": -74.20447,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Kennedy / Squankum"
     },
     {
       "id": "1A136_988:5",
@@ -6275,7 +6266,7 @@
       "bedrooms": "3",
       "bedrooms_num": 3,
       "baths": "1½",
-      "location": "Cov.:Governors",
+      "location": "Governors Road, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -6287,14 +6278,13 @@
       ],
       "furnished": false,
       "comments": "Very nice and well-maintained. Available immediately.",
-      "lat": null,
-      "lng": null,
-      "geo": null,
-      "geo_unknown": [
-        "cov governors"
-      ],
+      "lat": 40.10937,
+      "lng": -74.20763,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Cov.:Governors"
     },
     {
       "id": "1HH172_1046:9",
@@ -6369,12 +6359,11 @@
       ],
       "furnished": false,
       "comments": "Brand new, upgrades throughout, 12 month lease. Available mid January.",
-      "lat": null,
-      "lng": null,
-      "geo": null,
+      "lat": 40.06676,
+      "lng": -74.20152,
+      "geo": "place",
       "geo_unknown": [
-        "wilson",
-        "yesodei ct"
+        "wilson"
       ],
       "geo_unverified": [],
       "geo_spread": 0,
@@ -6399,12 +6388,10 @@
       ],
       "furnished": false,
       "comments": "Freshly painted, new kitchen, beautiful condition,built in sukkah porch. Avail immediately.",
-      "lat": null,
-      "lng": null,
-      "geo": null,
-      "geo_unknown": [
-        "presidential estates"
-      ],
+      "lat": 40.05997,
+      "lng": -74.21734,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0
     },
@@ -6415,7 +6402,7 @@
       "bedrooms": "4",
       "bedrooms_num": 4,
       "baths": "2½",
-      "location": "Woodbine / Locust",
+      "location": "Woodbine Lane & Locust Street, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -6427,14 +6414,13 @@
       ],
       "furnished": false,
       "comments": "Available immediately.",
-      "lat": 40.04684,
-      "lng": -74.20966,
+      "lat": 40.04641,
+      "lng": -74.20517,
       "geo": "place",
-      "geo_unknown": [
-        "woodbine"
-      ],
+      "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Woodbine / Locust"
     },
     {
       "id": "1HH180_1060:1",
@@ -6455,12 +6441,10 @@
       ],
       "furnished": false,
       "comments": "Single family house. Deposit one month.",
-      "lat": null,
-      "lng": null,
-      "geo": null,
-      "geo_unknown": [
-        "regent place"
-      ],
+      "lat": 40.08766,
+      "lng": -74.22828,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
       "location_printed": "Regent Place"
@@ -6484,12 +6468,10 @@
       ],
       "furnished": false,
       "comments": "Single family house on Evergreen Avenue. Deposit one month.",
-      "lat": null,
-      "lng": null,
-      "geo": null,
-      "geo_unknown": [
-        "chestnut estates"
-      ],
+      "lat": 40.05401,
+      "lng": -74.21431,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
       "location_printed": "Chestnut Estates",
@@ -6504,7 +6486,7 @@
       "bedrooms": "3",
       "bedrooms_num": 3,
       "baths": "2½",
-      "location": "Saratogaoffthe 70",
+      "location": "Saratoga off the 70",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -6516,12 +6498,10 @@
       ],
       "furnished": false,
       "comments": "Beautiful town house, desired neighborhood. Full unfinished basement & garage. Available February 1.",
-      "lat": null,
-      "lng": null,
-      "geo": null,
-      "geo_unknown": [
-        "saratogaoffthe 70"
-      ],
+      "lat": 40.04615,
+      "lng": -74.24265,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0
     },
@@ -6532,7 +6512,7 @@
       "bedrooms": "2",
       "bedrooms_num": 2,
       "baths": "2½",
-      "location": "Woodbine / Locust",
+      "location": "Woodbine Lane & Locust Street, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -6544,14 +6524,13 @@
       ],
       "furnished": false,
       "comments": "Renovated two-floor home. No basement. Private backyard. Available immediately.",
-      "lat": 40.04684,
-      "lng": -74.20966,
+      "lat": 40.04641,
+      "lng": -74.20517,
       "geo": "place",
-      "geo_unknown": [
-        "woodbine"
-      ],
+      "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Woodbine / Locust"
     },
     {
       "id": "1HH180_1060:6",
@@ -6560,7 +6539,7 @@
       "bedrooms": "3",
       "bedrooms_num": 3,
       "baths": "1",
-      "location": "Glen Area",
+      "location": "Glen Avenue Area, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -6572,14 +6551,13 @@
       ],
       "furnished": false,
       "comments": "Redone older house. Available immediately for 6–12 months.",
-      "lat": null,
-      "lng": null,
-      "geo": null,
-      "geo_unknown": [
-        "glen"
-      ],
+      "lat": 40.09307,
+      "lng": -74.2375,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Glen Area"
     }
   ],
   "neighborhoods": [
@@ -7128,7 +7106,7 @@
       "n": 2
     },
     {
-      "name": "Monm.",
+      "name": "Monmouth",
       "n": 1
     },
     {
@@ -7324,7 +7302,7 @@
       "n": 1
     },
     {
-      "name": "Saratogaoffthe 70",
+      "name": "Saratoga off the 70",
       "n": 1
     },
     {
@@ -7364,12 +7342,8 @@
       "n": 1
     },
     {
-      "name": "Squankm",
-      "n": 1
-    },
-    {
       "name": "Squankum",
-      "n": 3
+      "n": 4
     },
     {
       "name": "St. Katherine",
@@ -8774,6 +8748,56 @@
       "name": "Prospect Street & Massachusetts Avenue",
       "lat": 40.07338,
       "lng": -74.22724
+    },
+    "kennedy squankum": {
+      "name": "East Kennedy Boulevard & Squankum Road",
+      "lat": 40.10587,
+      "lng": -74.20447
+    },
+    "squankum monmouth": {
+      "name": "Squankum Road & Monmouth Avenue",
+      "lat": 40.09882,
+      "lng": -74.21137
+    },
+    "princeton e 9th": {
+      "name": "Princeton Avenue & East 9th Street",
+      "lat": 40.09971,
+      "lng": -74.20944
+    },
+    "vermont locust": {
+      "name": "Vermont Avenue & Locust Street",
+      "lat": 40.04684,
+      "lng": -74.20966
+    },
+    "woodbine locust": {
+      "name": "Woodbine Lane & Locust Street",
+      "lat": 40.04641,
+      "lng": -74.20517
+    },
+    "regent place": {
+      "name": "Regent Place",
+      "lat": 40.08766,
+      "lng": -74.22828
+    },
+    "chestnut estates": {
+      "name": "Chestnut Estates",
+      "lat": 40.05401,
+      "lng": -74.21431
+    },
+    "presidential estates": {
+      "name": "Presidential Estates",
+      "lat": 40.05997,
+      "lng": -74.21734
+    },
+    "chesterfield": {
+      "name": "Chesterfield Court",
+      "lat": 40.03743,
+      "lng": -74.18442
+    },
+    "cov governors": {
+      "name": "Governors Road",
+      "lat": 40.10937,
+      "lng": -74.20763
     }
   },
   "picker": [
@@ -9049,6 +9073,15 @@
       ]
     },
     {
+      "name": "Chesterfield Court",
+      "lat": 40.03743,
+      "lng": -74.18442,
+      "town": "Lakewood",
+      "aka": [
+        "Chesterfield"
+      ]
+    },
+    {
       "name": "Chestnut",
       "lat": 40.0528,
       "lng": -74.2148,
@@ -9064,6 +9097,12 @@
       "name": "Chestnut Acres",
       "lat": 40.04981,
       "lng": -74.20925,
+      "town": "Lakewood"
+    },
+    {
+      "name": "Chestnut Estates",
+      "lat": 40.05401,
+      "lng": -74.21431,
       "town": "Lakewood"
     },
     {
@@ -9243,7 +9282,19 @@
       "name": "Glen Avenue",
       "lat": 40.09307,
       "lng": -74.2375,
-      "town": "Lakewood"
+      "town": "Lakewood",
+      "aka": [
+        "Glen"
+      ]
+    },
+    {
+      "name": "Governors Road",
+      "lat": 40.10937,
+      "lng": -74.20763,
+      "town": "Lakewood",
+      "aka": [
+        "Cov.:Governors"
+      ]
     },
     {
       "name": "Harfield",
@@ -9629,10 +9680,27 @@
       "town": "Lakewood"
     },
     {
+      "name": "Presidential Estates",
+      "lat": 40.05997,
+      "lng": -74.21734,
+      "town": "Lakewood"
+    },
+    {
       "name": "Princeton Avenue",
       "lat": 40.10167,
       "lng": -74.20981,
       "town": "Lakewood"
+    },
+    {
+      "name": "Princeton Avenue & East 9th Street",
+      "lat": 40.09971,
+      "lng": -74.20944,
+      "town": "Lakewood",
+      "aka": [
+        "Princeton & E.9th",
+        "Princeton & E. 9th"
+      ],
+      "list_only": true
     },
     {
       "name": "Prospect",
@@ -9742,7 +9810,10 @@
       "name": "Saratoga",
       "lat": 40.04615,
       "lng": -74.24265,
-      "town": "Lakewood"
+      "town": "Lakewood",
+      "aka": [
+        "Saratoga off the 70"
+      ]
     },
     {
       "name": "Shady Lane",
@@ -9801,6 +9872,12 @@
       "name": "Squankum",
       "lat": 40.10518,
       "lng": -74.20526,
+      "town": "Lakewood"
+    },
+    {
+      "name": "Squankum Road & Monmouth Avenue",
+      "lat": 40.09882,
+      "lng": -74.21137,
       "town": "Lakewood"
     },
     {
@@ -9982,7 +10059,8 @@
       "lng": -74.20152,
       "town": "Lakewood",
       "aka": [
-        "Yesodei"
+        "Yesodei",
+        "Yesodei Ct"
       ]
     }
   ],

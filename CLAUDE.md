@@ -388,6 +388,15 @@ Ask the owner before acting on any of these.
 - **Google Maps data:** the launch review flagged that Google's terms may not allow collecting the shul list this way, shown on a
   non-Google map. Choices: rebuild from OpenStreetMap plus owner corrections (recommended), ask a lawyer, or accept the risk.
   Undecided; ask before harvesting shuls again.
+- **Dec. 9 list (worked through 2026-12-09, each place checked on Google Maps):** saved Chestnut Estates, Presidential Estates, Regent Place and
+  the corners Kennedy & Squankum, Squankum & Monmouth, Princeton & E. 9th, Vermont & Locust, Woodbine & Locust; misprints "Squankm", "Monm." and
+  "Saratogaoffthe 70" are corrected in `parse.tidy_location`. **Ask the owner:** "Woods" (no pin; Google shows The Woods Shul at 1 Stonewall Ct
+  and unrelated places) and "Wilson" in "Wilson / Yesodei Ct." (no Wilson street in Lakewood; the listing is pinned at Yesodei Court).
+  **To confirm with the owner:** "Chesterfield" read as Chesterfield Court (the only one in Lakewood), "Cov.:Governors" read as Governors Road
+  in Coventry, "Glen Area" read as Glen Avenue.
+- **A corner the street data cannot find:** OpenStreetMap names the block of 9th Street at Princeton plain "9th Street", so "Princeton & E.9th"
+  matches no crossing. Its `places.json` entry is `"list_only": true` with the printed text as `aka`: it puts the listing in the Street list
+  and is never a typed suggestion (the same flag the 55+ row uses).
 - **Masa U'Matan:** talk to them before promoting the site or taking money.
 - **UI options** (P1 phone built 2026-12-01; the D1 desktop option is not built):
   <https://claude.ai/artifact/CEpEJsSekG2xFySqZbkjq9>

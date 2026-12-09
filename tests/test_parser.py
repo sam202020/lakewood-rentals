@@ -373,7 +373,9 @@ class BrookwoodSpelledOut(unittest.TestCase):
 
     def test_location_is_spelled_out(self):
         for raw, want in [("Outside Brookwd 1", "Brookwood 1"), ("Brookwd 3", "Brookwood 3"), ("Brookwood 4 Jackson", "Brookwood 4 Jackson"),
-                          ("Clearsteam", "Clearstream"), ("Clearstream Rd.", "Clearstream Rd.")]:      # a misprint in the PDF
+                          ("Clearsteam", "Clearstream"), ("Clearstream Rd.", "Clearstream Rd."),       # a misprint in the PDF
+                          ("Kennedy/Squankm", "Kennedy / Squankum"), ("Squankum/Monm.", "Squankum / Monmouth"),
+                          ("Monmouth Views", "Monmouth Views"), ("Saratogaoffthe70", "Saratoga off the 70")]:
             self.assertEqual(P.clean_loc(raw)[0], want, raw)
 
 

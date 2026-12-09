@@ -429,7 +429,7 @@ class ShippedPicker(unittest.TestCase):
     def test_no_intersection_duplicates_a_neighbourhood_it_sits_on(self):
         for p in self.picker:
             parts = [geo._base(x) for x in __import__("re").split(r"\s+[&/]\s+", p["name"])]
-            if len(parts) < 2:
+            if len(parts) < 2 or p.get("list_only"):      # a list-only row is never a typed suggestion (geo.picker_entries keeps it)
                 continue
             for q in self.picker:
                 if q is not p and geo._base(q["name"]) in parts:
@@ -573,6 +573,41 @@ class GeoChecks(unittest.TestCase):
         rows = [{k: v for k, v in x.items() if k not in ("lat", "lng", "geo_unknown")}
                 for x in self.listings(100, 100)]
         self.assertEqual(checks.check(rows), ([], []))
+
+
+
+class Dec9ListPlaces(unittest.TestCase):
+    """Places first printed in the Dec. 9, 2026 list, each checked on Google Maps that day."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.places = geo.load_places()
+
+    def at(self, location, lat, lng):
+        g = geo.resolve(location, self.places)
+        self.assertEqual(g["unknown"], [], location)
+        self.assertLess(geo.haversine_miles(g["lat"], g["lng"], lat, lng), 0.02, location)
+
+    def test_intersections_are_pinned_at_the_corner(self):
+        self.at("Kennedy / Squankum", 40.10587, -74.20447)
+        self.at("Squankum / Monmouth", 40.09882, -74.21137)
+        self.at("Princeton & E.9th", 40.09971, -74.20944)
+        self.at("Vermont & Locust", 40.04684, -74.20966)
+        self.at("Woodbine / Locust", 40.04641, -74.20517)
+
+    def test_new_neighbourhoods_and_streets(self):
+        self.at("Chestnut Estates", 40.05401, -74.21431)
+        self.at("Presidential Estates", 40.05997, -74.21734)
+        self.at("Regent Place", 40.08766, -74.22828)
+        self.at("Chesterfield", 40.03743, -74.18442)            # Chesterfield Court: to confirm with the owner
+        self.at("Cov.:Governors", 40.10937, -74.20763)          # Governors Road in Coventry: to confirm with the owner
+
+    def test_other_spellings_find_the_saved_place(self):
+        self.at("Glen Area", self.places["glen avenue"]["lat"], self.places["glen avenue"]["lng"])
+        self.at("Saratoga off the 70", self.places["saratoga"]["lat"], self.places["saratoga"]["lng"])
+        g = geo.resolve("Wilson / Yesodei Ct.", self.places)    # Wilson is not placed yet: the pin is Yesodei Court
+        self.assertEqual(g["unknown"], ["wilson"])
+        self.assertLess(geo.haversine_miles(g["lat"], g["lng"], 40.06676, -74.20152), 0.02)
 
 
 if __name__ == "__main__":

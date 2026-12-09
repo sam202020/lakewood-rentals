@@ -586,7 +586,10 @@
   "source": "manual",
   "match": "Glen Avenue, A Country Place, Lakewood Township, Ocean County, New Jersey, 08701, United S",
   "kind": "highway/residential",
-  "note": "Checked on Google Maps: matches the OSM pin."
+  "note": "Checked on Google Maps: matches the OSM pin. 'Glen Area' (Dec. 9, 2026 list) is read as Glen Avenue: TO CONFIRM with the owner.",
+  "aka": [
+   "Glen"
+  ]
  },
  "harfield": {
   "name": "Harfield",
@@ -1285,7 +1288,10 @@
   "source": "manual",
   "match": "Saratoga, Toms River, Ocean County, New Jersey, United States",
   "kind": "landuse/residential",
-  "note": "Checked on Google Maps (Saratoga at Toms River); replaced OSM pin 40.04319,-74.24243."
+  "note": "Checked on Google Maps (Saratoga at Toms River); replaced OSM pin 40.04319,-74.24243.",
+  "aka": [
+   "Saratoga off the 70"
+  ]
  },
  "shady ln": {
   "name": "Shady Ln",
@@ -1644,7 +1650,8 @@
   "source": "manual",
   "note": "Google Maps, checked 2026-11-26: Yesodei Ct.",
   "aka": [
-   "Yesodei"
+   "Yesodei",
+   "Yesodei Ct"
   ]
  },
  "daniel drive": {
@@ -2299,5 +2306,87 @@
   "lng": -74.22724,
   "source": "manual",
   "note": "Google Maps, checked 2026-12-02: intersection Massachusetts Ave & Prospect St. Owner: Prospect is a street."
+ },
+ "kennedy squankum": {
+  "name": "East Kennedy Boulevard & Squankum Road",
+  "lat": 40.10587,
+  "lng": -74.20447,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-09: intersection Squankum Rd & E Kennedy Blvd, Lakewood. Printed 'Kennedy / Squankm' (misprint of Squankum)."
+ },
+ "squankum monmouth": {
+  "name": "Squankum Road & Monmouth Avenue",
+  "lat": 40.09882,
+  "lng": -74.21137,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-09: intersection Squankum Rd & Monmouth Ave, Lakewood. Printed 'Squankum / Monm.'; the ad's text says 'Kol Shimshon area' (323 Squankum Rd, 0.3 mi up Squankum Rd)."
+ },
+ "princeton e 9th": {
+  "name": "Princeton Avenue & East 9th Street",
+  "lat": 40.09971,
+  "lng": -74.20944,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-09: intersection Princeton Ave & E 9th St, Lakewood. \"list_only\": the street data (OpenStreetMap) names the block at Princeton plain '9th Street', so the search finds no crossing for 'E 9th'; this entry puts the listing in the Street list under its printed name. Typing 'princeton & 9th' finds the same corner.",
+  "aka": [
+   "Princeton & E.9th",
+   "Princeton & E. 9th"
+  ],
+  "list_only": true
+ },
+ "vermont locust": {
+  "name": "Vermont Avenue & Locust Street",
+  "lat": 40.04684,
+  "lng": -74.20966,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-09: intersection Vermont Ave & Locust St, Lakewood (the same point as the saved 'Locust')."
+ },
+ "woodbine locust": {
+  "name": "Woodbine Lane & Locust Street",
+  "lat": 40.04641,
+  "lng": -74.20517,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-09: intersection Woodbine Ln & Locust St, Lakewood."
+ },
+ "regent place": {
+  "name": "Regent Place",
+  "lat": 40.08766,
+  "lng": -74.22828,
+  "source": "manual",
+  "hide": true,
+  "note": "Google Maps, checked 2026-12-09: Regent Pl, Lakewood. A street streets.json has, so hidden from the picker."
+ },
+ "chestnut estates": {
+  "name": "Chestnut Estates",
+  "lat": 40.05401,
+  "lng": -74.21431,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-09: place 'Chestnut Estates', Lakewood, NJ 08701. The Dec. 9 ad is a house on Evergreen Avenue (0.2 mi west of this point)."
+ },
+ "presidential estates": {
+  "name": "Presidential Estates",
+  "lat": 40.05997,
+  "lng": -74.21734,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-09: place 'Presidential Estates' (south Lakewood)."
+ },
+ "chesterfield": {
+  "name": "Chesterfield Court",
+  "lat": 40.03743,
+  "lng": -74.18442,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-09: Chesterfield Ct, Lakewood, the only Chesterfield Google shows in Lakewood. The ad says only 'Chesterfield': TO CONFIRM with the owner that it means this street.",
+  "aka": [
+   "Chesterfield"
+  ]
+ },
+ "cov governors": {
+  "name": "Governors Road",
+  "lat": 40.10937,
+  "lng": -74.20763,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-09: Governors Rd, Lakewood, beside Coventry Drive. Printed 'Cov.:Governors', read as Coventry: Governors Road (as 'Cov.:Princeton' was): TO CONFIRM with the owner.",
+  "aka": [
+   "Cov.:Governors"
+  ]
  }
 }
