@@ -233,7 +233,7 @@ Design canvas with the options: https://claude.ai/artifact/Aj253LKTFAR3uJnCsaatT
 - **Computer:** one slim sticky top bar: "Lakewood NJ Area Rentals", the search box, 55+, filter drop-downs (Type, Bedrooms, Max rent,
   Landlord pays, More), a **Price listed** pill and no "Source" button (owner removed it, 2026-11-22). The unofficial-site notice, links, OpenStreetMap credit, Masa U'Matan's phone number and the
   light/dark switch are a small fine-print block at the end of the cards / table (`#fineprint`); there is no masthead or footer.
-  A **Cards | Table** switch; the page **opens on the Table** (owner, 2026-12-01, computers and phones). Cards shows the map on the left (sticky) and cards on the right. The map is built only when first shown (built while hidden, its pictures never load). Table = dense rows (where, type, bd, ba,
+  A **Table | Map** switch (owner, 2026-12-09: "Cards" did not tell visitors the map was there); the page **opens on the Table** (owner, 2026-12-01, computers and phones). Map shows the map on the left (sticky) and cards on the right (the code still calls this mode `cards`; if the map script is blocked the button reads "Cards" and no map pane or phone Map button is shown). The map is built only when first shown (built while hidden, its pictures never load). Table = dense rows (where, type, bd, ba,
   rent, notes, call) with a neighbourhood list with counts on the left; clicking a row opens its full text and a "Show on map" button.
 - **Cards:** big bd/ba numbers, the rent or "Ask for price" (about half of listings give no rent), neighbourhood + type, a quiet
   outline call button (not a green block). The selected card shows its whole description.
@@ -390,7 +390,7 @@ page says nothing about counting. `build.py` puts it in the page (`counter`). Ru
 - Events: one "Call tap" per tap on a call link (cards, table, map pop-ups), filed as `call: <area>` (`callArea`). Never send a phone number, a
   street address, names or search text. A tap is not a completed call.
 - **Map opens** (owner, 2026-12-08): one "Map opened" event per visit, the first time the map is built (`ensureMap`), filed as `map: phone`
-  (a tap on Map) or `map: computer` (choosing Cards, where the map sits beside them). Purpose: the share of visits that use the map decides
+  (a tap on Map) or `map: computer` (choosing Map: the cards with the map beside them). Purpose: the share of visits that use the map decides
   whether Leaflet should load with the page (now), in the background after the list, or only on tap. Compare with visits after a few
   weeks; if it is low on phones, load on tap. Sent through `countEvent`, which waits for the counter script and sends nothing else.
 - `count.v5.js` is pinned with an integrity hash; if GoatCounter changes the file the browser refuses it and counting stops silently.

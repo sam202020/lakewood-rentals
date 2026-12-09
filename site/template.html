@@ -891,8 +891,8 @@
           <div class="results__count"><b id="count">0</b> <span id="countWord">listings</span><span class="results__priced" id="pricedCount"></span></div>
           <button type="button" class="chip minebtn" id="mineBtn" aria-pressed="false" hidden title="Show only the listings you starred or wrote a note on"><span aria-hidden="true">&#9733;</span> <span>My notes</span> <b id="mineCount"></b></button>
           <div class="seg" id="modeToggle" role="group" aria-label="Show listings as">
-            <button type="button" data-mode="cards" aria-pressed="false">Cards</button>
             <button type="button" data-mode="table" aria-pressed="true">Table</button>
+            <button type="button" data-mode="cards" aria-pressed="false">Map</button>
           </div>
           <label class="sort">Sort
             <select id="sort" aria-label="Sort">
@@ -1709,7 +1709,7 @@
   function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
 
   function initMap() {
-    if (!MAPPED) { mapPane.hidden = true; resultsEl.classList.add("nomap"); document.body.classList.add("nomap"); return; }
+    if (!MAPPED) return;
     MAP = LF.map("map", { zoomControl: true, preferCanvas: true, minZoom: 10, maxZoom: 18 }).setView(LAKEWOOD_CENTER, 13);
     // OpenStreetMap's standard tiles (CARTO's free styles now need an API key and stamp "API KEY REQUIRED" across the map).
     // Light tiles; dark mode dims them with a CSS filter.
@@ -1916,6 +1916,12 @@
     if (m === "cards" && MAP) setTimeout(function () { MAP.invalidateSize(); if (selectedId) selectListing(selectedId, false); }, 40);
   }
   modeToggle.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) setMode(b.getAttribute("data-mode")); });
+  // on a computer that button is "Map" (the cards with the map beside them; owner, 2026-12-09). With no map script it
+  // is only the cards, so it says so, and the phone's Map button and the empty map pane are hidden.
+  if (!MAPPED) {
+    modeToggle.querySelector('[data-mode="cards"]').textContent = "Cards";
+    mapPane.hidden = true; resultsEl.classList.add("nomap"); document.body.classList.add("nomap");
+  }
 
   function tableHtml(rows, split, head) {
     function th(label, column, title) {
@@ -2027,7 +2033,7 @@
     if (MAP || !MAPPED) return;
     initMap(); initShulPins();
     // once per visit, the first time the map is on screen: how many visitors use the map decides when its script should
-    // load (owner, 2026-12-08). On a phone that is a tap on Map; on a computer it is choosing Cards, where the map sits beside them.
+    // load (owner, 2026-12-08). On a phone that is a tap on Map; on a computer it is choosing Map (the cards, with the map beside them).
     countEvent("map: " + (isPhone() ? "phone" : "computer"), "Map opened");
     if (S.origin) mapOrigin(S.origin, nearLabel.textContent);
   }

@@ -487,6 +487,11 @@ test("template: phones and computers both open on the Table, and the map is buil
   assert.match(templateHtml, /if \(!MAPPED\) initMap\(\);/);                  // nothing else builds the map at load
 });
 
+test("the computer's switch reads Table | Map, and Cards only when there is no map", () => {
+  assert.match(templateHtml, /data-mode="table" aria-pressed="true">Table<\/button>\s*<button type="button" data-mode="cards" aria-pressed="false">Map<\/button>/);
+  assert.match(templateHtml, /if \(!MAPPED\) \{\s*modeToggle\.querySelector\('\[data-mode="cards"\]'\)\.textContent = "Cards";/);
+});
+
 test("template: phone rows, table call buttons and map pop-ups all file a call tap", () => {
   for (const cls of ["prow__call", "tcall", "call"])
     assert.ok(templateHtml.includes(`<a class="${cls}" href="' + telHref(`), cls);
