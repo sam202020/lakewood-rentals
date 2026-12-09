@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T20:29:47+00:00",
+  "generated_at": "2026-12-09T21:12:56+00:00",
   "list_date": "Wednesday, Dec. 9, 2026",
   "source_url": "https://masaumatan.com/MasaRentals.pdf",
   "source_site": "https://masaumatan.com",
@@ -8921,7 +8921,6 @@
         "BMG Beis Shalom",
         "BMG Alumni",
         "BMG Bais Shalom",
-        "BMG",
         "Yeshiva",
         "Beth Medrash Govoha"
       ],
@@ -9006,7 +9005,10 @@
       "name": "Brook Road",
       "lat": 40.10523,
       "lng": -74.187,
-      "town": "Lakewood"
+      "town": "Lakewood",
+      "aka": [
+        "Brook"
+      ]
     },
     {
       "name": "Brook Road / Ridge Avenue / E 7th Street",
@@ -9562,6 +9564,16 @@
       ]
     },
     {
+      "name": "Monmouth Avenue",
+      "lat": 40.0985,
+      "lng": -74.21131,
+      "town": "Lakewood",
+      "aka": [
+        "Monmouth Avenue",
+        "Monmouth"
+      ]
+    },
+    {
       "name": "Monmouth Views",
       "lat": 40.16382,
       "lng": -74.25461,
@@ -9896,12 +9908,6 @@
       "name": "Squankum",
       "lat": 40.10518,
       "lng": -74.20526,
-      "town": "Lakewood"
-    },
-    {
-      "name": "Squankum Road & Monmouth Avenue",
-      "lat": 40.09882,
-      "lng": -74.21137,
       "town": "Lakewood"
     },
     {

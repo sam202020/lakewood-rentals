@@ -1634,3 +1634,20 @@ test("a neighbourhood listing says In <name>; a printed Area says <name> area; a
   assert.equal(at("c", "James Street"), "On James Street");
   assert.equal(S.placeLabel(listings[0], "Ridge"), "");
 });
+
+test("'Brook' is Brook Road and 'Monmouth' is Monmouth Avenue (owner, 2026-12-09), not Brook Hill or Monmouth Views", () => {
+  const { data, streets, shuls } = pageLists([]);
+  const of = (n) => { const it = S.placeForName(n, data.picker, streets, shuls, data.preferred); return it && it.name; };
+  assert.equal(of("Brook"), "Brook Road");
+  assert.equal(of("Brook Hill"), "Brook Hill");
+  assert.equal(of("Monmouth"), "Monmouth Avenue");
+  assert.equal(of("Monmouth Views"), "Monmouth Views");
+  const rows = [L({ id: "k", location: "Brook Road & Ridge Avenue & East 7th Street, Lakewood", location_printed: "Brook / Ridge / E.7th" }),
+                L({ id: "s", location: "Squankum Road & Monmouth Avenue, Lakewood", location_printed: "Squankum / Monmouth" }),
+                L({ id: "v", location: "Monmouth Views", location_printed: "Monmouth Views" })];
+  const { ids } = pageLists(rows);
+  assert.deepEqual(ids("nb", "Monmouth Views"), ["v"]);                  // the corner is not in Monmouth Views
+  assert.deepEqual(ids("st", "Monmouth Avenue"), ["s"]);
+  assert.deepEqual(ids("st", "Brook Road"), ["k"]);                      // and Brook is not Brook Hill
+  assert.deepEqual(ids("nb", "Brook Hill"), []);
+});

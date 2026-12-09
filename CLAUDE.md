@@ -161,6 +161,10 @@ merges names that mean the same place. "Ridge / Negba St." is listed under Ridge
   the map. "Heart of Ridge" is Ridge (the middle of Ridge, Ridge Ave at Nowlan Pl) and "Wyndham 2" is Wyndham; neither
   gets its own entry in the lists.
 - "Laurel" is Laurel Avenue and "Manetta" is Manetta Avenue (`data/preferred_streets.json`, see "Typing a place").
+- **"Brook" is Brook Road and "Monmouth" is Monmouth Avenue** (owner, 2026-12-09), not Brook Hill or Monmouth Views, which are always
+  written out ("Squankum / Monmouth" is the corner of Squankum Rd and Monmouth Ave). They are `"aka"` on those entries; when two places match
+  a typed word equally well, the one with the shorter matching spelling comes first (`suggestPlaces`). Do not give one building the
+  spelling of another: Beis Shalom had "BMG" as a spelling, which would now put it ahead of the BMG campus.
 
 ## Every place is saved permanently (owner, 2026-11-26)
 
@@ -439,9 +443,6 @@ Ask the owner before acting on any of these.
 - **Old names not saved yet** (from the Aug. 26 list; ask the owner where each is): Sunset Grove, Monmouth Manor, Gardens
   at Locust, Daniella Way, Brookhill (Brook Hill, or Brookhill Drive in Howell?), Kent (as in "Ford / Kent"),
   "Cov.:Downing", Belz (as in "Vine Park / Belz"), Satmar (as in "Rockwell / Satmar").
-- **"Brook" counts under Brook Hill, not Brook Road:** the printed "Brook / Ridge / E.7th" is listed under Brook Hill (and now says "In Brook
-  Hill") because `placeForName("Brook")` takes the first prefix match. Proposed: prefer a place whose own name or `aka` equals the printed
-  name. Awaiting the owner.
 - **Red Oak and White Oak** (owner, 2026-12-09): two developments off Ridge Avenue by Gefen Drive and Shemen Court, names people give them.
   **Not Red Oak Drive** (that is in Raintree). Nobody knows yet which development is which, so both names are pinned between the two streets
   (0.16 mi apart), marked APPROXIMATE; "Red Oak / Ridge" is that one pin. Fix the two pins when someone says which is which.

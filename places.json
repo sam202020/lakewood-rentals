@@ -219,8 +219,11 @@
   "lat": 40.10523,
   "lng": -74.187,
   "source": "manual",
-  "note": "Owner: Brook = Brook Rd; Google Maps E County Line Rd & Brook Rd.",
-  "label": "Brook Road"
+  "note": "Owner: Brook = Brook Rd; Google Maps E County Line Rd & Brook Rd. Owner 2026-12-09: a printed 'Brook' is Brook Road, not Brook Hill.",
+  "label": "Brook Road",
+  "aka": [
+   "Brook"
+  ]
  },
  "brook hill": {
   "name": "Brook Hill",
@@ -2015,11 +2018,11 @@
   "lat": 40.0985,
   "lng": -74.21131,
   "source": "manual",
-  "note": "Google Maps, checked 2026-11-26: Monmouth Ave at 8th St (representative point). Saved from the Aug. 26 list (owner: every place is kept). A street: offered from streets.json (its whole line), so this saved point is not a suggestion of its own.",
+  "note": "Google Maps, checked 2026-11-26: Monmouth Ave at 8th St (representative point). Owner 2026-12-09: a printed 'Monmouth' is Monmouth Avenue (\"Squankum / Monmouth\" is the corner of Squankum Rd & Monmouth Ave), not Monmouth Views, which is always written out.",
   "aka": [
-   "Monmouth Avenue"
-  ],
-  "hide": true
+   "Monmouth Avenue",
+   "Monmouth"
+  ]
  },
  "n oakland": {
   "name": "North Oakland Street",

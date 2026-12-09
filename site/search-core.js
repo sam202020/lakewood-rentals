@@ -463,7 +463,8 @@ var LakewoodSearch = (function () {
       names.forEach(function (n) {
         var lt = placeTokens(n), score = rankTokens(lt, qt);
         if (score < 0) return;
-        if (!best || score < best.score) best = { score: score, len: lt.join(" ").length };
+        var len = lt.join(" ").length;
+        if (!best || score < best.score || (score === best.score && len < best.len)) best = { score: score, len: len };   // another spelling that is shorter wins a tie ("Brook" for Brook Road)
       });
       return best;
     }
