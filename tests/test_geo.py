@@ -147,7 +147,7 @@ class ShippedPlaces(unittest.TestCase):
         for key in ("westgate", "sunset", "sunset james", "oak vine", "villas", "twin oaks",
                     "yeshiva", "the 70", "the 70 phase i", "the 70 phase ii", "brook hill",
                     "stamford meadows", "sterling place", "beaver crossings", "chateau park", "regency estates",
-                    "clearstream", "957 w county ln", "kol shimshon", "new england village", "bais shalom",
+                    "clearstream", "woods", "957 w county ln", "kol shimshon", "new england village", "bais shalom",
                     "club 21 jackson", "harmony hills jackson", "ridge", "ridge negba st", "brook ridge e 7th", "ridge bergen",
                     "belz shlav aleph", "belz shlav beis", "belz shlav gimel",
                     "prime jackson", "55+community", "fairways", "enclave", "chestnut", "chestnut gardens", "cross", "cross mass", "brook", "evergreen gardens"):
@@ -601,6 +601,15 @@ class Dec9ListPlaces(unittest.TestCase):
         self.at("Regent Place", 40.08766, -74.22828)
         self.at("Chesterfield", 40.03743, -74.18442)            # Chesterfield Court: to confirm with the owner
         self.at("Cov.:Governors", 40.10937, -74.20763)          # Governors Road in Coventry: to confirm with the owner
+
+    def test_woods_is_the_area_of_the_woods_shul(self):
+        """Owner 2026-12-09. The shul and the area are one row in the search, not two."""
+        self.at("Woods", 40.07854, -74.18814)
+        shuls, picker = geo.merge_shuls(geo.load_shuls(), geo.picker_entries(self.places))
+        self.assertNotIn("The Woods Shul", [s["name"] for s in shuls])
+        row = [p for p in picker if p["name"] == "The Woods"]
+        self.assertEqual(len(row), 1)
+        self.assertTrue(row[0]["shul"])
 
     def test_other_spellings_find_the_saved_place(self):
         self.at("Glen Area", self.places["glen avenue"]["lat"], self.places["glen avenue"]["lng"])

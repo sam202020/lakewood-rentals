@@ -2388,5 +2388,15 @@
   "aka": [
    "Cov.:Governors"
   ]
+ },
+ "woods": {
+  "name": "The Woods",
+  "lat": 40.07854,
+  "lng": -74.18814,
+  "source": "manual",
+  "aka": [
+   "Woods"
+  ],
+  "note": "Owner 2026-12-09: 'Woods' is the area of The Woods Shul. Google Maps, checked 2026-12-09: The Woods Shul, 1 Stonewall Ct, Lakewood (0.2 mi east of Seasons, 711 Cedar Bridge Ave). Pinned at the shul."
  }
 }

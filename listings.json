@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T10:44:28+00:00",
+  "generated_at": "2026-12-09T10:49:52+00:00",
   "list_date": "Wednesday, Dec. 9, 2026",
   "source_url": "https://masaumatan.com/MasaRentals.pdf",
   "source_site": "https://masaumatan.com",
@@ -5708,12 +5708,10 @@
       ],
       "furnished": false,
       "comments": "Beautiful spacious apartment. Available February 1.",
-      "lat": null,
-      "lng": null,
-      "geo": null,
-      "geo_unknown": [
-        "woods"
-      ],
+      "lat": 40.07854,
+      "lng": -74.18814,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0
     },
@@ -8798,6 +8796,11 @@
       "name": "Governors Road",
       "lat": 40.10937,
       "lng": -74.20763
+    },
+    "woods": {
+      "name": "The Woods",
+      "lat": 40.07854,
+      "lng": -74.18814
     }
   },
   "picker": [
@@ -9986,6 +9989,17 @@
       "lat": 40.14079,
       "lng": -74.3702,
       "town": "Jackson"
+    },
+    {
+      "name": "The Woods",
+      "lat": 40.07854,
+      "lng": -74.18814,
+      "town": "Lakewood",
+      "aka": [
+        "Woods",
+        "The Woods Shul"
+      ],
+      "shul": true
     },
     {
       "name": "Toms River",
@@ -12823,13 +12837,6 @@
       -74.23886,
       "Lakewood",
       "477 James St"
-    ],
-    [
-      "The Woods Shul",
-      40.07854,
-      -74.18814,
-      "Lakewood",
-      "1 Stonewall Ct"
     ],
     [
       "Tiferes Ish Novominsk",
