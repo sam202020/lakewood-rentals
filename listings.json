@@ -1,74 +1,10 @@
 {
-  "generated_at": "2026-12-08T21:25:56+00:00",
-  "list_date": "Wednesday, Dec. 2, 2026",
+  "generated_at": "2026-12-09T10:02:03+00:00",
+  "list_date": "Wednesday, Dec. 9, 2026",
   "source_url": "https://masaumatan.com/MasaRentals.pdf",
   "source_site": "https://masaumatan.com",
-  "count": 245,
+  "count": 234,
   "listings": [
-    {
-      "id": "UH1166_1038:2",
-      "type": "House",
-      "utilities_included": [
-        "Gas",
-        "Electric",
-        "Water",
-        "Heat"
-      ],
-      "bedrooms": "5",
-      "bedrooms_num": 5,
-      "baths": "2½",
-      "location": "Whitewater Court, Toms River",
-      "rent": 4000,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "$4,000/mo",
-      "landlord_pays": "GEWH",
-      "accepts_hud": false,
-      "phones": [
-        "718-619-6460"
-      ],
-      "furnished": true,
-      "comments": "Beautifully furnished home, large backyard, with heated pool, new appliances, also winter rental.",
-      "lat": 40.00686,
-      "lng": -74.23082,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0,
-      "location_printed": "Whitewater Ct. / Toms River"
-    },
-    {
-      "id": "UH1166_1038:4",
-      "type": "House",
-      "utilities_included": [
-        "Gas",
-        "Electric",
-        "Water",
-        "Heat"
-      ],
-      "bedrooms": "4",
-      "bedrooms_num": 4,
-      "baths": "3½",
-      "location": "Jackson",
-      "rent": null,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "Call to discuss",
-      "landlord_pays": "GEWH",
-      "accepts_hud": false,
-      "phones": [
-        "435-203-7182"
-      ],
-      "furnished": true,
-      "comments": "Beautifully redone home, furnished, close to Shuls. Brookwood/Harmony Farms area.",
-      "lat": 40.12611,
-      "lng": -74.29469,
-      "geo": "town",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0,
-      "geo_area_miles": 2.5
-    },
     {
       "id": "1A151_1008:9",
       "type": "Apartment",
@@ -133,37 +69,6 @@
       "geo_spread": 0
     },
     {
-      "id": "1A143_999:14",
-      "type": "Apartment",
-      "utilities_included": [
-        "Gas",
-        "Electric",
-        "Water",
-        "Heat"
-      ],
-      "bedrooms": "1",
-      "bedrooms_num": 1,
-      "baths": "1",
-      "location": "Kol Shimshon Area",
-      "rent": null,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "Call to discuss",
-      "landlord_pays": "GEWH",
-      "accepts_hud": false,
-      "phones": [
-        "732-503-2000"
-      ],
-      "furnished": true,
-      "comments": "Beautiful new top of the line furnished. Great location near everything. Available immediately.",
-      "lat": 40.10207,
-      "lng": -74.20766,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0
-    },
-    {
       "id": "UHH1120_948:15",
       "type": "House",
       "utilities_included": [],
@@ -197,10 +102,10 @@
       "bedrooms_num": 4,
       "baths": "2",
       "location": "Pine Lake Park, Manchester",
-      "rent": 3400,
+      "rent": 3200,
       "rent_period": "month",
       "negotiable": false,
-      "rent_display": "$3,400/mo",
+      "rent_display": "$3,200/mo",
       "landlord_pays": "",
       "accepts_hud": false,
       "phones": [
@@ -368,7 +273,7 @@
         "347-661-7300"
       ],
       "furnished": false,
-      "comments": "Great, 55+.2 floors. Living room/dining room, large family room & den. Patio. Appliances. All amenities included.",
+      "comments": "Great, 55+. 2 floors. Living room/dining room, large family room & den. Patio. Appliances. All amenities included.",
       "areas": [
         "Enclave",
         "55+ Communities (Fairways / Enclave)"
@@ -452,39 +357,40 @@
       ],
       "furnished": false,
       "comments": "Fully renovated home. Shul & Rav.",
-      "lat": 40.12611,
-      "lng": -74.29469,
+      "lat": 40.12709,
+      "lng": -74.2981,
       "geo": "town",
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "geo_area_miles": 2.5
+      "geo_area_miles": 2.6
     },
     {
-      "id": "1HH136_988:6",
-      "type": "House",
+      "id": "U11TT68_1040:12",
+      "type": "Townhouse / Attached",
       "utilities_included": [],
       "bedrooms": "5",
       "bedrooms_num": 5,
-      "baths": "2",
-      "location": "Brookwood 4 Jackson",
-      "rent": null,
+      "baths": "",
+      "location": "James Street & Central Avenue, Lakewood",
+      "rent": 4200,
       "rent_period": "month",
       "negotiable": false,
-      "rent_display": "Call to discuss",
+      "rent_display": "$4,200/mo",
       "landlord_pays": "",
       "accepts_hud": false,
       "phones": [
-        "718-223-7472"
+        "732-232-8916"
       ],
       "furnished": false,
-      "comments": "On nice block. Full unfinished basement. In-ground pool. Freshly painted. Available December 1.",
-      "lat": 40.1155,
-      "lng": -74.24666,
+      "comments": "Brand new beautifully upgraded duplex. Available immediately.",
+      "lat": 40.08491,
+      "lng": -74.23546,
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0.8,
+      "location_printed": "James / Central"
     },
     {
       "id": "1HH170_1045:1",
@@ -630,32 +536,6 @@
       "geo_neighborhood": "enclave"
     },
     {
-      "id": "U1HH170_1044:15",
-      "type": "House",
-      "utilities_included": [],
-      "bedrooms": "3",
-      "bedrooms_num": 3,
-      "baths": "2",
-      "location": "Raintree",
-      "rent": 2500,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "$2,500/mo",
-      "landlord_pays": "",
-      "accepts_hud": false,
-      "phones": [
-        "732-475-3655"
-      ],
-      "furnished": false,
-      "comments": "Ideal for young couple with at least 2 kids.",
-      "lat": 40.0968,
-      "lng": -74.16462,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0
-    },
-    {
       "id": "UHH1171_1045:3",
       "type": "House",
       "utilities_included": [],
@@ -732,32 +612,6 @@
       "comments": "Newly renovated, private house with basement & backyard. Available immediately.",
       "lat": 40.10742,
       "lng": -74.22668,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0
-    },
-    {
-      "id": "1HH109_921:11",
-      "type": "House",
-      "utilities_included": [],
-      "bedrooms": "4",
-      "bedrooms_num": 4,
-      "baths": "2½",
-      "location": "New Central",
-      "rent": null,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "Call to discuss",
-      "landlord_pays": "",
-      "accepts_hud": false,
-      "phones": [
-        "917-584-3165"
-      ],
-      "furnished": false,
-      "comments": "Newly renovated colonial. Large backyard and deck.",
-      "lat": 40.09412,
-      "lng": -74.25584,
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
@@ -877,37 +731,6 @@
       "geo_unverified": [],
       "geo_spread": 0,
       "location_printed": "7th & Princeton"
-    },
-    {
-      "id": "1A136_988:5",
-      "type": "Apartment",
-      "utilities_included": [
-        "Gas",
-        "Electric",
-        "Water",
-        "Heat"
-      ],
-      "bedrooms": "1",
-      "bedrooms_num": 1,
-      "baths": "1",
-      "location": "Pawnee Area",
-      "rent": null,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "Call to discuss",
-      "landlord_pays": "GEWH",
-      "accepts_hud": false,
-      "phones": [
-        "917-474-5462"
-      ],
-      "furnished": true,
-      "comments": "Short term luxury furnished, week/month. Kosher kitchen, dishes, linen. Available immediately.",
-      "lat": 40.1147,
-      "lng": -74.2545,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0
     },
     {
       "id": "11AA71_1045:12",
@@ -1234,33 +1057,6 @@
       "location_printed": "Route 88 & Clover"
     },
     {
-      "id": "11A52_1009:16",
-      "type": "Apartment",
-      "utilities_included": [],
-      "bedrooms": "1",
-      "bedrooms_num": 1,
-      "baths": "1",
-      "location": "Somerset Avenue, Brook Hill, Lakewood",
-      "rent": null,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "Call to discuss",
-      "landlord_pays": "",
-      "accepts_hud": false,
-      "phones": [
-        "347-893-3755"
-      ],
-      "furnished": true,
-      "comments": "Beautiful brand new upgraded furnished apartment. Also has sitting room.",
-      "lat": 40.10404,
-      "lng": -74.193,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0.6,
-      "location_printed": "Brook Hill / Somerst"
-    },
-    {
       "id": "1A172_1049:3",
       "type": "Apartment",
       "utilities_included": [
@@ -1484,13 +1280,13 @@
       ],
       "furnished": false,
       "comments": "Driveway, large backyard. Washer/dryer in basement. Near Sephardic & Ashkenaz shul.",
-      "lat": 40.12611,
-      "lng": -74.29469,
+      "lat": 40.12709,
+      "lng": -74.2981,
       "geo": "town",
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "geo_area_miles": 2.5
+      "geo_area_miles": 2.6
     },
     {
       "id": "U1HH154_1015:18",
@@ -1572,7 +1368,7 @@
       "geo_spread": 0
     },
     {
-      "id": "p3r4",
+      "id": "p2r27",
       "type": "House",
       "utilities_included": [],
       "bedrooms": "5",
@@ -1590,8 +1386,8 @@
       ],
       "furnished": true,
       "comments": "Furnished/unfurnished, ultra-modern kitchen, master suite, beautiful heated pool, long term.",
-      "lat": 40.01778,
-      "lng": -74.22919,
+      "lat": 40.02142,
+      "lng": -74.22864,
       "geo": "town",
       "geo_unknown": [],
       "geo_unverified": [],
@@ -1775,13 +1571,13 @@
       ],
       "furnished": false,
       "comments": "Near Hope Chapel & East Veterans. Near new BMG Jackson location. Available November.",
-      "lat": 40.12611,
-      "lng": -74.29469,
+      "lat": 40.12709,
+      "lng": -74.2981,
       "geo": "town",
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "geo_area_miles": 2.5
+      "geo_area_miles": 2.6
     },
     {
       "id": "11TT72_1049:10",
@@ -2245,38 +2041,6 @@
       "geo_spread": 0
     },
     {
-      "id": "11A52_1012:15",
-      "type": "Apartment",
-      "utilities_included": [
-        "Gas",
-        "Electric",
-        "Water",
-        "Heat"
-      ],
-      "bedrooms": "1",
-      "bedrooms_num": 1,
-      "baths": "1",
-      "location": "Sunset Avenue & James Street Area, Lakewood",
-      "rent": 1500,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "$1,500/mo",
-      "landlord_pays": "GEWH",
-      "accepts_hud": false,
-      "phones": [
-        "732-600-8417"
-      ],
-      "furnished": true,
-      "comments": "Bright airy beautiful immaculate furnished, Choson/Kallah only. Available immediately.",
-      "lat": 40.0798,
-      "lng": -74.225,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0,
-      "location_printed": "Sunset / James Area"
-    },
-    {
       "id": "11A73_1051:15",
       "type": "Apartment",
       "utilities_included": [],
@@ -2606,38 +2370,6 @@
       "geo_spread": 0
     },
     {
-      "id": "1A174_1052:7",
-      "type": "Apartment",
-      "utilities_included": [
-        "Gas",
-        "Electric",
-        "Water",
-        "Heat"
-      ],
-      "bedrooms": "1",
-      "bedrooms_num": 1,
-      "baths": "1",
-      "location": "14th Street Area, Lakewood",
-      "rent": 1650,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "$1,650/mo",
-      "landlord_pays": "GEWH",
-      "accepts_hud": false,
-      "phones": [
-        "732-833-3775"
-      ],
-      "furnished": true,
-      "comments": "New furnished Choson/Kallah apartment. Very spacious. Stainless steel appliances. Available immediately.",
-      "lat": 40.10516,
-      "lng": -74.21461,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0,
-      "location_printed": "14th Street Area"
-    },
-    {
       "id": "1A115_936:7",
       "type": "Apartment",
       "utilities_included": [
@@ -2732,37 +2464,6 @@
       "location_printed": "Marc Drive"
     },
     {
-      "id": "UA1174_1053:6",
-      "type": "Apartment",
-      "utilities_included": [
-        "Gas",
-        "Electric",
-        "Water",
-        "Heat"
-      ],
-      "bedrooms": "2",
-      "bedrooms_num": 2,
-      "baths": "1",
-      "location": "Arlington Area",
-      "rent": 2000,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "$2,000/mo",
-      "landlord_pays": "GEWH",
-      "accepts_hud": false,
-      "phones": [
-        "347-385-2102"
-      ],
-      "furnished": true,
-      "comments": "Furnished, short or long term, minimum one month. Great for Choson/Kallah!",
-      "lat": 40.08448,
-      "lng": -74.19965,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0
-    },
-    {
       "id": "U1R156_1019:12",
       "type": "Room",
       "utilities_included": [
@@ -2841,32 +2542,6 @@
       "comments": "Spacious furnished home. Available weekdays or Shabbosim. Great for family coming in from out of town for a Simcha.",
       "lat": 40.1219,
       "lng": -74.27709,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0
-    },
-    {
-      "id": "1HH173_1051:7",
-      "type": "House",
-      "utilities_included": [],
-      "bedrooms": "5",
-      "bedrooms_num": 5,
-      "baths": "1½",
-      "location": "New England Village",
-      "rent": 2400,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "$2,400/mo",
-      "landlord_pays": "",
-      "accepts_hud": false,
-      "phones": [
-        "732-534-1065"
-      ],
-      "furnished": false,
-      "comments": "",
-      "lat": 40.07979,
-      "lng": -74.23019,
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
@@ -2980,36 +2655,6 @@
       "geo_spread": 0
     },
     {
-      "id": "1HH174_1052:1",
-      "type": "House",
-      "utilities_included": [],
-      "bedrooms": "5",
-      "bedrooms_num": 5,
-      "baths": "5",
-      "location": "3rd Avenue, Pine Lake Park, Manchester",
-      "rent": 4000,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "$4,000/mo",
-      "landlord_pays": "",
-      "accepts_hud": false,
-      "phones": [
-        "848-210-3635"
-      ],
-      "furnished": false,
-      "comments": "Single home 3rd Avenue. Finished basement, finished attic. Move-in ready. 1 month deposit.",
-      "lat": 40.00317,
-      "lng": -74.25653,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0,
-      "location_printed": "Pine Lake Park, Manchester",
-      "areas": [
-        "3rd Avenue"
-      ]
-    },
-    {
       "id": "1HH096_902:17",
       "type": "House",
       "utilities_included": [],
@@ -3035,6 +2680,33 @@
       "geo_unverified": [],
       "geo_spread": 0,
       "location_printed": "Glen Avenue"
+    },
+    {
+      "id": "U11TT73_1050:16",
+      "type": "Townhouse / Attached",
+      "utilities_included": [],
+      "bedrooms": "5",
+      "bedrooms_num": 5,
+      "baths": "3",
+      "location": "Route 9 & James Street, Lakewood",
+      "rent": null,
+      "rent_period": "month",
+      "negotiable": false,
+      "rent_display": "Call to discuss",
+      "landlord_pays": "",
+      "accepts_hud": false,
+      "phones": [
+        "732-232-8916"
+      ],
+      "furnished": false,
+      "comments": "Brand new, beautifully upgraded duplex. Additional nursery. Available immediately.",
+      "lat": 40.07929,
+      "lng": -74.21653,
+      "geo": "place",
+      "geo_unknown": [],
+      "geo_unverified": [],
+      "geo_spread": 0,
+      "location_printed": "Rt.9 / James St."
     },
     {
       "id": "U1TT175_1054:5",
@@ -3299,13 +2971,13 @@
       "areas": [
         "Jackson"
       ],
-      "lat": 40.12611,
-      "lng": -74.29469,
+      "lat": 40.12709,
+      "lng": -74.2981,
       "geo": "town",
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "geo_area_miles": 2.5
+      "geo_area_miles": 2.6
     },
     {
       "id": "UA1123_954:6",
@@ -3436,33 +3108,6 @@
       "geo_spread": 0
     },
     {
-      "id": "U1AA175_1054:9",
-      "type": "Apartment",
-      "utilities_included": [],
-      "bedrooms": "3",
-      "bedrooms_num": 3,
-      "baths": "2",
-      "location": "East End Avenue, Lakewood",
-      "rent": 2250,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "$2,250/mo",
-      "landlord_pays": "",
-      "accepts_hud": false,
-      "phones": [
-        "718-791-9364"
-      ],
-      "furnished": false,
-      "comments": "Freshly painted,spacious, nice apartment, large windows. Available December.",
-      "lat": 40.10242,
-      "lng": -74.20021,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0,
-      "location_printed": "East End"
-    },
-    {
       "id": "11AA75_1054:18",
       "type": "Apartment",
       "utilities_included": [],
@@ -3490,33 +3135,6 @@
       "location_printed": "Cedar Court"
     },
     {
-      "id": "U1AA176_1055:9",
-      "type": "Apartment",
-      "utilities_included": [],
-      "bedrooms": "3",
-      "bedrooms_num": 3,
-      "baths": "2",
-      "location": "Medina Road, Lakewood",
-      "rent": null,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "Call to discuss",
-      "landlord_pays": "",
-      "accepts_hud": false,
-      "phones": [
-        "732-674-9281"
-      ],
-      "furnished": false,
-      "comments": "Centrally loc. brand new single family home. Extra soundproofing, upgrades. Available January.",
-      "lat": 40.09377,
-      "lng": -74.17316,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0,
-      "location_printed": "Medina Rd."
-    },
-    {
       "id": "U1AA176_1055:4",
       "type": "Apartment",
       "utilities_included": [],
@@ -3524,10 +3142,10 @@
       "bedrooms_num": 2,
       "baths": "1",
       "location": "High Street, Lakewood",
-      "rent": 1800,
+      "rent": 1700,
       "rent_period": "month",
       "negotiable": false,
-      "rent_display": "$1,800/mo",
+      "rent_display": "$1,700/mo",
       "landlord_pays": "",
       "accepts_hud": false,
       "phones": [
@@ -3542,37 +3160,6 @@
       "geo_unverified": [],
       "geo_spread": 0,
       "location_printed": "High St."
-    },
-    {
-      "id": "U1AA176_1055:7",
-      "type": "Apartment",
-      "utilities_included": [
-        "Gas",
-        "Electric",
-        "Water",
-        "Heat"
-      ],
-      "bedrooms": "3",
-      "bedrooms_num": 3,
-      "baths": "1½",
-      "location": "Stamford Meadows",
-      "rent": null,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "Call to discuss",
-      "landlord_pays": "GEWH",
-      "accepts_hud": false,
-      "phones": [
-        "347-765-8306"
-      ],
-      "furnished": false,
-      "comments": "Available December.",
-      "lat": 40.05373,
-      "lng": -74.20184,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0
     },
     {
       "id": "1A176_1056:1",
@@ -3837,36 +3424,6 @@
       "location_printed": "Harmony"
     },
     {
-      "id": "11HH75_1054:16",
-      "type": "House",
-      "utilities_included": [],
-      "bedrooms": "3",
-      "bedrooms_num": 3,
-      "baths": "2½",
-      "location": "415 Laurel Ave.",
-      "rent": 2400,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "$2,400/mo",
-      "landlord_pays": "",
-      "accepts_hud": false,
-      "phones": [
-        "848-342-9693"
-      ],
-      "furnished": false,
-      "comments": "House on rent-stabilized program, Laurel Avenue/Ocean Avenue. Available immediately.",
-      "areas": [
-        "Clover"
-      ],
-      "lat": 40.09076,
-      "lng": -74.20032,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0,
-      "geo_neighborhood": "clover"
-    },
-    {
       "id": "11HH75_1054:19",
       "type": "House",
       "utilities_included": [],
@@ -3939,32 +3496,6 @@
       "comments": "Brand new. Whats App: 732-573-8124",
       "lat": 40.06652,
       "lng": -74.23199,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0
-    },
-    {
-      "id": "U1TT176_1055:8",
-      "type": "Townhouse / Attached",
-      "utilities_included": [],
-      "bedrooms": "4",
-      "bedrooms_num": 4,
-      "baths": "2½",
-      "location": "Ocean Pointe",
-      "rent": null,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "Call to discuss",
-      "landlord_pays": "",
-      "accepts_hud": false,
-      "phones": [
-        "848-525-6674"
-      ],
-      "furnished": false,
-      "comments": "Beautiful upgraded town house. Available January 1.",
-      "lat": 40.08836,
-      "lng": -74.18005,
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
@@ -4139,7 +3670,7 @@
       "bedrooms": "6",
       "bedrooms_num": 6,
       "baths": "3½",
-      "location": "9th Street & Monmouth Avenue, Lakewood",
+      "location": "Squankum Road, Monm., Lakewood",
       "rent": 6500,
       "rent_period": "month",
       "negotiable": false,
@@ -4151,13 +3682,15 @@
       ],
       "furnished": false,
       "comments": "Brand new magnificent 3600 square feet house, Kol Shimshon area. Fully upgraded throughout.",
-      "lat": 40.09947,
-      "lng": -74.21149,
+      "lat": 40.10518,
+      "lng": -74.20526,
       "geo": "place",
-      "geo_unknown": [],
+      "geo_unknown": [
+        "monm"
+      ],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "9th & Monmouth"
+      "location_printed": "Squankum / Monm."
     },
     {
       "id": "U1HH177_1056:18",
@@ -4257,8 +3790,8 @@
       ],
       "furnished": false,
       "comments": "Nice private house with nice backyard.",
-      "lat": 40.01778,
-      "lng": -74.22919,
+      "lat": 40.02142,
+      "lng": -74.22864,
       "geo": "town",
       "geo_unknown": [],
       "geo_unverified": [],
@@ -4336,8 +3869,8 @@
       ],
       "furnished": false,
       "comments": "Off North Maple. Private house on one acre.",
-      "lat": 40.01778,
-      "lng": -74.22919,
+      "lat": 40.02142,
+      "lng": -74.22864,
       "geo": "town",
       "geo_unknown": [],
       "geo_unverified": [],
@@ -4533,8 +4066,8 @@
       ],
       "furnished": false,
       "comments": "4 rooms available by the room, or whole house at a better rate. Internet included. No contract.",
-      "lat": 40.01778,
-      "lng": -74.22919,
+      "lat": 40.02142,
+      "lng": -74.22864,
       "geo": "town",
       "geo_unknown": [],
       "geo_unverified": [],
@@ -4592,33 +4125,6 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0
-    },
-    {
-      "id": "U1AA177_1056:14",
-      "type": "Apartment",
-      "utilities_included": [],
-      "bedrooms": "2",
-      "bedrooms_num": 2,
-      "baths": "3",
-      "location": "Park Avenue, Lakewood",
-      "rent": null,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "Call to discuss",
-      "landlord_pays": "",
-      "accepts_hud": false,
-      "phones": [
-        "732-730-7872"
-      ],
-      "furnished": false,
-      "comments": "Large, beautifully upgraded, parking spot in driveway.",
-      "lat": 40.09916,
-      "lng": -74.2047,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0,
-      "location_printed": "Park Ave."
     },
     {
       "id": "U1AA178_1057:12",
@@ -4705,38 +4211,6 @@
       "location_printed": "Medina Rd."
     },
     {
-      "id": "1AA119_945:14",
-      "type": "Apartment",
-      "utilities_included": [
-        "Gas",
-        "Electric",
-        "Water",
-        "Heat"
-      ],
-      "bedrooms": "1",
-      "bedrooms_num": 1,
-      "baths": "1",
-      "location": "Manetta Avenue & Ridge Avenue, Lakewood",
-      "rent": null,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "Call to discuss",
-      "landlord_pays": "GEWH",
-      "accepts_hud": false,
-      "phones": [
-        "848-240-5812"
-      ],
-      "furnished": false,
-      "comments": "Upgraded apartment. Extra soundproofing. Available January 1.",
-      "lat": 40.09632,
-      "lng": -74.19815,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0,
-      "location_printed": "Manetta / Ridge"
-    },
-    {
       "id": "1AA127_963:3",
       "type": "Apartment",
       "utilities_included": [],
@@ -4814,32 +4288,6 @@
       "geo_unverified": [],
       "geo_spread": 0,
       "location_printed": "Yesodei Court"
-    },
-    {
-      "id": "1A114_932:16",
-      "type": "Apartment",
-      "utilities_included": [],
-      "bedrooms": "1",
-      "bedrooms_num": 1,
-      "baths": "1",
-      "location": "Sterling Forest",
-      "rent": null,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "Call to discuss",
-      "landlord_pays": "",
-      "accepts_hud": false,
-      "phones": [
-        "848-299-2914"
-      ],
-      "furnished": true,
-      "comments": "Beautiful, spacious, furnished apartment. Available December and January.",
-      "lat": 40.06846,
-      "lng": -74.2205,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0
     },
     {
       "id": "1A178_1057:9",
@@ -5088,38 +4536,6 @@
       "geo_spread": 0
     },
     {
-      "id": "1R178_1058:3",
-      "type": "Room",
-      "utilities_included": [
-        "Gas",
-        "Electric",
-        "Water",
-        "Heat"
-      ],
-      "bedrooms": "1",
-      "bedrooms_num": 1,
-      "baths": "1",
-      "location": "Ridge Avenue Area, Lakewood",
-      "rent": 850,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "$850/mo",
-      "landlord_pays": "GEWH",
-      "accepts_hud": false,
-      "phones": [
-        "347-545-2245"
-      ],
-      "furnished": true,
-      "comments": "Private room. Fully furnished house working/learning guys. Shared kitchen, washer/dryer, etc. Available immediately.",
-      "lat": 40.09788,
-      "lng": -74.20131,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0,
-      "location_printed": "Ridge Area"
-    },
-    {
       "id": "1H142_996:15",
       "type": "House",
       "utilities_included": [],
@@ -5147,59 +4563,6 @@
       "location_printed": "Hope / New Central"
     },
     {
-      "id": "U11TT79_1059:15",
-      "type": "Townhouse / Attached",
-      "utilities_included": [],
-      "bedrooms": "3",
-      "bedrooms_num": 3,
-      "baths": "2½",
-      "location": "Wyndham Place, Lakewood",
-      "rent": null,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "Call to discuss",
-      "landlord_pays": "",
-      "accepts_hud": false,
-      "phones": [
-        "848-223-8183"
-      ],
-      "furnished": false,
-      "comments": "Finished basement with additional bedroom and play area. Great block.",
-      "lat": 40.06972,
-      "lng": -74.22742,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0,
-      "location_printed": "Wyndham 2"
-    },
-    {
-      "id": "U1HH179_1059:16",
-      "type": "House",
-      "utilities_included": [],
-      "bedrooms": "3",
-      "bedrooms_num": 3,
-      "baths": "2½",
-      "location": "Pine Lake Park, Manchester",
-      "rent": 3250,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "$3,250/mo",
-      "landlord_pays": "",
-      "accepts_hud": false,
-      "phones": [
-        "347-743-2754"
-      ],
-      "furnished": false,
-      "comments": "Freshly painted colonial with semi finished basement. Beautiful block.",
-      "lat": 40.00317,
-      "lng": -74.25653,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0
-    },
-    {
       "id": "U1HH165_1034:13",
       "type": "House",
       "utilities_included": [],
@@ -5224,60 +4587,6 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0
-    },
-    {
-      "id": "11TT54_1013:15",
-      "type": "Townhouse / Attached",
-      "utilities_included": [],
-      "bedrooms": "5",
-      "bedrooms_num": 5,
-      "baths": "3½",
-      "location": "Squankum Road & Harvard Street, Lakewood",
-      "rent": 4300,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "$4,300/mo",
-      "landlord_pays": "",
-      "accepts_hud": false,
-      "phones": [
-        "732-232-3130"
-      ],
-      "furnished": false,
-      "comments": "Beautiful design & layout. Excellent location near Shuls & shopping. Available mid/end December.",
-      "lat": 40.10452,
-      "lng": -74.20467,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0.1,
-      "location_printed": "Squankum / Harvard"
-    },
-    {
-      "id": "11TT07_919:11",
-      "type": "Townhouse / Attached",
-      "utilities_included": [],
-      "bedrooms": "2",
-      "bedrooms_num": 2,
-      "baths": "1½",
-      "location": "Coventry Drive & Princeton Avenue, Lakewood",
-      "rent": 2475,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "$2,475/mo",
-      "landlord_pays": "",
-      "accepts_hud": false,
-      "phones": [
-        "732-814-0855"
-      ],
-      "furnished": false,
-      "comments": "Newly renovated. Great location near Shul. Available December.",
-      "lat": 40.10844,
-      "lng": -74.2097,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0,
-      "location_printed": "Cov.:Princeton"
     },
     {
       "id": "U11TT78_1057:11",
@@ -5545,60 +4854,7 @@
       "location_printed": "Yesodei Court"
     },
     {
-      "id": "CfHH1098_905:18",
-      "type": "House",
-      "utilities_included": [],
-      "bedrooms": "4",
-      "bedrooms_num": 4,
-      "baths": "2",
-      "location": "Daniel Drive, Lakewood",
-      "rent": 3200,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "$3,200/mo",
-      "landlord_pays": "",
-      "accepts_hud": false,
-      "phones": [
-        "347-831-8837"
-      ],
-      "furnished": false,
-      "comments": "Ranch. Big backyard. Available January 1.",
-      "lat": 40.07282,
-      "lng": -74.20952,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0,
-      "location_printed": "Daniel off Marc Dr."
-    },
-    {
-      "id": "1HH031_779:11",
-      "type": "House",
-      "utilities_included": [],
-      "bedrooms": "4",
-      "bedrooms_num": 4,
-      "baths": "1½",
-      "location": "Jackson, Flair",
-      "rent": 3200,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "$3,200/mo",
-      "landlord_pays": "",
-      "accepts_hud": false,
-      "phones": [
-        "917-763-2409"
-      ],
-      "furnished": false,
-      "comments": "Kosher kitchen, freshly painted, fenced-in yard. Double garage. Near shul & shopping.",
-      "lat": 40.11425,
-      "lng": -74.2746,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0
-    },
-    {
-      "id": "CfHH1172_1047:8",
+      "id": "1HH179_1058:6",
       "type": "House",
       "utilities_included": [],
       "bedrooms": "5",
@@ -5671,32 +4927,6 @@
       "comments": "Corner unit, newly-renovated, finished basement. Nice community. Available immediately.",
       "lat": 40.04615,
       "lng": -74.24265,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0
-    },
-    {
-      "id": "U11TT73_1050:17",
-      "type": "Townhouse / Attached",
-      "utilities_included": [],
-      "bedrooms": "4",
-      "bedrooms_num": 4,
-      "baths": "3½",
-      "location": "Jackson 21",
-      "rent": null,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "Call to discuss",
-      "landlord_pays": "",
-      "accepts_hud": false,
-      "phones": [
-        "914-924-6030"
-      ],
-      "furnished": false,
-      "comments": "2 brand new Crofton models. Available immediately.",
-      "lat": 40.13763,
-      "lng": -74.35417,
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
@@ -5841,32 +5071,6 @@
       "geo_spread": 0
     },
     {
-      "id": "UHH1179_1059:8",
-      "type": "House",
-      "utilities_included": [],
-      "bedrooms": "4",
-      "bedrooms_num": 4,
-      "baths": "2",
-      "location": "Brookwood 1",
-      "rent": 3500,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "$3,500/mo",
-      "landlord_pays": "",
-      "accepts_hud": false,
-      "phones": [
-        "347-743-5648"
-      ],
-      "furnished": false,
-      "comments": "Freshly painted, hardwood floors.",
-      "lat": 40.11532,
-      "lng": -74.24687,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0
-    },
-    {
       "id": "U1HH179_1059:10",
       "type": "House",
       "utilities_included": [],
@@ -5948,6 +5152,59 @@
       "geo_spread": 0
     },
     {
+      "id": "U11TT79_1059:15",
+      "type": "Townhouse / Attached",
+      "utilities_included": [],
+      "bedrooms": "3",
+      "bedrooms_num": 3,
+      "baths": "2½",
+      "location": "Wyndham Place, Lakewood",
+      "rent": null,
+      "rent_period": "month",
+      "negotiable": false,
+      "rent_display": "Call to discuss",
+      "landlord_pays": "",
+      "accepts_hud": false,
+      "phones": [
+        "848-223-8183"
+      ],
+      "furnished": false,
+      "comments": "Finished basement with additional bedroom and play area. Great block.",
+      "lat": 40.06972,
+      "lng": -74.22742,
+      "geo": "place",
+      "geo_unknown": [],
+      "geo_unverified": [],
+      "geo_spread": 0,
+      "location_printed": "Wyndham 2"
+    },
+    {
+      "id": "U1HH179_1059:16",
+      "type": "House",
+      "utilities_included": [],
+      "bedrooms": "3",
+      "bedrooms_num": 3,
+      "baths": "2½",
+      "location": "Pine Lake Park, Manchester",
+      "rent": 3250,
+      "rent_period": "month",
+      "negotiable": false,
+      "rent_display": "$3,250/mo",
+      "landlord_pays": "",
+      "accepts_hud": false,
+      "phones": [
+        "347-743-2754"
+      ],
+      "furnished": false,
+      "comments": "Freshly painted colonial with semi finished basement. Beautiful block.",
+      "lat": 40.00317,
+      "lng": -74.25653,
+      "geo": "place",
+      "geo_unknown": [],
+      "geo_unverified": [],
+      "geo_spread": 0
+    },
+    {
       "id": "UH1127_964:15",
       "type": "House",
       "utilities_included": [],
@@ -5975,7 +5232,7 @@
       "geo_spread": 0
     },
     {
-      "id": "H996_714:6",
+      "id": "11H79_1059:18",
       "type": "House",
       "utilities_included": [],
       "bedrooms": "3",
@@ -5992,7 +5249,7 @@
         "646-251-2759"
       ],
       "furnished": true,
-      "comments": "Fully-furnished ranch, near Shuls. In-ground pool. Available January 1 until June.",
+      "comments": "Fully-furnished ranch, near Shuls. Available January 1 until June.",
       "lat": 40.11532,
       "lng": -74.24687,
       "geo": "place",
@@ -6001,7 +5258,7 @@
       "geo_spread": 0
     },
     {
-      "id": "1R090_893:20",
+      "id": "11R79_1059:19",
       "type": "Room",
       "utilities_included": [
         "Gas",
@@ -6032,38 +5289,7 @@
       "geo_spread": 0.4
     },
     {
-      "id": "1A075_858:19",
-      "type": "Apartment",
-      "utilities_included": [
-        "Gas",
-        "Electric",
-        "Water",
-        "Heat"
-      ],
-      "bedrooms": "1",
-      "bedrooms_num": 1,
-      "baths": "1",
-      "location": "Albert Area",
-      "rent": null,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "Call to discuss",
-      "landlord_pays": "GEWH",
-      "accepts_hud": false,
-      "phones": [
-        "848-299-6599"
-      ],
-      "furnished": true,
-      "comments": "Spacious new, fully furnished apartment. Large living room. Available immediately. short/long term.",
-      "lat": 40.06373,
-      "lng": -74.19895,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0
-    },
-    {
-      "id": "1A013_747:10",
+      "id": "11A79_1058:20",
       "type": "Apartment",
       "utilities_included": [
         "Gas",
@@ -6127,38 +5353,6 @@
       "location_printed": "Arlington / Melville"
     },
     {
-      "id": "1A164_1031:1",
-      "type": "Apartment",
-      "utilities_included": [
-        "Gas",
-        "Electric",
-        "Water",
-        "Heat"
-      ],
-      "bedrooms": "1",
-      "bedrooms_num": 1,
-      "baths": "1",
-      "location": "East End Avenue, Lakewood",
-      "rent": null,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "Call to discuss",
-      "landlord_pays": "GEWH",
-      "accepts_hud": false,
-      "phones": [
-        "347-482-6713"
-      ],
-      "furnished": true,
-      "comments": "Spacious furnished apartment. Extra dinette area with large window. Available immediately.",
-      "lat": 40.10242,
-      "lng": -74.20021,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0,
-      "location_printed": "East End Avenue"
-    },
-    {
       "id": "1A108_919:14",
       "type": "Apartment",
       "utilities_included": [
@@ -6190,187 +5384,6 @@
       "geo_spread": 0
     },
     {
-      "id": "U1A178_1057:13",
-      "type": "Apartment",
-      "utilities_included": [
-        "Gas",
-        "Electric",
-        "Water",
-        "Heat"
-      ],
-      "bedrooms": "1",
-      "bedrooms_num": 1,
-      "baths": "1",
-      "location": "Glen Avenue, Lakewood",
-      "rent": null,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "Call to discuss",
-      "landlord_pays": "GEWH",
-      "accepts_hud": false,
-      "phones": [
-        "516-474-7339"
-      ],
-      "furnished": true,
-      "comments": "Temporary furnished apartment, brand new, gorgeous, 2 month minimum.",
-      "lat": 40.09307,
-      "lng": -74.2375,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0,
-      "location_printed": "Glen Ave."
-    },
-    {
-      "id": "1A179_1058:8",
-      "type": "Apartment",
-      "utilities_included": [],
-      "bedrooms": "1",
-      "bedrooms_num": 1,
-      "baths": "1",
-      "location": "Ridge Avenue, Brook Hill, Lakewood",
-      "rent": null,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "Call to discuss",
-      "landlord_pays": "",
-      "accepts_hud": false,
-      "phones": [
-        "732-664-2398"
-      ],
-      "furnished": true,
-      "comments": "New upgraded furnished walk-in Choson/Kallah apartment. Tiled bathrooms. Available December, & from February.",
-      "lat": 40.10281,
-      "lng": -74.19591,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0.9,
-      "location_printed": "Ridge / Brook Hill"
-    },
-    {
-      "id": "11A79_1058:10",
-      "type": "Apartment",
-      "utilities_included": [
-        "Gas",
-        "Electric",
-        "Water",
-        "Heat"
-      ],
-      "bedrooms": "2",
-      "bedrooms_num": 2,
-      "baths": "1",
-      "location": "14th Street Area, Lakewood",
-      "rent": null,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "Call to discuss",
-      "landlord_pays": "GEWH",
-      "accepts_hud": false,
-      "phones": [
-        "732-232-2799",
-        "848-240-5112"
-      ],
-      "furnished": true,
-      "comments": "Furnished, just redone apartment. Beautiful and airy. Available immediately long/short.",
-      "lat": 40.10516,
-      "lng": -74.21461,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0,
-      "location_printed": "14th Street Area"
-    },
-    {
-      "id": "Cf1A178_1057:3",
-      "type": "Apartment",
-      "utilities_included": [],
-      "bedrooms": "2",
-      "bedrooms_num": 2,
-      "baths": "1",
-      "location": "Daniel Drive, Lakewood",
-      "rent": 1600,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "$1,600/mo",
-      "landlord_pays": "",
-      "accepts_hud": false,
-      "phones": [
-        "908-216-1998"
-      ],
-      "furnished": true,
-      "comments": "Beautiful, spacious temporary furnished apartment. Available January.",
-      "lat": 40.07282,
-      "lng": -74.20952,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0,
-      "location_printed": "Daniel Drive"
-    },
-    {
-      "id": "U1A179_1059:17",
-      "type": "Apartment",
-      "utilities_included": [
-        "Gas",
-        "Electric",
-        "Water",
-        "Heat"
-      ],
-      "bedrooms": "1",
-      "bedrooms_num": 1,
-      "baths": "1",
-      "location": "Raintree",
-      "rent": null,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "Call to discuss",
-      "landlord_pays": "GEWH",
-      "accepts_hud": false,
-      "phones": [
-        "443-630-3923"
-      ],
-      "furnished": true,
-      "comments": "Beautiful new furnished above ground apartment good for single. Available January 1.",
-      "lat": 40.0968,
-      "lng": -74.16462,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0
-    },
-    {
-      "id": "U1AA178_1057:14",
-      "type": "Apartment",
-      "utilities_included": [
-        "Gas",
-        "Electric",
-        "Water",
-        "Heat"
-      ],
-      "bedrooms": "2",
-      "bedrooms_num": 2,
-      "baths": "1½",
-      "location": "Rt.9 & Cross",
-      "rent": null,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "Call to discuss",
-      "landlord_pays": "GEWH",
-      "accepts_hud": false,
-      "phones": [
-        "347-303-7606"
-      ],
-      "furnished": false,
-      "comments": "New condition.",
-      "lat": 40.07279,
-      "lng": -74.22727,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 1.4
-    },
-    {
       "id": "1AA125_958:5",
       "type": "Apartment",
       "utilities_included": [],
@@ -6397,7 +5410,7 @@
       "geo_spread": 0
     },
     {
-      "id": "11A61_1025:19",
+      "id": "U1AA179_1059:9",
       "type": "Apartment",
       "utilities_included": [
         "Gas",
@@ -6405,52 +5418,49 @@
         "Water",
         "Heat"
       ],
-      "bedrooms": "1",
-      "bedrooms_num": 1,
-      "baths": "1",
-      "location": "Brook Road & Ridge Avenue & East 7th Street, Lakewood",
-      "rent": null,
+      "bedrooms": "2",
+      "bedrooms_num": 2,
+      "baths": "3",
+      "location": "Stamford Meadows",
+      "rent": 1700,
       "rent_period": "month",
       "negotiable": false,
-      "rent_display": "Call to discuss",
+      "rent_display": "$1,700/mo",
       "landlord_pays": "GEWH",
       "accepts_hud": false,
       "phones": [
-        "347-585-5020"
+        "718-734-8463"
       ],
-      "furnished": true,
-      "comments": "Beautiful new ground-floor furnished/unfurnished. Chos./ Kallah apartment. Fully upgraded, large windows.",
-      "lat": 40.09834,
-      "lng": -74.1895,
+      "furnished": false,
+      "comments": "Freshly redone, vinyl floors, spots, beautiful condition. Available December 15.",
+      "lat": 40.05373,
+      "lng": -74.20184,
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0,
-      "location_printed": "Brook / Ridge / E.7th"
+      "geo_spread": 0
     },
     {
-      "id": "11AA75_1052:14",
+      "id": "U1AA179_1059:11",
       "type": "Apartment",
-      "utilities_included": [
-        "Water"
-      ],
+      "utilities_included": [],
       "bedrooms": "3",
       "bedrooms_num": 3,
-      "baths": "2",
-      "location": "The 70 Phase II",
-      "rent": 2250,
+      "baths": "1½",
+      "location": "Elmwood Village",
+      "rent": 1750,
       "rent_period": "month",
       "negotiable": false,
-      "rent_display": "$2,250/mo",
-      "landlord_pays": "W",
+      "rent_display": "$1,750/mo",
+      "landlord_pays": "",
       "accepts_hud": false,
       "phones": [
-        "929-214-7900"
+        "848-373-5017"
       ],
       "furnished": false,
-      "comments": "Full vinyl flooring. Includes Mezuzos. Washer/dryer, dish washer, etc. Available December 15.",
-      "lat": 40.0488,
-      "lng": -74.2031,
+      "comments": "Bright, airy, spacious layout, custom closets new vinyl flooring. Available immediately.",
+      "lat": 40.05808,
+      "lng": -74.22252,
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
@@ -6477,37 +5487,6 @@
       "comments": "Beautiful apartment. Full-size windows. Stainless steel appliances. Laundry room, finished closets.",
       "lat": 40.04915,
       "lng": -74.19475,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0
-    },
-    {
-      "id": "1AA048_813:5",
-      "type": "Apartment",
-      "utilities_included": [
-        "Gas",
-        "Electric",
-        "Water",
-        "Heat"
-      ],
-      "bedrooms": "3",
-      "bedrooms_num": 3,
-      "baths": "1",
-      "location": "Villas",
-      "rent": 2050,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "$2,050/mo",
-      "landlord_pays": "GEWH",
-      "accepts_hud": false,
-      "phones": [
-        "917-407-1904"
-      ],
-      "furnished": false,
-      "comments": "Brand new carpets, stove, washer/dryer. Private entrance and backyard. Walk to shopping. Available January 7.",
-      "lat": 40.10604,
-      "lng": -74.19885,
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
@@ -6568,32 +5547,6 @@
       "location_printed": "Appolo off Squankum"
     },
     {
-      "id": "11AA79_1058:12",
-      "type": "Apartment",
-      "utilities_included": [],
-      "bedrooms": "3",
-      "bedrooms_num": 3,
-      "baths": "2",
-      "location": "Locust Street Area",
-      "rent": null,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "Call to discuss",
-      "landlord_pays": "",
-      "accepts_hud": false,
-      "phones": [
-        "347-633-5403"
-      ],
-      "furnished": false,
-      "comments": "Brand new apartment. Many upgrades: tiles, vinyl, insulation.",
-      "lat": 40.04684,
-      "lng": -74.20966,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0
-    },
-    {
       "id": "11AA79_1058:13",
       "type": "Apartment",
       "utilities_included": [],
@@ -6619,88 +5572,6 @@
       "geo_unverified": [],
       "geo_spread": 1.0,
       "location_printed": "Cross / Massachusts"
-    },
-    {
-      "id": "U1AA179_1059:1",
-      "type": "Apartment",
-      "utilities_included": [],
-      "bedrooms": "2",
-      "bedrooms_num": 2,
-      "baths": "2",
-      "location": "Ridge Avenue Area, Lakewood",
-      "rent": null,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "Call to discuss",
-      "landlord_pays": "",
-      "accepts_hud": false,
-      "phones": [
-        "848-299-1021",
-        "732-367-6298"
-      ],
-      "furnished": false,
-      "comments": "Brand new construction, upgrades, high ceilings, great location.",
-      "lat": 40.09788,
-      "lng": -74.20131,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0,
-      "location_printed": "Ridge Area"
-    },
-    {
-      "id": "U1AA179_1059:2",
-      "type": "Apartment",
-      "utilities_included": [],
-      "bedrooms": "3",
-      "bedrooms_num": 3,
-      "baths": "1",
-      "location": "Sunset Avenue & James Street, Lakewood",
-      "rent": 1850,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "$1,850/mo",
-      "landlord_pays": "",
-      "accepts_hud": false,
-      "phones": [
-        "732-691-7878"
-      ],
-      "furnished": false,
-      "comments": "Beautiful spacious apartment, parking spot, high ceilings.",
-      "lat": 40.0798,
-      "lng": -74.225,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0,
-      "location_printed": "Sunset & James"
-    },
-    {
-      "id": "U1AA179_1059:3",
-      "type": "Apartment",
-      "utilities_included": [],
-      "bedrooms": "3",
-      "bedrooms_num": 3,
-      "baths": "2",
-      "location": "Yesodei Court, Lakewood",
-      "rent": null,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "Call to discuss",
-      "landlord_pays": "",
-      "accepts_hud": false,
-      "phones": [
-        "848-299-2089"
-      ],
-      "furnished": false,
-      "comments": "Brand new, big windows, upgraded soundproofing. Available January.",
-      "lat": 40.06676,
-      "lng": -74.20152,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0,
-      "location_printed": "Yesodei Court"
     },
     {
       "id": "U1AA179_1059:4",
@@ -6757,6 +5628,125 @@
       "location_printed": "Raintree / Alamitos"
     },
     {
+      "id": "1AA002_726:6",
+      "type": "Apartment",
+      "utilities_included": [
+        "Gas",
+        "Electric",
+        "Water",
+        "Heat"
+      ],
+      "bedrooms": "1",
+      "bedrooms_num": 1,
+      "baths": "1",
+      "location": "Between Ridge Avenue & Bergen Avenue, Lakewood",
+      "rent": null,
+      "rent_period": "month",
+      "negotiable": false,
+      "rent_display": "Call to discuss",
+      "landlord_pays": "GEWH",
+      "accepts_hud": false,
+      "phones": [
+        "718-290-3871"
+      ],
+      "furnished": true,
+      "comments": "Like-new furnished or unfurnished apartment. Has small kitchen. Available January 1.",
+      "lat": 40.095,
+      "lng": -74.2008,
+      "geo": "place",
+      "geo_unknown": [],
+      "geo_unverified": [],
+      "geo_spread": 0,
+      "location_printed": "Ridge / Bergen"
+    },
+    {
+      "id": "11A61_1025:19",
+      "type": "Apartment",
+      "utilities_included": [
+        "Gas",
+        "Electric",
+        "Water",
+        "Heat"
+      ],
+      "bedrooms": "1",
+      "bedrooms_num": 1,
+      "baths": "1",
+      "location": "Brook Road & Ridge Avenue & East 7th Street, Lakewood",
+      "rent": null,
+      "rent_period": "month",
+      "negotiable": false,
+      "rent_display": "Call to discuss",
+      "landlord_pays": "GEWH",
+      "accepts_hud": false,
+      "phones": [
+        "347-585-5020"
+      ],
+      "furnished": true,
+      "comments": "Beautiful new ground-floor furnished/unfurnished. Chos./ Kallah apartment. Fully upgraded, large windows.",
+      "lat": 40.09834,
+      "lng": -74.1895,
+      "geo": "place",
+      "geo_unknown": [],
+      "geo_unverified": [],
+      "geo_spread": 0,
+      "location_printed": "Brook / Ridge / E.7th"
+    },
+    {
+      "id": "1AA009_740:12",
+      "type": "Apartment",
+      "utilities_included": [],
+      "bedrooms": "3",
+      "bedrooms_num": 3,
+      "baths": "2",
+      "location": "Woods",
+      "rent": 2000,
+      "rent_period": "month",
+      "negotiable": false,
+      "rent_display": "$2,000/mo",
+      "landlord_pays": "",
+      "accepts_hud": false,
+      "phones": [
+        "732-267-9016"
+      ],
+      "furnished": false,
+      "comments": "Beautiful spacious apartment. Available February 1.",
+      "lat": null,
+      "lng": null,
+      "geo": null,
+      "geo_unknown": [
+        "woods"
+      ],
+      "geo_unverified": [],
+      "geo_spread": 0
+    },
+    {
+      "id": "AA999_721:3",
+      "type": "Apartment",
+      "utilities_included": [],
+      "bedrooms": "3",
+      "bedrooms_num": 3,
+      "baths": "1",
+      "location": "Buttell Avenue, Lakewood",
+      "rent": 1800,
+      "rent_period": "month",
+      "negotiable": false,
+      "rent_display": "$1,800/mo",
+      "landlord_pays": "",
+      "accepts_hud": false,
+      "phones": [
+        "732-682-0592"
+      ],
+      "furnished": false,
+      "comments": "Available January 10.",
+      "lat": 40.07694,
+      "lng": -74.21909,
+      "geo": "place",
+      "geo_unknown": [],
+      "geo_unverified": [],
+      "geo_spread": 0,
+      "location_printed": "Buttell Avenue"
+    },
+    {
       "id": "U1AA179_1059:6",
       "type": "Apartment",
       "utilities_included": [],
@@ -6774,7 +5764,7 @@
         "848-240-5204"
       ],
       "furnished": false,
-      "comments": "Brand new magnificent apartment fully upgraded, throughout. Available December 15.",
+      "comments": "Brand new magnificent apartment fully upgraded, throughout. Available January 1.",
       "lat": 40.09919,
       "lng": -74.21713,
       "geo": "place",
@@ -6783,61 +5773,7 @@
       "geo_spread": 0
     },
     {
-      "id": "U1AA179_1059:7",
-      "type": "Apartment",
-      "utilities_included": [],
-      "bedrooms": "3",
-      "bedrooms_num": 3,
-      "baths": "2",
-      "location": "North Oakland Street & Ridge Avenue, Lakewood",
-      "rent": null,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "Call to discuss",
-      "landlord_pays": "",
-      "accepts_hud": false,
-      "phones": [
-        "347-213-9227"
-      ],
-      "furnished": false,
-      "comments": "Beautiful spacious and light. Brand new condition.",
-      "lat": 40.09513,
-      "lng": -74.19731,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0.6,
-      "location_printed": "N. Oakland / Ridge"
-    },
-    {
-      "id": "U1AA179_1059:14",
-      "type": "Apartment",
-      "utilities_included": [],
-      "bedrooms": "3",
-      "bedrooms_num": 3,
-      "baths": "1½",
-      "location": "James Street, Lakewood",
-      "rent": null,
-      "rent_period": "month",
-      "negotiable": false,
-      "rent_display": "Call to discuss",
-      "landlord_pays": "",
-      "accepts_hud": false,
-      "phones": [
-        "732-691-5280"
-      ],
-      "furnished": false,
-      "comments": "Beautiful apartment in great condition, large windows extra soundproofing. Available immediately.",
-      "lat": 40.07933,
-      "lng": -74.23321,
-      "geo": "place",
-      "geo_unknown": [],
-      "geo_unverified": [],
-      "geo_spread": 0,
-      "location_printed": "James St.Area"
-    },
-    {
-      "id": "U1AA179_1059:9",
+      "id": "1AA059_831:6",
       "type": "Apartment",
       "utilities_included": [
         "Gas",
@@ -6845,51 +5781,803 @@
         "Water",
         "Heat"
       ],
-      "bedrooms": "2",
-      "bedrooms_num": 2,
-      "baths": "3",
-      "location": "Stamford Meadows",
-      "rent": 1700,
+      "bedrooms": "4",
+      "bedrooms_num": 4,
+      "baths": "2",
+      "location": "Pine River Area",
+      "rent": 2400,
       "rent_period": "month",
       "negotiable": false,
-      "rent_display": "$1,700/mo",
+      "rent_display": "$2,400/mo",
       "landlord_pays": "GEWH",
       "accepts_hud": false,
       "phones": [
-        "718-734-8463"
+        "732-759-5168"
       ],
       "furnished": false,
-      "comments": "Freshly redone, vinyl floors, spots, beautiful condition. Available December 15.",
-      "lat": 40.05373,
-      "lng": -74.20184,
+      "comments": "New vinyl flooring, spacious eat-in kitchen, ample storage. Available December 13.",
+      "lat": 40.07275,
+      "lng": -74.20179,
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0
     },
     {
-      "id": "U1AA179_1059:11",
+      "id": "U1AA180_1060:15",
       "type": "Apartment",
       "utilities_included": [],
       "bedrooms": "3",
       "bedrooms_num": 3,
-      "baths": "1½",
-      "location": "Elmwood Village",
-      "rent": 1750,
+      "baths": "2",
+      "location": "Sterling Place, Lakewood",
+      "rent": null,
       "rent_period": "month",
       "negotiable": false,
-      "rent_display": "$1,750/mo",
+      "rent_display": "Call to discuss",
       "landlord_pays": "",
       "accepts_hud": false,
       "phones": [
-        "848-373-5017"
+        "848-210-0707"
       ],
       "furnished": false,
-      "comments": "Bright, airy, spacious layout, custom closets new vinyl flooring. Available immediately.",
-      "lat": 40.05808,
-      "lng": -74.22252,
+      "comments": "Available January.",
+      "lat": 40.0693,
+      "lng": -74.21834,
       "geo": "place",
       "geo_unknown": [],
+      "geo_unverified": [],
+      "geo_spread": 0,
+      "location_printed": "Sterling Place"
+    },
+    {
+      "id": "U1AA180_1060:19",
+      "type": "Apartment",
+      "utilities_included": [],
+      "bedrooms": "2",
+      "bedrooms_num": 2,
+      "baths": "1",
+      "location": "Chesterfield",
+      "rent": 1400,
+      "rent_period": "month",
+      "negotiable": false,
+      "rent_display": "$1,400/mo",
+      "landlord_pays": "",
+      "accepts_hud": false,
+      "phones": [
+        "848-402-5906"
+      ],
+      "furnished": false,
+      "comments": "Vinyl flooring in bedrooms, married couple only.",
+      "lat": null,
+      "lng": null,
+      "geo": null,
+      "geo_unknown": [
+        "chesterfield"
+      ],
+      "geo_unverified": [],
+      "geo_spread": 0
+    },
+    {
+      "id": "1AA180_1060:4",
+      "type": "Apartment",
+      "utilities_included": [],
+      "bedrooms": "4",
+      "bedrooms_num": 4,
+      "baths": "3",
+      "location": "Chestnut Acres",
+      "rent": 2200,
+      "rent_period": "month",
+      "negotiable": false,
+      "rent_display": "$2,200/mo",
+      "landlord_pays": "",
+      "accepts_hud": false,
+      "phones": [
+        "718-682-2598"
+      ],
+      "furnished": false,
+      "comments": "Spacious home. Bright, roomy and comfortable, plenty of space.",
+      "lat": 40.04981,
+      "lng": -74.20925,
+      "geo": "place",
+      "geo_unknown": [],
+      "geo_unverified": [],
+      "geo_spread": 0
+    },
+    {
+      "id": "1AA180_1060:9",
+      "type": "Apartment",
+      "utilities_included": [],
+      "bedrooms": "3",
+      "bedrooms_num": 3,
+      "baths": "2",
+      "location": "Vermont & Locust",
+      "rent": 1900,
+      "rent_period": "month",
+      "negotiable": false,
+      "rent_display": "$1,900/mo",
+      "landlord_pays": "",
+      "accepts_hud": false,
+      "phones": [
+        "929-545-2543"
+      ],
+      "furnished": false,
+      "comments": "Beautiful brand new apartment. Many upgrades. Above-ground windows. Available immediately.",
+      "lat": 40.04684,
+      "lng": -74.20966,
+      "geo": "place",
+      "geo_unknown": [
+        "vermont"
+      ],
+      "geo_unverified": [],
+      "geo_spread": 0
+    },
+    {
+      "id": "11AA80_1060:10",
+      "type": "Apartment",
+      "utilities_included": [],
+      "bedrooms": "1",
+      "bedrooms_num": 1,
+      "baths": "1",
+      "location": "Vermont & Locust",
+      "rent": 1000,
+      "rent_period": "month",
+      "negotiable": false,
+      "rent_display": "$1,000/mo",
+      "landlord_pays": "",
+      "accepts_hud": false,
+      "phones": [
+        "929-545-2543"
+      ],
+      "furnished": false,
+      "comments": "Brand new studio apartment. Kitchenette, with WD & upgraded appliances. Could also be office space.",
+      "lat": 40.04684,
+      "lng": -74.20966,
+      "geo": "place",
+      "geo_unknown": [
+        "vermont"
+      ],
+      "geo_unverified": [],
+      "geo_spread": 0
+    },
+    {
+      "id": "11A80_1060:11",
+      "type": "Apartment",
+      "utilities_included": [],
+      "bedrooms": "1",
+      "bedrooms_num": 1,
+      "baths": "1",
+      "location": "The 70",
+      "rent": null,
+      "rent_period": "month",
+      "negotiable": false,
+      "rent_display": "Call to discuss",
+      "landlord_pays": "",
+      "accepts_hud": false,
+      "phones": [
+        "732-551-4518"
+      ],
+      "furnished": true,
+      "comments": "Brand new, furnished/unfurnished. Perfect for single or office. No carpet, max. soundproof. Available immediately.",
+      "lat": 40.04915,
+      "lng": -74.19475,
+      "geo": "place",
+      "geo_unknown": [],
+      "geo_unverified": [],
+      "geo_spread": 0
+    },
+    {
+      "id": "1A180_1060:7",
+      "type": "Apartment",
+      "utilities_included": [],
+      "bedrooms": "1",
+      "bedrooms_num": 1,
+      "baths": "1",
+      "location": "Glen Area",
+      "rent": null,
+      "rent_period": "month",
+      "negotiable": false,
+      "rent_display": "Call to discuss",
+      "landlord_pays": "",
+      "accepts_hud": false,
+      "phones": [
+        "609-310-1133"
+      ],
+      "furnished": false,
+      "comments": "Ground-level one-room studio apartment. [Could be used as office.] Available January 1.",
+      "lat": null,
+      "lng": null,
+      "geo": null,
+      "geo_unknown": [
+        "glen"
+      ],
+      "geo_unverified": [],
+      "geo_spread": 0
+    },
+    {
+      "id": "1A180_1060:8",
+      "type": "Apartment",
+      "utilities_included": [
+        "Gas",
+        "Electric",
+        "Water",
+        "Heat"
+      ],
+      "bedrooms": "1",
+      "bedrooms_num": 1,
+      "baths": "1",
+      "location": "Albert Area",
+      "rent": null,
+      "rent_period": "month",
+      "negotiable": false,
+      "rent_display": "Call to discuss",
+      "landlord_pays": "GEWH",
+      "accepts_hud": false,
+      "phones": [
+        "848-525-5969",
+        "848-525-5999"
+      ],
+      "furnished": true,
+      "comments": "Upgraded furnished short/long term Choson/Kallah apartment. Available January.",
+      "lat": 40.06373,
+      "lng": -74.19895,
+      "geo": "place",
+      "geo_unknown": [],
+      "geo_unverified": [],
+      "geo_spread": 0
+    },
+    {
+      "id": "U1A155_1018:8",
+      "type": "Apartment",
+      "utilities_included": [
+        "Gas",
+        "Electric",
+        "Water",
+        "Heat"
+      ],
+      "bedrooms": "1",
+      "bedrooms_num": 1,
+      "baths": "1",
+      "location": "Princeton & E.9th",
+      "rent": null,
+      "rent_period": "month",
+      "negotiable": false,
+      "rent_display": "Call to discuss",
+      "landlord_pays": "GEWH",
+      "accepts_hud": false,
+      "phones": [
+        "732-330-6790"
+      ],
+      "furnished": true,
+      "comments": "Beautiful upgraded furnished apartment.",
+      "lat": 40.10167,
+      "lng": -74.20981,
+      "geo": "place",
+      "geo_unknown": [
+        "e 9th"
+      ],
+      "geo_unverified": [],
+      "geo_spread": 0
+    },
+    {
+      "id": "1A116_938:4",
+      "type": "Apartment",
+      "utilities_included": [
+        "Gas",
+        "Electric",
+        "Water",
+        "Heat"
+      ],
+      "bedrooms": "1",
+      "bedrooms_num": 1,
+      "baths": "1",
+      "location": "South Lake Drive & Miller Road, Lakewood",
+      "rent": null,
+      "rent_period": "month",
+      "negotiable": false,
+      "rent_display": "Call to discuss",
+      "landlord_pays": "GEWH",
+      "accepts_hud": false,
+      "phones": [
+        "732-824-1457"
+      ],
+      "furnished": true,
+      "comments": "Fully furnished with full kitchen. Available weekly.",
+      "lat": 40.09524,
+      "lng": -74.23964,
+      "geo": "place",
+      "geo_unknown": [],
+      "geo_unverified": [],
+      "geo_spread": 0.7,
+      "location_printed": "South Lake / Miller"
+    },
+    {
+      "id": "11A54_1013:19",
+      "type": "Apartment",
+      "utilities_included": [
+        "Gas",
+        "Electric",
+        "Water",
+        "Heat"
+      ],
+      "bedrooms": "1",
+      "bedrooms_num": 1,
+      "baths": "1",
+      "location": "Kennedy / Squankm",
+      "rent": null,
+      "rent_period": "month",
+      "negotiable": false,
+      "rent_display": "Call to discuss",
+      "landlord_pays": "GEWH",
+      "accepts_hud": false,
+      "phones": [
+        "845-598-1324"
+      ],
+      "furnished": true,
+      "comments": "New upgraded furnished apartment on cul de sac. 3 month minimum. Available immediately.",
+      "lat": null,
+      "lng": null,
+      "geo": null,
+      "geo_unknown": [
+        "kennedy",
+        "squankm"
+      ],
+      "geo_unverified": [],
+      "geo_spread": 0
+    },
+    {
+      "id": "1A136_988:5",
+      "type": "Apartment",
+      "utilities_included": [
+        "Gas",
+        "Electric",
+        "Water",
+        "Heat"
+      ],
+      "bedrooms": "1",
+      "bedrooms_num": 1,
+      "baths": "1",
+      "location": "Pawnee Area",
+      "rent": null,
+      "rent_period": "month",
+      "negotiable": false,
+      "rent_display": "Call to discuss",
+      "landlord_pays": "GEWH",
+      "accepts_hud": false,
+      "phones": [
+        "917-474-5462"
+      ],
+      "furnished": true,
+      "comments": "Short term luxury furnished, by the month. Kosher kitchen, dishes, linen. Available immediately.",
+      "lat": 40.1147,
+      "lng": -74.2545,
+      "geo": "place",
+      "geo_unknown": [],
+      "geo_unverified": [],
+      "geo_spread": 0
+    },
+    {
+      "id": "1A166_1035:8",
+      "type": "Apartment",
+      "utilities_included": [],
+      "bedrooms": "3",
+      "bedrooms_num": 3,
+      "baths": "2",
+      "location": "Squankum Road & County Line Road, Lakewood",
+      "rent": null,
+      "rent_period": "month",
+      "negotiable": false,
+      "rent_display": "Call to discuss",
+      "landlord_pays": "",
+      "accepts_hud": false,
+      "phones": [
+        "848-210-0227"
+      ],
+      "furnished": true,
+      "comments": "Furnished: short term, or by the week. Option of linen/towels. Fits 10–11 people.",
+      "lat": 40.10519,
+      "lng": -74.20045,
+      "geo": "place",
+      "geo_unknown": [],
+      "geo_unverified": [],
+      "geo_spread": 0.5,
+      "location_printed": "Squankum / County Ln"
+    },
+    {
+      "id": "11R64_1031:18",
+      "type": "Room",
+      "utilities_included": [
+        "Gas",
+        "Electric",
+        "Water",
+        "Heat"
+      ],
+      "bedrooms": "1",
+      "bedrooms_num": 1,
+      "baths": "",
+      "location": "7th Street & Madison Avenue, Lakewood",
+      "rent": 400,
+      "rent_period": "month",
+      "negotiable": false,
+      "rent_display": "$400/mo",
+      "landlord_pays": "GEWH",
+      "accepts_hud": false,
+      "phones": [
+        "732-367-3933",
+        "848-210-3521"
+      ],
+      "furnished": false,
+      "comments": "Ideal for single male or Yeshiva Bochur. No washer/dryer. Private entrance. Restrictions apply.",
+      "lat": 40.0968,
+      "lng": -74.2176,
+      "geo": "place",
+      "geo_unknown": [],
+      "geo_unverified": [],
+      "geo_spread": 0,
+      "location_printed": "7th & Madison"
+    },
+    {
+      "id": "U11TT80_1060:13",
+      "type": "Townhouse / Attached",
+      "utilities_included": [],
+      "bedrooms": "5",
+      "bedrooms_num": 5,
+      "baths": "4",
+      "location": "Chestnut Area",
+      "rent": 4200,
+      "rent_period": "month",
+      "negotiable": false,
+      "rent_display": "$4,200/mo",
+      "landlord_pays": "",
+      "accepts_hud": false,
+      "phones": [
+        "732-674-6000"
+      ],
+      "furnished": false,
+      "comments": "Brand new duplex, Holden Sq., space for Peasch kitchen, study entrance.",
+      "lat": 40.0528,
+      "lng": -74.2148,
+      "geo": "place",
+      "geo_unknown": [],
+      "geo_unverified": [],
+      "geo_spread": 0
+    },
+    {
+      "id": "U1HH180_1060:14",
+      "type": "House",
+      "utilities_included": [],
+      "bedrooms": "5",
+      "bedrooms_num": 5,
+      "baths": "3½",
+      "location": "Manchester / Pine Lake Park, Manchester",
+      "rent": 4000,
+      "rent_period": "month",
+      "negotiable": false,
+      "rent_display": "$4,000/mo",
+      "landlord_pays": "",
+      "accepts_hud": false,
+      "phones": [
+        "732-674-6000"
+      ],
+      "furnished": false,
+      "comments": "Modern kitchen, big deck, hardwood flooring, full finished basement.",
+      "lat": 40.00317,
+      "lng": -74.25653,
+      "geo": "place",
+      "geo_unknown": [],
+      "geo_unverified": [],
+      "geo_spread": 0
+    },
+    {
+      "id": "9TT46_665:13",
+      "type": "Townhouse / Attached",
+      "utilities_included": [],
+      "bedrooms": "3",
+      "bedrooms_num": 3,
+      "baths": "1½",
+      "location": "Cov.:Governors",
+      "rent": null,
+      "rent_period": "month",
+      "negotiable": false,
+      "rent_display": "Call to discuss",
+      "landlord_pays": "",
+      "accepts_hud": false,
+      "phones": [
+        "732-581-2205"
+      ],
+      "furnished": false,
+      "comments": "Very nice and well-maintained. Available immediately.",
+      "lat": null,
+      "lng": null,
+      "geo": null,
+      "geo_unknown": [
+        "cov governors"
+      ],
+      "geo_unverified": [],
+      "geo_spread": 0
+    },
+    {
+      "id": "1HH172_1046:9",
+      "type": "House",
+      "utilities_included": [],
+      "bedrooms": "5",
+      "bedrooms_num": 5,
+      "baths": "3",
+      "location": "Toms River",
+      "rent": null,
+      "rent_period": "month",
+      "negotiable": false,
+      "rent_display": "Call to discuss",
+      "landlord_pays": "",
+      "accepts_hud": false,
+      "phones": [
+        "732-557-1169"
+      ],
+      "furnished": false,
+      "comments": "Beautiful colonial, corner lot, large yard, near shuls!Short/long term. Gazebo, huge deck.",
+      "lat": 40.02142,
+      "lng": -74.22864,
+      "geo": "town",
+      "geo_unknown": [],
+      "geo_unverified": [],
+      "geo_spread": 0,
+      "geo_area_miles": 1.1
+    },
+    {
+      "id": "U11TT80_1060:16",
+      "type": "Townhouse / Attached",
+      "utilities_included": [],
+      "bedrooms": "3",
+      "bedrooms_num": 3,
+      "baths": "3½",
+      "location": "Jackson 21",
+      "rent": 3500,
+      "rent_period": "month",
+      "negotiable": false,
+      "rent_display": "$3,500/mo",
+      "landlord_pays": "",
+      "accepts_hud": false,
+      "phones": [
+        "732-674-6000"
+      ],
+      "furnished": false,
+      "comments": "New construction, Crofton model. Over 3000 square feet, 2 car garage & finished basement.",
+      "lat": 40.13763,
+      "lng": -74.35417,
+      "geo": "place",
+      "geo_unknown": [],
+      "geo_unverified": [],
+      "geo_spread": 0
+    },
+    {
+      "id": "U11TT80_1060:17",
+      "type": "Townhouse / Attached",
+      "utilities_included": [],
+      "bedrooms": "5",
+      "bedrooms_num": 5,
+      "baths": "3½",
+      "location": "Yesodei Court, Wilson, Lakewood",
+      "rent": 4000,
+      "rent_period": "month",
+      "negotiable": false,
+      "rent_display": "$4,000/mo",
+      "landlord_pays": "",
+      "accepts_hud": false,
+      "phones": [
+        "848-525-8908",
+        "848-480-5609"
+      ],
+      "furnished": false,
+      "comments": "Brand new, upgrades throughout, 12 month lease. Available mid January.",
+      "lat": null,
+      "lng": null,
+      "geo": null,
+      "geo_unknown": [
+        "wilson",
+        "yesodei ct"
+      ],
+      "geo_unverified": [],
+      "geo_spread": 0,
+      "location_printed": "Wilson / Yesodei Ct."
+    },
+    {
+      "id": "U1HH180_1060:18",
+      "type": "House",
+      "utilities_included": [],
+      "bedrooms": "5",
+      "bedrooms_num": 5,
+      "baths": "2½",
+      "location": "Presidential Estates",
+      "rent": null,
+      "rent_period": "month",
+      "negotiable": false,
+      "rent_display": "Call to discuss",
+      "landlord_pays": "",
+      "accepts_hud": false,
+      "phones": [
+        "718-964-8934"
+      ],
+      "furnished": false,
+      "comments": "Freshly painted, new kitchen, beautiful condition,built in sukkah porch. Avail immediately.",
+      "lat": null,
+      "lng": null,
+      "geo": null,
+      "geo_unknown": [
+        "presidential estates"
+      ],
+      "geo_unverified": [],
+      "geo_spread": 0
+    },
+    {
+      "id": "U1HH180_1060:20",
+      "type": "House",
+      "utilities_included": [],
+      "bedrooms": "4",
+      "bedrooms_num": 4,
+      "baths": "2½",
+      "location": "Woodbine / Locust",
+      "rent": null,
+      "rent_period": "month",
+      "negotiable": false,
+      "rent_display": "Call to discuss",
+      "landlord_pays": "",
+      "accepts_hud": false,
+      "phones": [
+        "929-814-4625"
+      ],
+      "furnished": false,
+      "comments": "Available immediately.",
+      "lat": 40.04684,
+      "lng": -74.20966,
+      "geo": "place",
+      "geo_unknown": [
+        "woodbine"
+      ],
+      "geo_unverified": [],
+      "geo_spread": 0
+    },
+    {
+      "id": "1HH180_1060:1",
+      "type": "House",
+      "utilities_included": [],
+      "bedrooms": "3",
+      "bedrooms_num": 3,
+      "baths": "1",
+      "location": "Regent Place, Lakewood",
+      "rent": 3000,
+      "rent_period": "month",
+      "negotiable": false,
+      "rent_display": "$3,000/mo",
+      "landlord_pays": "",
+      "accepts_hud": false,
+      "phones": [
+        "848-210-3635"
+      ],
+      "furnished": false,
+      "comments": "Single family house. Deposit one month.",
+      "lat": null,
+      "lng": null,
+      "geo": null,
+      "geo_unknown": [
+        "regent place"
+      ],
+      "geo_unverified": [],
+      "geo_spread": 0,
+      "location_printed": "Regent Place"
+    },
+    {
+      "id": "1HH180_1060:2",
+      "type": "House",
+      "utilities_included": [],
+      "bedrooms": "3",
+      "bedrooms_num": 3,
+      "baths": "2",
+      "location": "Evergreen Avenue, Chestnut Estates, Lakewood",
+      "rent": 3000,
+      "rent_period": "month",
+      "negotiable": false,
+      "rent_display": "$3,000/mo",
+      "landlord_pays": "",
+      "accepts_hud": false,
+      "phones": [
+        "848-210-3635"
+      ],
+      "furnished": false,
+      "comments": "Single family house on Evergreen Avenue. Deposit one month.",
+      "lat": null,
+      "lng": null,
+      "geo": null,
+      "geo_unknown": [
+        "chestnut estates"
+      ],
+      "geo_unverified": [],
+      "geo_spread": 0,
+      "location_printed": "Chestnut Estates",
+      "areas": [
+        "Evergreen Avenue"
+      ]
+    },
+    {
+      "id": "11TT80_1060:3",
+      "type": "Townhouse / Attached",
+      "utilities_included": [],
+      "bedrooms": "3",
+      "bedrooms_num": 3,
+      "baths": "2½",
+      "location": "Saratogaoffthe 70",
+      "rent": null,
+      "rent_period": "month",
+      "negotiable": false,
+      "rent_display": "Call to discuss",
+      "landlord_pays": "",
+      "accepts_hud": false,
+      "phones": [
+        "516-710-1049"
+      ],
+      "furnished": false,
+      "comments": "Beautiful town house, desired neighborhood. Full unfinished basement & garage. Available February 1.",
+      "lat": null,
+      "lng": null,
+      "geo": null,
+      "geo_unknown": [
+        "saratogaoffthe 70"
+      ],
+      "geo_unverified": [],
+      "geo_spread": 0
+    },
+    {
+      "id": "11TT80_1060:5",
+      "type": "Townhouse / Attached",
+      "utilities_included": [],
+      "bedrooms": "2",
+      "bedrooms_num": 2,
+      "baths": "2½",
+      "location": "Woodbine / Locust",
+      "rent": null,
+      "rent_period": "month",
+      "negotiable": false,
+      "rent_display": "Call to discuss",
+      "landlord_pays": "",
+      "accepts_hud": false,
+      "phones": [
+        "347-454-1099"
+      ],
+      "furnished": false,
+      "comments": "Renovated two-floor home. No basement. Private backyard. Available immediately.",
+      "lat": 40.04684,
+      "lng": -74.20966,
+      "geo": "place",
+      "geo_unknown": [
+        "woodbine"
+      ],
+      "geo_unverified": [],
+      "geo_spread": 0
+    },
+    {
+      "id": "1HH180_1060:6",
+      "type": "House",
+      "utilities_included": [],
+      "bedrooms": "3",
+      "bedrooms_num": 3,
+      "baths": "1",
+      "location": "Glen Area",
+      "rent": null,
+      "rent_period": "month",
+      "negotiable": false,
+      "rent_display": "Call to discuss",
+      "landlord_pays": "",
+      "accepts_hud": false,
+      "phones": [
+        "609-310-1133"
+      ],
+      "furnished": false,
+      "comments": "Redone older house. Available immediately for 6–12 months.",
+      "lat": null,
+      "lng": null,
+      "geo": null,
+      "geo_unknown": [
+        "glen"
+      ],
       "geo_unverified": [],
       "geo_spread": 0
     }
@@ -6921,7 +6609,7 @@
     },
     {
       "name": "14th Street",
-      "n": 2
+      "n": 0
     },
     {
       "name": "22 Enclave Blvd.",
@@ -6929,7 +6617,7 @@
     },
     {
       "name": "415 Laurel Ave.",
-      "n": 1
+      "n": 0
     },
     {
       "name": "55+Community",
@@ -6937,6 +6625,10 @@
     },
     {
       "name": "5th & Lexington",
+      "n": 1
+    },
+    {
+      "name": "7th & Madison",
       "n": 1
     },
     {
@@ -6949,7 +6641,7 @@
     },
     {
       "name": "9th & Monmouth",
-      "n": 1
+      "n": 0
     },
     {
       "name": "Aisle 9",
@@ -6977,7 +6669,7 @@
     },
     {
       "name": "Arlington",
-      "n": 4
+      "n": 3
     },
     {
       "name": "Attaya",
@@ -7009,7 +6701,7 @@
     },
     {
       "name": "Bergen",
-      "n": 0
+      "n": 1
     },
     {
       "name": "Beverly Court",
@@ -7025,7 +6717,7 @@
     },
     {
       "name": "Brook Hill",
-      "n": 6
+      "n": 4
     },
     {
       "name": "Brookwood",
@@ -7033,7 +6725,7 @@
     },
     {
       "name": "Brookwood 1",
-      "n": 3
+      "n": 2
     },
     {
       "name": "Brookwood 3",
@@ -7045,7 +6737,11 @@
     },
     {
       "name": "Brookwood 4 Jackson",
-      "n": 3
+      "n": 2
+    },
+    {
+      "name": "Buttell Avenue",
+      "n": 1
     },
     {
       "name": "Candlewood",
@@ -7061,7 +6757,7 @@
     },
     {
       "name": "Central",
-      "n": 2
+      "n": 3
     },
     {
       "name": "Central Avenue",
@@ -7080,12 +6776,20 @@
       "n": 0
     },
     {
+      "name": "Chesterfield",
+      "n": 1
+    },
+    {
       "name": "Chestnut",
-      "n": 3
+      "n": 4
     },
     {
       "name": "Chestnut Acres",
-      "n": 0
+      "n": 1
+    },
+    {
+      "name": "Chestnut Estates",
+      "n": 1
     },
     {
       "name": "Chestnut Gardens",
@@ -7117,15 +6821,19 @@
     },
     {
       "name": "County Ln",
-      "n": 0
+      "n": 1
     },
     {
       "name": "Courtney",
       "n": 0
     },
     {
-      "name": "Cov.:Princeton",
+      "name": "Cov.:Governors",
       "n": 1
+    },
+    {
+      "name": "Cov.:Princeton",
+      "n": 0
     },
     {
       "name": "Crest Hill",
@@ -7141,11 +6849,11 @@
     },
     {
       "name": "Daniel Drive",
-      "n": 2
+      "n": 1
     },
     {
       "name": "Daniel off Marc Dr.",
-      "n": 1
+      "n": 0
     },
     {
       "name": "Dewey Ave.",
@@ -7169,11 +6877,11 @@
     },
     {
       "name": "East End",
-      "n": 2
+      "n": 1
     },
     {
       "name": "East End Avenue",
-      "n": 1
+      "n": 0
     },
     {
       "name": "Elmwood Village",
@@ -7193,15 +6901,19 @@
     },
     {
       "name": "Flair",
-      "n": 1
+      "n": 0
     },
     {
       "name": "Forest Park",
       "n": 1
     },
     {
+      "name": "Glen",
+      "n": 2
+    },
+    {
       "name": "Glen Ave.",
-      "n": 1
+      "n": 0
     },
     {
       "name": "Glen Avenue",
@@ -7225,7 +6937,7 @@
     },
     {
       "name": "Harvard",
-      "n": 1
+      "n": 0
     },
     {
       "name": "Harvard Street",
@@ -7297,7 +7009,7 @@
     },
     {
       "name": "Jackson",
-      "n": 9
+      "n": 7
     },
     {
       "name": "Jackson 21",
@@ -7317,11 +7029,11 @@
     },
     {
       "name": "James St.",
-      "n": 0
+      "n": 1
     },
     {
       "name": "James St.Area",
-      "n": 1
+      "n": 0
     },
     {
       "name": "James Street",
@@ -7332,8 +7044,12 @@
       "n": 0
     },
     {
-      "name": "Kol Shimshon",
+      "name": "Kennedy",
       "n": 1
+    },
+    {
+      "name": "Kol Shimshon",
+      "n": 0
     },
     {
       "name": "Lakewood",
@@ -7357,7 +7073,7 @@
     },
     {
       "name": "Locust",
-      "n": 2
+      "n": 4
     },
     {
       "name": "Locust Grove",
@@ -7365,7 +7081,7 @@
     },
     {
       "name": "Locust Street",
-      "n": 1
+      "n": 0
     },
     {
       "name": "Lutzk near Westgate",
@@ -7377,11 +7093,11 @@
     },
     {
       "name": "Manchester",
-      "n": 1
+      "n": 2
     },
     {
       "name": "Manetta",
-      "n": 1
+      "n": 0
     },
     {
       "name": "Marc Drive",
@@ -7401,7 +7117,7 @@
     },
     {
       "name": "Medina Rd.",
-      "n": 2
+      "n": 1
     },
     {
       "name": "Melville",
@@ -7409,6 +7125,10 @@
     },
     {
       "name": "Miller",
+      "n": 2
+    },
+    {
+      "name": "Monm.",
       "n": 1
     },
     {
@@ -7425,7 +7145,7 @@
     },
     {
       "name": "N. Oakland",
-      "n": 1
+      "n": 0
     },
     {
       "name": "Near Chateau",
@@ -7441,7 +7161,7 @@
     },
     {
       "name": "New Central",
-      "n": 3
+      "n": 2
     },
     {
       "name": "New Central Ave.",
@@ -7449,7 +7169,7 @@
     },
     {
       "name": "New England Village",
-      "n": 1
+      "n": 0
     },
     {
       "name": "New Hamp.",
@@ -7481,7 +7201,7 @@
     },
     {
       "name": "Ocean Pointe",
-      "n": 1
+      "n": 0
     },
     {
       "name": "Off Chestnut",
@@ -7505,7 +7225,7 @@
     },
     {
       "name": "Park Ave.",
-      "n": 1
+      "n": 0
     },
     {
       "name": "Pawnee",
@@ -7517,14 +7237,22 @@
     },
     {
       "name": "Pine River",
-      "n": 1
+      "n": 2
     },
     {
       "name": "Pine St.",
       "n": 0
     },
     {
+      "name": "Presidential Estates",
+      "n": 1
+    },
+    {
       "name": "Prime Jackson",
+      "n": 1
+    },
+    {
+      "name": "Princeton & E.9th",
       "n": 1
     },
     {
@@ -7541,7 +7269,7 @@
     },
     {
       "name": "Raintree",
-      "n": 6
+      "n": 4
     },
     {
       "name": "Ramtown",
@@ -7552,8 +7280,12 @@
       "n": 0
     },
     {
+      "name": "Regent Place",
+      "n": 1
+    },
+    {
       "name": "Ridge",
-      "n": 9
+      "n": 5
     },
     {
       "name": "Rockwell",
@@ -7581,14 +7313,18 @@
     },
     {
       "name": "Rt.9",
-      "n": 0
-    },
-    {
-      "name": "Rt.9 & Cross",
       "n": 1
     },
     {
+      "name": "Rt.9 & Cross",
+      "n": 0
+    },
+    {
       "name": "Saratoga",
+      "n": 1
+    },
+    {
+      "name": "Saratogaoffthe 70",
       "n": 1
     },
     {
@@ -7613,6 +7349,10 @@
     },
     {
       "name": "Somerst",
+      "n": 0
+    },
+    {
+      "name": "South Lake",
       "n": 1
     },
     {
@@ -7624,8 +7364,12 @@
       "n": 1
     },
     {
+      "name": "Squankm",
+      "n": 1
+    },
+    {
       "name": "Squankum",
-      "n": 2
+      "n": 3
     },
     {
       "name": "St. Katherine",
@@ -7637,23 +7381,23 @@
     },
     {
       "name": "Stamford Meadows",
-      "n": 2
-    },
-    {
-      "name": "Sterling Forest",
-      "n": 2
-    },
-    {
-      "name": "Sterling Place",
-      "n": 0
-    },
-    {
-      "name": "Sunset",
       "n": 1
     },
     {
+      "name": "Sterling Forest",
+      "n": 1
+    },
+    {
+      "name": "Sterling Place",
+      "n": 1
+    },
+    {
+      "name": "Sunset",
+      "n": 0
+    },
+    {
       "name": "Sunset & James",
-      "n": 4
+      "n": 3
     },
     {
       "name": "Tamarind Park",
@@ -7661,7 +7405,7 @@
     },
     {
       "name": "The 70",
-      "n": 2
+      "n": 3
     },
     {
       "name": "The 70 Phase I",
@@ -7669,7 +7413,7 @@
     },
     {
       "name": "The 70 Phase II",
-      "n": 2
+      "n": 1
     },
     {
       "name": "The Reserve",
@@ -7681,7 +7425,7 @@
     },
     {
       "name": "Toms River",
-      "n": 5
+      "n": 6
     },
     {
       "name": "Topaz",
@@ -7696,8 +7440,12 @@
       "n": 1
     },
     {
-      "name": "Villas",
+      "name": "Vermont & Locust",
       "n": 2
+    },
+    {
+      "name": "Villas",
+      "n": 1
     },
     {
       "name": "W. County Ln.",
@@ -7717,10 +7465,22 @@
     },
     {
       "name": "Whitewater Ct.",
-      "n": 1
+      "n": 0
     },
     {
       "name": "Williams St.",
+      "n": 1
+    },
+    {
+      "name": "Wilson",
+      "n": 1
+    },
+    {
+      "name": "Woodbine",
+      "n": 2
+    },
+    {
+      "name": "Woods",
       "n": 1
     },
     {
@@ -7737,7 +7497,11 @@
     },
     {
       "name": "Yesodei Court",
-      "n": 3
+      "n": 2
+    },
+    {
+      "name": "Yesodei Ct.",
+      "n": 1
     }
   ],
   "places": {
@@ -8128,8 +7892,8 @@
     },
     "jackson": {
       "name": "Jackson",
-      "lat": 40.12611,
-      "lng": -74.29469
+      "lat": 40.12709,
+      "lng": -74.2981
     },
     "jackson 21": {
       "name": "Jackson 21",
@@ -8568,8 +8332,8 @@
     },
     "toms river": {
       "name": "Toms River",
-      "lat": 40.01778,
-      "lng": -74.22919
+      "lat": 40.02142,
+      "lng": -74.22864
     },
     "topaz": {
       "name": "Topaz",
@@ -9579,8 +9343,8 @@
     },
     {
       "name": "Jackson",
-      "lat": 40.12611,
-      "lng": -74.29469
+      "lat": 40.12709,
+      "lng": -74.2981
     },
     {
       "name": "Jackson 21",
@@ -10145,8 +9909,8 @@
     },
     {
       "name": "Toms River",
-      "lat": 40.01778,
-      "lng": -74.22919
+      "lat": 40.02142,
+      "lng": -74.22864
     },
     {
       "name": "Topaz",
