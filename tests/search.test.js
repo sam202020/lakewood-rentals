@@ -1500,3 +1500,99 @@ test("rent suffixes still read /wk and /mo (the slash is only escaped in the sou
   assert.equal(S.PER_MONTH, "/mo");
   assert.equal(S.rentLabel(L({ rent: null, rent_display: "$450/week" })), "$450/wk");
 });
+
+// ---- the visitor's own notes and stars (owner, 2026-12-09): kept in the browser, never sent anywhere ----
+const AD = (over) => L(Object.assign({ id: "1A151_1008:9", location: "Ridge Avenue, Lakewood", location_printed: "Ridge Ave.", phones: ["732-555-0101"] }, over));
+const LIST = "Wednesday, Dec. 9, 2026";
+
+test("notes: a note is filed under the ad's printed code; an ad without a readable code under its phone and location", () => {
+  assert.equal(S.noteKey(AD()), "1A151_1008:9");
+  assert.equal(S.noteKey(AD({ id: "RCF916:9" })), "RCF916:9");
+  assert.equal(S.noteKey(AD({ id: "p2r27" })), "ph:7325550101|ridge ave.");
+  assert.equal(S.noteKey(AD({ id: "p9r3" })), S.noteKey(AD({ id: "p2r27" })));          // the made-up id changes weekly, the key does not
+});
+
+test("notes: writing, starring and clearing; an entry with no text and no star is removed", () => {
+  const store = S.parseNotes(null), x = AD();
+  assert.equal(S.noteFor(store, x), null);
+  S.setNote(store, x, { note: "called Tues, no answer" }, LIST, 5);
+  assert.deepEqual(S.noteFor(store, x), { note: "called Tues, no answer", star: false, t: 5,
+    seen: { location: "Ridge Avenue, Lakewood", printed: "ridge ave.", type: "Apartment", bedrooms: "2", baths: "1", rent: "$1,800/mo",
+            phones: ["732-555-0101"], list: LIST } });
+  S.setNote(store, x, { star: true }, LIST, 6);
+  assert.equal(S.noteFor(store, x).note, "called Tues, no answer");                     // the star does not touch the text
+  assert.equal(S.noteFor(store, x).star, true);
+  S.setNote(store, x, { note: "   " }, LIST, 7);
+  assert.equal(S.noteFor(store, x).star, true);                                         // still starred, so still kept
+  assert.equal(S.setNote(store, x, { star: false }, LIST, 8), null);
+  assert.deepEqual(store.items, {});
+  assert.equal(S.setNote(store, x, { note: "x".repeat(5000) }, LIST, 9).note.length, S.NOTE_MAX);
+});
+
+test("notes: the stored text survives a round trip, and rubbish is read as no notes", () => {
+  const store = S.parseNotes(null);
+  S.setNote(store, AD(), { note: "nice porch", star: true }, LIST, 3);
+  assert.deepEqual(S.parseNotes(JSON.stringify(store)), store);
+  for (const bad of ["", "{", "null", "[1,2]", '"text"', '{"items":[1]}', '{"items":{"a":null,"b":5,"c":{"note":7},"d":{"note":"  "}}}'])
+    assert.deepEqual(S.parseNotes(bad), { v: 1, items: {} }, bad);
+  assert.deepEqual(S.parseNotes('{"items":{"k":{"note":"hi"}}}').items.k, { note: "hi", star: false, t: 0, seen: {} });   // an older shape
+  assert.equal(Object.getPrototypeOf(S.parseNotes('{"items":{"__proto__":{"note":"x"}}}').items), Object.prototype);
+});
+
+test("notes: a code that comes round again on a different ad does not get the earlier ad's note", () => {
+  const store = S.parseNotes(null);
+  S.setNote(store, AD(), { note: "landlord is flexible" }, LIST, 1);
+  const moved = AD({ phones: ["848-555-0199"] });                                       // new phone, same printed location: the same ad
+  assert.equal(S.noteFor(store, moved).note, "landlord is flexible");
+  const retitled = AD({ location: "Ridge Avenue & Brook Road, Lakewood", location_printed: "Ridge / Brook" });   // same phone
+  assert.equal(S.noteFor(store, retitled).note, "landlord is flexible");
+  const other = AD({ phones: ["848-555-0199"], location: "Raintree", location_printed: "Raintree" });
+  assert.equal(S.noteFor(store, other), null);
+  assert.deepEqual(S.goneNotes(store, [other]).map((g) => g.note), ["landlord is flexible"]);
+  S.setNote(store, other, { note: "a different place" }, LIST, 2);                      // writing on the new ad keeps the old note
+  assert.equal(S.noteFor(store, other).note, "a different place");
+  assert.deepEqual(S.goneNotes(store, [other]).map((g) => g.note), ["landlord is flexible"]);
+});
+
+test("notes: a listing that leaves the list keeps its note as last seen, and gets it back when it returns", () => {
+  const store = S.parseNotes(null), a = AD(), b = AD({ id: "2H220_1105:3", location: "Raintree", location_printed: "Raintree", rent: null, rent_display: "$450/week" });
+  S.setNote(store, a, { note: "too small" }, "Wednesday, Dec. 2, 2026", 1);
+  S.setNote(store, b, { star: true }, "Wednesday, Dec. 2, 2026", 2);
+  assert.deepEqual(S.goneNotes(store, [a, b]), []);
+  const gone = S.goneNotes(store, [a]);
+  assert.deepEqual(gone.map((g) => [g.key, g.star, g.seen.rent, g.seen.list]), [["2H220_1105:3", true, "$450/wk", "Wednesday, Dec. 2, 2026"]]);
+  assert.deepEqual(S.goneNotes(store, []).map((g) => g.key), ["2H220_1105:3", "1A151_1008:9"]);     // newest first
+  assert.equal(S.noteFor(store, b).star, true);                                          // back on the list: the star is there again
+});
+
+test("notes: each listing is marked, what is remembered follows the current list, and the filter shows only marked listings", () => {
+  const store = S.parseNotes(null), rows = S.enrich([AD(), AD({ id: "2H220_1105:3", location: "Raintree", rent: 2400 })]);
+  S.setNote(store, rows[0], { note: " asked for January " }, "Wednesday, Dec. 2, 2026", 1);
+  assert.equal(S.markNotes(store, rows, LIST), true);                                    // the list date moved on: write it back
+  assert.equal(S.markNotes(store, rows, LIST), false);
+  assert.deepEqual(rows.map((x) => [x._mine, x._note, x._star]), [[true, "asked for January", false], [false, "", false]]);
+  assert.equal(S.noteFor(store, rows[0]).seen.list, LIST);
+  const st = S.defaultState();
+  assert.equal(S.activeFilterCount(st), 0);
+  assert.equal(S.search(rows, st).length, 2);
+  st.mine = true;
+  assert.equal(S.activeFilterCount(st), 1);
+  assert.deepEqual(S.search(rows, st).map((x) => x.id), ["1A151_1008:9"]);
+});
+
+test("notes: copying all notes gives plain text, listed ones first and the gone ones after", () => {
+  const store = S.parseNotes(null), a = AD(), b = AD({ id: "2H220_1105:3", location: "Raintree", type: "House / Attached", bedrooms: "4", baths: "2½", rent: 3500, phones: ["917-555-0144"] });
+  S.setNote(store, a, { note: "called Tues\nno answer", star: true }, LIST, 1);
+  S.setNote(store, b, { note: "rented?" }, "Wednesday, Dec. 2, 2026", 2);
+  assert.equal(S.notesText(store, [a], LIST), [
+    "My notes - Lakewood NJ Area Rentals, list of Dec. 9",
+    "",
+    "★ Ridge Avenue, Lakewood - Apartment, 2 bd, 1 ba, $1,800/mo - 732-555-0101",
+    "  called Tues",
+    "  no answer",
+    "",
+    "No longer listed:",
+    "",
+    "Raintree - House, 4 bd, 2½ ba, $3,500/mo - 917-555-0144 (last on the list of Dec. 2)",
+    "  rented?"].join("\n"));
+});

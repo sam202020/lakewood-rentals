@@ -314,6 +314,7 @@ var LakewoodSearch = (function () {
     return {
       q: "", types: new Set(), beds: 0, rent: NO_RENT_CAP, inclCall: true,
       utils: new Set(), furnished: false, shortterm: false, age55: false, sort: "default",
+      mine: false,    // only the listings the visitor starred or wrote a note on
       origin: null,   // {lat, lng}: where the visitor is, or a place they picked
       maxMiles: 0     // 0 = no distance limit
     };
@@ -335,6 +336,7 @@ var LakewoodSearch = (function () {
     if (S.furnished && !x._furnished) return false;
     if (S.shortterm && !x._short) return false;
     if (S.age55 && !x._age55) return false;
+    if (S.mine && !x._mine) return false;
     if (x.rent == null) { if (!S.inclCall) return false; }
     else if (S.rent < NO_RENT_CAP && x.rent > S.rent) return false;
     // Distance limit: needs search() to have set _dist; listings we could not
@@ -951,7 +953,125 @@ var LakewoodSearch = (function () {
   /** How many filter groups (not counting the search box, the distance chip or the visible 55+ chip) are switched on. */
   function activeFilterCount(S) {
     return (S.types.size ? 1 : 0) + (S.beds ? 1 : 0) + (S.rent < NO_RENT_CAP ? 1 : 0) +
-      (S.inclCall ? 0 : 1) + (S.utils.size ? 1 : 0) + (S.furnished ? 1 : 0) + (S.shortterm ? 1 : 0);
+      (S.inclCall ? 0 : 1) + (S.utils.size ? 1 : 0) + (S.furnished ? 1 : 0) + (S.shortterm ? 1 : 0) + (S.mine ? 1 : 0);
+  }
+
+  // ---- the visitor's own notes and stars (owner, 2026-12-09) ----
+  // Kept in the visitor's browser only and never sent anywhere. The page reads and writes one stored text; everything
+  // here works on the parsed `store`: {v: 1, items: {<key>: {note, star, t, seen}}}.
+  var NOTE_MAX = 2000;
+
+  function digits(p) { return String(p || "").replace(/\D/g, ""); }
+  function printedPlace(x) { return String(x.location_printed || x.location || "").toLowerCase().replace(/\s+/g, " ").trim(); }
+
+  /** What a note is filed under: the ad's printed code ("1A151_1008:9"), which stays the same for as long as the ad runs.
+   *  An ad whose code could not be read has a made-up id that changes every week ("p2r27"), so that one is filed under
+   *  its first phone number and the location as printed. */
+  function noteKey(x) {
+    var id = String(x.id || "");
+    if (/\d[_:]\d/.test(id)) return id;
+    return "ph:" + digits((x.phones || [])[0]) + "|" + printedPlace(x);
+  }
+
+  /** The stored text as a store. Anything unreadable or of the wrong shape is left out, never an error. */
+  function parseNotes(text) {
+    var out = { v: 1, items: {} }, raw = null;
+    try { raw = typeof text === "string" ? JSON.parse(text) : text; } catch (e) { raw = null; }
+    var items = raw && typeof raw === "object" && raw.items && typeof raw.items === "object" && !Array.isArray(raw.items) ? raw.items : {};
+    Object.keys(items).forEach(function (k) {
+      var e = items[k];
+      if (k === "__proto__" || !e || typeof e !== "object") return;
+      var note = typeof e.note === "string" ? e.note.slice(0, NOTE_MAX) : "", star = e.star === true;
+      if (!note.trim() && !star) return;
+      out.items[k] = { note: note, star: star, t: typeof e.t === "number" ? e.t : 0, seen: e.seen && typeof e.seen === "object" ? e.seen : {} };
+    });
+    return out;
+  }
+
+  /** What is remembered about a listing, so its note can still be shown after the listing has left the list. */
+  function seenOf(x, listDate) {
+    var wk = /^\$([\d,]+)\/week$/.exec(x.rent_display || "");
+    return {
+      location: x.location || "", printed: printedPlace(x), type: String(x.type || "").replace(" / Attached", ""),
+      bedrooms: x.bedrooms || "", baths: x.baths || "",
+      rent: x.rent != null ? "$" + x.rent.toLocaleString("en-US") + PER_MONTH : wk ? "$" + wk[1] + PER_WEEK : "",
+      phones: (x.phones || []).slice(0, 3), list: listDate || ""
+    };
+  }
+
+  /** A code can come round again on a different ad. It is the same ad when a phone number or the printed location still agrees. */
+  function sameAd(e, x) {
+    var s = e.seen || {}, had = (s.phones || []).map(digits), now = (x.phones || []).map(digits);
+    if (!had.length && !s.printed) return true;
+    if (had.some(function (p) { return p && now.indexOf(p) !== -1; })) return true;
+    return !!s.printed && s.printed === printedPlace(x);
+  }
+
+  /** The visitor's entry for listing `x`: {note, star, t, seen}, or null. */
+  function noteFor(store, x) {
+    var k = noteKey(x), e = Object.prototype.hasOwnProperty.call(store.items, k) ? store.items[k] : null;
+    return e && sameAd(e, x) ? e : null;
+  }
+
+  /** Write a note and/or a star on listing `x` (`change` holds `note`, `star` or both). An entry left with no text and no
+   *  star is removed. Returns the entry, or null when there is none any more. */
+  function setNote(store, x, change, listDate, now) {
+    var k = noteKey(x), old = noteFor(store, x);
+    if (!old && Object.prototype.hasOwnProperty.call(store.items, k)) {       // an earlier, different ad had this code: keep its note
+      store.items[k + " ~" + store.items[k].t] = store.items[k];
+      delete store.items[k];
+    }
+    var note = change.note != null ? String(change.note).slice(0, NOTE_MAX) : old ? old.note : "";
+    var star = change.star != null ? !!change.star : old ? old.star : false;
+    if (!note.trim() && !star) { delete store.items[k]; return null; }
+    return (store.items[k] = { note: note, star: star, t: now || 0, seen: seenOf(x, listDate) });
+  }
+
+  /** Mark every listing with the visitor's note and star (`_mine`, `_note`, `_star`) and refresh what is remembered about
+   *  the ones still listed. Returns true when the store changed and should be written back. */
+  function markNotes(store, listings, listDate) {
+    var changed = false;
+    listings.forEach(function (x) {
+      var e = noteFor(store, x);
+      x._mine = !!e; x._note = e ? e.note.trim() : ""; x._star = !!(e && e.star);
+      if (!e) return;
+      var s = seenOf(x, listDate);
+      if (JSON.stringify(s) !== JSON.stringify(e.seen)) { e.seen = s; changed = true; }
+    });
+    return changed;
+  }
+
+  /** Entries whose listing is no longer on the list, newest first: [{key, note, star, t, seen}]. */
+  function goneNotes(store, listings) {
+    var here = {};
+    listings.forEach(function (x) { if (noteFor(store, x)) here[noteKey(x)] = true; });
+    return Object.keys(store.items).filter(function (k) { return !here[k]; }).map(function (k) {
+      var e = store.items[k];
+      return { key: k, note: e.note.trim(), star: e.star, t: e.t, seen: e.seen || {} };
+    }).sort(function (a, b) { return b.t - a.t; });
+  }
+
+  /** One line about a remembered listing: "Ridge Avenue, Lakewood - Apartment, 2 bd, $1,800/mo - 732-555-0101". */
+  function seenLine(s) {
+    var facts = [s.type, s.bedrooms ? s.bedrooms + " bd" : "", s.baths ? s.baths + " ba" : "", s.rent].filter(Boolean).join(", ");
+    return [s.location || "Listing", facts, (s.phones || []).join(", ")].filter(Boolean).join(" - ");
+  }
+
+  /** "Wednesday, Dec. 9, 2026" as "Dec. 9". */
+  function shortListDate(d) { return String(d || "").replace(/^[A-Za-z]+day,\s*/, "").replace(/,\s*\d{4}$/, ""); }
+
+  /** Every note as plain text, for "Copy all my notes": the listings still on the list in the given order, then the rest. */
+  function notesText(store, listings, listDate) {
+    var out = ["My notes - Lakewood NJ Area Rentals" + (listDate ? ", list of " + shortListDate(listDate) : "")];
+    function add(e, tail) {
+      out.push("", (e.star ? "★ " : "") + seenLine(e.seen || {}) + (tail || ""));
+      if (e.note.trim()) out.push("  " + e.note.trim().replace(/\n/g, "\n  "));
+    }
+    listings.forEach(function (x) { var e = noteFor(store, x); if (e) add(e); });
+    var gone = goneNotes(store, listings);
+    if (gone.length) out.push("", "No longer listed:");
+    gone.forEach(function (g) { add(g, g.seen.list ? " (last on the list of " + shortListDate(g.seen.list) + ")" : ""); });
+    return out.join("\n");
   }
 
   return {
@@ -1001,6 +1121,16 @@ var LakewoodSearch = (function () {
     countsHere: countsHere,
     countSwitch: countSwitch,
     callArea: callArea,
+    NOTE_MAX: NOTE_MAX,
+    noteKey: noteKey,
+    parseNotes: parseNotes,
+    noteFor: noteFor,
+    setNote: setNote,
+    markNotes: markNotes,
+    goneNotes: goneNotes,
+    seenLine: seenLine,
+    shortListDate: shortListDate,
+    notesText: notesText,
     search: search,
     searchAll: searchAll
   };

@@ -746,6 +746,55 @@
   .thsort.thsort--type span { font-size: 10px; text-transform: none; letter-spacing: 0; background: var(--accent-soft); border-radius: 4px; padding: 1px 5px; }
   .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 2000; max-width: calc(100vw - 32px);
     background: var(--ink); color: var(--paper); font-size: 14px; font-weight: 600; padding: 10px 16px; border-radius: 10px; box-shadow: var(--shadow); }
+
+  /* ---- the visitor's own stars and notes (owner, 2026-12-09): kept in the browser only ---- */
+  .star { font: inherit; line-height: 0; background: none; border: 0; padding: 5px; margin: -5px 3px -5px -5px; border-radius: 7px; cursor: pointer; color: var(--faint); vertical-align: -4px; flex: none; }
+  .star svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; display: block; }
+  .star:hover, .star[aria-pressed="true"] { color: var(--flag); }
+  .star[aria-pressed="true"] svg { fill: currentColor; }
+  .star:focus-visible, .softbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .starmark { color: var(--flag); }
+  .card__tr { display: flex; align-items: flex-start; gap: 8px; }
+  .card__tr .star { margin: -3px -5px 0 0; }
+  .mynote { font-size: 13px; line-height: 1.4; color: var(--ink); background: var(--flag-soft); border-left: 3px solid var(--flag); border-radius: 0 5px 5px 0; padding: 3px 8px; margin-top: 5px; overflow-wrap: anywhere; white-space: pre-line; font-weight: 400; }
+  .mynote b { font-weight: 700; color: var(--flag); }
+  .tbl tr.r .mynote { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 0; min-width: 100%; box-sizing: border-box; }   /* one line, and never widens its column */
+  .notebox { flex: 1 0 100%; display: flex; flex-direction: column; gap: 4px; max-width: 70ch; }
+  .notebox label { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+  .notebox textarea { font: inherit; font-size: 16px; line-height: 1.45; width: 100%; min-height: 66px; padding: 8px 10px; border: 1px solid var(--rule-strong); border-radius: 8px; background: var(--card); color: var(--ink); resize: vertical; }
+  .notebox textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .notebox small { font-size: 12px; color: var(--muted); }
+  .softbtn { font: inherit; font-size: 13px; font-weight: 600; border: 1px solid var(--accent); color: var(--accent-ink); background: var(--card); border-radius: 8px; padding: 6px 11px; cursor: pointer; }
+  .softbtn:hover { background: var(--accent-soft); }
+  .chip.minebtn { display: inline-flex; align-items: center; gap: 5px; align-self: center; }
+  .chip.minebtn > span:first-child { color: var(--flag); }
+  :root:root .chip.minebtn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  .results__count { margin-right: auto; }
+  .minebar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+  .copybox { flex: 1 0 100%; width: 100%; min-height: 150px; font: 13px/1.45 ui-monospace, Menlo, Consolas, monospace; padding: 8px 10px; border: 1px solid var(--rule-strong); border-radius: 8px; background: var(--card); color: var(--ink); }
+  .gone { grid-column: 1 / -1; margin-top: 20px; padding-top: 12px; border-top: 2px solid var(--rule-strong); }
+  .gone h2 { font-size: 15px; margin: 0 0 3px; }
+  .gone > p { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+  .gone__item { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px 16px; padding: 10px 0; border-top: 1px solid var(--rule); }
+  .gone__what { flex: 1 1 300px; min-width: 0; font-size: 14px; line-height: 1.45; }
+  .gone__what small { display: block; color: var(--muted); font-size: 12px; }
+  .gone__act { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .gone .call { background: none; color: var(--accent-ink); border: 1px solid var(--accent); padding: 6px 11px; font-size: 13px; }
+  :root:root .gone .call { color: var(--accent-ink); }
+  .mpop__note { margin-top: 5px; padding: 3px 7px; background: #F5EBDD; border-left: 3px solid #9A5B12; border-radius: 0 4px 4px 0; overflow-wrap: anywhere; white-space: pre-line; }
+  @media (max-width: 860px) {
+    .minebar, .gone { padding-left: 14px; padding-right: 14px; }
+    .minebar { margin: 6px 0 8px; }
+    .softbtn, .gone .call { min-height: 44px; font-size: 14px; display: inline-flex; align-items: center; }
+    .results__bar .chip.minebtn { min-height: 36px; padding: 0 10px; flex: none; }
+    .results__bar:has(.minebtn:not([hidden])) .sort select { max-width: 34vw; }
+    .prow__top .star { margin: -8px -6px -8px auto; padding: 9px; }
+    .prow__top .star svg { width: 21px; height: 21px; }
+    .prow:not(.card--on) .mynote { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .prow .mynote { margin-top: 3px; }
+    .tbl .where .mynote b { display: inline; }
+    .notebox { max-width: none; }
+  }
 </style>
 
 <!--__BODY__-->
@@ -840,6 +889,7 @@
       <div class="split__list">
         <div class="results__bar">
           <div class="results__count"><b id="count">0</b> <span id="countWord">listings</span><span class="results__priced" id="pricedCount"></span></div>
+          <button type="button" class="chip minebtn" id="mineBtn" aria-pressed="false" hidden title="Show only the listings you starred or wrote a note on"><span aria-hidden="true">&#9733;</span> <span>My notes</span> <b id="mineCount"></b></button>
           <div class="seg" id="modeToggle" role="group" aria-label="Show listings as">
             <button type="button" data-mode="cards" aria-pressed="false">Cards</button>
             <button type="button" data-mode="table" aria-pressed="true">Table</button>
@@ -864,6 +914,9 @@
           </label>
         </div>
         <div class="related" id="related" hidden></div>
+        <div class="minebar" id="minebar" hidden><span>Your stars and notes are saved on this device only.</span>
+          <button type="button" class="softbtn" id="copyNotes">Copy all my notes</button>
+          <textarea class="copybox" id="copyBox" readonly hidden aria-label="All my notes, to copy"></textarea></div>
         <div class="grid" id="grid"></div>
         <div class="tablewrap" id="tablewrap" hidden></div>
         <div class="fineprint" id="fineprint">
@@ -876,6 +929,7 @@
           <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</span>
           To list your property, or once a unit is rented, contact Masa U&rsquo;Matan at 732-364-9392. Updated <span id="genAt">&mdash;</span>.
           <button class="themebtn" id="themebtn" type="button">Light / dark</button><span id="kickerDate" hidden></span></p>
+          <p>Your notes and stars are saved only on this phone or computer and are never sent anywhere.</p>
           <p><span id="countLine" hidden>Visits, call taps and map opens are counted anonymously, without cookies.</span>
           <b id="countNote" hidden>Not counting this device (add #count to the address to count it again).</b></p>
         </div>
@@ -907,6 +961,142 @@
   "use strict";
   var DATA = JSON.parse(document.getElementById("payload").textContent) || { listings: [] };
   var L = LakewoodSearch.enrich(DATA.listings || []);
+
+  // ---- the visitor's own stars and notes (owner, 2026-12-09): kept in this browser only and never sent anywhere ----
+  var NOTES = LakewoodSearch.parseNotes(null), notesKept = true, noteTimer = null, noteOpenId = null, BYID = {};
+  L.forEach(function (x) { BYID[x.id] = x; });
+  function toast(text) {
+    var t = document.createElement("div");
+    t.className = "toast"; t.setAttribute("role", "status"); t.textContent = text;
+    document.body.appendChild(t); setTimeout(function () { t.remove(); }, 8000);
+  }
+  function keptText() { return notesKept ? "Saved on this device only." : "This browser is not saving notes."; }
+  function writeNotes() {
+    clearTimeout(noteTimer); noteTimer = null;
+    try {
+      if (Object.keys(NOTES.items).length) localStorage.setItem("lr-notes", JSON.stringify(NOTES));
+      else localStorage.removeItem("lr-notes");
+      notesKept = true;
+    } catch (e) { notesKept = false; }
+    [].forEach.call(document.querySelectorAll(".notebox small"), function (el) { el.textContent = keptText(); });
+  }
+  function writeNotesSoon() { if (!noteTimer) noteTimer = setTimeout(writeNotes, 400); }
+  // `first` is the page opening: only then is what is remembered about each listing written back (two open tabs must not answer each other for ever)
+  function readNotes(first) {
+    try {
+      NOTES = LakewoodSearch.parseNotes(localStorage.getItem("lr-notes"));
+      if (first) { localStorage.setItem("lr-probe", "1"); localStorage.removeItem("lr-probe"); }
+      notesKept = true;
+    } catch (e) { notesKept = false; }
+    if (LakewoodSearch.markNotes(NOTES, L, DATA.list_date) && first && notesKept) writeNotes();
+  }
+  readNotes(true);
+  var STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg>';
+  function starLabel(x) { return (x._star ? "Saved: " : "Save ") + (x.location || "this listing"); }
+  function starBtn(x) {
+    return '<button type="button" class="star" data-star="' + esc(x.id) + '" aria-pressed="' + (x._star ? "true" : "false") + '" aria-label="' + esc(starLabel(x)) +
+      '" title="' + (x._star ? "Saved. Click to remove the star" : "Save this listing") + '">' + STAR_SVG + "</button>";
+  }
+  function noteLine(x) {
+    return '<div class="mynote" data-noteline="' + esc(x.id) + '"' + (x._note ? "" : " hidden") + "><b>My note:</b> <bdi>" + esc(x._note) + "</bdi></div>";
+  }
+  function noteBox(x) {
+    var e = LakewoodSearch.noteFor(NOTES, x);
+    return '<div class="notebox"><label for="note-' + esc(x.id) + '">My note</label>' +
+      '<textarea id="note-' + esc(x.id) + '" data-note="' + esc(x.id) + '" rows="2" maxlength="' + LakewoodSearch.NOTE_MAX +
+      '" placeholder="Called? Seen it? Only you see this.">' + esc(e ? e.note : "") + "</textarea><small>" + keptText() + "</small></div>";
+  }
+  // a phone row that is opened gets its note box then (not one box for every row of the list)
+  function ensureNoteBox(row, id) {
+    var more = row && row.querySelector(".prow__more");
+    if (more && !more.querySelector(".notebox") && BYID[id]) more.insertAdjacentHTML("beforeend", noteBox(BYID[id]));
+  }
+  function mineCount() { return Object.keys(NOTES.items).length; }
+  function paintMine() {
+    var n = mineCount(), b = document.getElementById("mineBtn");
+    b.hidden = !n && !S.mine; b.setAttribute("aria-pressed", S.mine ? "true" : "false");
+    document.getElementById("mineCount").textContent = n || "";
+  }
+  // one listing's star and note changed: repaint just those pieces, never the whole list (a redraw would take the keyboard away)
+  function paintNote(id) {
+    var x = BYID[id], sel = '="' + cssId(id) + '"]';
+    [].forEach.call(document.querySelectorAll("[data-noteline" + sel), function (el) { el.hidden = !x._note; el.querySelector("bdi").textContent = x._note; });
+    [].forEach.call(document.querySelectorAll("[data-star" + sel), function (b) {
+      b.setAttribute("aria-pressed", x._star ? "true" : "false");
+      if (b.classList.contains("star")) { b.setAttribute("aria-label", starLabel(x)); b.title = x._star ? "Saved. Click to remove the star" : "Save this listing"; }
+      else b.textContent = x._star ? "\u2605 Saved" : "\u2606 Save";
+    });
+    [].forEach.call(document.querySelectorAll("[data-noteopen" + sel), function (b) { b.textContent = x._note ? "Edit note" : "Add note"; });
+    [].forEach.call(document.querySelectorAll("[data-starmark" + sel), function (el) { el.hidden = !x._star; });
+  }
+  function saveMine(id, change, soon) {
+    var x = BYID[id];
+    if (!x) return;
+    var e = LakewoodSearch.setNote(NOTES, x, change, DATA.list_date, Date.now());
+    x._mine = !!e; x._note = e ? e.note.trim() : ""; x._star = !!(e && e.star);
+    if (soon) writeNotesSoon(); else writeNotes();
+    paintNote(id); paintMine();
+  }
+  function copyNotes() {
+    var text = LakewoodSearch.notesText(NOTES, L, DATA.list_date), box = document.getElementById("copyBox");
+    function show() { box.hidden = false; box.value = text; box.focus(); box.select(); toast("Select the text and copy it."); }
+    try { navigator.clipboard.writeText(text).then(function () { box.hidden = true; toast("Copied. Paste it into a message or a note."); }, show); }
+    catch (e) { show(); }
+  }
+  document.addEventListener("input", function (e) {
+    var id = e.target.getAttribute && e.target.getAttribute("data-note");
+    if (id) saveMine(id, { note: e.target.value }, true);
+  });
+  document.addEventListener("change", function (e) { if (e.target.getAttribute && e.target.getAttribute("data-note") && noteTimer) writeNotes(); });
+  window.addEventListener("pagehide", function () { if (noteTimer) writeNotes(); });
+  document.addEventListener("visibilitychange", function () { if (document.hidden && noteTimer) writeNotes(); });
+  window.addEventListener("storage", function (e) {                  // another tab of this site changed the notes
+    if (e.key !== "lr-notes" && e.key !== null) return;
+    readNotes(false);
+    var a = document.activeElement;
+    if (a && a.getAttribute && a.getAttribute("data-note")) paintMine(); else render();
+  });
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest("[data-star], [data-noteopen], [data-gonedel], #copyNotes, #mineBtn");
+    if (!t) return;
+    if (t.id === "mineBtn") { S.mine = !S.mine; render(); return; }
+    if (t.id === "copyNotes") { copyNotes(); return; }
+    var id = t.getAttribute("data-star");
+    if (id) {
+      var none = !mineCount();
+      if (BYID[id]) saveMine(id, { star: !BYID[id]._star });
+      if (none && mineCount()) toast("Saved. Your saved listings are under \u2605 My notes.");
+      return;
+    }
+    id = t.getAttribute("data-noteopen");
+    if (id) {                                                        // a card on a computer: open or close its note box
+      var card = t.closest(".card"), box = card.querySelector(".notebox");
+      if (box) { box.remove(); noteOpenId = null; return; }
+      [].forEach.call(grid.querySelectorAll(".card:not(.prow) .notebox"), function (el) { el.remove(); });
+      noteOpenId = id; card.insertAdjacentHTML("beforeend", noteBox(BYID[id])); card.querySelector("textarea").focus();
+      return;
+    }
+    if (t.getAttribute("data-armed")) { delete NOTES.items[t.getAttribute("data-gonedel")]; writeNotes(); render(); return; }
+    t.setAttribute("data-armed", "1"); t.textContent = "Delete for good?";
+    setTimeout(function () { t.removeAttribute("data-armed"); t.textContent = "Delete"; }, 4000);
+  });
+  // the saved listings that are not on this week's list, shown under the results while "My notes" is on
+  var goneEl = document.createElement("section");
+  goneEl.className = "gone";
+  function placeGone() {
+    var gone = S.mine ? LakewoodSearch.goneNotes(NOTES, L) : [];
+    if (!gone.length) { goneEl.remove(); return; }
+    goneEl.innerHTML = "<h2>No longer listed (" + gone.length + ")</h2><p>These are not on this week\u2019s list. Your notes stay here until you delete them.</p>" +
+      gone.map(function (g) {
+        var s = g.seen, facts = [s.type, s.bedrooms ? s.bedrooms + " bd" : "", s.baths ? s.baths + " ba" : "", s.rent].filter(Boolean).map(esc).join(" \u00b7 ");
+        return '<div class="gone__item"><div class="gone__what"><b>' + (g.star ? "\u2605 " : "") + esc(String(s.location || "Listing")) + "</b>" + (facts ? " \u00b7 " + facts : "") +
+          (s.list ? "<small>Last on the list of " + esc(LakewoodSearch.shortListDate(s.list)) + "</small>" : "") +
+          (g.note ? '<div class="mynote"><b>My note:</b> <bdi>' + esc(g.note) + "</bdi></div>" : "") + "</div>" +
+          '<div class="gone__act">' + (s.phones || []).map(function (p) { return '<a class="call" data-nocount="1" href="' + telHref(String(p)) + '">' + esc(String(p)) + "</a>"; }).join("") +
+          '<button type="button" class="softbtn" data-gonedel="' + esc(g.key) + '">Delete</button></div></div>';
+      }).join("");
+    fine.parentNode.insertBefore(goneEl, fine);
+  }
 
   var TYPES = ["Apartment", "House", "Townhouse / Attached", "Room"];
   var UTILS = ["Gas", "Electric", "Water", "Heat"];
@@ -1316,11 +1506,6 @@
   (function () {
     var code = DATA.counter || "";
     function flag() { try { return localStorage.getItem("skipgc"); } catch (e) { return null; } }
-    function toast(text) {
-      var t = document.createElement("div");
-      t.className = "toast"; t.setAttribute("role", "status"); t.textContent = text;
-      document.body.appendChild(t); setTimeout(function () { t.remove(); }, 8000);
-    }
     function paint() {
       document.getElementById("countNote").hidden = flag() !== "t";
       document.getElementById("countLine").hidden = !code;
@@ -1346,7 +1531,7 @@
     // one listener for every call link (cards, table rows, map pop-ups); capture, because the map stops clicks bubbling
     document.addEventListener("click", function (e) {
       var a = e.target.closest && e.target.closest('a[href^="tel:"]');
-      if (!a || flag() === "t" || !(window.goatcounter && window.goatcounter.count)) return;
+      if (!a || a.hasAttribute("data-nocount") || flag() === "t" || !(window.goatcounter && window.goatcounter.count)) return;
       window.goatcounter.count({ path: "call: " + (a.getAttribute("data-area") || "unknown"), title: "Call tap", event: true });
     }, true);
     // other events (the map being opened). The counter script loads on its own time, so wait a little for it; a device
@@ -1382,7 +1567,7 @@
     if (onMapToo || phone) {                          // a phone row always opens to show its full text
       d.setAttribute("data-id", x.id); d.tabIndex = 0;
       d.addEventListener("click", function (e) {
-        if (e.target.closest("a, button")) return;
+        if (e.target.closest("a, button, .notebox")) return;
         var sel = window.getSelection && window.getSelection();
         if (sel && String(sel).length) return;            // the visitor is selecting text
         selectListing(x.id, true);
@@ -1427,28 +1612,34 @@
         esc(x.type.replace(" / Attached", "")) + (typeof x._dist === "number" ? " \u00b7 " + meta.shift() : "");
       var extra = tags.slice(x._new ? 1 : 0);
       d.innerHTML =
-        '<div class="prow__main"><div class="prow__top">' + short + (x._new ? '<span class="tag newtag">New</span>' : "") + "</div>" +
+        '<div class="prow__main"><div class="prow__top">' + short + (x._new ? '<span class="tag newtag">New</span>' : "") + starBtn(x) + "</div>" +
         '<div class="prow__facts">' + facts + "</div>" +
         '<h3 class="card__loc">' + esc(x.location || "Location in PDF") + "</h3>" +
-        '<p class="card__desc">' + esc(x.comments) + "</p></div>" +
+        '<p class="card__desc">' + esc(x.comments) + "</p>" + noteLine(x) + "</div>" +
         (first ? '<a class="prow__call" href="' + telHref(first) + '"' + areaAttr(x) + ' aria-label="Call ' + esc(first) + " about " + esc(x.location || "this listing") + '">' + phoneIcon(22) + "</a>" : "") +
         '<div class="prow__more">' + (meta.length ? '<div class="card__meta">' + meta.join("") + "</div>" : "") +
         (extra.length ? '<div class="tags">' + extra.join("") + "</div>" : "") +
-        '<div class="card__calls">' + calls + (onMapToo ? '<button type="button" class="showmap" data-showmap="' + esc(x.id) + '">Show on map</button>' : "") + "</div></div>";
+        '<div class="card__calls">' + calls + (onMapToo ? '<button type="button" class="showmap" data-showmap="' + esc(x.id) + '">Show on map</button>' : "") + "</div>" +
+        (x.id === selectedId ? noteBox(x) : "") + "</div>";
       return d;
     }
 
     d.innerHTML =
-      '<div class="card__top">' + big + price + "</div>" +
+      '<div class="card__top">' + big + '<div class="card__tr">' + price + starBtn(x) + "</div></div>" +
       '<div class="card__nb"><h3 class="card__loc">' + esc(x.location || "Location in PDF") + "</h3> · " + esc(x.type.replace(" / Attached", "")) + "</div>" +
       (meta.length ? '<div class="card__meta">' + meta.join("") + "</div>" : "") +
       (tags.length ? '<div class="tags">' + tags.join("") + "</div>" : "") +
-      '<p class="card__desc">' + esc(x.comments) + "</p>" +
-      '<div class="card__calls">' + calls + "</div>";
+      '<p class="card__desc">' + esc(x.comments) + "</p>" + noteLine(x) +
+      '<div class="card__calls">' + calls + '<button type="button" class="softbtn" data-noteopen="' + esc(x.id) + '">' + (x._note ? "Edit note" : "Add note") + "</button></div>" +
+      (x.id === noteOpenId ? noteBox(x) : "");
     return d;
   }
 
   function render() {
+    if (S.mine && !mineCount()) S.mine = false;                    // nothing saved any more: back to the whole list
+    paintMine();
+    document.getElementById("minebar").hidden = !S.mine;
+    if (!S.mine) document.getElementById("copyBox").hidden = true;
     var res = LakewoodSearch.searchAll(L, S), rows = res.matches, others = res.others, all = rows.concat(others);
     var nf = LakewoodSearch.activeFilterCount(S); refreshDrops();
     fcount.textContent = nf; fcount.hidden = !nf;
@@ -1476,8 +1667,10 @@
     if (!all.length) {
       lastRows = []; mapRefresh([]);
       tablewrap.hidden = true; grid.hidden = false;
-      grid.innerHTML = '<div class="empty"><b>No matches</b>Try widening the rent range or clearing a filter.</div>';
-      grid.appendChild(fine);
+      grid.innerHTML = !S.mine ? '<div class="empty"><b>No matches</b>Try widening the rent range or clearing a filter.</div>'
+        : '<div class="empty"><b>No saved listings to show</b>' + (LakewoodSearch.goneNotes(NOTES, L).length === mineCount()
+          ? "The listings you saved are not on this week\u2019s list. They are just below." : "Try clearing a filter.") + "</div>";
+      grid.appendChild(fine); placeGone();
       return;
     }
     lastRows = all; lastSplit = rows.length;
@@ -1485,7 +1678,7 @@
     var kw = (S.q || "").trim(), split = kw && others.length ? rows.length : -1;
     var head = !kw || !others.length ? "" : rows.length ? rows.length + (rows.length === 1 ? " listing mentions " : " listings mention ") + "\u201c" + kw + "\u201d"
       : "No listing mentions \u201c" + kw + "\u201d \u00b7 showing all " + others.length + " listings";
-    if (asTable) { lastTableArgs = [all, split, head]; tablewrap.innerHTML = tableHtml(all, split, head); tablewrap.appendChild(fine); if (!isPhone()) refreshIndex(); mapRefresh(all); return; }
+    if (asTable) { lastTableArgs = [all, split, head]; tablewrap.innerHTML = tableHtml(all, split, head); tablewrap.appendChild(fine); placeGone(); if (!isPhone()) refreshIndex(); mapRefresh(all); return; }
     var frag = document.createDocumentFragment();
     if (head) frag.appendChild(kwNote(head, "kwhead"));
     all.slice(0, 400).forEach(function (x, i) {
@@ -1493,7 +1686,7 @@
       frag.appendChild(card(x));
     });
     grid.appendChild(frag);
-    grid.appendChild(fine);
+    grid.appendChild(fine); placeGone();
     mapRefresh(all);
   }
   function kwNote(text, cls) { var d = document.createElement("div"); d.className = "kwnote " + cls; d.textContent = text; return d; }
@@ -1589,13 +1782,14 @@
     function line(x) { return esc(x.type) + " · " + esc(x.bedrooms || "?") + " bd · " + (x.rent != null ? "$" + x.rent.toLocaleString() : esc(x.rent_display || "Call")); }
     if (g.rows.length === 1) {
       var x = g.rows[0], ph = (x.phones || [])[0];
-      return '<div class="mpop"><b>' + esc(x.location || "Location in PDF") + "</b><br>" + line(x) +
+      return '<div class="mpop"><b>' + (x._star ? "\u2605 " : "") + esc(x.location || "Location in PDF") + "</b><br>" + line(x) +
+        (x._note ? '<div class="mpop__note"><b>My note:</b> ' + esc(x._note) + "</div>" : "") +
         (ph ? '<br><a class="mpop__call" href="' + telHref(ph) + '"' + areaAttr(x) + '>' + esc(ph) + "</a>" : "") +
         "<small>Approximate area</small></div>";
     }
     return '<div class="mpop"><b>' + g.rows.length + " listings in this area</b>" +
       g.rows.map(function (x) {
-        return '<button type="button" class="mpop__row' + (x.id === selId ? " on" : "") + '" data-pick="' + esc(x.id) + '">' + esc(x.location) + " – " + line(x) + "</button>";
+        return '<button type="button" class="mpop__row' + (x.id === selId ? " on" : "") + '" data-pick="' + esc(x.id) + '">' + (x._mine ? "\u2605 " : "") + esc(x.location) + " – " + line(x) + "</button>";
       }).join("") + "<small>Approximate area</small></div>";
   }
 
@@ -1646,7 +1840,7 @@
     });
     [].forEach.call(grid.querySelectorAll(".card--on"), function (c) { c.classList.remove("card--on"); });
     var card = grid.querySelector('.card[data-id="' + cssId(selectedId) + '"]');
-    if (card) card.classList.add("card--on");
+    if (card) { card.classList.add("card--on"); ensureNoteBox(card, selectedId); }
     if (areaCircle) { MAP.removeLayer(areaCircle); areaCircle = null; }
     var p = pinFor(selectedId);
     if (!p) return null;
@@ -1681,6 +1875,7 @@
     else {
       clearSelection(); selectedId = id;
       if (row) row.classList.add("card--on");
+      ensureNoteBox(row, id);
     }
     if (row) window.scrollBy(0, row.getBoundingClientRect().top - was);      // a row closing above must not move the tapped one
   }
@@ -1743,19 +1938,21 @@
       h += '<tr class="r' + (on ? " on" : "") + '" tabindex="0" data-id="' + esc(x.id) + '">';
       if (phone) {
         var away = typeof x._dist === "number" ? (x._dist < 0.15 ? "Right here" : (x._dist < 10 ? x._dist.toFixed(1) : Math.round(x._dist)) + " mi") + " · " : "";
-        h += '<td class="where"><b>' + esc(x.location || "") + "</b><small>" + (x._new ? '<span class="tag newtag">New</span>' : "") + away + type +
-          (x.comments ? " · " + esc(x.comments) : "") + "</small></td>" + sizes + "<td>" +
+        h += '<td class="where"><b><span class="starmark" data-starmark="' + esc(x.id) + '"' + (x._star ? "" : " hidden") + ">\u2605 </span>" + esc(x.location || "") + "</b><small>" + (x._new ? '<span class="tag newtag">New</span>' : "") + away + type +
+          (x.comments ? " · " + esc(x.comments) : "") + "</small>" + noteLine(x) + "</td>" + sizes + "<td>" +
           (first ? '<a class="tcall" href="' + telHref(first) + '"' + areaAttr(x) + ' aria-label="Call ' + esc(first) + " about " + esc(x.location || "this listing") + '">' + phoneIcon(19) + "</a>" : "&ndash;") + "</td></tr>";
       } else {
-        h += "<td><b>" + esc(x.location || "") + "</b>" + (x._new ? ' <span class="tag newtag">New</span>' : "") + "</td><td>" + type + "</td>" + sizes +
-          '<td class="note"><span>' + esc(x.comments) + "</span></td><td>" + phones + "</td></tr>";
+        h += "<td>" + starBtn(x) + "<b>" + esc(x.location || "") + "</b>" + (x._new ? ' <span class="tag newtag">New</span>' : "") + "</td><td>" + type + "</td>" + sizes +
+          '<td class="note"><span>' + esc(x.comments) + "</span>" + noteLine(x) + "</td><td>" + phones + "</td></tr>";
       }
       if (on) {
         var tg = (x._furnished ? ["Furnished"] : []).concat(x._tags.map(function (t) { return t[0]; })).join(" · ");
         h += '<tr class="detail"><td colspan="' + cols + '"><div class="detail__in"><div class="detail__txt">' + esc(x.comments) +
           (phone ? '<div class="range__val">' + type + (x.utilities_included && x.utilities_included.length ? " · " + esc(x.utilities_included.join(", ")) + " included" : "") + "</div>" : "") +
           (tg ? '<div class="range__val">' + esc(tg) + "</div>" : "") + '</div>' + (phone ? phones.replace(/<br>/g, "") : "") +
-          (typeof x.lat === "number" && MAPPED ? '<button type="button" class="showmap" data-showmap="' + esc(x.id) + '">Show on map</button>' : "") + "</div></td></tr>";
+          (typeof x.lat === "number" && MAPPED ? '<button type="button" class="showmap" data-showmap="' + esc(x.id) + '">Show on map</button>' : "") +
+          (phone ? '<button type="button" class="softbtn" data-star="' + esc(x.id) + '" aria-pressed="' + (x._star ? "true" : "false") + '">' + (x._star ? "\u2605 Saved" : "\u2606 Save") + "</button>" : "") +
+          noteBox(x) + "</div></td></tr>";
       }
     });
     return h + "</tbody></table>";
@@ -1770,7 +1967,7 @@
       var again = tablewrap.querySelector('[data-sort="' + column + '"]'); if (again) again.focus({ preventScroll: true });
       return;
     }
-    if (e.target.closest("a")) return;
+    if (e.target.closest("a, [data-star]")) return;
     var tr = e.target.closest("tr.r");
     if (!tr) return;
     var id = tr.getAttribute("data-id"), was = tr.getBoundingClientRect().top;
@@ -1780,7 +1977,7 @@
     var now = isPhone() && tablewrap.querySelector('tr.r[data-id="' + cssId(id) + '"]');
     if (now) window.scrollBy(0, now.getBoundingClientRect().top - was);     // a row closing above must not move the tapped one
   });
-  function drawTable() { tablewrap.innerHTML = tableHtml.apply(null, lastTableArgs); tablewrap.appendChild(fine); }
+  function drawTable() { tablewrap.innerHTML = tableHtml.apply(null, lastTableArgs); tablewrap.appendChild(fine); placeGone(); }
   tablewrap.addEventListener("keydown", function (e) {
     if ((e.key === "Enter" || e.key === " ") && e.target.matches("tr.r")) { e.preventDefault(); e.target.click(); }
   });

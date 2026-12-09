@@ -375,6 +375,30 @@ page says nothing about counting. `build.py` puts it in the page (`counter`). Ru
   weeks; if it is low on phones, load on tap. Sent through `countEvent`, which waits for the counter script and sends nothing else.
 - `count.v5.js` is pinned with an integrity hash; if GoatCounter changes the file the browser refuses it and counting stops silently.
 
+## Visitor stars and notes (owner, 2026-12-09)
+
+A visitor can star a listing and write a note on it. Owner's choices: a note on **each listing**, saved **on the visitor's own
+device only** (no sign-in, no server), a listing that leaves the list keeps its note under **"No longer listed"**, plus a
+**"My notes" filter**, the note shown in the list, **"Copy all my notes"** and a **star** with no text.
+
+- **Nothing about stars or notes ever leaves the browser.** No counter event for them, and a call tapped on a "No longer listed"
+  entry is not counted (`data-nocount`). `tests/test_page.py` checks the page has no `fetch`, `XMLHttpRequest` or `sendBeacon`.
+- The visitor's text is always **"My note"**: the table's "Notes" column is the ad's own text.
+- Stored as one item, `localStorage["lr-notes"]` = `{v: 1, items: {<key>: {note, star, t, seen}}}`. The pure functions are in
+  `site/search-core.js` (`noteKey`, `parseNotes`, `noteFor`, `setNote`, `markNotes`, `goneNotes`, `notesText`); the page only
+  reads, writes and draws. **Keep reading the `v: 1` shape for ever**: a changed shape must still read what visitors have saved.
+- **Key = the listing's `id`** (the PDF's ad code, the same every week while the ad runs). An ad with no readable code has a
+  made-up id that changes weekly, so its key is first phone + printed location. Changing how `parse.py` makes ids would orphan
+  every visitor's notes: do not, without a plan to carry them over.
+- `seen` is a small copy of the listing (location, type, bedrooms, baths, rent, phones, list date), refreshed on each visit
+  while the listing is listed. "No longer listed" is drawn from it. A code reused by a different ad (no phone and no printed
+  location in common with `seen`) does not get the old note.
+- Typing saves without redrawing the list (`paintNote` repaints only that listing's pieces): a redraw takes the keyboard away.
+- The "My notes" chip is in the results bar and shows only once something is saved. "Reset all filters" switches it off and
+  never deletes anything. Deleting a gone note takes two taps (`confirm()` does not work everywhere).
+- Phone table rows are too tight for a star button: they show a star mark, and the Save button is in the opened row.
+- Not built: editing a gone listing's note, starred-first sorting, notes shared between devices (would need accounts and a server).
+
 ## The built page and the tests (launch review, 2026-11-26)
 
 - `build.render_page` writes a full HTML document (doctype, `lang`, favicon `docs/favicon.svg`, `h1.brand`, hidden but present on phones). The

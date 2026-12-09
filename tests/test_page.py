@@ -35,6 +35,19 @@ class Page(unittest.TestCase):
         self.assertEqual(back["count"], self.data["count"])
         self.assertNotIn("<img src=x", self.page)
 
+    def test_a_visitor_can_star_a_listing_and_write_a_note_kept_on_their_own_device(self):
+        # owner, 2026-12-09: the chip, the wording ("My note": the table's Notes column is the ad's own text) and the promise
+        self.assertIn('id="mineBtn"', self.page)
+        self.assertIn(">My notes</span>", self.page)
+        self.assertIn("Copy all my notes", self.page)
+        self.assertIn("Your notes and stars are saved only on this phone or computer and are never sent anywhere.", self.page)
+        script = self.page.split('<script id="payload"', 1)[1]
+        self.assertIn('localStorage.setItem("lr-notes"', script)
+        self.assertIn("<b>My note:</b>", script)
+        self.assertIn('a.hasAttribute("data-nocount")', script)        # a call from a saved, gone listing is never counted
+        for sent in ("fetch(", "XMLHttpRequest", "sendBeacon"):         # the page has no way to send a note anywhere
+            self.assertNotIn(sent, script)
+
     def test_it_is_a_complete_document_in_standards_mode_with_a_language_an_icon_and_a_heading(self):
         self.assertTrue(self.page.startswith('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">'))
         head, body = self.page.split("</head>", 1)
