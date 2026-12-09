@@ -1045,6 +1045,47 @@ class OwnerPlacements(unittest.TestCase):
             self.assertIsNotNone(places[key]["lat"], key)
 
 
+class OldNamesSavedDec9(unittest.TestCase):
+    """The nine names from the Aug. 26 list, settled with the owner on 2026-12-09 (every place is kept)."""
+
+    def setUp(self):
+        self.places = geo.load_places()
+
+    def pin(self, text):
+        g = geo.resolve(text, self.places)
+        self.assertIsNotNone(g["lat"], text)
+        return g["lat"], g["lng"]
+
+    def near(self, text, key, miles=0.05):
+        e = self.places[key]
+        self.assertLess(geo.haversine_miles(*self.pin(text), e["lat"], e["lng"]), miles, text)
+
+    def test_downing_danella_monmouth_places(self):
+        self.near("Cov.:Downing", "cov downing")
+        self.near("Daniella Way", "daniella way")
+        self.near("Monmouth Riding", "monmouth riding")
+        self.near("Monmouth Manor", "monmouth manor")
+        self.assertIn("APPROXIMATE", self.places["monmouth manor"]["note"])
+
+    def test_the_corner_and_the_shared_points(self):
+        self.near("Ford / Kent area", "ford kent")                       # Kent intersects Ford, in Howell
+        self.near("Sunset Grove", "sunset james")                        # owner: at Sunset & James
+        self.near("Gardenat Locust", "locust grove")
+        self.near("Brookhill", "brook hill")
+        self.assertEqual(towns.town_of(*self.pin("Ford / Kent area")), "Howell")
+
+    def test_satmar_is_the_shul_by_the_rockwell(self):
+        self.near("Rockwell / Satmar", "rockwell", 0.1)
+        sh = next(x for x in geo.load_shuls() if x["name"] == "Satmar Lakewood")
+        self.assertLess(geo.haversine_miles(sh["lat"], sh["lng"], self.places["satmar"]["lat"], self.places["satmar"]["lng"]), 0.02)
+
+    def test_belz_between_vine_park_and_the_nearest_belz(self):
+        vp, bz = self.places["vine park"], self.places["belz shlav beis"]
+        lat, lng = self.pin("Vine Park / Belz")
+        self.assertAlmostEqual(lat, (vp["lat"] + bz["lat"]) / 2, places=3)
+        self.assertAlmostEqual(lng, (vp["lng"] + bz["lng"]) / 2, places=3)
+
+
 class SharedAreas(unittest.TestCase):
     """Owner, 2026-11-26: Albert Run and Sims are one area (also searched with Albert), listed as two neighbourhoods."""
 

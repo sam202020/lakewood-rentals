@@ -1643,7 +1643,8 @@
    "town": "Lakewood",
    "address": "20 Marble Wy",
    "category": "Orthodox synagogue",
-   "source": "google-maps"
+   "source": "google-maps",
+   "area": "Satmar"
   },
   {
    "name": "Satmar Shul",

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T21:12:56+00:00",
+  "generated_at": "2026-12-09T21:29:39+00:00",
   "list_date": "Wednesday, Dec. 9, 2026",
   "source_url": "https://masaumatan.com/MasaRentals.pdf",
   "source_site": "https://masaumatan.com",
@@ -8816,6 +8816,46 @@
       "name": "The Woods",
       "lat": 40.07854,
       "lng": -74.18814
+    },
+    "cov downing": {
+      "name": "Downing Street",
+      "lat": 40.10859,
+      "lng": -74.20778
+    },
+    "daniella way": {
+      "name": "Danella Way",
+      "lat": 40.16288,
+      "lng": -74.19971
+    },
+    "monmouth riding": {
+      "name": "Monmouth Ridings",
+      "lat": 40.16642,
+      "lng": -74.19892
+    },
+    "satmar": {
+      "name": "Satmar",
+      "lat": 40.05567,
+      "lng": -74.22398
+    },
+    "monmouth manor": {
+      "name": "Monmouth Manor",
+      "lat": 40.16679,
+      "lng": -74.25739
+    },
+    "ford kent": {
+      "name": "Ford Road & Kent Road",
+      "lat": 40.11497,
+      "lng": -74.23249
+    },
+    "kent": {
+      "name": "Kent Road",
+      "lat": 40.12331,
+      "lng": -74.22983
+    },
+    "sunset grove": {
+      "name": "Sunset Grove",
+      "lat": 40.0798,
+      "lng": -74.225
     }
   },
   "picker": [
@@ -8936,7 +8976,10 @@
       "name": "Belz Shlav Beis (The 70 Phase II)",
       "lat": 40.0488,
       "lng": -74.2031,
-      "town": "Lakewood"
+      "town": "Lakewood",
+      "aka": [
+        "Belz"
+      ]
     },
     {
       "name": "Belz Shlav Gimel (Locust Grove)",
@@ -8999,7 +9042,10 @@
       "name": "Brook Hill",
       "lat": 40.10773,
       "lng": -74.1905,
-      "town": "Lakewood"
+      "town": "Lakewood",
+      "aka": [
+        "Brookhill"
+      ]
     },
     {
       "name": "Brook Road",
@@ -9211,6 +9257,15 @@
       "town": "Lakewood"
     },
     {
+      "name": "Danella Way",
+      "lat": 40.16288,
+      "lng": -74.19971,
+      "town": "Howell",
+      "aka": [
+        "Daniella Way"
+      ]
+    },
+    {
       "name": "Daniel Drive",
       "lat": 40.07282,
       "lng": -74.20952,
@@ -9226,6 +9281,15 @@
       "town": "Lakewood",
       "aka": [
         "Dewey Avenue"
+      ]
+    },
+    {
+      "name": "Downing Street",
+      "lat": 40.10859,
+      "lng": -74.20778,
+      "town": "Lakewood",
+      "aka": [
+        "Cov.:Downing"
       ]
     },
     {
@@ -9291,6 +9355,12 @@
         "Bais Medrash of Flair"
       ],
       "shul": true
+    },
+    {
+      "name": "Ford Road & Kent Road",
+      "lat": 40.11497,
+      "lng": -74.23249,
+      "town": "Howell"
     },
     {
       "name": "Forest Park",
@@ -9503,7 +9573,11 @@
       "name": "Locust Grove",
       "lat": 40.04536,
       "lng": -74.20059,
-      "town": "Lakewood"
+      "town": "Lakewood",
+      "aka": [
+        "Gardens at Locust",
+        "Gardenat Locust"
+      ]
     },
     {
       "name": "Lutzk",
@@ -9571,6 +9645,21 @@
       "aka": [
         "Monmouth Avenue",
         "Monmouth"
+      ]
+    },
+    {
+      "name": "Monmouth Manor",
+      "lat": 40.16679,
+      "lng": -74.25739,
+      "town": "Howell"
+    },
+    {
+      "name": "Monmouth Ridings",
+      "lat": 40.16642,
+      "lng": -74.19892,
+      "town": "Howell",
+      "aka": [
+        "Monmouth Riding"
       ]
     },
     {
@@ -9852,6 +9941,16 @@
       ]
     },
     {
+      "name": "Satmar",
+      "lat": 40.05567,
+      "lng": -74.22398,
+      "town": "Lakewood",
+      "shul": true,
+      "aka": [
+        "Satmar Lakewood"
+      ]
+    },
+    {
       "name": "Shady Lane",
       "lat": 40.09628,
       "lng": -74.24189,
@@ -9952,6 +10051,12 @@
       "name": "Sunset Avenue",
       "lat": 40.08299,
       "lng": -74.22511,
+      "town": "Lakewood"
+    },
+    {
+      "name": "Sunset Grove",
+      "lat": 40.0798,
+      "lng": -74.225,
       "town": "Lakewood"
     },
     {
@@ -12723,13 +12828,6 @@
       -74.21697,
       "Lakewood",
       "25 Havens Ave"
-    ],
-    [
-      "Satmar Lakewood",
-      40.05567,
-      -74.22398,
-      "Lakewood",
-      "20 Marble Wy"
     ],
     [
       "Satmar Shul",

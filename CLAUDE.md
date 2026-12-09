@@ -177,6 +177,16 @@ Being left out of the lists is about display only. **Never delete a place becaus
 - The weekly routine cannot add places. `build.py` records every name a list uses in `data/neighborhoods_seen.json`
   (a backup record, not shown) and warns about names missing from `places.json`: add them in a local session.
 
+### The nine old names from the Aug. 26 list (settled with the owner, 2026-12-09)
+
+All are saved in `places.json` (none is in a current list). **Cov.:Downing** is Downing Street in Coventry; **Daniella Way** is Danella Way,
+Howell, in **Monmouth Ridings** (both saved); **Satmar** (as in "Rockwell / Satmar") is the Satmar Lakewood shul, 20 Marble Way, by The
+Rockwell (shown as "Satmar", area & shul); **Monmouth Manor** is in Howell, pinned APPROXIMATE at Google's "Views at Monmouth Manor";
+**Gardens at Locust** is Locust Grove; **Brookhill** is Brook Hill (two words); a bare **Belz** is Belz Shlav Beis, the Belz section nearest
+Vine Park, so "Vine Park / Belz" is pinned between the two (typing "belz" now offers Shlav Beis first); **"Ford / Kent area"** is the corner of
+Ford Road and Kent Road in Howell (the "Ford" part still reads as Ford Avenue in the lists); **Sunset Grove** is at Sunset & James, with the
+shopping across the street (NPGS - South Lake, Google Maps; NPGS - Jackson is the other store, see above).
+
 ## Search words (site/search-core.js)
 
 - `CONCEPTS` are groups of words that mean the same in these listings (boy = bochur = bachur = guys = men ...). Add a
@@ -440,9 +450,6 @@ Ask the owner before acting on any of these.
 - **Masa U'Matan:** talk to them before promoting the site or taking money.
 - **UI options** (P1 phone built 2026-12-01; the D1 desktop option is not built):
   <https://claude.ai/artifact/CEpEJsSekG2xFySqZbkjq9>
-- **Old names not saved yet** (from the Aug. 26 list; ask the owner where each is): Sunset Grove, Monmouth Manor, Gardens
-  at Locust, Daniella Way, Brookhill (Brook Hill, or Brookhill Drive in Howell?), Kent (as in "Ford / Kent"),
-  "Cov.:Downing", Belz (as in "Vine Park / Belz"), Satmar (as in "Rockwell / Satmar").
 - **Red Oak and White Oak** (owner, 2026-12-09): two developments off Ridge Avenue by Gefen Drive and Shemen Court, names people give them.
   **Not Red Oak Drive** (that is in Raintree). Nobody knows yet which development is which, so both names are pinned between the two streets
   (0.16 mi apart), marked APPROXIMATE; "Red Oak / Ridge" is that one pin. Fix the two pins when someone says which is which.

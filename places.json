@@ -191,7 +191,10 @@
   "lat": 40.0488,
   "lng": -74.2031,
   "source": "manual",
-  "note": "Owner: Shlav Beis = The 70 Phase II, south side of Route 70 between Vermont Ave (40.0486,-74.2094) and New Hampshire Ave (40.0505,-74.1967); APPROXIMATE midpoint."
+  "note": "Owner: Shlav Beis = The 70 Phase II, south side of Route 70 between Vermont Ave (40.0486,-74.2094) and New Hampshire Ave (40.0505,-74.1967); APPROXIMATE midpoint. Owner 2026-12-09: a bare 'Belz' (as in 'Vine Park / Belz') is the Belz section nearest Vine Park, Shlav Beis, 0.8 mi.",
+  "aka": [
+   "Belz"
+  ]
  },
  "belz shlav gimel": {
   "name": "Belz Shlav Gimel (Locust Grove)",
@@ -230,7 +233,10 @@
   "lat": 40.10773,
   "lng": -74.1905,
   "source": "manual",
-  "note": "Owner: NW of Brook Rd & County Line Rd (Google Maps 40.10523,-74.18700); pin ~0.25 mi NW of it."
+  "note": "Owner: NW of Brook Rd & County Line Rd (Google Maps 40.10523,-74.18700); pin ~0.25 mi NW of it. Owner 2026-12-09: 'Brookhill' is Brook Hill, two words.",
+  "aka": [
+   "Brookhill"
+  ]
  },
  "brook ridge e 7th": {
   "name": "Brook Rd, Ridge Ave & E 7th St",
@@ -843,7 +849,11 @@
   "lat": 40.04536,
   "lng": -74.20059,
   "source": "manual",
-  "note": "Google Maps: Belz - Shlav Gimel / Locust Grove. Replaces a wrong OSM match ~9 mi away (Neptune area)."
+  "note": "Google Maps: Belz - Shlav Gimel / Locust Grove. Replaces a wrong OSM match ~9 mi away (Neptune area). Owner 2026-12-09: 'Gardens at Locust' (Belz area) is Locust Grove.",
+  "aka": [
+   "Gardens at Locust",
+   "Gardenat Locust"
+  ]
  },
  "locust st": {
   "name": "Locust",
@@ -2420,5 +2430,71 @@
    "Woods"
   ],
   "note": "Owner 2026-12-09: 'Woods' is the area of The Woods Shul. Google Maps, checked 2026-12-09: The Woods Shul, 1 Stonewall Ct, Lakewood (0.2 mi east of Seasons, 711 Cedar Bridge Ave). Pinned at the shul."
+ },
+ "cov downing": {
+  "name": "Downing Street",
+  "lat": 40.10859,
+  "lng": -74.20778,
+  "source": "manual",
+  "note": "Owner 2026-12-09, from the Aug. 26 list (every place is kept). 'Cov.:Downing' is Downing Street in Coventry (Google Maps: Downing St, Lakewood, 0.08 mi from Coventry Drive).",
+  "aka": [
+   "Cov.:Downing"
+  ]
+ },
+ "daniella way": {
+  "name": "Danella Way",
+  "lat": 40.16288,
+  "lng": -74.19971,
+  "source": "manual",
+  "note": "Owner 2026-12-09, from the Aug. 26 list (every place is kept). 'Daniella Way' is Danella Way, Howell, in Monmouth Ridings (the ad says Monmouth Riding; Google Maps).",
+  "aka": [
+   "Daniella Way"
+  ]
+ },
+ "monmouth riding": {
+  "name": "Monmouth Ridings",
+  "lat": 40.16642,
+  "lng": -74.19892,
+  "source": "manual",
+  "note": "Owner 2026-12-09, from the Aug. 26 list (every place is kept). Howell development (Google Maps: Monmouth Ridings, 10 Shannon Ct).",
+  "aka": [
+   "Monmouth Riding"
+  ]
+ },
+ "satmar": {
+  "name": "Satmar",
+  "lat": 40.05567,
+  "lng": -74.22398,
+  "source": "manual",
+  "note": "Owner 2026-12-09, from the Aug. 26 list (every place is kept). 'Rockwell / Satmar': Satmar means the Satmar Lakewood shul, 20 Marble Way, 0.13 mi from The Rockwell (the other two Satmar shuls are 3 mi away)."
+ },
+ "monmouth manor": {
+  "name": "Monmouth Manor",
+  "lat": 40.16679,
+  "lng": -74.25739,
+  "source": "manual",
+  "note": "Owner 2026-12-09, from the Aug. 26 list (every place is kept). APPROXIMATE: Howell (the ad says Howell); Google Maps knows only 'Views at Monmouth Manor' (K. Hovnanian, closed) here."
+ },
+ "ford kent": {
+  "name": "Ford Road & Kent Road",
+  "lat": 40.11497,
+  "lng": -74.23249,
+  "source": "manual",
+  "note": "Owner 2026-12-09, from the Aug. 26 list (every place is kept). 'Ford / Kent area': Kent intersects Ford in Howell (Google Maps: Ford Rd & Kent Rd, Howell Township)."
+ },
+ "kent": {
+  "name": "Kent Road",
+  "lat": 40.12331,
+  "lng": -74.22983,
+  "source": "manual",
+  "note": "Owner 2026-12-09, from the Aug. 26 list (every place is kept). Kent Rd, Howell (Google Maps); the corner with Ford Road is 'ford kent'.",
+  "hide": true
+ },
+ "sunset grove": {
+  "name": "Sunset Grove",
+  "lat": 40.0798,
+  "lng": -74.225,
+  "source": "manual",
+  "note": "Owner 2026-12-09, from the Aug. 26 list (every place is kept). Sunset Grove is at Sunset & James, same point as 'sunset james'; the shopping across the street is NPGS - South Lake (Google Maps 40.07858,-74.22574)."
  }
 }
