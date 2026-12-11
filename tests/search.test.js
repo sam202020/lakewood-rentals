@@ -1371,6 +1371,10 @@ test("counting: only the public site, never a device switched off with #nocount"
   assert.equal(S.countSwitch("#nocount"), "off");
   assert.equal(S.countSwitch("#count"), "on");
   assert.equal(S.countSwitch("#something"), null);
+  assert.equal(S.dayOf(new Date(2026, 0, 5, 23, 59)), "2026-01-05");
+  assert.equal(S.visitKind(null, "2026-12-11"), "new");
+  assert.equal(S.visitKind("2026-12-11", "2026-12-11"), "new");        // a reload the same day is the same new visitor
+  assert.equal(S.visitKind("2026-12-10", "2026-12-11"), "returning");
 });
 
 test("counting: a call tap is filed under the area, never a phone number or a street address", () => {
@@ -1395,10 +1399,22 @@ test("counting: the map being opened is counted once per visit, as phone or comp
   const ensure = templateHtml.slice(templateHtml.indexOf("function ensureMap()"), templateHtml.indexOf("function openMap()"));
   assert.match(ensure, /if \(MAP \|\| !MAPPED\) return;/);                  // built once, so counted once
   assert.match(ensure, /countEvent\("map: " \+ \(isPhone\(\) \? "phone" : "computer"\), "Map opened"\)/);
-  assert.equal(templateHtml.split("countEvent(").length - 1, 1);            // the only event besides the call tap
+  // every event the page can send besides the call tap: a new one needs the owner's OK
+  const sent = [...templateHtml.matchAll(/countEvent\("([^"]*)" \+ ([^;]*), "([^"]+)"\)/g)].map((m) => m[1] + "|" + m[3]);
+  assert.deepEqual(sent.sort(), ["map: |Map opened", "picked bedrooms: |Choice", "picked neighborhood: |Choice",
+    "picked type: |Choice", "visitor: |Visitor"]);
+  assert.equal(templateHtml.split("countEvent(").length - 1, sent.length);
   const helper = templateHtml.slice(templateHtml.indexOf("countEvent = function (path, title)"), templateHtml.indexOf("// ---- filtering ----"));
   assert.match(helper, /if \(flag\(\) === "t"\) return;/);                    // a device that opted out sends nothing
   assert.match(helper, /window\.goatcounter\.count\(\{ path: path, title: title, event: true \}\)/);
+});
+
+test("counting: choices send only our own names, and typing alone sends nothing", () => {
+  const pick = templateHtml.slice(templateHtml.indexOf("function pickPlace(pl)"), templateHtml.indexOf("function setOrigin("));
+  assert.match(pick, /if \(pl\.kind === "place"\) countEvent\("picked neighborhood: " \+ pl\.name, "Choice"\)/);
+  const typing = templateHtml.slice(templateHtml.indexOf("function setPreview("), templateHtml.indexOf('q.addEventListener("keydown"'));
+  assert.doesNotMatch(typing, /countEvent/);                                  // sorting as you type is not a pick
+  assert.doesNotMatch(templateHtml, /countEvent\([^;]*q\.value/);
 });
 
 // ---- owner, 2026-11-26: abbreviations, areas that are also streets, 55+, addresses, nothing left out ----

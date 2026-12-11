@@ -393,6 +393,10 @@ page says nothing about counting. `build.py` puts it in the page (`counter`). Ru
   (a tap on Map) or `map: computer` (choosing Map: the cards with the map beside them). Purpose: the share of visits that use the map decides
   whether Leaflet should load with the page (now), in the background after the list, or only on tap. Compare with visits after a few
   weeks; if it is low on phones, load on tap. Sent through `countEvent`, which waits for the counter script and sends nothing else.
+- **Choices and returning visitors** (owner, 2026-12-11): "picked neighborhood: X", "picked bedrooms: 3+", "picked type: House",
+  and one "visitor: new" or "visitor: returning" per page load. A neighborhood counts only when picked (a list, a suggestion or
+  Enter) and is the saved place name, never typed text; streets, shuls and keywords are not counted. Returning means first seen on
+  an earlier day (`localStorage["lr-first"]`, never sent), so everyone reads as new on their first visit after this went live.
 - `count.v5.js` is pinned with an integrity hash; if GoatCounter changes the file the browser refuses it and counting stops silently.
 
 ## Visitor stars and notes (owner, 2026-12-09)

@@ -930,7 +930,7 @@
           To list your property, or once a unit is rented, contact Masa U&rsquo;Matan at 732-364-9392. Updated <span id="genAt">&mdash;</span>.
           <button class="themebtn" id="themebtn" type="button">Light / dark</button><span id="kickerDate" hidden></span></p>
           <p>Your notes and stars are saved only on this phone or computer and are never sent anywhere.</p>
-          <p><span id="countLine" hidden>Visits, call taps and map opens are counted anonymously, without cookies.</span>
+          <p><span id="countLine" hidden>Visits (new or returning), call taps, map opens and the neighborhoods, bedrooms and types picked are counted anonymously, without cookies. What you type is not sent.</span>
           <b id="countNote" hidden>Not counting this device (add #count to the address to count it again).</b></p>
         </div>
       </div>
@@ -1111,7 +1111,7 @@
     b.className = "chip"; b.type = "button"; b.textContent = t.replace(" / Attached", "");
     b.setAttribute("aria-pressed", "false");
     b.onclick = function () {
-      if (S.types.has(t)) S.types.delete(t); else S.types.add(t);
+      if (S.types.has(t)) S.types.delete(t); else { S.types.add(t); countEvent("picked type: " + b.textContent, "Choice"); }
       b.setAttribute("aria-pressed", S.types.has(t));
       render();
     };
@@ -1125,6 +1125,7 @@
     b.setAttribute("aria-pressed", p[1] === 0 ? "true" : "false");
     b.onclick = function () {
       S.beds = p[1];
+      if (p[1]) countEvent("picked bedrooms: " + p[0], "Choice");
       [].forEach.call(bedChips.children, function (c) { c.setAttribute("aria-pressed", "false"); });
       b.setAttribute("aria-pressed", "true");
       render();
@@ -1319,6 +1320,8 @@
     q.value = ""; S.q = ""; kwOnlyFor = "";
     closeSugg(); q.blur();
     if (pl.kind === "topic") { setAge55(true); return; }          // "55+ communities": a filter, not a place
+    // counted: only a neighborhood from our own list, never a street, a shul or anything the visitor typed
+    if (pl.kind === "place") countEvent("picked neighborhood: " + pl.name, "Choice");
     // a street is sorted by distance to its whole line, a neighborhood or intersection by distance to its point
     setOrigin({ lat: pl.lat, lng: pl.lng, paths: pl.kind === "street" ? pl.paths : null, shul: pl.kind === "shul", name: pl.name }, pl.name);
   }
@@ -1500,7 +1503,7 @@
     try { localStorage.setItem("lr-theme", next); } catch (e) {}
   };
 
-  // ---- anonymous counts (GoatCounter, no cookies): visits, call taps and map opens on the public site only ----
+  // ---- anonymous counts (GoatCounter, no cookies): visits, new or returning, choices, call taps and map opens; public site only ----
   var countEvent = function () {};
   // A device that opened the site with #nocount is never counted (the owner switches off each of theirs); #count undoes it.
   (function () {
@@ -1526,6 +1529,12 @@
       sc.async = true; sc.src = "https://gc.zgo.at/count.v5.js"; sc.crossOrigin = "anonymous";
       sc.integrity = "sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ";
       sc.setAttribute("data-goatcounter", "https://" + code + ".goatcounter.com/count");
+      // new or returning: the day of the first visit stays in this browser; a browser that cannot keep it is not counted
+      sc.onload = function () {
+        var first, today = LakewoodSearch.dayOf(new Date());
+        try { first = localStorage.getItem("lr-first"); if (!first) localStorage.setItem("lr-first", today); } catch (e) { return; }
+        countEvent("visitor: " + LakewoodSearch.visitKind(first, today), "Visitor");
+      };
       document.head.appendChild(sc);
     }
     // one listener for every call link (cards, table rows, map pop-ups); capture, because the map stops clicks bubbling
@@ -1534,7 +1543,7 @@
       if (!a || a.hasAttribute("data-nocount") || flag() === "t" || !(window.goatcounter && window.goatcounter.count)) return;
       window.goatcounter.count({ path: "call: " + (a.getAttribute("data-area") || "unknown"), title: "Call tap", event: true });
     }, true);
-    // other events (the map being opened). The counter script loads on its own time, so wait a little for it; a device
+    // other events (the map being opened, a choice made). The counter script loads on its own time, so wait a little for it; a device
     // that is not counted, or a copy of the page that is not the public site, never gets the script and sends nothing.
     countEvent = function (path, title) {
       var tries = 0;

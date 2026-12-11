@@ -977,6 +977,13 @@ var LakewoodSearch = (function () {
   /** "#nocount" switches this device off, "#count" back on. */
   function countSwitch(hash) { return hash === "#nocount" ? "off" : hash === "#count" ? "on" : null; }
 
+  /** A date as "2026-12-11", on the visitor's own clock. */
+  function dayOf(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+
+  /** "returning" if this browser first came on an earlier day (`firstDay` is what localStorage "lr-first" holds). Only the
+   *  word is sent, never the date. Going by days keeps a reload from counting one visit as both. */
+  function visitKind(firstDay, today) { return firstDay && firstDay < today ? "returning" : "new"; }
+
   /** What a call tap is filed under: the listing's area. Never a phone number, and a street address is not passed on. */
   function callArea(x) {
     if (x.geo_neighborhood) return String(x.geo_neighborhood);
@@ -1156,6 +1163,8 @@ var LakewoodSearch = (function () {
     TYPE_ORDER: TYPE_ORDER,
     COLUMN_SORTS: COLUMN_SORTS,
     countsHere: countsHere,
+    dayOf: dayOf,
+    visitKind: visitKind,
     countSwitch: countSwitch,
     callArea: callArea,
     NOTE_MAX: NOTE_MAX,
