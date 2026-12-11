@@ -383,6 +383,23 @@ Added 2026-12-08 (the rest of plan §5.2):
   Next look at Search Console: 2026-12-22 (reminder set), to decide on the §5.3 pages. Read it in the owner's Chrome (Claude in Chrome);
   the built-in browser is not signed in to Google.
 
+## Neighbourhood, town and topic pages (pages.py; owner asked for a preview, 2026-12-11)
+
+**Not published yet.** The owner emailed Masa U'Matan on 2026-12-10 asking whether these pages are all right; do not merge this
+into `master` or push it until the owner says to.
+
+`build.py` calls `pages.build`, which writes plain HTML pages into `docs/` for search engines: `neighborhoods/<name>/` (grouped
+by the page's own `listGroups`, through `tools/page_groups.js`, needs Node), a page per town other than Lakewood (every listing
+pinned inside its borders), `55-plus/`, `choson-kallah/`, `short-term/`, `rooms/`, `furnished/`, and the `neighborhoods/` index.
+- No page per listing or per shul. A published neighbourhood page is **never removed**: with no listings it says so and links
+  to the nearest areas. `docs/pages-state.json` remembers the pages and their sitemap dates (it is in `docs/` so the weekly
+  routine's `git add docs` keeps it); do not delete it.
+- Phone numbers are never readable in the HTML: a "Show phone" button (`site/pages.js`) puts them there, including numbers
+  written inside a description. All listing text goes through `html.escape`.
+- `site/pages.js` repeats the main page's counting rules (`#nocount`, public site only); `tests/test_pages.py` keeps them in step.
+- Look at them without downloading the PDF: `python3 pages.py --out preview`, then serve that folder.
+- Not done from plan 5.3: plain-HTML listings on the main page, shareable filter links.
+
 ## Owner neighbourhood calls (2026-11-26)
 
 - **Chestnut** and **Locust** are streets, but people mean them as neighbourhoods ("near Chestnut"): each is its own neighbourhood entry,

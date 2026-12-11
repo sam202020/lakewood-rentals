@@ -14,6 +14,7 @@ import argparse, json, pathlib, re, shutil, subprocess, sys, datetime
 
 import checks
 import geo
+import pages
 import parse as P
 import seo
 
@@ -212,7 +213,10 @@ def main():
 
     OUT.write_text(render_page(data))
     # for search engines, next to the page
-    (OUT.parent / "sitemap.xml").write_text(seo.sitemap(list_date))
+    entries, lines = pages.build(data, OUT.parent)       # neighbourhood and topic pages
+    for line in lines:
+        print(line)
+    (OUT.parent / "sitemap.xml").write_text(seo.sitemap(list_date, entries))
     (OUT.parent / "robots.txt").write_text(seo.robots())
     (OUT.parent / "404.html").write_text(seo.not_found_page())
     print(f"built {OUT}  ({len(listings)} listings, list_date={list_date!r}, "

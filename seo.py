@@ -81,14 +81,14 @@ def json_ld(count, list_date):
             json.dumps(data, ensure_ascii=False).replace("<", "\\u003c") + "</script>")
 
 
-def sitemap(list_date):
-    """One page for now. lastmod is the date of the rental list, so it moves only when the listings do."""
-    day = iso_date(list_date)
-    lastmod = f"<lastmod>{day}</lastmod>" if day else ""
+def sitemap(list_date, pages=()):
+    """The main page, dated by the rental list, and the neighbourhood and topic pages as [(path, lastmod)]: each of
+    those has its own date, which moves only when its listings do (pages.py)."""
+    rows = [("", iso_date(list_date))] + list(pages)
+    urls = "".join(f"  <url><loc>{SITE_URL}{path}</loc>{f'<lastmod>{day}</lastmod>' if day else ''}</url>\n"
+                   for path, day in rows)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
-            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-            f"  <url><loc>{SITE_URL}</loc>{lastmod}</url>\n"
-            "</urlset>\n")
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n")
 
 
 def robots():
