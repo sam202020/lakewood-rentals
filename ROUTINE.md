@@ -36,7 +36,8 @@ this is a summary of what it does, in order:
    - **No new list** (`git diff -U0 listings.json` shows nothing but `generated_at`): revert the rebuild
      (`git checkout -- docs listings.json data`), skip steps 4 and 5, commit nothing, report that
      there is no new list yet (or that it is already up to date).
-4. `git add -A && git commit && git push` - this updates the public site
+4. `git add docs listings.json data/neighborhoods_seen.json && git commit && git push` -
+   stages only the files `build.py` writes (never `git add -A`: the repo is public). This updates the public site
    <https://lakewoodnjrentals.com> (GitHub Pages serves `docs/`).
 5. Republish the private Artifact copy.
 6. Report: list date, listing count, tests, every WARN, push result, site URL (or, on the

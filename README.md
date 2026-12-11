@@ -11,19 +11,20 @@ view links back to `masaumatan.com` and the original PDF. The PDF is authoritati
 ```
 MasaRentals.pdf  ──►  parse.py  ──►  listings.json  ──►  build.py  ──►  docs/index.html
    (live, weekly)      (pdfplumber,       (structured        (injects JSON        (self-contained
-                        column-aware)      listing data)       into template)      static page)
+                        table cells)       listing data)       into template)      static page)
 ```
 
 - **`parse.py`** — downloads the PDF and turns it into structured records
   (type, bedrooms, baths, location, rent, utilities included, phone numbers,
-  description). Column boundaries are pinned to the PDF's fixed layout.
+  description). The PDF is a ruled table: each listing's row is found from the
+  cells drawn on the page (a text-based fallback covers a page that has none).
 - **`build.py`** — runs the parser against the live PDF (or a local `--pdf`),
   checks the result with `checks.py`, writes `listings.json`, and injects it
   into `site/template.html` to produce `docs/index.html`.
 - **`checks.py`** — the weekly data-quality gate. *Hard* failures abort the
   build without touching any file (fewer than 60 listings, count down >30%
-  from last week, <95% with a location, <90% with a phone, a whole property
-  type missing). *Soft* problems (an unexpanded abbreviation like "Westgt.",
+  from last week, <95% with a location, <98% with a phone, or no apartments,
+  no houses or no townhouses at all). *Soft* problems (an unexpanded abbreviation like "Westgt.",
   run-together words, many empty descriptions) print `WARN:` lines and still
   publish, so you know which rule to add to `parse.py`.
 - **`site/template.html`** + **`site/search-core.js`** - the page: search, filters, sort, map, light/dark. `build.py`
@@ -48,10 +49,12 @@ open docs/index.html
 
 Locations are neighborhoods and streets, not addresses, so each listing is placed
 at the middle of the place(s) it names (`geo.py`). Coordinates live in
-`places.json`, which you can edit by hand (set `lat`/`lng` and `"source": "manual"`;
-manual entries are never overwritten). `tools/geocode_places.py` fills in new names
-from OpenStreetMap; run it locally when the weekly report warns that place names
-are missing. Listings that can't be placed still show, but sort last by distance.
+`places.json`. When the weekly report warns that place names are missing, check
+each one on **Google Maps** and add it by hand (`lat`/`lng`, `"source": "manual"`
+and a `note` saying where the point came from; see `CLAUDE.md`). Manual entries are
+never overwritten. `tools/geocode_places.py` only makes a first guess from
+OpenStreetMap, often a wrong one: never commit its pins unchecked.
+Listings that can't be placed still show, but sort last by distance.
 Visitors can sort by distance from a neighborhood or from their browser location
 (which never leaves their device).
 
