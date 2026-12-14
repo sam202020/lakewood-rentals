@@ -246,6 +246,62 @@ Design canvas with the options: https://claude.ai/artifact/Aj253LKTFAR3uJnCsaatT
   Tapping a row in either opens the full text, every number and "Show on map". The phone Table has Where (type and notes underneath), Bd, Ba, Rent and a
   call button, no sideways scrolling, sortable headers. The map is built only when first opened; the phone's Back button closes it. A chip
   opens just its filter group and then shows the choice ("3+ bd"); keep the five chips on one line.
+- **A pop-up on the phone's map shows the listing** (owner, 2026-12-13: tapping a listing in the pop-up of a spot that 2+ listings share did
+  nothing; P1 had left the phone's map with no card beside it). On a phone a pin's pop-up carries what the card would: a call button for
+  every number, baths, what the rent includes, the ad's whole text and "My note". In a shared spot's list a tapped row opens in place the
+  same way (numbers, text, then the note), a second tap closes it, and the map does not fly. A computer's pop-ups are
+  unchanged (short: the card beside the map has the text), except that picking another row at the same spot no longer flies the map
+  again. Keep these when touching that code (`popupHtml`, `pickInPopup`, `drawPopup`, `showOpenRow`, `settlePopup`, `popupOnArrival`,
+  `refitPopup`, `popupOptions`):
+  - **One click listener on `#map` hears every `[data-pick]` row.** Never bind the buttons when a pop-up opens: `openPopup()` on a pop-up
+    that is already open only draws it again (new HTML, no `popupopen`), so listeners on the old buttons die. That was the dead second tap.
+  - **The pick runs after the click is over** (`setTimeout` 0). Drawn again during the click, the tapped button is off the page when
+    Leaflet looks at the click, so Leaflet reads it as a tap on the map and closes the pop-up.
+  - **The tapped row stays under the finger.** A pop-up grows upwards from its pin, so an opened row would jump up by the height of its
+    details and leave them where the finger is. `drawPopup(p, held)` scrolls the list back, or moves the map at once
+    (`settlePopup`, with Leaflet's own `autoPan` off for that one draw), by as much as the row shifted, as far as the pop-up still fits.
+    In a list that scrolls, a tapped row is not moved to show the end of its text either, while its numbers show and under them
+    as much of the ad as a row is high (48 px; `showOpenRow(box, tapped)`; a line cut off by the box's edge says there is more):
+    moved up, it leaves its call button where the finger is. With less of the ad in view the whole listing is shown, which is
+    what the tap was for (tried without the 48 px: on a short map the number showed and none of the text). A listing the page
+    opens itself ("Show on map") is brought into view whole. On a short map (a small phone with the browser's bars) most
+    opened rows do move: the box has room for the row, its number and a few lines only when the row is at its top.
+  - **Before that draw the map is stopped with `MAP._stop()`, never `MAP.stop()`.** A map still gliding would undo the move. `stop()`
+    also zooms a map that rests between two zoom levels to the nearest one, a quarter second later and around the old centre; a
+    flight cut short by a finger leaves the map so. Seen in a browser: the tapped row slid 131 px and the pop-up ended half off the
+    map. `_stop()` is what Leaflet's own drag calls (private: read it again in a new Leaflet).
+  - **A double tap is one pick and never a call:** a second pick within 0.4 s is ignored, and for 0.4 s after a pick the pop-up takes no
+    taps (`.mpop--wait`), because where the row cannot be held a call button can land under the finger. Where the row did move
+    (more than 4 px), its numbers alone take no tap for 0.8 s (`.mpop--moved`, for a slow double tap); rows answer after 0.4 s.
+    Do not lengthen either: a visitor who means to call must not meet a dead button. `pause()` sets both.
+  - **After a flight the pop-up opens on the map's `moveend`, not after a fixed wait.** A flight can outlast any fixed wait (slow phone,
+    map pictures loading), and a pop-up drawn in mid-flight ends up in the wrong place. A `moveend` earlier than the flight's own length
+    (`FLY`, less 50 ms: Leaflet's clock starts first) is some other move: the screen changed size, or a double tap's zoom took the
+    flight's place, and Leaflet ends a replaced flight without a word. The pop-up then comes a quarter second after the flight was due.
+    A flight cut short by a finger says nothing at all, so a long stop (2.5 s; none where the browser cannot fly, which jumps) still
+    brings the pop-up. Only the latest wait counts. It ends when the pop-up is drawn, when the visitor opens another pin's pop-up or
+    picks a row meanwhile (theirs stays), and on leaving the phone's map.
+  - **The pop-up must fit the part of the map that is free:** right of the zoom buttons and above the legend, one width, and no taller
+    than that room, scrolling inside itself (Leaflet's `maxHeight`). `popupOptions` measures the room (the legend grows when the map
+    pictures are blocked; the map's height changes with the browser's bars) and is asked again at every draw, inside the function that
+    gives the pop-up its text, which Leaflet runs before it measures. Do not size it from `vh` in the style sheet (tried: wrong where
+    the browser's bars show). `drawPopup` puts back the scroll position and the keyboard's place, which a redraw loses. The pop-up is
+    white in light and dark: use fixed colours in it, not the theme's. **On a phone an open pop-up is drawn again when that room
+    changes** (`refitPopup`: the map changed size, as when a phone is turned, or the legend grew): measured for the upright screen
+    it stood with its name and numbers above the map's edge once the phone lay on its side. Not on a computer, where the pop-up
+    has one size and a redraw would only pull the map back to it. The scrolling box has `touch-action: pan-y`: in
+    Safari a box that scrolls forgets that the map allows no pinch, and a pinch on it zoomed the whole page.
+  - **The numbers come first in an opened listing**, straight under its name, then what the ad says, then the note. A small phone leaves
+    the pop-up about 150 px: with the numbers after the text the call button was below what shows in 59 of 63 listings at 320 x 500.
+    Do not key the order to the screen's height (tried): that only stands in for the room the pop-up really has.
+  - Known limits, left alone: a phone on its side has room for little more than the opened row and its number (the 150 px box lies
+    over the legend); on the smallest phones (320 x 500) the 150 px box shows the opened row and its number, and the ad's text
+    only after scrolling in 10 of 146 rows (a second number is cut by 15 px in 3); a row tapped within a quarter second of a zoom
+    (the + button, a double tap on the map) is not held (read from Leaflet's source, where the zoom's end puts the map back; not
+    tried in a browser).
+  - Not yet tried on a real phone (published 2026-12-13): a finger scrolling and a pinch inside the pop-up, real double taps and
+    the browser's own bars were only emulated in a desktop browser. Ask the owner how it behaves on a phone before changing this
+    code again.
 - **Never a map per card** (tried, too zoomed in). Selecting a card moves the map to its neighbourhood in its surroundings (at least ~1.5 mi).
 - **Shuls are markers on the map** (owner, 2026-11-23): all of `shuls.json` (payload field `shulpins`, including shuls merged into a neighbourhood in the
   drop-down) as small star markers from zoom 14, names from zoom 16; tapping one offers "Rentals within ½ mile" (sets the Near chip and the radius). They are
@@ -429,6 +485,15 @@ device only** (no sign-in, no server), a listing that leaves the list keeps its 
   template is split at `<!--__BODY__-->`; keep that mark.
 - **Advertiser text is untrusted.** `build.embed_json` writes every `<` in the data as `\u003c` so a description cannot close the data block.
   Never embed data another way, and keep using `esc()` for anything put into `innerHTML` (`tests/test_page.py`).
+- **Some tests run the page itself** (2026-12-13, after the dead taps in the phone's map pop-up, which were in no function's result).
+  `openPage(phone, listings, saved, how)` in `tests/search.test.js` runs the template's whole page script in Node against stand-ins for the
+  browser and for Leaflet, and the tests then tap pins, rows and call links as a visitor does. Use it for anything that lies in how
+  listeners, timers and the map meet. Time is the stand-in's own and passes only when a test lets it (`wait`, a tap's `gap`), so a
+  test can look at the page in the middle of a flight, and counts how often a pop-up was drawn (`popup().drawn`). The stand-in follows
+  six rules of Leaflet 1.9.4, written out above it; it stops when the template loads another Leaflet, until those rules are read again
+  in the new one, and when the page moves the map in a way it does not model. It has no layout: sizes, panning, scrolling and touch
+  are checked in a browser (phone sizes 375x812, 360x600 and 320x500, and a computer). After a change to that code, break it on
+  purpose and see that a test fails (43 such changes were tried on 2026-12-13, and the page as it was before the fix; each failed a test).
 - **Tests must not depend on this week's list** (it broke the weekly refresh once). Use `week_data.week()` (Python) or `pagePayload()` (Node), which
   build from `tests/fixtures/week.json`. Data quality of the live list belongs in `checks.py` (warn, or abort the build).
 

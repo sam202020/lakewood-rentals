@@ -705,6 +705,28 @@
     #map .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; }
     #map .leaflet-bottom { bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
     .mappane__note { bottom: calc(104px + env(safe-area-inset-bottom, 0px)); max-width: calc(100% - 20px); }
+
+    /* Map pop-ups. A phone has no card beside the map, so the pop-up carries the listing's text and every number; in the pop-up
+       of a spot that several listings share, tapping a listing opens it in its row, as in the List. The pop-up stays right of
+       the zoom buttons and above the legend, no wider and no taller than that leaves (popupOptions measures it), and a longer
+       list scrolls inside it: Leaflet marks such a box "scrolled". Its scrolling must not carry on into the page behind, and
+       a pinch on it must not zoom the whole page (in Safari a box that scrolls forgets that the map allows no pinch: pan-y). */
+    #map .leaflet-popup-scrolled { overflow-x: hidden; overscroll-behavior: contain; touch-action: pan-y; }
+    .mpop button.mpop__row { position: relative; min-height: 44px; padding-right: 24px; }
+    .mpop button.mpop__row::after { content: ""; position: absolute; right: 7px; top: 50%; width: 7px; height: 7px; margin-top: -6px;
+      border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); opacity: .55; }     /* a small arrow: the row opens */
+    .mpop button.mpop__row.on::after { margin-top: -2px; transform: rotate(225deg); }
+    #map .mpop--wait { pointer-events: none; }      /* just after a listing is tapped: a double tap must not land on what moved under the finger */
+    #map .mpop--moved a.mpop__call { pointer-events: none; }      /* the tapped row could not stay under the finger: its number may be there now, and waits a little longer */
+    .mpop__more { padding: 2px 0 4px; }
+    .mpop__row + .mpop__more { padding: 0 4px 12px; }
+    .mpop__facts { color: #555; }
+    .mpop__desc { margin-top: 2px; overflow-wrap: anywhere; }
+    .mpop a.mpop__call { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; margin-top: 8px;
+      border: 1px solid #1E5C3F; border-radius: 8px; font-size: 15px; text-decoration: none; }
+    .mpop__row + .mpop__more a.mpop__call:first-child { margin-top: 2px; }      /* the row above has its own padding */
+    .mpop__more a.mpop__call + div { margin-top: 8px; }                         /* the numbers come first; what the ad says follows */
+    .mpop__more .mpop__note { margin-top: 10px; }
   }
   @media (max-width: 860px) and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .prow__call { color: #10231A; } }
   :root[data-theme="dark"] .prow__call { color: #10231A; }
@@ -1537,7 +1559,8 @@
       };
       document.head.appendChild(sc);
     }
-    // one listener for every call link (cards, table rows, map pop-ups); capture, because the map stops clicks bubbling
+    // one listener for every call link (cards, table rows, map pop-ups); capture, because inside a map pop-up Leaflet can stop
+    // a tap on its way up (on a phone, the second of two quick taps)
     document.addEventListener("click", function (e) {
       var a = e.target.closest && e.target.closest('a[href^="tel:"]');
       if (!a || a.hasAttribute("data-nocount") || flag() === "t" || !(window.goatcounter && window.goatcounter.count)) return;
@@ -1732,6 +1755,7 @@
     if (window.ResizeObserver) new ResizeObserver(function () {
       if (!mapEl.offsetWidth) return;
       MAP.invalidateSize();
+      refitPopup();
       if (!touched && !selectedId && lastGroups) fitAll(lastGroups);
     }).observe(mapEl);
     pinLayer = LF.layerGroup().addTo(MAP);
@@ -1741,10 +1765,23 @@
     tiles.on("tileerror", function () { failed++; if (!loaded && failed >= 3) streetFallback(); });
     setTimeout(function () { if (!loaded && !streetLayer && mapEl.offsetWidth) streetFallback(); }, 4000);
     window.addEventListener("resize", function () { MAP.invalidateSize(); });
+    // A pop-up's rows are drawn again whenever one of them is picked, so buttons that each had their own listener went dead
+    // after the first pick. This one listener, on the map itself, hears every row however often its pop-up is redrawn.
+    // The pick is acted on once the click is over: redrawing the pop-up takes the tapped button off the page, and Leaflet,
+    // no longer finding it inside a pop-up, would read the same click as a tap on the map and close the pop-up.
+    // A double tap is one pick: its second half would close the listing the first has just opened.
+    var pickedAt = -1000;
+    mapEl.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("[data-pick]");
+      if (!b || e.timeStamp - pickedAt < 400) return;
+      pickedAt = e.timeStamp;
+      var id = b.getAttribute("data-pick");
+      setTimeout(function () { pickInPopup(id); }, 0);
+    }, true);
     MAP.on("popupopen", function (e) {
-      [].forEach.call(e.popup.getElement().querySelectorAll("[data-pick]"), function (b) {
-        b.addEventListener("click", function () { selectListing(b.getAttribute("data-pick"), false, true); });
-      });
+      showOpenRow(popupBox(e.popup));
+      var p = pinFor(selectedId);                 // a pop-up the visitor opens while another is still due after a flight is the one that stays
+      if (!p || p.m.getPopup() !== e.popup) forgetArrival();
     });
   }
 
@@ -1780,6 +1817,7 @@
     };
     MAP.on("moveend", draw); draw();
     document.querySelector(".mappane__note").insertAdjacentHTML("beforeend", " Map pictures are blocked on this page, so only streets and neighborhood names are drawn.");
+    refitPopup();                                                    // the legend has grown under a pop-up that is open
   }
 
   function pinIcon(g, on) {
@@ -1790,35 +1828,173 @@
                         html: "<span>" + esc(txt) + "</span>", iconSize: [0, 0] });
   }
 
+  /** What a pin's pop-up says. A computer shows the listing's card beside the map, so there the pop-up is short. A phone has
+   *  only the pop-up: it carries what the card would (baths, what the rent includes, the ad's whole text, the visitor's note
+   *  and every number), and in the pop-up of a spot that several listings share the picked listing opens in its row. */
   function popupHtml(g, selId) {
+    var phone = isPhone();
     function line(x) { return esc(x.type) + " · " + esc(x.bedrooms || "?") + " bd · " + (x.rent != null ? "$" + x.rent.toLocaleString() : esc(x.rent_display || "Call")); }
+    function note(x) { return x._note ? '<div class="mpop__note"><b>My note:</b> ' + esc(x._note) + "</div>" : ""; }
+    function call(x, p) { return '<a class="mpop__call" href="' + telHref(p) + '"' + areaAttr(x) + ">" + (phone ? phoneIcon(15) + " " : "") + esc(p) + "</a>"; }
+    function more(x) {          // the numbers first, straight under the listing's name: they show however little room the map leaves the pop-up
+      var facts = [x.baths ? esc(x.baths) + " ba" : "", x.utilities_included && x.utilities_included.length ? esc(x.utilities_included.join(", ")) + " included" : ""].filter(Boolean).join(" · ");
+      return '<div class="mpop__more">' +
+        ((x.phones || []).map(function (p) { return call(x, p); }).join("") || '<div class="mpop__facts">No phone listed — see PDF</div>') +
+        (facts ? '<div class="mpop__facts">' + facts + "</div>" : "") +
+        (x.comments ? '<div class="mpop__desc">' + esc(x.comments) + "</div>" : "") + note(x) + "</div>";
+    }
+    var foot = "<small>Approximate area</small></div>";
     if (g.rows.length === 1) {
       var x = g.rows[0], ph = (x.phones || [])[0];
       return '<div class="mpop"><b>' + (x._star ? "\u2605 " : "") + esc(x.location || "Location in PDF") + "</b><br>" + line(x) +
-        (x._note ? '<div class="mpop__note"><b>My note:</b> ' + esc(x._note) + "</div>" : "") +
-        (ph ? '<br><a class="mpop__call" href="' + telHref(ph) + '"' + areaAttr(x) + '>' + esc(ph) + "</a>" : "") +
-        "<small>Approximate area</small></div>";
+        (phone ? more(x) : note(x) + (ph ? "<br>" + call(x, ph) : "")) + foot;
     }
     return '<div class="mpop"><b>' + g.rows.length + " listings in this area</b>" +
       g.rows.map(function (x) {
-        return '<button type="button" class="mpop__row' + (x.id === selId ? " on" : "") + '" data-pick="' + esc(x.id) + '">' + (x._mine ? "\u2605 " : "") + esc(x.location) + " – " + line(x) + "</button>";
-      }).join("") + "<small>Approximate area</small></div>";
+        var on = x.id === selId;
+        return '<button type="button" class="mpop__row' + (on ? " on" : "") + '" data-pick="' + esc(x.id) + '"' + (phone ? ' aria-expanded="' + (on ? "true" : "false") + '"' : "") + ">" +
+          (x._mine ? "\u2605 " : "") + esc(x.location) + " – " + line(x) + "</button>" + (on && phone ? more(x) : "");
+      }).join("") + foot;
+  }
+
+  // the box inside a pop-up that holds its text (on a phone it scrolls when the list is longer than the map has room for)
+  function popupBox(pop) { var el = pop && pop.getElement(); return el ? el.querySelector(".leaflet-popup-content") : null; }
+  // In a pop-up whose list is longer than its box: bring the opened listing into view, its details first, its own row staying
+  // on screen. `tapped`: the visitor's finger is on that row. It stays where it is while its numbers show and, under them,
+  // as much of what the ad says as a row is high (48 px; a line cut off by the box's edge says there is more to scroll to):
+  // a row moved up leaves its call button where the finger is. With less of the ad in view than that, the whole
+  // listing is shown, which is what the tap was for.
+  function showOpenRow(box, tapped) {
+    var row = box && box.querySelector(".mpop__row.on");
+    if (!row) return;
+    var more = row.nextElementSibling, view = box.getBoundingClientRect(), a = row.getBoundingClientRect();
+    if (!more || more.className !== "mpop__more") more = null;
+    var b = (more || row).getBoundingClientRect();
+    if (tapped && more && a.top >= view.top) {
+      var calls = more.querySelectorAll("a.mpop__call"), last = calls.length ? calls[calls.length - 1] : more.firstElementChild;
+      if (last && Math.min(b.bottom, last.getBoundingClientRect().bottom + 48) <= view.bottom) return;
+    }
+    if (b.bottom > view.bottom) box.scrollTop += Math.min(b.bottom - view.bottom, a.top - view.top);
+    else if (a.top < view.top) box.scrollTop -= view.top - a.top;
+  }
+  // Give a pop-up's box a class for `ms` (the style sheet stops taps by it). A later pause of the same kind lasts its own full time.
+  function pause(box, cls, ms) {
+    var until = Date.now() + ms;
+    box["lr-" + cls] = until; box.classList.add(cls);
+    setTimeout(function () { if (box["lr-" + cls] === until) box.classList.remove(cls); }, ms);
+  }
+  function popupRow(box, id) { return box.querySelector('[data-pick="' + cssId(id) + '"]'); }
+  /** Move the map, at once, so that an open pop-up sits in the part of the map that is free (the rule Leaflet follows
+   *  when a pop-up opens: its right and bottom edges first, then its left and top, which win) and, as far as that allows,
+   *  `down` pixels lower than it is. */
+  function settlePopup(pop, down) {
+    var c = pop.getElement().getBoundingClientRect(), m = MAP.getContainer().getBoundingClientRect(), o = pop.options,
+        tl = LF.point(o.autoPanPaddingTopLeft || o.autoPanPadding), br = LF.point(o.autoPanPaddingBottomRight || o.autoPanPadding),
+        tip = parseFloat(getComputedStyle(pop.getElement()).marginBottom) || 0, dx = 0, dy = -down;      // the pointer under the pop-up
+    if (c.right > m.right - br.x) dx = c.right - m.right + br.x;
+    if (c.left - dx < m.left + tl.x) dx = c.left - m.left - tl.x;
+    if (c.bottom + tip - dy > m.bottom - br.y) dy = c.bottom + tip - m.bottom + br.y;
+    if (c.top - dy < m.top + tl.y) dy = c.top - m.top - tl.y;
+    dx = Math.round(dx); dy = Math.round(dy);
+    if (dx || dy) MAP.panBy([dx, dy], { animate: false });
+  }
+  /** Open a pin's pop-up, or draw it again if it is open (a listing in it was opened or closed). Drawing it again makes
+   *  Leaflet measure it afresh, which puts a long list back at its top and drops the keyboard's place: both are put back.
+   *  `held` is the row a phone's visitor has just tapped. A pop-up grows upwards from its pin, so that row would jump up by
+   *  the height of its own details and leave its call button under the finger. It is kept where it was instead: the list
+   *  is scrolled back, or the map moved (settlePopup, in place of Leaflet's own move), by as much as the row shifted, as
+   *  far as there is room. Where there is none, a second tap in the same place must not dial: for a moment after a pick
+   *  the pop-up takes no taps (the style sheet's .mpop--wait), and where the row did move its numbers take none for twice
+   *  as long (.mpop--moved): long enough for a slow double tap, short enough for a visitor who means to call. */
+  function drawPopup(p, held) {
+    var pop = p.m.getPopup(), box = pop.isOpen() ? popupBox(pop) : null, top = box ? box.scrollTop : 0;
+    var at = box && box.contains(document.activeElement) ? document.activeElement.getAttribute("data-pick") : null;
+    var row = box && held ? popupRow(box, held) : null, hold = !!row, was = 0;
+    // _stop(): a map still gliding would undo the move. It is the call Leaflet's own drag makes when the map is dragged:
+    // a glide or a flight ends where it is (settlePopup then fits the pop-up). Not stop(), which also zooms a map that rests between two
+    // levels (a flight cut short leaves it so) to the nearest one, over the next quarter second, around the old centre:
+    // that took the row from under the finger and left the pop-up half off the map. A glide that is stopped says "moveend",
+    // which a pop-up still due after a flight would take for its own and draw this one first: this pick takes its place.
+    if (hold) { forgetArrival(); MAP._stop(); was = row.getBoundingClientRect().top; pop.options.autoPan = false; }
+    p.m.openPopup();
+    pop.options.autoPan = true;
+    box = pop.isOpen() ? popupBox(pop) : null;
+    if (!box) return;                                                  // the pin has left the map meanwhile
+    box.scrollTop = top;
+    row = hold ? popupRow(box, held) : null;
+    if (row) box.scrollTop += row.getBoundingClientRect().top - was;
+    showOpenRow(box, !!row);
+    if (hold) {
+      settlePopup(pop, row ? was - row.getBoundingClientRect().top : 0);
+      pause(box, "mpop--wait", 400);
+      if (!row || Math.abs(row.getBoundingClientRect().top - was) > 4) pause(box, "mpop--moved", 800);
+    }
+    var b = at && popupRow(box, at);
+    if (b) b.focus({ preventScroll: true });
+  }
+  /** Open the selected listing's pop-up once the map has flown to it. The map says when the flight is over: a fixed wait
+   *  was sometimes shorter than the flight (a slow phone, map pictures loading), and a pop-up drawn in mid-flight ends up
+   *  in the wrong place, half off the screen. A move that ends before the flight can have is not its end (50 ms early
+   *  still counts: Leaflet's clock starts a little before ours). It is the screen changing size, or another move that
+   *  took the flight's place (a double tap zooms; Leaflet then ends the flight without a word): the pop-up comes shortly
+   *  after the flight was due, as it would have. The timer is for a map that never says so: one that cannot fly has
+   *  jumped there already (no wait), and a flight can be cut short by a finger on the map (a long stop, so the pop-up
+   *  still comes). Only the latest wait counts, and it opens whatever is selected by then; a pop-up the visitor opens
+   *  meanwhile, or a listing picked in one, ends the wait (initMap, drawPopup). */
+  var FLY = 0.6, arrival = 0, landing = 0;        // seconds a flight takes (paintSelection); the timer; the earliest the flight can be over
+  function forgetArrival() { if (MAP) MAP.off("moveend", arrived); clearTimeout(arrival); }
+  function arrived(move) {
+    if (move && Date.now() < landing) {
+      clearTimeout(arrival); arrival = setTimeout(function () { arrived(); }, landing + 250 - Date.now());
+      return;
+    }
+    forgetArrival();
+    var p = pinFor(selectedId);
+    if (p) drawPopup(p);
+  }
+  function popupOnArrival() {
+    forgetArrival();
+    landing = Date.now() + FLY * 1000 - 50;
+    MAP.on("moveend", arrived); arrival = setTimeout(function () { arrived(); }, LF.Browser.any3d ? 2500 : 0);
+  }
+  /** Where a pop-up may sit and how big it may be. On a phone the map is the whole screen under the header: a pop-up keeps
+   *  right of the zoom buttons and above the legend and the List | Table | Map switch, and is no wider and no taller than
+   *  that leaves; a longer list scrolls inside it (Leaflet's maxHeight). The map and the legend are measured, because the
+   *  legend grows when the map pictures are blocked and the map's height changes with the browser's bars, and asked again
+   *  each time a pop-up is drawn (mapRefresh). One width, so a pop-up does not change shape when a listing in it is opened.
+   *  The other numbers are fixed and go with the style sheet: 62 clears the zoom buttons (44 px wide, 10 from the edge);
+   *  117 = 62 + 8 beside it + the 47 px Leaflet puts around the text; 58 = 8 above + 28 around the text + 20 for its pointer + 2 to spare. */
+  function popupOptions() {
+    if (!isPhone()) return { maxWidth: 280, autoPanPadding: [30, 30] };
+    var pane = mapPane.getBoundingClientRect(), note = mapPane.querySelector(".mappane__note").getBoundingClientRect(),
+        low = note.height ? Math.round(pane.bottom - note.top) + 6 : 140,                       // from the legend's top down to the map's edge
+        wide = Math.max(170, Math.min(280, Math.round(pane.width || 375) - 117));
+    return { minWidth: wide, maxWidth: wide, maxHeight: Math.max(150, Math.round(pane.height || 640) - low - 58),
+             autoPanPaddingTopLeft: [62, 8], autoPanPaddingBottomRight: [8, low] };
   }
 
   function pinFor(id) {
     for (var i = 0; i < pins.length; i++) if (pins[i].g.rows.some(function (x) { return x.id === id; })) return pins[i];
     return null;
   }
+  // The room for a pop-up has changed (a phone turned on its side, the browser's bars, the legend grown): one that is open
+  // was measured for the room there was, and would stand with its name and numbers above the map's edge or under the legend.
+  // A computer's pop-up has one size whatever the window's: drawn again it would only pull the map back to itself.
+  function refitPopup() {
+    if (!isPhone()) return;
+    for (var i = 0; i < pins.length; i++) if (pins[i].m.getPopup().isOpen()) return drawPopup(pins[i]);
+  }
 
   function mapRefresh(rows) {
     if (!MAP) return;
     pinLayer.clearLayers(); pins = [];
-    var groups = LakewoodSearch.groupByPoint(rows);
+    var groups = LakewoodSearch.groupByPoint(rows), where = popupOptions();
     lastGroups = groups;
     groups.forEach(function (g) {
       var m = LF.marker([g.lat, g.lng], { icon: pinIcon(g, false), riseOnHover: true, keyboard: true,
                                          title: g.rows.length > 1 ? g.rows.length + " listings" : g.rows[0].location });
-      m.bindPopup(function () { return popupHtml(g, selectedId); }, { maxWidth: 280, autoPanPadding: [30, 30] });
+      // the options are asked again at every draw: Leaflet runs this before it measures the pop-up and moves the map for it
+      m.bindPopup(function () { LF.setOptions(m.getPopup(), popupOptions()); return popupHtml(g, selectedId); }, where);
       m.on("click", function () { if (g.rows.length === 1) selectListing(g.rows[0].id, false, true); });
       m.addTo(pinLayer);
       pins.push({ g: g, m: m });
@@ -1862,24 +2038,36 @@
     // show the neighborhood in its surroundings (landmarks, main roads, borders), never zoomed in on the pin:
     // at least a mile and a half across, more when the circle is bigger
     var view = LF.latLng(p.g.lat, p.g.lng).toBounds(Math.max(LakewoodSearch.uncertaintyMiles(x) * 2 * 1609.34 * 1.4, 2400));
-    if (fly) MAP.flyToBounds(view, { paddingTopLeft: [20, 20], paddingBottomRight: [20, 20 + mapCover()], maxZoom: 14, duration: 0.6 });
+    if (fly) MAP.flyToBounds(view, { paddingTopLeft: [20, 20], paddingBottomRight: [20, 20 + mapCover()], maxZoom: 14, duration: FLY });
     return p;
   }
 
   /** Select a listing: highlight its card and pin, show where it is. `scroll` brings the card into view (a pin was clicked).
-   *  On a phone, tapping a row opens or closes it; the map is a view of its own. */
-  function selectListing(id, fromCard, scroll) {
+   *  On a phone, tapping a row opens or closes it; the map is a view of its own. `stay` leaves the map where it is (the
+   *  listing was picked in a pop-up the visitor is looking at; pickInPopup draws that pop-up again itself). */
+  function selectListing(id, fromCard, scroll, stay) {
     if (isPhone() && fromCard) return toggleRow(id);
     selectedId = id;
     if (isPhone() && scroll) mapPicked = true;
     if (!MAP || (isPhone() ? !onMap() : MODE === "table")) return;
     MAP.invalidateSize();
-    var p = paintSelection(true);
-    if (p) setTimeout(function () { p.m.openPopup(); }, 650);
+    var p = paintSelection(!stay);
+    if (p && !stay) popupOnArrival();
     if (scroll && !isPhone()) {
       var card = grid.querySelector(".card--on");
       if (card) card.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }
+  }
+  /** A listing tapped in the pop-up of a spot that several listings share.
+   *  On a phone it opens in its row, with its text and every number, and a second tap closes it again, as in the List; the
+   *  map stays still under the finger. On a computer the listing's card is selected beside the map, as when a pin with one
+   *  listing is clicked; the map moves to the spot for the first pick there and stays for the next ones. */
+  function pickInPopup(id) {
+    var p = pinFor(id), phone = isPhone();
+    if (!p) return;
+    var stay = phone || pinFor(selectedId) === p;
+    selectListing(phone && selectedId === id ? null : id, false, true, stay);
+    if (stay) drawPopup(p, phone ? id : null);
   }
   function toggleRow(id) {
     var row = grid.querySelector('.card[data-id="' + cssId(id) + '"]'), was = row && row.getBoundingClientRect().top;
@@ -2058,7 +2246,7 @@
   }
   function closeMap() {
     if (!onMap()) return;
-    MAP.closePopup(); document.body.classList.remove("phonemap"); paintViewbar();
+    forgetArrival(); MAP.closePopup(); document.body.classList.remove("phonemap"); paintViewbar();
     if (mapPicked && MODE === "table") drawTable();                     // open the listing picked on the map
     var row = mapPicked && (MODE === "table" ? tablewrap.querySelector("tr.r.on") : grid.querySelector(".card--on"));
     if (row) row.scrollIntoView({ block: "center" }); else window.scrollTo(0, listScroll);

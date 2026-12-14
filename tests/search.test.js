@@ -493,10 +493,909 @@ test("the computer's switch reads Table | Map, and Cards only when there is no m
 });
 
 test("template: phone rows, table call buttons and map pop-ups all file a call tap", () => {
-  for (const cls of ["prow__call", "tcall", "call"])
+  for (const cls of ["prow__call", "tcall", "call", "mpop__call"])
     assert.ok(templateHtml.includes(`<a class="${cls}" href="' + telHref(`), cls);
   assert.match(templateHtml, /class="prow__call" href="' \+ telHref\(first\) \+ '"' \+ areaAttr\(x\)/);
   assert.match(templateHtml, /class="tcall" href="' \+ telHref\(first\) \+ '"' \+ areaAttr\(x\)/);
+  assert.match(templateHtml, /class="mpop__call" href="' \+ telHref\(p\) \+ '"' \+ areaAttr\(x\)/);
+});
+
+// ---- the map's pop-ups (owner, 2026-12-13: on a phone, tapping a listing in a spot that several share showed nothing) ----
+// popupHtml is the page's own function: it is cut out of the template, with the small helpers it uses, and run here.
+function pagePopup(phone) {
+  const helpers = templateHtml.slice(templateHtml.indexOf("function esc(s)"), templateHtml.indexOf("function card(x)"));
+  const at = templateHtml.indexOf("function popupHtml(g, selId)");
+  const ctx = { LakewoodSearch: S, isPhone: () => phone };
+  vm.runInNewContext(helpers + "\n" + templateHtml.slice(at, templateHtml.indexOf("\n  }\n", at) + 5) + "\nthis.popupHtml = popupHtml;", ctx);
+  return ctx.popupHtml;
+}
+const count = (text, piece) => text.split(piece).length - 1;
+
+test("map pop-up on a phone: a listing picked in a shared spot opens in its row, with its text and every number", () => {
+  const pop = pagePopup(true);
+  const a = L({ id: "A1_1:1", location: "Ridge Avenue, Lakewood", type: "House", bedrooms: "4", baths: "2½", rent: null,
+                rent_display: "Call to discuss", utilities_included: ["Heat", "Water"], phones: ["732-555-0101", "848-555-0102"],
+                comments: 'New kitchen. <img src=x onerror="alert(1)">', _note: "Called <b>Mon</b>" });
+  const b = L({ id: "B2_2:2", location: "Ridge Area", baths: "", phones: ["732-555-0103"] });
+  const g = { lat: 40.09, lng: -74.21, rows: [a, b] };
+
+  const shut = pop(g, null);
+  assert.match(shut, /<b>2 listings in this area<\/b>/);
+  assert.equal(count(shut, 'aria-expanded="false"'), 2);                 // each row says it can be opened
+  assert.doesNotMatch(shut, /mpop__more|tel:/);                           // and nothing is open yet
+
+  const open = pop(g, "A1_1:1");
+  // the picked row is marked open and its details come straight after it, before the next row
+  assert.match(open, /class="mpop__row on" data-pick="A1_1:1" aria-expanded="true">[^<]*<\/button><div class="mpop__more">/);
+  assert.equal(count(open, 'class="mpop__more"'), 1);
+  const more = open.slice(open.indexOf('<div class="mpop__more">'), open.indexOf("<button", open.indexOf('<div class="mpop__more">')));
+  assert.match(more, /2½ ba · Heat, Water included/);
+  assert.match(more, /New kitchen\. &lt;img src=x onerror=&quot;alert\(1\)&quot;&gt;/);     // the ad's own text, escaped
+  assert.match(more, /<b>My note:<\/b> Called &lt;b&gt;Mon&lt;\/b&gt;/);                     // the visitor's note, escaped
+  assert.doesNotMatch(open, /<img|<b>Mon/);
+  // every number is a call link, filed under the area like the cards' buttons (never the number itself)
+  assert.match(more, /<a class="mpop__call" href="tel:\+17325550101" data-area="Ridge Avenue, Lakewood">/);
+  assert.match(more, /<a class="mpop__call" href="tel:\+18485550102" data-area="Ridge Avenue, Lakewood">/);
+  assert.doesNotMatch(open, /tel:\+17325550103/);                         // the other listing stays shut
+  // the numbers come first, straight under the listing's name, so they show however little room the map leaves the pop-up
+  // (at 320 x 500, with the numbers after the text, the number was below what shows in 59 of 63 listings); the visitor's note is last
+  assert.match(more, /^<div class="mpop__more"><a class="mpop__call" href="tel:\+17325550101"/);
+  assert.ok(more.lastIndexOf("mpop__call") < more.indexOf("mpop__facts") && more.indexOf("mpop__facts") < more.indexOf("mpop__desc"));
+  assert.ok(more.indexOf("mpop__desc") < more.indexOf("mpop__note"));
+
+  const other = pop(g, "B2_2:2");
+  assert.match(other, /data-pick="A1_1:1" aria-expanded="false"/);
+  assert.match(other, /data-pick="B2_2:2" aria-expanded="true"/);
+  assert.match(other, /tel:\+17325550103/);
+  assert.doesNotMatch(other, /mpop__facts|tel:\+17325550101/);            // no baths and nothing included: no empty line
+  // a listing whose number the list did not give says so, as its card does, instead of showing nothing to call
+  const mute = pop({ lat: 40.09, lng: -74.21, rows: [L({ id: "C3_3:3", phones: [] }), b] }, "C3_3:3");
+  assert.match(mute, /<div class="mpop__more"><div class="mpop__facts">No phone listed \u2014 see PDF<\/div>/);       // where the numbers would be
+  assert.doesNotMatch(mute, /tel:/);
+});
+
+test("map pop-up: a single listing shows everything on a phone; a computer keeps the short pop-up beside the card", () => {
+  const x = L({ id: "A1_1:1", location: "Ridge Avenue, Lakewood", baths: "2", rent: null, rent_display: "Call to discuss",
+                phones: ["732-555-0101", "848-555-0102"], comments: "Near the lake." });
+  const one = { lat: 40.09, lng: -74.21, rows: [x] }, two = { lat: 40.09, lng: -74.21, rows: [x, L({ id: "B2_2:2" })] };
+
+  const phone = pagePopup(true)(one, null);
+  assert.match(phone, /<b>Ridge Avenue, Lakewood<\/b><br>Apartment · 2 bd · Call to discuss<div class="mpop__more"><a class="mpop__call" href="tel:\+17325550101"/);
+  assert.match(phone, /<\/a><div class="mpop__facts">2 ba<\/div><div class="mpop__desc">Near the lake\.<\/div><\/div><small>/);     // both numbers, then what the ad says
+  assert.equal(count(phone, 'class="mpop__call"'), 2);
+  assert.match(phone, /<small>Approximate area<\/small><\/div>$/);
+
+  // a computer shows the card beside the map, so its pop-ups are as they were: the first number, and a plain list to pick from
+  const desk = pagePopup(false);
+  assert.equal(desk(one, null), '<div class="mpop"><b>Ridge Avenue, Lakewood</b><br>Apartment · 2 bd · Call to discuss<br>' +
+    '<a class="mpop__call" href="tel:+17325550101" data-area="Ridge Avenue, Lakewood">732-555-0101</a><small>Approximate area</small></div>');
+  const list = desk(two, "A1_1:1");
+  assert.match(list, /<button type="button" class="mpop__row on" data-pick="A1_1:1">/);
+  assert.doesNotMatch(list, /aria-expanded|mpop__more|tel:/);
+});
+
+function pageSettle(popRect) {
+  const at = templateHtml.indexOf("function settlePopup(pop, down)"), moves = [];
+  const ctx = {
+    MAP: { getContainer: () => ({ getBoundingClientRect: () => ({ left: 0, top: 159, right: 375, bottom: 812 }) }), panBy: (by, how) => moves.push([by, how]) },
+    LF: { point: (a) => ({ x: a[0], y: a[1] }) },
+    getComputedStyle: () => ({ marginBottom: "20px" }),                   // the pointer under a pop-up, which Leaflet counts too
+  };
+  vm.runInNewContext(templateHtml.slice(at, templateHtml.indexOf("\n  }\n", at) + 5) + "\nthis.settlePopup = settlePopup;", ctx);
+  const pop = { getElement: () => ({ getBoundingClientRect: () => popRect }), options: { autoPanPaddingTopLeft: [62, 8], autoPanPaddingBottomRight: [8, 140] } };
+  return (down) => { moves.length = 0; ctx.settlePopup(pop, down); return moves.length ? JSON.parse(JSON.stringify(moves[0])) : null; };
+}
+
+test("map pop-up on a phone: the tapped row is kept under the finger as far as the pop-up still fits the free part of the map", () => {
+  // a pop-up grows upwards from its pin, so an opened row jumps up by the height of its details: the map moves down by as much
+  const mid = pageSettle({ left: 62, right: 367, top: 282, bottom: 574 });           // 78 px free below it (652 is the lowest it may reach)
+  assert.equal(mid(0), null);                                                         // in place already: the map stays still
+  assert.deepEqual(mid(60), [[0, -60], { animate: false }]);                          // at once, never a glide: the row must not be seen to leave
+  assert.deepEqual(mid(102), [[0, -78], { animate: false }]);                         // no further than the legend allows
+  // closing it again shrinks the pop-up and drops the row: the map moves back up
+  assert.deepEqual(pageSettle({ left: 62, right: 367, top: 384, bottom: 574 })(-102), [[0, 102], { animate: false }]);
+  // and with nothing to hold it does what Leaflet does for a pop-up that is out of place: left and top win
+  assert.deepEqual(pageSettle({ left: 20, right: 325, top: 300, bottom: 500 })(0), [[-42, 0], { animate: false }]);     // out from under the zoom buttons
+  assert.deepEqual(pageSettle({ left: 100, right: 405, top: 300, bottom: 500 })(0), [[38, 0], { animate: false }]);     // back from the right edge
+  assert.deepEqual(pageSettle({ left: 62, right: 367, top: 100, bottom: 640 })(0), [[0, -67], { animate: false }]);     // its top is never cut off
+  assert.deepEqual(pageSettle({ left: 62, right: 367, top: 300, bottom: 700 })(0), [[0, 48], { animate: false }]);      // up from behind the legend (its pointer counts)
+  assert.deepEqual(pageSettle({ left: 62, right: 367, top: 170, bottom: 500 })(-40), [[0, 3], { animate: false }]);     // moved up only as far as its top allows
+  assert.deepEqual(pageSettle({ left: 62, right: 367, top: 170, bottom: 640 })(40), [[0, -12], { animate: false }]);    // and down only as far as the legend allows
+});
+
+// showOpenRow is the page's own function too. A made-up scrolling box: the opened row's top, the heights of its numbers and
+// of the rest of its details, all measured from the top of what the box shows. Says how far the list was scrolled.
+function pageShowRow(boxHigh, rowTop, numbers, rest, tapped) {
+  const at = templateHtml.indexOf("function showOpenRow(box, tapped)"), ctx = {};
+  vm.runInNewContext(templateHtml.slice(at, templateHtml.indexOf("\n  }\n", at) + 5) + "\nthis.showOpenRow = showOpenRow;", ctx);
+  const box = { scrollTop: 0, getBoundingClientRect: () => ({ top: 200, bottom: 200 + boxHigh }) };
+  const rect = (top, high) => ({ getBoundingClientRect: () => ({ top: 200 + top - box.scrollTop, bottom: 200 + top + high - box.scrollTop }) });
+  const call = rect(rowTop + 50, numbers), none = rect(rowTop + 50, 20);          // a row is 50 high; with no number a line says so
+  const more = Object.assign(rect(rowTop + 50, (numbers || 20) + rest), { className: "mpop__more", firstElementChild: none, querySelectorAll: () => (numbers ? [call] : []) });
+  box.querySelector = () => Object.assign(rect(rowTop, 50), { nextElementSibling: more });
+  ctx.showOpenRow(box, tapped);
+  return box.scrollTop;
+}
+
+test("map pop-up on a phone: a tapped row stays where it is while its numbers and a few lines of the ad show; otherwise the whole listing is brought into view", () => {
+  // a 244px box (a 360 x 600 phone), a row 50 high, a number 48 high, 100 more of baths and text
+  assert.equal(pageShowRow(244, 60, 48, 100, true), 0);                          // numbers and 86px of the ad show: the row is not moved
+  assert.equal(pageShowRow(244, 98, 48, 100, true), 0);                          // 48px of the ad, as much as a row is high: just enough
+  assert.equal(pageShowRow(244, 100, 48, 100, true), 54);                        // less: the whole listing is shown, the row going up with it
+  assert.equal(pageShowRow(244, 146, 48, 100, true), 100);                       // the number alone would show: not what the tap was for
+  assert.equal(pageShowRow(244, 194, 48, 100, true), 148);                       // the last row in the box
+  assert.equal(pageShowRow(150, 100, 48, 100, true), 100);                       // a small box: as far as the row can go (never off the top)
+  assert.equal(pageShowRow(244, 60, 96, 100, true), 60);                         // two numbers: they and the ad do not both fit under a row so low
+  assert.equal(pageShowRow(244, 40, 96, 100, true), 0);
+  assert.equal(pageShowRow(244, 146, 48, 30, true), 30);                         // a short ad shows whole or the row moves
+  assert.equal(pageShowRow(244, 116, 48, 30, true), 0);
+  assert.equal(pageShowRow(244, 120, 0, 100, true), 0);                          // no number: the line that says so counts as one
+  assert.equal(pageShowRow(244, 130, 0, 100, true), 56);
+  // nobody's finger is on the row when the pop-up opens with a listing open ("Show on map"): the whole listing is shown
+  assert.equal(pageShowRow(244, 98, 48, 100, false), 52);
+  assert.equal(pageShowRow(244, 60, 48, 100, false), 14);
+  assert.equal(pageShowRow(244, 20, 48, 100, false), 0);
+});
+
+test("template: a tapped row is held in place, and for a moment after a pick the pop-up takes no taps", () => {
+  const draw = templateHtml.slice(templateHtml.indexOf("function drawPopup(p, held)"), templateHtml.indexOf("function forgetArrival()"));
+  // Leaflet's own move is switched off for that redraw only (settlePopup does it, with the row in mind), then on again
+  assert.match(draw, /if \(hold\) \{ forgetArrival\(\); MAP\._stop\(\); was = row\.getBoundingClientRect\(\)\.top; pop\.options\.autoPan = false; \}/);
+  assert.doesNotMatch(templateHtml, /MAP\.stop\(\)/);                           // stop() zooms a map that rests between two levels, taking the row with it
+  assert.match(draw, /p\.m\.openPopup\(\);\s*pop\.options\.autoPan = true;/);
+  assert.match(draw, /if \(row\) box\.scrollTop \+= row\.getBoundingClientRect\(\)\.top - was;\s*showOpenRow\(box, !!row\);/);      // a long list scrolls back first
+  assert.match(templateHtml, /MAP\.on\("popupopen", function \(e\) \{\s*showOpenRow\(popupBox\(e\.popup\)\);/);      // opened by the page: all of the listing
+  assert.match(draw, /settlePopup\(pop, row \? was - row\.getBoundingClientRect\(\)\.top : 0\);/);
+  // where there is no room to hold the row, its call button lands under the finger: a second tap there must not dial
+  assert.match(draw, /pause\(box, "mpop--wait", 400\);\s*if \(!row \|\| Math\.abs\(row\.getBoundingClientRect\(\)\.top - was\) > 4\) pause\(box, "mpop--moved", 800\);/);
+  assert.match(templateHtml, /#map \.mpop--wait \{ pointer-events: none; \}/);
+  assert.match(templateHtml, /#map \.mpop--moved a\.mpop__call \{ pointer-events: none; \}/);
+});
+
+test("template: a pop-up the map flies to opens when the flight is over, not after a fixed wait", () => {
+  const wait = templateHtml.slice(templateHtml.indexOf("function forgetArrival()"), templateHtml.indexOf("function popupOptions()"));
+  assert.match(wait, /MAP\.on\("moveend", arrived\);/);
+  assert.match(wait, /var p = pinFor\(selectedId\);\s*if \(p\) drawPopup\(p\);/);   // whatever is selected by then, never a pin that has gone
+  assert.doesNotMatch(templateHtml, /openPopup\(\); \}, 650\)/);
+  // the flight's own length is one number, used by the flight and by the wait for it. 50 ms early still counts as landed:
+  // Leaflet's clock starts inside flyToBounds, a little before the page reads its own. (When it comes: the "page:" tests below.)
+  assert.match(wait, /landing = Date\.now\(\) \+ FLY \* 1000 - 50;/);
+  assert.match(templateHtml, /MAP\.flyToBounds\(view, \{[^}]*duration: FLY \}\);/);
+  // a map that cannot fly has jumped there before anyone listened: no wait for it
+  assert.match(wait, /setTimeout\(function \(\) \{ arrived\(\); \}, LF\.Browser\.any3d \? 2500 : 0\);/);
+  // and nothing opens on a map the visitor has left
+  assert.match(templateHtml, /function closeMap\(\) \{\s*if \(!onMap\(\)\) return;\s*forgetArrival\(\);/);
+});
+
+// popupOptions is the page's own function as well: given a made-up map and legend it says how much room a pop-up gets.
+function pageRoom(phone, pane, note) {
+  const at = templateHtml.indexOf("function popupOptions()");
+  const ctx = { isPhone: () => phone, mapPane: { getBoundingClientRect: () => pane, querySelector: () => ({ getBoundingClientRect: () => note }) } };
+  vm.runInNewContext(templateHtml.slice(at, templateHtml.indexOf("\n  }\n", at) + 5) + "\nthis.popupOptions = popupOptions;", ctx);
+  return JSON.parse(JSON.stringify(ctx.popupOptions()));
+}
+
+test("map pop-up on a phone: it gets the room the map really has, right of the zoom buttons and above the legend", () => {
+  const box = (top, bottom, width) => ({ top, bottom, width, height: bottom - top });
+  // a computer has the card beside the map: its pop-ups are as they always were
+  assert.deepEqual(pageRoom(false, box(60, 760, 600), box(700, 730, 300)), { maxWidth: 280, autoPanPadding: [30, 30] });
+  // a 375 x 812 phone: the map is 653 high, the legend's top is 134 above its lower edge
+  assert.deepEqual(pageRoom(true, box(159, 812, 375), box(678, 708, 289)),
+    { minWidth: 258, maxWidth: 258, maxHeight: 455, autoPanPaddingTopLeft: [62, 8], autoPanPaddingBottomRight: [8, 140] });
+  // 8 above it + 455 of text + 48 of frame and pointer + 140 below = the map's 653, less 2 to spare: it always fits, so a long list scrolls
+  assert.equal(8 + 455 + 48 + 140, 653 - 2);
+  // the legend is three lines when the map pictures are blocked: the pop-up stays above it and gets that much less
+  assert.deepEqual(pageRoom(true, box(159, 812, 375), box(642, 708, 355)),
+    { minWidth: 258, maxWidth: 258, maxHeight: 419, autoPanPaddingTopLeft: [62, 8], autoPanPaddingBottomRight: [8, 176] });
+  // a small phone: never under 150 high (a row and its numbers), and as wide as fits beside the zoom buttons
+  const small = pageRoom(true, box(158, 500, 320), box(366, 396, 289));
+  assert.equal(small.maxHeight, 150); assert.equal(small.maxWidth, 203); assert.equal(small.minWidth, 203);
+  // a wide phone or a narrow window: no wider than a computer's pop-up
+  assert.equal(pageRoom(true, box(150, 900, 700), box(766, 796, 289)).maxWidth, 280);
+  // asked while the map is not on screen (nothing to measure): sane numbers, never a negative width
+  assert.deepEqual(pageRoom(true, box(0, 0, 0), box(0, 0, 0)),
+    { minWidth: 258, maxWidth: 258, maxHeight: 442, autoPanPaddingTopLeft: [62, 8], autoPanPaddingBottomRight: [8, 140] });
+});
+
+test("template: a pop-up's room is asked again at every draw, and a long list scrolls inside the pop-up", () => {
+  // Leaflet runs the text function before it measures the pop-up and moves the map for it, so the options set there count for that draw
+  assert.match(templateHtml, /m\.bindPopup\(function \(\) \{ LF\.setOptions\(m\.getPopup\(\), popupOptions\(\)\); return popupHtml\(g, selectedId\); \}, where\);/);
+  // Leaflet marks a box that reached maxHeight "scrolled" (its style sheet lets it scroll); the page stops that scrolling running on into the page
+  // (and a pinch on it zooming the whole page: Safari forgets inside a box that scrolls that the map allows no pinch)
+  const rule = "#map .leaflet-popup-scrolled { overflow-x: hidden; overscroll-behavior: contain; touch-action: pan-y; }";
+  assert.ok(templateHtml.includes(rule));
+  assert.match(fs.readFileSync(path.join(ROOT, "site", "leaflet.css"), "utf8"), /\.leaflet-popup-scrolled\{overflow:auto\}/);
+  // only inside the phone's rules: a computer's pop-up is not boxed in, and no rule there sizes the pop-up by the screen's height
+  const phoneRules = templateHtml.lastIndexOf("@media (max-width: 860px) {", templateHtml.indexOf(rule));
+  assert.ok(phoneRules > 0 && !templateHtml.slice(phoneRules, templateHtml.indexOf(rule)).includes("@media (min-width"));
+  assert.doesNotMatch(templateHtml, /\.leaflet-popup-content \{[^}]*max-height/);
+});
+
+test("template: the pop-up's layout does not depend on the screen's height", () => {
+  // The numbers were once drawn first only on screens up to 620px high. The screen's height only stands in for the room a
+  // pop-up really has (a taller header or legend, a large-text setting), so the numbers are first in the page itself, everywhere.
+  const sheet = templateHtml.slice(templateHtml.lastIndexOf("<style>"), templateHtml.lastIndexOf("</style>"));
+  assert.ok(sheet.includes(".mpop a.mpop__call {"));
+  for (const q of sheet.matchAll(/@media[^{]*-height[^{]*\{/g)) {                  // no pop-up rule inside a query on the screen's height
+    let depth = 1, end = q.index + q[0].length;
+    for (; depth && end < sheet.length; end++) depth += sheet[end] === "{" ? 1 : sheet[end] === "}" ? -1 : 0;
+    assert.doesNotMatch(sheet.slice(q.index, end), /mpop/);
+  }
+  assert.doesNotMatch(sheet, /\.mpop[^{]*\{[^}]*\border:/);                       // and nothing in a pop-up is drawn out of the page's order
+  // what follows the last number keeps clear of its button
+  assert.ok(sheet.includes(".mpop__more a.mpop__call + div { margin-top: 8px; }"));
+});
+
+// ---- the page itself: its whole script, as written, run against stand-ins for the browser and for Leaflet ----
+// The dead taps in the pop-up of a spot that several listings share (owner, 2026-12-13) were in no function's result: they
+// were in how the page's listeners meet Leaflet's way of drawing a pop-up again, which only running the page shows.
+// Anything the page asks for that these tests do not look at: every property is a function that returns the same, and counts as 0.
+// Nothing has a parent, a child or a neighbour, so a loop of the page's that walks its tree comes to an end here too.
+const NO_KIN = new Set(["firstChild", "lastChild", "firstElementChild", "lastElementChild", "parentNode", "parentElement",
+                        "nextSibling", "previousSibling", "nextElementSibling", "previousElementSibling"]);
+function whatever(known) {
+  return new Proxy(function () {}, {
+    get: (t, k) => (known && k in known ? known[k] : k === Symbol.toPrimitive ? () => 0 : NO_KIN.has(k) ? null : whatever()),
+    set: (t, k, v) => { (known = known || {})[k] = v; return true; },
+    apply: () => whatever()
+  });
+}
+/** The page on a phone (375 x 812) or a computer, showing `listings`; `saved` is what localStorage holds.
+ *  An element exists if the template's markup has its id, and remembers its listeners, classes, text and innerHTML, no more.
+ *  Time is the stand-in's own, and only passes when a test lets it: a tap comes a second after the one before unless it
+ *  says otherwise (`gap`), and what the page left waiting runs in the order of its time, all of it or as much as is due
+ *  within `wait` ms. So a test can look at the page in the middle of a flight.
+ *  The Leaflet stand-in keeps six things the real 1.9.4 does (the first is how the pop-up broke; the second is what a
+ *  pop-up drawn again during the click would run into):
+ *  1. openPopup() on a pop-up that is already open only draws its content again: new elements, and no "popupopen"
+ *     (Layer.openPopup -> DivOverlay._prepareOpen -> update); the function that gives the content runs at every draw;
+ *  2. a click whose target is no longer inside the pop-up when Leaflet's own listener on the map hears it is a click on
+ *     the map, and that closes the pop-up (Map._handleDOMEvent -> _isClickDisabled walks up from the target);
+ *  3. a click on a pin opens or closes its pop-up before the page's own handler for that pin runs (Layer._openPopup);
+ *  4. the map says "moveend" when a move is over: a flight (flyToBounds) after the time it was given, and never if another
+ *     move takes its place first; a panBy that is not animated before it returns, and here setView and fitBounds too (Leaflet
+ *     glides to a spot within a screen at the same zoom and says it a quarter second later; the page fits the map only
+ *     while no listing is picked, so nothing waits on that). _stop(), the call
+ *     Leaflet's own drag makes when the map is dragged, ends a flight where it is without a word (a glide it would
+ *     end, where it is, with "moveend"; nothing glides here). A map whose size changed says it too (invalidateSize): that is strayMoveIn(),
+ *     mapMoved() and mapResized() here. Any other way to move the map stops the test, and so does stop(): on a map that
+ *     rests between two zoom levels, as a flight cut short leaves it, Leaflet's stop() zooms to the nearest one;
+ *  5. a pin taken off the map loses its pop-up and cannot open it again;
+ *  6. a pop-up has its own copy of the options it was made with, and L.setOptions changes them.
+ *  And two things of the page's own style sheet: while a pop-up's text has the class "mpop--moved", taps do not reach
+ *  its call links, and while it has the class "mpop--wait", taps do not reach
+ *  its rows and links (pointer-events: none).
+ *  A ResizeObserver here speaks only when a test says the map changed size (mapResized), not once when it starts to watch.
+ *  The map's pictures load, as on the site, unless a test says they are blocked (`how.noPictures`): then the page draws the
+ *  streets itself four seconds after the map is built, and its legend says so. `how.cannotFly`: a browser that cannot animate the map.
+ *  Not kept: sizes, panning to fit, zooming, scrolling, focus. Those are looked at in a browser. */
+function openPage(phone, listings, saved, how) {
+  const cannotFly = !!(how && how.cannotFly), noPictures = !!(how && how.noPictures);
+  assert.match(templateHtml, /leaflet\/1\.9\.4\/leaflet\.min\.js/, "another Leaflet: check the six things above against it");
+  assert.ok(templateHtml.includes("#map .mpop--wait { pointer-events: none; }"));
+  assert.ok(templateHtml.includes("#map .mpop--moved a.mpop__call { pointer-events: none; }"));
+  const els = {}, store = Object.assign({}, saved), counted = [], onMapEvent = {}, heardByPage = [], START = Date.UTC(2026, 11, 13, 17);
+  let open = null, pins = [], timers = [], now = 0, ticket = 0, moved = 0, flight = 0, cut = false, stray = null, atStray = null, legendHigh = 29;
+  const watching = [];                                 // what the page asked a ResizeObserver to tell it
+  let resizing = false, rowsTop = 0;                   // where on the screen a pop-up's rows are drawn (all at one height: there is no layout)
+  class Clock extends Date { constructor(...a) { super(...(a.length ? a : [START + now])); } static now() { return START + now; } }
+  const setTimeout = (fn, ms) => { timers.push({ fn, at: now + (ms || 0), id: ++ticket }); return ticket; };
+  const clearTimeout = (id) => { timers = timers.filter((t) => t.id !== id); };
+  const later = (ms) => {                              // let the waiting setTimeouts run in the order of their time: all, or those due within `ms`
+    const until = ms === undefined ? Infinity : now + ms;
+    for (let n = 0; ; n++) {
+      assert.ok(n < 5000, "a timer of the page keeps setting itself again");
+      const t = timers.sort((a, b) => a.at - b.at || a.id - b.id)[0];
+      if (!t || t.at > until) break;
+      timers.shift(); now = t.at; inPage(t.fn);
+    }
+    if (ms !== undefined) now = until;
+  };
+  // Every way into the page's code has a time limit, so a loop of the page's that never ends on these stand-ins fails the
+  // test, with its name, in place of hanging the run. (The limit is the vm's own: it needs no flag of a newer Node.)
+  const LIMIT = 3000;
+  let inside = 0, sandbox = null;
+  const inPage = (fn, ...args) => {
+    if (inside || !sandbox) return fn(...args);                      // already inside a timed call (the map telling the page something)
+    inside++; sandbox.__enter = () => fn(...args);
+    try { return vm.runInContext("__enter()", sandbox, { timeout: LIMIT }); } finally { inside--; }
+  };
+  const hears = (list) => (type, fn, o) => list.push({ type, fn, capture: o === true || !!(o && o.capture) });
+  const classList = (classes) => ({ add: (c) => classes.add(c), remove: (c) => classes.delete(c), contains: (c) => classes.has(c),
+    toggle: (c, on) => ((on === undefined ? !classes.has(c) : on) ? classes.add(c) : classes.delete(c)) });
+  function element() {
+    const heard = [];
+    return whatever({ value: "", textContent: "", innerHTML: "", hidden: false, checked: false, offsetWidth: 375, heard, addEventListener: hears(heard),
+      classList: classList(new Set()), querySelector: () => null, querySelectorAll: () => [], getBoundingClientRect: () => ({ top: 0, bottom: 0, height: 0 }) });
+  }
+  const el = (id) => (id in els ? els[id] : (els[id] = templateHtml.includes(' id="' + id + '"') ? element() : null));
+  const page = whatever({});                                                      // the document: filled in below, once its parts exist
+  // a click on something inside the map, heard in the order a browser gives: on the way down (the page, then the map), the
+  // thing itself, then on the way up Leaflet's own listener on the map (it was there first), the page's, and the page's on the document
+  const click = (target) => {
+    const stopped = (cls) => open && target.pop === open && open.box.classList.contains(cls);              // the page's style rules
+    if (stopped("mpop--wait") || (stopped("mpop--moved") && target.closest('a[href^="tel:"]'))) target = open.frame;
+    if (target.focus) target.focus();                                              // a click leaves the keyboard on the button
+    const e = { type: "click", target, timeStamp: now }, on = (list, capture) => list.filter((l) => l.type === "click" && l.capture === capture).forEach((l) => inPage(l.fn, e));
+    on(heardByPage, true); on(el("map").heard, true);
+    (target.own || []).forEach((fn) => inPage(fn, e));
+    if (open && target.pop && !(target.pop === open && target.drawn === open.drawn)) open = null;      // 2
+    on(el("map").heard, false); on(heardByPage, false);
+  };
+  const tap = (target, wait, gap) => { later(gap === undefined ? 1000 : gap); click(target); later(wait); };
+  const press = (id, attr, value, wait, gap) => {                                  // a click on the button of #id that has attr="value"
+    const button = { getAttribute: (n) => (n === attr ? value : null), hasAttribute: (n) => n === attr };
+    later(gap === undefined ? 1000 : gap);
+    el(id).heard.filter((l) => l.type === "click").forEach((l) => inPage(l.fn, { type: "click", timeStamp: now, target: { closest: (sel) => (sel === "button" || sel.includes("[" + attr) ? button : null) } }));
+    later(wait);
+  };
+  el("payload").textContent = JSON.stringify(Object.assign(pagePayload(), { listings, count: listings.length }));
+  // the phone's map pane: under a 158px header; the legend is one line (29px) high and ends 104px above the bottom edge
+  const legend = whatever({ getBoundingClientRect: () => ({ top: 812 - 104 - legendHigh, bottom: 812 - 104, height: legendHigh }) });
+  Object.assign(el("mappane"), { querySelector: (sel) => (sel === ".mappane__note" ? legend : null), getBoundingClientRect: () => ({ top: 158, bottom: 812, height: 654, width: 375 }) });
+
+  const tell = (type, more) => (onMapEvent[type] || []).slice().forEach((fn) => inPage(fn, Object.assign({ type }, more)));
+  // 4 (cut: something ends the flight without a word, a finger on the map say; stray: another move ends `stray` ms into it)
+  const jump = () => { moved++; clearTimeout(flight); tell("moveend"); return MAP; };
+  const fly = (to, o) => {
+    assert.ok(o && o.duration > 0, "a flight says how long it takes");
+    moved++; clearTimeout(flight);
+    if (stray !== null) { setTimeout(() => { tell("moveend"); atStray = open && open.html; }, stray); stray = null; }
+    if (!cut) flight = setTimeout(() => tell("moveend"), 1000 * o.duration);
+    return MAP;
+  };
+  const notModelled = (name) => () => { throw new Error("the page moved the map with MAP." + name + "(), which this stand-in does not model"); };
+  const halt = () => { clearTimeout(flight); return MAP; };                       // Map._stop
+  const unescaped = (s) => s.replace(/&(amp|lt|gt|quot);/g, (all, name) => ({ amp: "&", lt: "<", gt: ">", quot: '"' }[name]));
+  function popup(content, options) {
+    const pop = { options: Object.assign({}, options), html: "", drawn: 0, parts: [], isOpen: () => open === pop };      // 6
+    const find = (sel) => {
+      const pick = /^\[data-pick="([\s\S]*)"\]$/.exec(sel);
+      return pop.parts.find((p) => (pick ? p.getAttribute("data-pick") === pick[1] : sel === ".mpop__row.on" && / on$/.test(p.getAttribute("class")))) || null;
+    };
+    pop.box = whatever({ scrollTop: 0, classList: classList(new Set()), contains: (x) => !!x && pop.parts.includes(x), querySelector: find });
+    pop.frame = { pop, closest: () => null, get drawn() { return pop.drawn; } };      // the pop-up's own frame: inside it, but no row and no link
+    pop.getElement = () => whatever({ querySelector: (sel) => (sel === ".leaflet-popup-content" ? pop.box : null),
+                                      querySelectorAll: (sel) => pop.parts.filter((p) => p.closest(sel)) });
+    pop.draw = () => {                                                             // the rows and call links are new elements every time
+      pop.drawn++; pop.html = typeof content === "function" ? content() : content;
+      pop.box.scrollTop = 0;                                                       // measured afresh, a list that had been scrolled is at its top again
+      if (pop.parts.includes(page.activeElement)) page.activeElement = null;       // and the button the keyboard was on is gone
+      pop.parts = [...pop.html.matchAll(/<(button|a)\b([^>]*)>/g)].map(([, tag, text]) => {
+        const has = {}, part = { pop, drawn: pop.drawn, own: [], addEventListener: (type, fn) => part.own.push(fn), focus: () => { page.activeElement = part; },
+          getAttribute: (n) => (n in has ? has[n] : null), hasAttribute: (n) => n in has, top: rowsTop, getBoundingClientRect: () => ({ top: part.top, bottom: part.top }),
+          closest: (sel) => ((sel === "[data-pick]" ? "data-pick" in has : sel === "[data-shul]" ? "data-shul" in has : sel === 'a[href^="tel:"]' && tag === "a" && /^tel:/.test(has.href)) ? part : null) };
+        for (const [, name, value] of text.matchAll(/ ([a-zA-Z-]+)="([^"]*)"/g)) has[name] = unescaped(value);
+        return part;
+      });
+    };
+    return pop;
+  }
+  function layerGroup() {
+    const mine = [], group = whatever({ add: (m) => mine.push(m), addTo: () => group,
+      clearLayers: () => { if (open && mine.some((m) => m.pop === open)) open = null; pins = pins.filter((m) => !mine.includes(m)); mine.length = 0; } });   // 5
+    return group;
+  }
+  function marker(at, made) {
+    const on = {}, m = whatever({
+      at, listing: /^pin\b/.test(made.icon.className),                             // a listing's pin, not a shul's star (they can share a point)
+      on: (type, fn) => { (on[type] = on[type] || []).push(fn); return m; },
+      bindPopup: (content, options) => { m.pop = popup(content, options); return m.on("click", () => (open === m.pop ? (open = null) : m.openPopup())); },   // 3
+      getPopup: () => m.pop,
+      openPopup: () => {
+        if (!pins.includes(m)) return m;                                                                  // 5
+        const fresh = open !== m.pop;
+        open = m.pop; m.pop.draw();                                                                       // 1
+        if (fresh) tell("popupopen", { popup: m.pop });
+        return m;
+      },
+      addTo: (group) => { if (group.add) group.add(m); pins.push(m); return m; },
+      tap: (wait, gap) => { later(gap === undefined ? 1000 : gap); (on.click || []).forEach((fn) => inPage(fn, {})); later(wait); }
+    });
+    return m;
+  }
+  const MAP = whatever({ on: (type, fn) => { (onMapEvent[type] = onMapEvent[type] || []).push(fn); return MAP; },
+                         off: (type, fn) => { onMapEvent[type] = (onMapEvent[type] || []).filter((f) => f !== fn); return MAP; },
+                         setView: jump, fitBounds: jump, flyToBounds: cannotFly ? jump : fly, _stop: halt,     // no animation: it is there before it returns
+                         invalidateSize: () => { if (resizing) tell("moveend"); return MAP; },
+                         panBy: (by, o) => { assert.ok(o && o.animate === false, "the page only moves the map by hand at once"); return jump(); },
+                         getContainer: () => el("map"), getZoom: () => 13, closePopup: () => { open = null; } });
+  for (const name of ["stop", "flyTo", "panTo", "setZoom", "zoomIn", "zoomOut", "setZoomAround", "panInsideBounds", "fitWorld"]) MAP[name] = notModelled(name);
+  Object.assign(page, { getElementById: el, body: (els.body = element()), documentElement: element(), activeElement: null, addEventListener: hears(heardByPage),
+                        querySelector: () => element(), querySelectorAll: () => [], createElement: element, createDocumentFragment: element });
+  sandbox = vm.createContext({
+    LakewoodSearch: S, console, setTimeout, clearTimeout, Date: Clock,
+    LF: whatever({ map: () => MAP, marker, layerGroup, divIcon: (o) => o, setOptions: (o, options) => Object.assign(o.options, options), Browser: { any3d: !cannotFly },
+                   tileLayer: () => { const tiles = whatever({ addTo: () => tiles, on: (type, fn) => { if (type === "tileload" && !noPictures) fn(); return tiles; } }); return tiles; } }),
+    document: page,
+    localStorage: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } },
+    location: { hash: "", hostname: "lakewoodnjrentals.com", pathname: "/", search: "" }, history: whatever({ state: null }), navigator: whatever(),
+    getComputedStyle: () => ({ getPropertyValue: () => "" })
+  });
+  // the visit counter is the real one's shape: what the page hands it is kept in `counted`
+  class Watcher { constructor(fn) { this.fn = fn; } observe() { watching.push(this.fn); } }
+  sandbox.window = whatever({ innerWidth: phone ? 375 : 1280, scrollY: 0, ResizeObserver: Watcher, CSS: null, getSelection: () => "", goatcounter: { count: (o) => counted.push(o.path) } });
+  sandbox.ResizeObserver = Watcher;
+  const script = [...templateHtml.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).find((x) => x.includes("LakewoodSearch.enrich(DATA.listings"));
+  assert.ok(script, "the page script was not found in the template");
+  vm.runInContext(script, sandbox, { filename: "template.html (page script)", timeout: LIMIT });
+  later();
+  const part = (what, test) => { const p = open && open.parts.find(test); assert.ok(p, "no " + what + " in an open pop-up"); return p; };
+  const row = (id) => part("row for " + id, (p) => p.getAttribute("data-pick") === id);
+  const call = (digits) => part("call link for " + digits, (p) => p.getAttribute("href") === "tel:+1" + digits);
+  return {
+    el, store, counted, moves: () => moved, cutFlights: () => { cut = true; }, wait: (ms) => later(ms),
+    strayMoveIn: (ms) => { stray = ms; }, atStrayMove: () => atStray,               // another move of the map ends `ms` into the next flight
+    mapMoved: () => { tell("moveend"); later(); },                                  // the visitor has dragged the map, or zoomed
+    // the map has changed size: the phone was turned, the browser's bars came or went
+    mapResized: (wait, gap) => { later(gap === undefined ? 1000 : gap); resizing = true; watching.forEach((fn) => inPage(fn)); resizing = false; later(wait); },
+    legendIs: (high) => { legendHigh = high; },
+    rowsAt: (top) => { rowsTop = top; },                                            // from the next draw on, a pop-up's rows are this far down the screen
+    showMap: () => (phone ? press("viewbar", "data-view", "map") : press("modeToggle", "data-mode", "cards")),
+    showTable: (wait, gap) => (phone ? press("viewbar", "data-view", "table", wait, gap) : press("modeToggle", "data-mode", "table", wait, gap)),
+    showOnMap: (id, wait, gap) => press("tablewrap", "data-showmap", id, wait, gap),      // "Show on map" in a row of the Table
+    pin: (x) => { const m = pins.find((p) => p.listing && p.at[0] === x.lat && p.at[1] === x.lng); assert.ok(m, "no pin for " + x.id); return m; },
+    popup: () => open, closePopup: () => { open = null; },                          // closePopup: the visitor taps the pop-up's x
+    focused: () => page.activeElement,
+    tapRow: (id, wait, gap) => tap(row(id), wait, gap), tapCall: (digits, wait, gap) => tap(call(digits), wait, gap),
+    // a double tap. Both taps on the row before the page has drawn anything (`gap` 0), or the second one `gap` ms later on
+    // whatever is under the finger by then: the same row if it was held in place, its call button if it was not
+    tapRowTwice: (id, gap, under) => {
+      const first = row(id);
+      later(1000); click(first);
+      if (gap) later(gap);
+      click(!gap ? first : under ? call(under) : row(id));
+      later();
+    }
+  };
+}
+// three listings that share a pin (one with two numbers) and one on a pin of its own
+const AT = { lat: 40.1, lng: -74.2 }, ALONE = { lat: 40.12, lng: -74.22 };
+function onePinAndAnother() {
+  return [
+    L(Object.assign({ id: "a", location: "Raintree", type: "House", bedrooms: "4", baths: "2½", rent: 950, phones: ["732-555-0111"], comments: "Colonial with backyard." }, AT)),
+    L(Object.assign({ id: "b", location: "Raintree", rent: null, rent_display: "Call to discuss", phones: ["732-555-0122", "848-555-0133"],
+                      utilities_included: ["Heat", "Water"], comments: "Basement apartment, private entrance." }, AT)),
+    L(Object.assign({ id: "c", location: "Raintree Area", rent: 700, phones: ["732-555-0144"], comments: "Furnished room." }, AT)),
+    L(Object.assign({ id: "d", location: "Westgate", rent: 600, phones: ["732-555-0155", "732-555-0166"], comments: "Private room for working men." }, ALONE))
+  ];
+}
+function mapOf(phone, listings, saved, how) { const page = openPage(phone, listings || onePinAndAnother(), saved, how); page.showMap(); return page; }
+const numbersIn = (html) => [...html.matchAll(/href="tel:\+1(\d+)"/g)].map((m) => m[1]);
+// every tag is one of ours, written whole (attributes in double quotes, none of them a handler, links only tel:), and no stray angle bracket
+function assertOurMarkup(html) {
+  for (const tag of html.match(/<[^>]*>/g) || []) {
+    assert.match(tag, /^<\/?(div|b|br|small|button|a|svg|path)( [a-zA-Z-]+="[^"<>]*")*\/?>$/, tag);
+    for (const [, name, value] of tag.matchAll(/ ([a-zA-Z-]+)="([^"]*)"/g)) {
+      assert.doesNotMatch(name, /^on/i, tag);
+      if (name === "href") assert.match(value, /^tel:\+1\d+$/, tag);
+    }
+  }
+  assert.doesNotMatch(html.replace(/<[^>]*>/g, ""), /[<>]/);
+}
+
+test("page: the whole page script runs and draws the list, on a phone and on a computer", () => {
+  for (const phone of [true, false]) {
+    const page = openPage(phone, onePinAndAnother());
+    assert.equal(page.el("count").textContent, "4");
+    assert.match(page.el("tablewrap").innerHTML, /Basement apartment, private entrance\./);
+    assert.equal(page.popup(), null);
+    assert.doesNotMatch(page.counted.join(" | "), /map:/);                      // the map is not built, so not counted, until it is shown
+  }
+});
+
+test("map pop-up, phone: tapping a listing at a spot several share shows its text and every number, and the next taps work too", () => {
+  const page = mapOf(true);
+  page.pin(AT).tap();
+  assert.match(page.popup().html, /3 listings in this area/);
+  assert.deepEqual(numbersIn(page.popup().html), []);                           // a list of rows; nothing is open yet
+  page.tapRow("b");
+  assert.ok(page.popup(), "the tap must not close the pop-up");
+  assert.deepEqual(numbersIn(page.popup().html), ["7325550122", "8485550133"]);
+  assert.match(page.popup().html, /Basement apartment, private entrance\./);
+  page.tapRow("c");                                                             // owner, 2026-12-13: "nothing happens"
+  assert.deepEqual(numbersIn(page.popup().html), ["7325550144"]);
+  page.tapRow("a");
+  assert.deepEqual(numbersIn(page.popup().html), ["7325550111"]);
+  assert.ok(page.popup(), "still open");
+});
+
+test("map pop-up, phone: tapping the open listing again closes it; the one left open is the row the Table opens afterwards", () => {
+  const page = mapOf(true);
+  page.pin(AT).tap();
+  page.tapRow("b"); page.tapRow("b");
+  assert.ok(page.popup());
+  assert.deepEqual(numbersIn(page.popup().html), []);
+  page.tapRow("c");
+  page.showTable();
+  assert.match(page.el("tablewrap").innerHTML, /<tr class="r on" tabindex="0" data-id="c">/);
+  assert.equal(page.el("body").classList.contains("phonemap"), false);
+});
+
+test("map pop-up, phone: a double tap on a listing opens it once, and never lands on the call button that has just appeared", () => {
+  let page = mapOf(true);
+  page.pin(AT).tap();
+  page.tapRowTwice("b", 0);                                                     // both taps before anything is drawn: one pick, not open-and-shut
+  assert.deepEqual(numbersIn(page.popup().html), ["7325550122", "8485550133"]);
+  page = mapOf(true);
+  page.pin(AT).tap();
+  page.tapRowTwice("b", 250);                                                   // the row was held under the finger: the second tap is on it again
+  assert.deepEqual(numbersIn(page.popup().html), ["7325550122", "8485550133"]);
+  page = mapOf(true);
+  page.pin(AT).tap();
+  const sent = page.counted.length;
+  page.tapRowTwice("b", 250, "7325550122");                                     // the row could not be held: its call button is under the finger
+  assert.equal(page.counted.length, sent, "the second half of a double tap must not be a call");
+  assert.ok(page.popup());
+  page.tapCall("7325550122");                                                   // a moment later the button works
+  assert.deepEqual(page.counted.slice(sent), ["call: Raintree"]);
+});
+
+test("map pop-up, computer: each pick in a shared pin's pop-up selects that listing (its card is beside the map)", () => {
+  const page = mapOf(false);
+  page.pin(AT).tap();
+  page.tapRow("a");
+  assert.match(page.popup().html, /class="mpop__row on" data-pick="a"/);
+  page.tapRow("c");
+  assert.ok(page.popup(), "still open");
+  assert.match(page.popup().html, /class="mpop__row on" data-pick="c"/);
+  assert.doesNotMatch(page.popup().html, /class="mpop__row on" data-pick="a"/);
+});
+
+test("map pop-up: a pick leaves the map where it is on a phone; on a computer only the first pick at a spot moves it", () => {
+  let page = mapOf(true);
+  page.pin(AT).tap();
+  let before = page.moves();
+  page.tapRow("a"); page.tapRow("b"); page.tapRow("b");
+  assert.equal(page.moves(), before);
+  page = mapOf(false);
+  page.pin(AT).tap();
+  before = page.moves();
+  page.tapRow("a");
+  assert.equal(page.moves(), before + 1);                                       // to the listing's neighbourhood, as a click on its card does
+  assert.ok(page.popup(), "open again once the map has arrived");
+  page.tapRow("c"); page.tapRow("b");
+  assert.equal(page.moves(), before + 1);
+});
+
+test("map pop-up: after a flight it is drawn when the flight ends: not before, not by the long stop, and not at some other move of the map", () => {
+  let page = mapOf(false);
+  page.pin(ALONE).tap(500);                                                     // Leaflet opens it at the click; the page flies the map there
+  assert.equal(page.popup().drawn, 1);
+  page.wait(200);
+  assert.equal(page.popup().drawn, 2);                                          // drawn again 0.6 s after the click, where the map now is
+  page.wait();
+  assert.equal(page.popup().drawn, 2);                                          // and once: the long stop for a flight that never ends is gone
+  page = mapOf(false);
+  page.pin(AT).tap();
+  page.strayMoveIn(100);                                                        // the window changes size 0.1 s into the flight, say
+  page.tapRow("a", 500);
+  assert.doesNotMatch(page.atStrayMove(), /class="mpop__row on"/);              // not then: drawn in mid-flight it would end up in the wrong place
+  assert.doesNotMatch(page.popup().html, /class="mpop__row on"/);
+  page.wait(150);
+  assert.match(page.popup().html, /class="mpop__row on" data-pick="a"/);        // at the flight's own end
+});
+
+test("map pop-up: a flight that is cut short still gets its pop-up, soon if another move took its place", () => {
+  let page = mapOf(false);
+  page.pin(AT).tap();
+  page.cutFlights(); page.strayMoveIn(270);                                     // a double click zooms the map: the flight is over without a word
+  page.tapRow("a", 700);
+  assert.doesNotMatch(page.popup().html, /class="mpop__row on"/);               // the zoom ended before the flight could have: not its end
+  page.wait(200);
+  assert.match(page.popup().html, /class="mpop__row on" data-pick="a"/);        // shortly after the flight was due (it was 2.5 s: "nothing happens")
+  page = mapOf(false);
+  page.pin(AT).tap();
+  page.cutFlights();                                                            // a finger on the map: Leaflet never says "moveend"
+  page.tapRow("a", 2000);
+  assert.doesNotMatch(page.popup().html, /class="mpop__row on"/);
+  page.wait(600);
+  assert.match(page.popup().html, /class="mpop__row on" data-pick="a"/);        // the long stop
+});
+
+test("map pop-up: the wait for a flight ends with it, and only the latest wait counts", () => {
+  let page = mapOf(false);
+  page.pin(AT).tap(); page.tapRow("a");                                         // flown there, drawn on arrival
+  page.closePopup();
+  page.mapMoved();                                                              // the visitor drags the map afterwards
+  assert.equal(page.popup(), null, "a later move of the map must not open the pop-up again");
+  page = mapOf(false);
+  page.pin(ALONE).tap(200);
+  page.pin(ALONE).tap(700, 0);                                                  // clicked again 0.2 s later: Leaflet shuts it, the page flies again
+  assert.ok(page.popup(), "open when the second flight is over");
+  page.closePopup();
+  page.wait();
+  assert.equal(page.popup(), null, "the first click's wait must not open it again");
+});
+
+test("map pop-up: one the visitor opens while another is still due stays, and a listing picked in it is drawn once", () => {
+  let page = mapOf(true);
+  page.cutFlights();
+  page.pin(ALONE).tap(300);                                                     // its pop-up is to be drawn again when the map arrives, which it never does
+  page.pin(AT).tap(undefined, 200);                                             // meanwhile the visitor opens the list of the spot next to it
+  assert.match(page.popup().html, /3 listings in this area/);                   // every wait is over, and theirs is still the one that is open
+  page = openPage(true, onePinAndAnother());
+  page.cutFlights();
+  page.showOnMap("c", 300);                                                     // "Show on map": the pop-up is due on arrival
+  assert.equal(page.popup(), null);
+  page.pin(AT).tap(200, 100);                                                   // the visitor opens that spot's pop-up themselves ...
+  const pop = page.popup(), drawn = pop.drawn;
+  page.tapRow("a", undefined, 100);                                             // ... and picks another listing in it
+  assert.equal(pop.drawn, drawn + 1);                                           // once: stopping the map says "moveend", which the wait must not hear
+  assert.match(pop.html, /class="mpop__row on" data-pick="a"/);
+});
+
+test("map pop-up: a picked listing is drawn once where the map does not fly; on a phone a tap half a second later counts again", () => {
+  const page = mapOf(true);
+  page.pin(AT).tap();
+  const pop = page.popup(), drawn = pop.drawn;
+  page.tapRow("a");
+  assert.equal(pop.drawn, drawn + 1);
+  page.tapRowTwice("b", 500);                                                   // not a double tap: it opens, then closes
+  assert.deepEqual(numbersIn(pop.html), []);
+  assert.equal(pop.drawn, drawn + 3);
+  const desk = mapOf(false);
+  desk.pin(AT).tap(); desk.tapRow("a");                                         // a computer's first pick at a spot flies there
+  const list = desk.popup(), before = list.drawn;
+  desk.tapRow("c");                                                             // the next one does not: nothing to wait for, so no second draw later
+  assert.equal(list.drawn, before + 1);
+});
+
+test("map pop-up: on a browser that cannot animate the map it is drawn at once", () => {
+  const page = mapOf(false, null, null, { cannotFly: true });
+  page.pin(AT).tap();
+  page.tapRow("a", 0);
+  assert.match(page.popup().html, /class="mpop__row on" data-pick="a"/);
+});
+
+test("map pop-up: drawing it again keeps a long list where it was scrolled to and the keyboard on the row", () => {
+  const page = mapOf(false);
+  page.pin(AT).tap(); page.tapRow("a");
+  assert.equal(page.focused().getAttribute("data-pick"), "a");
+  assert.ok(page.popup().parts.includes(page.focused()), "the row as it is drawn now, not the one that was clicked");
+  page.popup().box.scrollTop = 120;
+  page.tapRow("c");
+  assert.equal(page.popup().box.scrollTop, 120);
+  assert.equal(page.focused().getAttribute("data-pick"), "c");
+  assert.ok(page.popup().parts.includes(page.focused()));
+  const phone = mapOf(true);
+  phone.pin(AT).tap();
+  phone.popup().box.scrollTop = 80;
+  phone.tapRow("b");
+  assert.equal(phone.popup().box.scrollTop, 80);
+});
+
+test("map, phone: \"Show on map\" opens the listing's pop-up when the map has arrived, with that listing open; nothing opens on a map the visitor has left", () => {
+  let page = openPage(true, onePinAndAnother());
+  page.showOnMap("c");
+  assert.ok(page.el("body").classList.contains("phonemap"));
+  assert.match(page.popup().html, /class="mpop__row on" data-pick="c" aria-expanded="true"/);
+  assert.deepEqual(numbersIn(page.popup().html), ["7325550144"]);
+  page = mapOf(true);
+  page.pin(ALONE).tap(200);                                                     // the map starts to fly to the pin ...
+  page.showTable(undefined, 100);                                               // ... and the visitor goes back to the Table before it is there
+  page.wait();
+  assert.equal(page.popup(), null);
+});
+
+test("map pop-up: a pin with one listing shows its text and every number on a phone, the first number on a computer", () => {
+  let page = mapOf(true);
+  page.pin(ALONE).tap();
+  assert.deepEqual(numbersIn(page.popup().html), ["7325550155", "7325550166"]);
+  assert.match(page.popup().html, /Private room for working men\./);
+  page = mapOf(false);
+  page.pin(ALONE).tap();
+  assert.deepEqual(numbersIn(page.popup().html), ["7325550155"]);
+});
+
+test("map pop-up, phone: only the opened listing's details are shown, with its baths and what the rent includes", () => {
+  const page = mapOf(true);
+  page.pin(AT).tap(); page.tapRow("b");
+  const html = page.popup().html;
+  assert.deepEqual([...html.matchAll(/class="mpop__row( on)?" data-pick="([^"]*)"/g)].map((m) => m[2] + (m[1] || "")), ["a", "b on", "c"]);
+  assert.match(html, /1 ba/);
+  assert.match(html, /Heat, Water included/);
+  assert.doesNotMatch(html, /555-0111|555-0144|Colonial|Furnished room/);
+});
+
+test("map pop-up, computer: the pop-up reads as it did before (the owner asked for a fix, not a new design)", () => {
+  const page = mapOf(false);
+  page.pin(AT).tap(); page.tapRow("b");
+  assert.equal(page.popup().html,
+    '<div class="mpop"><b>3 listings in this area</b>' +
+    '<button type="button" class="mpop__row" data-pick="a">Raintree – House · 4 bd · $950</button>' +
+    '<button type="button" class="mpop__row on" data-pick="b">Raintree – Apartment · 2 bd · Call to discuss</button>' +
+    '<button type="button" class="mpop__row" data-pick="c">Raintree Area – Apartment · 2 bd · $700</button>' +
+    "<small>Approximate area</small></div>");
+  page.pin(ALONE).tap();
+  assert.equal(page.popup().html,
+    '<div class="mpop"><b>Westgate</b><br>Apartment · 2 bd · $600' +
+    '<br><a class="mpop__call" href="tel:+17325550155" data-area="Westgate">732-555-0155</a><small>Approximate area</small></div>');
+});
+
+test("map pop-up: a call tapped in it is counted once, under the area: never the number, a street address, or the taps on rows", () => {
+  const address = L(Object.assign({ id: "z", location: "957 W. County Ln.", phones: ["732-555-0177"] }, { lat: 40.13, lng: -74.23 }));
+  const page = mapOf(true, onePinAndAnother().concat([address])), atStart = page.counted.length;
+  assert.ok(page.counted.includes("map: phone"));
+  page.pin(AT).tap(); page.tapRow("a"); page.tapRow("b");
+  assert.equal(page.counted.length, atStart);                                   // opening a listing is not an event
+  const links = page.popup().html.match(/<a [^>]*>/g) || [];
+  assert.equal(links.length, 2);
+  for (const a of links) assert.match(a, /^<a class="mpop__call" href="tel:\+1\d{10}" data-area="Raintree">$/);
+  page.tapCall("8485550133");
+  assert.ok(page.popup(), "the pop-up stays while the phone dials");
+  page.pin(address).tap();
+  page.tapCall("7325550177");
+  assert.deepEqual(page.counted.slice(atStart), ["call: Raintree", "call: street address"]);
+  assert.doesNotMatch(page.counted.join(" "), /\d{3}/);
+});
+
+test("map pop-up: advertiser text and the visitor's own note cannot add markup, on a phone or a computer", () => {
+  const bad = (id, at) => L(Object.assign({ id, location: "</div><img src=x onerror=alert(1)>", type: "<b>House</b>", bedrooms: "<i>3</i>", baths: '"><svg onload=alert(1)>',
+    rent: null, rent_display: "<u>Call</u>", utilities_included: ["<s>Heat</s>"], phones: ['732-555-0101"><script>'], comments: '<script>alert(1)</script> "x" & y' }, at));
+  const rows = [bad('x" onclick="alert(1)', AT), bad("y'><b>", AT), bad("z<i>", ALONE)], notes = S.parseNotes(null);
+  S.setNote(notes, rows[0], { note: "<img src=x onerror=1>", star: true }, pagePayload().list_date, 1);
+  for (const phone of [true, false]) {
+    const page = mapOf(phone, rows, { "lr-notes": JSON.stringify(notes) });
+    page.pin(AT).tap();
+    assertOurMarkup(page.popup().html);
+    page.tapRow(rows[0].id);                                                    // an id with quotes in it still finds its listing
+    assertOurMarkup(page.popup().html);
+    assert.match(page.popup().html, /class="mpop__row on" data-pick="x&quot; onclick=&quot;alert\(1\)"/);
+    if (phone) {
+      assert.ok(page.popup().html.includes("&lt;script&gt;alert(1)&lt;/script&gt; &quot;x&quot; &amp; y"));       // shown as text, not dropped
+      assert.ok(page.popup().html.includes("<b>My note:</b> &lt;img src=x onerror=1&gt;"));
+      assert.match(page.popup().html, /href="tel:\+17325550101"/);
+    }
+    page.pin(ALONE).tap();
+    assertOurMarkup(page.popup().html);
+  }
+});
+
+test("map pop-up, phone: the visitor's star and note show with the opened listing; looking at them stores and sends nothing", () => {
+  const rows = onePinAndAnother(), notes = S.parseNotes(null);
+  S.setNote(notes, rows[1], { note: "Called, no answer", star: true }, pagePayload().list_date, 1);
+  const page = mapOf(true, rows, { "lr-notes": JSON.stringify(notes) }), before = JSON.stringify(page.store), sent = page.counted.length;
+  page.pin(AT).tap(); page.tapRow("b");
+  assert.match(page.popup().html, /data-pick="b"[^>]*>★ Raintree/);
+  assert.match(page.popup().html, /<div class="mpop__note"><b>My note:<\/b> Called, no answer<\/div>/);
+  assert.equal(JSON.stringify(page.store), before);
+  assert.equal(page.counted.length, sent);
+  assert.doesNotMatch(page.counted.join(" "), /Called|note|star/i);
+  // a pin with one listing shows them too, on a phone and on a computer
+  S.setNote(notes, rows[3], { note: "Second floor", star: true }, pagePayload().list_date, 1);
+  for (const phone of [true, false]) {
+    const one = mapOf(phone, rows, { "lr-notes": JSON.stringify(notes) });
+    one.pin(ALONE).tap();
+    assert.match(one.popup().html, /<b>★ Westgate<\/b>/);
+    assert.match(one.popup().html, /<div class="mpop__note"><b>My note:<\/b> Second floor<\/div>/);
+  }
+});
+
+test("map pop-up, phone: one that is open is fitted again when the map changes size, and none is opened by it; a computer's is left alone", () => {
+  const page = mapOf(true);
+  page.mapResized();
+  assert.equal(page.popup(), null);                                             // nothing was open: nothing opens
+  page.pin(AT).tap(); page.tapRow("b");
+  const pop = page.popup(), drawn = pop.drawn, room = pop.options.maxHeight;
+  pop.box.scrollTop = 60;
+  page.legendIs(66);                                                            // less room: the phone was turned, say, or the legend grew
+  page.mapResized();
+  assert.equal(page.popup(), pop);
+  assert.equal(pop.drawn, drawn + 1);                                           // drawn again, once, with the room there is now
+  assert.equal(pop.options.maxHeight, room - 37);
+  assert.match(pop.html, /class="mpop__row on" data-pick="b"/);                 // the same listing open, the list where it was
+  assert.equal(pop.box.scrollTop, 60);
+  assert.notEqual(pop.options.autoPan, false);                                  // and Leaflet moves the map to fit it
+  page.closePopup();
+  page.mapResized();
+  assert.equal(page.popup(), null);
+  const flying = mapOf(true);
+  flying.pin(ALONE).tap(200);
+  flying.mapResized(undefined, 100);                                            // turned in mid-flight: the pop-up still comes once the map is there
+  assert.ok(flying.popup());
+  assert.deepEqual(numbersIn(flying.popup().html), ["7325550155", "7325550166"]);
+  flying.showTable();
+  flying.mapResized();                                                          // and on a map the visitor has left nothing opens
+  assert.equal(flying.popup(), null);
+  // a computer's pop-up has one size whatever the window's: drawn again it would only pull the map back to itself
+  const desk = mapOf(false);
+  desk.pin(AT).tap(); desk.tapRow("b");
+  const was = desk.popup().drawn, moves = desk.moves();
+  desk.mapResized();
+  assert.equal(desk.popup().drawn, was);
+  assert.equal(desk.moves(), moves);
+});
+
+test("map pop-up: where the map's pictures are blocked, one that is open is fitted again when the legend grows", () => {
+  const page = openPage(true, onePinAndAnother(), null, { noPictures: true });
+  page.showOnMap("d", 1000);                                                    // the map is built now; the pop-up comes when it has flown there
+  const pop = page.popup(), drawn = pop.drawn;
+  assert.deepEqual(numbersIn(pop.html), ["7325550155", "7325550166"]);
+  page.wait(2500);
+  assert.equal(pop.drawn, drawn);
+  page.legendIs(66);
+  page.wait(1000);                                                              // four seconds after the map was built the legend says what is drawn
+  assert.equal(pop.drawn, drawn + 1);
+  assert.equal(page.popup(), pop);
+  const plain = openPage(true, onePinAndAnother());                             // the pictures load: nothing of the kind
+  plain.showOnMap("d", 1000);
+  const before = plain.popup().drawn;
+  plain.wait();
+  assert.equal(plain.popup().drawn, before);
+});
+
+test("map pop-up, phone: where the tapped row could not stay under the finger, its numbers take no tap for 0.8 s; rows do after 0.4", () => {
+  const page = mapOf(true);
+  page.pin(AT).tap();
+  const sent = page.counted.length;
+  page.rowsAt(-60);                                                             // no room: the opened row ends 60px higher, its number where the finger is
+  page.tapRowTwice("b", 600, "7325550122");                                     // a slow double tap, the second one on that number
+  assert.equal(page.counted.length, sent);                                      // not a call
+  assert.deepEqual(numbersIn(page.popup().html), ["7325550122", "8485550133"]);
+  page.tapCall("7325550122");                                                   // a second later the visitor means it
+  assert.equal(page.counted.length, sent + 1);
+  page.rowsAt(-120);
+  page.tapRow("c", 500);                                                        // another row jumps too ...
+  page.rowsAt(-180);
+  page.tapRow("a", 500, 0);                                                     // ... and half a second later a row can be tapped all the same
+  assert.deepEqual(numbersIn(page.popup().html), ["7325550111"]);
+  const now = page.counted.length;
+  page.tapCall("7325550111", 0, 0);                                             // it jumped as well: its number waits its own 0.8 s, not what was left of the first
+  assert.equal(page.counted.length, now);
+  page.tapCall("7325550111", 0, 400);
+  assert.equal(page.counted.length, now + 1);
+  // a row that stayed where it was: its number answers as soon as the pop-up takes taps again
+  const still = mapOf(true);
+  still.pin(AT).tap();
+  const before = still.counted.length;
+  still.tapRowTwice("b", 500, "7325550122");
+  assert.equal(still.counted.length, before + 1);
+});
+
+test("map pop-up, phone: a listing tapped while the map is still flying ends the flight where it is; nothing is drawn later", () => {
+  const page = mapOf(true);
+  page.pin(ALONE).tap(100);                                                     // the map starts to fly to that pin ...
+  page.pin(AT).tap(0, 100);                                                     // ... the visitor opens the spot next to it ...
+  const pop = page.popup(), drawn = pop.drawn, moves = page.moves();
+  page.tapRow("a", undefined, 100);                                             // ... and taps a listing, 0.3 s into the flight
+  assert.equal(page.popup(), pop);
+  assert.match(pop.html, /class="mpop__row on" data-pick="a"/);
+  assert.deepEqual(numbersIn(pop.html), ["7325550111"]);
+  assert.equal(pop.drawn, drawn + 1);
+  assert.equal(page.moves(), moves);                                            // the page did not move the map again (a row that cannot be measured here is not held)
+});
+
+test("map pop-up, phone: it is given the room the map has at each draw; a computer's is placed as before", () => {
+  const page = mapOf(true), pop = page.pin(AT).pop;
+  page.pin(AT).tap();
+  const own = (o) => { const c = JSON.parse(JSON.stringify(o)); delete c.autoPan; return c; };      // autoPan is Leaflet's own switch (on, but for the draw that holds a row)
+  // right of the zoom buttons (they end 58px in), above the legend (its top is 133px above the map's lower edge), one width
+  assert.deepEqual(own(pop.options), { minWidth: 258, maxWidth: 258, maxHeight: 457, autoPanPaddingTopLeft: [62, 8], autoPanPaddingBottomRight: [8, 139] });
+  page.legendIs(66);                                                            // the map pictures are blocked: the legend says so, on three lines
+  page.tapRow("b");
+  assert.deepEqual(own(pop.options), { minWidth: 258, maxWidth: 258, maxHeight: 420, autoPanPaddingTopLeft: [62, 8], autoPanPaddingBottomRight: [8, 176] });
+  assert.notEqual(pop.options.autoPan, false);                                  // Leaflet moves the map for the next pop-up again
+  const desk = mapOf(false);
+  desk.pin(AT).tap(); desk.tapRow("a"); desk.tapRow("b");
+  assert.deepEqual(own(desk.pin(AT).pop.options), { maxWidth: 280, autoPanPadding: [30, 30] });
+});
+
+test("sample week, phone: every listing on the map can be opened to its text and all its numbers, one tap after another", () => {
+  const week = pagePayload().listings, page = mapOf(true, week), spots = S.groupByPoint(week);
+  assert.ok(spots.filter((g) => g.rows.length > 1).length >= 10, "the sample week has spots that several listings share");
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  for (const g of spots) {
+    page.pin(g).tap();
+    for (const x of g.rows) {
+      if (g.rows.length > 1) page.tapRow(x.id);
+      assert.ok(page.popup(), x.id);
+      assert.deepEqual(numbersIn(page.popup().html), x.phones.map((p) => p.replace(/\D/g, "")), x.id);
+      assert.ok(page.popup().html.includes(esc(x.comments)), x.id);
+      assertOurMarkup(page.popup().html);
+    }
+    page.closePopup();
+  }
 });
 
 test("template: the notice that this is an unofficial index of the Masa U'Matan list, with its links, stays on the page", () => {
