@@ -20,6 +20,7 @@ STATE_NAME = "pages-state.json"          # in docs/, so the weekly routine's `gi
 SHUL_MILES = 0.5
 MAX_SHULS = 10
 MAX_NEARBY = 8
+MIN_AREA_LISTINGS = 2                  # a neighbourhood with one listing is a thin page; once published it stays
 
 TOWN_PAGES = ("Jackson", "Toms River", "Howell", "Manchester", "Brick")      # Lakewood is the main page
 NOT_PAGES = {"Lakewood", "55+ Communities (Fairways / Enclave)"}            # the second is the 55+ topic page
@@ -133,7 +134,7 @@ def render(path, title, summary, body, data):
 Always confirm details with the landlord. <a href="{esc(data["source_site"])}" rel="noopener">masaumatan.com</a> &middot;
 <a href="{esc(data["source_url"])}" rel="noopener">original PDF&nbsp;list</a>.</p>
 <p>To list your property, or once a unit is rented, contact Masa U&rsquo;Matan at 732-364-9392.</p>
-<p id="countLine" hidden>Visits and call taps are counted anonymously, without cookies.</p>
+<p id="countLine" hidden>Visits (new or returning) and call taps are counted anonymously, without cookies.</p>
 <p id="countNote" hidden><b>Not counting this device (add #count to the address to count it again).</b></p>
 </footer>
 <script src="/pages.js" data-counter="{esc(data.get("counter") or "")}" defer></script>
@@ -187,6 +188,8 @@ def build(data, out_dir):
         path = f"neighborhoods/{slug(n['name'])}/"
         if path in places:
             path = f"neighborhoods/{slug(n['name'] + ' ' + n['town'])}/"
+        if len(ids) < MIN_AREA_LISTINGS and path not in old:
+            continue
         places[path] = {"kind": "area", "name": n["name"], "town": n["town"] or "Lakewood", "lat": n["lat"], "lng": n["lng"],
                         "rows": [x for x in rows if x["id"] in ids]}
     for town in TOWN_PAGES:                             # a town's page has every listing pinned inside it
@@ -287,8 +290,9 @@ def main():
     data = site.make_data(listings, saved["list_date"], places, centers, geo.load_neighborhoods_seen())
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(site.render_page(data))
-    for name in ("favicon.svg", "og.png"):
-        shutil.copyfile(ROOT / "docs" / name, out / name)
+    if out.resolve() != (ROOT / "docs").resolve():
+        for name in ("favicon.svg", "og.png"):
+            shutil.copyfile(ROOT / "docs" / name, out / name)
     entries, lines = build(data, out)
     (out / "sitemap.xml").write_text(seo.sitemap(data["list_date"], entries))
     (out / "robots.txt").write_text(seo.robots())

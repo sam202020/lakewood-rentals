@@ -1,8 +1,11 @@
-// The neighbourhood and topic pages: "Show phone", and the same anonymous counting as the main page (visits and call
-// taps, on the public site only; a device that opened the site with #nocount is never counted).
+// The neighbourhood and topic pages: "Show phone", and the same anonymous counting as the main page (visits, new or
+// returning, and call taps, on the public site only; a device that opened the site with #nocount is never counted).
 (function () {
   var me = document.currentScript, code = (me && me.getAttribute("data-counter")) || "";
   var hosts = ["lakewoodnjrentals.com", "www.lakewoodnjrentals.com"];
+  // the same two functions as in site/search-core.js (tests/test_pages.py checks they match)
+  function dayOf(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function visitKind(firstDay, today) { return firstDay && firstDay < today ? "returning" : "new"; }
   function flag() { try { return localStorage.getItem("skipgc"); } catch (e) { return null; } }
   function paint() {
     document.getElementById("countNote").hidden = flag() !== "t";
@@ -22,6 +25,14 @@
     sc.async = true; sc.src = "https://gc.zgo.at/count.v5.js"; sc.crossOrigin = "anonymous";
     sc.integrity = "sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ";
     sc.setAttribute("data-goatcounter", "https://" + code + ".goatcounter.com/count");
+    // new or returning: the day of the first visit stays in this browser; a browser that cannot keep it is not counted
+    sc.onload = function () {
+      var first, today = dayOf(new Date());
+      try { first = localStorage.getItem("lr-first"); if (!first) localStorage.setItem("lr-first", today); } catch (e) { return; }
+      if (flag() !== "t" && window.goatcounter && window.goatcounter.count) {
+        window.goatcounter.count({ path: "visitor: " + visitKind(first, today), title: "Visitor", event: true });
+      }
+    };
     document.head.appendChild(sc);
   }
   document.addEventListener("click", function (e) {

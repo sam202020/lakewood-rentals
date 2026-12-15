@@ -383,22 +383,28 @@ Added 2026-12-08 (the rest of plan §5.2):
   Next look at Search Console: 2026-12-22 (reminder set), to decide on the §5.3 pages. Read it in the owner's Chrome (Claude in Chrome);
   the built-in browser is not signed in to Google.
 
-## Neighbourhood, town and topic pages (pages.py; owner asked for a preview, 2026-12-11)
+## Neighbourhood, town and topic pages (pages.py; owner approved, published 2026-12-15)
 
-**Not published yet.** The owner emailed Masa U'Matan on 2026-12-10 asking whether these pages are all right; do not merge this
-into `master` or push it until the owner says to.
+**Published on the owner's say-so (2026-12-15) without an answer from Masa U'Matan.** The owner emailed them on 2026-12-10 (a follow-up is
+pending) and chose to publish anyway: more visits give the owner more standing in that talk. If Masa U'Matan objects, remove the pages
+(`neighborhoods/`, `55-plus/`, `choson-kallah/`, `short-term/`, `rooms/`, `furnished/`, `pages-state.json`, and the lines in `build.py`).
 
 `build.py` calls `pages.build`, which writes plain HTML pages into `docs/` for search engines: `neighborhoods/<name>/` (grouped
 by the page's own `listGroups`, through `tools/page_groups.js`, needs Node), a page per town other than Lakewood (every listing
 pinned inside its borders), `55-plus/`, `choson-kallah/`, `short-term/`, `rooms/`, `furnished/`, and the `neighborhoods/` index.
-- No page per listing or per shul. A published neighbourhood page is **never removed**: with no listings it says so and links
-  to the nearest areas. `docs/pages-state.json` remembers the pages and their sitemap dates (it is in `docs/` so the weekly
+- No page per listing or per shul. **A neighbourhood gets a page only once it has 2+ listings** (`MIN_AREA_LISTINGS`, owner 2026-12-15:
+  a one-listing page is thin); a published page is **never removed**: with no listings it says so and links to the nearest areas.
+  Each neighbourhood page lists the shuls within half a mile (owner chose to keep them, 2026-12-15, though the Google Maps terms question
+  under Open items is still undecided). `docs/pages-state.json` remembers the pages and their sitemap dates (it is in `docs/` so the weekly
   routine's `git add docs` keeps it); do not delete it.
 - Phone numbers are never readable in the HTML: a "Show phone" button (`site/pages.js`) puts them there, including numbers
   written inside a description. All listing text goes through `html.escape`.
-- `site/pages.js` repeats the main page's counting rules (`#nocount`, public site only); `tests/test_pages.py` keeps them in step.
+- `site/pages.js` repeats the main page's counting rules (`#nocount`, public site only; visits new or returning and call taps, not the
+  "picked" choices); `tests/test_pages.py` keeps the hosts, the counter script and the new-or-returning functions in step.
+  Search Console and the sitemap: `docs/sitemap.xml` lists every page with its own date (changes only when its listings do).
 - Look at them without downloading the PDF: `python3 pages.py --out preview`, then serve that folder.
-- Not done from plan 5.3: plain-HTML listings on the main page, shareable filter links.
+- Not done from plan 5.3: plain-HTML listings on the main page, shareable filter links. Known: the main page counts a house
+  marked "(not furnished)" as furnished (`x._furnished`); the furnished page leaves it out.
 
 ## Owner neighbourhood calls (2026-11-26)
 

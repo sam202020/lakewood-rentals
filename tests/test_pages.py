@@ -45,6 +45,24 @@ class Pages(unittest.TestCase):
         xml = seo.sitemap(self.data["list_date"], entries.items())
         self.assertIn(f"<loc>{seo.SITE_URL}neighborhoods/jackson/</loc><lastmod>", xml)
 
+    def test_a_neighbourhood_needs_two_listings_for_a_page_and_keeps_it(self):
+        entries = self.build(self.data)
+        one = [n for n in pages.groups_from_node(self.data)["neighborhoods"]
+               if len(n["ids"]) == 1 and n["name"] not in pages.NOT_PAGES and n["name"] not in pages.TOWN_PAGES]
+        self.assertTrue(one, "the sample week should have a neighbourhood with a single listing")
+        for n in one:
+            self.assertNotIn(f"neighborhoods/{pages.slug(n['name'])}/", entries)
+        self.assertNotIn("1 listing", (self.out / "neighborhoods/index.html").read_text())
+        # a page that was published is kept when it falls to one listing
+        once = pages.slug(next(n["name"] for n in pages.groups_from_node(self.data)["neighborhoods"]
+                               if len(n["ids"]) >= 2 and n["name"] not in pages.NOT_PAGES | set(pages.TOWN_PAGES)))
+        less = copy.deepcopy(self.data)
+        keep = {}
+        for x in less["listings"]:
+            if once in pages.slug(x["location"]) and keep.setdefault(once, x):
+                x["location"] = "Somewhere else"
+        self.assertIn(f"neighborhoods/{once}/", self.build(less))
+
     def test_no_phone_number_is_readable_in_a_page(self):
         self.build(self.data)
         office = "732-364-9392"                                       # Masa U'Matan's own, in the fine print
@@ -105,6 +123,9 @@ class PageScript(unittest.TestCase):
         for found in re.findall(r'sc\.(?:src|integrity) = "([^"]+)"', template):
             self.assertIn(found, js)
         self.assertEqual(re.findall(r"""["']/[^"'\n]*["']""", js), [])   # a crawler reads these as links
+        for name in ("dayOf", "visitKind"):                                # new or returning is worked out the same way
+            pattern = re.compile(r"function " + name + r"\(.*?\) \{.*\}", re.M)
+            self.assertEqual(pattern.search(js).group(0), pattern.search(core).group(0), name)
 
 
 if __name__ == "__main__":
