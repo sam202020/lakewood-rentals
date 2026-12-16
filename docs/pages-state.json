@@ -1,23 +1,23 @@
 {
  "55-plus/": {
-  "hash": "7f8cc47d01024ce2",
+  "hash": "7ec362a8d33772bd",
   "kind": "topic",
-  "lastmod": "2026-12-09"
+  "lastmod": "2026-12-16"
  },
  "choson-kallah/": {
-  "hash": "51b53fecf4dc7fdd",
+  "hash": "26a6340cfbe22281",
   "kind": "topic",
-  "lastmod": "2026-12-09"
+  "lastmod": "2026-12-16"
  },
  "furnished/": {
-  "hash": "d1a9692fecc6e0ce",
+  "hash": "9773e92d50ff0a70",
   "kind": "topic",
-  "lastmod": "2026-12-09"
+  "lastmod": "2026-12-16"
  },
  "neighborhoods/": {
-  "hash": "488a3773c850ea76",
+  "hash": "c40aeba387ac37fb",
   "kind": "index",
-  "lastmod": "2026-12-09"
+  "lastmod": "2026-12-16"
  },
  "neighborhoods/albert/": {
   "hash": "73021ef644409a64",
@@ -29,63 +29,63 @@
   "town": "Lakewood"
  },
  "neighborhoods/arlington/": {
-  "hash": "885c25c90ead7f01",
+  "hash": "1a1a1a63543b1b45",
   "kind": "area",
-  "lastmod": "2026-12-09",
+  "lastmod": "2026-12-16",
   "lat": 40.08448,
   "lng": -74.19965,
   "name": "Arlington",
   "town": "Lakewood"
  },
  "neighborhoods/beaver-crossing/": {
-  "hash": "b061987fa10f0c47",
+  "hash": "9278bcf243c481f5",
   "kind": "area",
-  "lastmod": "2026-12-09",
+  "lastmod": "2026-12-16",
   "lat": 40.06652,
   "lng": -74.23199,
   "name": "Beaver Crossing",
   "town": "Lakewood"
  },
  "neighborhoods/beis-shalom/": {
-  "hash": "63b210cab3695c1d",
+  "hash": "f6ff74fcd01abbce",
   "kind": "area",
-  "lastmod": "2026-12-09",
+  "lastmod": "2026-12-16",
   "lat": 40.09919,
   "lng": -74.21713,
   "name": "Beis Shalom",
   "town": "Lakewood"
  },
  "neighborhoods/bmg/": {
-  "hash": "52e7e39b9a810621",
+  "hash": "dc23e0c61be06699",
   "kind": "area",
-  "lastmod": "2026-12-09",
+  "lastmod": "2026-12-16",
   "lat": 40.09605,
   "lng": -74.22183,
   "name": "BMG",
   "town": "Lakewood"
  },
  "neighborhoods/brook-hill/": {
-  "hash": "3591da3243d92983",
+  "hash": "66f45374f640ff30",
   "kind": "area",
-  "lastmod": "2026-12-09",
+  "lastmod": "2026-12-16",
   "lat": 40.10773,
   "lng": -74.1905,
   "name": "Brook Hill",
   "town": "Lakewood"
  },
  "neighborhoods/brookwood-1/": {
-  "hash": "f0aed4ff0c29f14b",
+  "hash": "b341625a0bf587ca",
   "kind": "area",
-  "lastmod": "2026-12-09",
+  "lastmod": "2026-12-16",
   "lat": 40.11532,
   "lng": -74.24687,
   "name": "Brookwood 1",
   "town": "Jackson"
  },
  "neighborhoods/brookwood-3/": {
-  "hash": "c389d841e4e361a3",
+  "hash": "273ee0b7bef8004e",
   "kind": "area",
-  "lastmod": "2026-12-09",
+  "lastmod": "2026-12-16",
   "lat": 40.11544,
   "lng": -74.24673,
   "name": "Brookwood 3",
@@ -101,30 +101,48 @@
   "town": "Jackson"
  },
  "neighborhoods/chateau-park/": {
-  "hash": "a985d297ea4454c4",
+  "hash": "34851cf95dc37be8",
   "kind": "area",
-  "lastmod": "2026-12-09",
+  "lastmod": "2026-12-16",
   "lat": 40.06443,
   "lng": -74.21911,
   "name": "Chateau Park",
   "town": "Lakewood"
  },
  "neighborhoods/chestnut/": {
-  "hash": "5f13f0508b2cb00b",
+  "hash": "9a063ad10fdf1a94",
   "kind": "area",
-  "lastmod": "2026-12-09",
+  "lastmod": "2026-12-16",
   "lat": 40.0528,
   "lng": -74.2148,
   "name": "Chestnut",
   "town": "Lakewood"
  },
- "neighborhoods/enclave-at-the-fairways-55-plus/": {
-  "hash": "b70e7b7741cfa11e",
+ "neighborhoods/east-end/": {
+  "hash": "68b3b7ebd015315a",
   "kind": "area",
-  "lastmod": "2026-12-09",
+  "lastmod": "2026-12-16",
+  "lat": 40.10242,
+  "lng": -74.20021,
+  "name": "East End",
+  "town": "Lakewood"
+ },
+ "neighborhoods/enclave-at-the-fairways-55-plus/": {
+  "hash": "95bee2c7841281f2",
+  "kind": "area",
+  "lastmod": "2026-12-16",
   "lat": 40.05623,
   "lng": -74.22761,
   "name": "Enclave at the Fairways (55+)",
+  "town": "Lakewood"
+ },
+ "neighborhoods/forest-park/": {
+  "hash": "6128cc141a65aeaf",
+  "kind": "area",
+  "lastmod": "2026-12-16",
+  "lat": 40.07721,
+  "lng": -74.21114,
+  "name": "Forest Park",
   "town": "Lakewood"
  },
  "neighborhoods/harfield/": {
@@ -137,67 +155,76 @@
   "town": "Jackson"
  },
  "neighborhoods/heritage-point/": {
-  "hash": "76e6a854c1098181",
+  "hash": "747da6ae5f0fc47b",
   "kind": "area",
-  "lastmod": "2026-12-09",
+  "lastmod": "2026-12-16",
   "lat": 40.14523,
   "lng": -74.23388,
   "name": "Heritage Point",
   "town": "Howell"
  },
  "neighborhoods/hope/": {
-  "hash": "3e624460bc2e543d",
+  "hash": "7ca37e00de474052",
   "kind": "area",
-  "lastmod": "2026-12-09",
+  "lastmod": "2026-12-16",
   "lat": 40.10374,
   "lng": -74.24495,
   "name": "Hope",
   "town": "Lakewood"
  },
  "neighborhoods/howell/": {
-  "hash": "a14c702936719599",
+  "hash": "145de842bcbc43aa",
   "kind": "town",
-  "lastmod": "2026-12-09",
+  "lastmod": "2026-12-16",
   "lat": 40.15,
   "lng": -74.19,
   "name": "Howell",
   "town": "Howell"
  },
  "neighborhoods/jackson-21/": {
-  "hash": "58b471c1ff7db063",
+  "hash": "43b58f3578ae801e",
   "kind": "area",
-  "lastmod": "2026-12-09",
+  "lastmod": "2026-12-16",
   "lat": 40.1353,
   "lng": -74.34684,
   "name": "Jackson 21",
   "town": "Jackson"
  },
  "neighborhoods/jackson/": {
-  "hash": "091b92ccad775dd9",
+  "hash": "5fdc2dd3ed21f437",
   "kind": "town",
-  "lastmod": "2026-12-09",
+  "lastmod": "2026-12-16",
   "lat": 40.1,
   "lng": -74.355,
   "name": "Jackson",
   "town": "Jackson"
  },
  "neighborhoods/locust/": {
-  "hash": "c14985acb37133eb",
+  "hash": "093611731bc5e80a",
   "kind": "area",
-  "lastmod": "2026-12-09",
+  "lastmod": "2026-12-16",
   "lat": 40.04684,
   "lng": -74.20966,
   "name": "Locust",
   "town": "Lakewood"
  },
  "neighborhoods/manchester/": {
-  "hash": "52c1f4282a13cd6d",
+  "hash": "ff0688ba9b0f41f7",
   "kind": "town",
-  "lastmod": "2026-12-09",
+  "lastmod": "2026-12-16",
   "lat": 39.98,
   "lng": -74.34,
   "name": "Manchester",
   "town": "Manchester"
+ },
+ "neighborhoods/medina-road/": {
+  "hash": "769efbeac8a07611",
+  "kind": "area",
+  "lastmod": "2026-12-16",
+  "lat": 40.09377,
+  "lng": -74.17316,
+  "name": "Medina Road",
+  "town": "Lakewood"
  },
  "neighborhoods/miller/": {
   "hash": "df9f2f980eadd8cb",
@@ -236,63 +263,72 @@
   "town": "Lakewood"
  },
  "neighborhoods/pawnee/": {
-  "hash": "446b3be0043aa239",
+  "hash": "bb6e87e55c16f5a5",
   "kind": "area",
-  "lastmod": "2026-12-09",
+  "lastmod": "2026-12-16",
   "lat": 40.1147,
   "lng": -74.2545,
   "name": "Pawnee",
   "town": "Lakewood"
  },
  "neighborhoods/pine-lake-park/": {
-  "hash": "bfba4bcb203a6552",
+  "hash": "238db918b752850c",
   "kind": "area",
-  "lastmod": "2026-12-09",
+  "lastmod": "2026-12-16",
   "lat": 40.00317,
   "lng": -74.25653,
   "name": "Pine Lake Park",
   "town": "Manchester"
  },
  "neighborhoods/pine-river/": {
-  "hash": "01e3fb3f1f42057d",
+  "hash": "dfc10d7513b8f9b6",
   "kind": "area",
-  "lastmod": "2026-12-09",
+  "lastmod": "2026-12-16",
   "lat": 40.07275,
   "lng": -74.20179,
   "name": "Pine River",
   "town": "Lakewood"
  },
  "neighborhoods/prospect-heights/": {
-  "hash": "cbbcf277758f1b13",
+  "hash": "4f53cda18c2baa0c",
   "kind": "area",
-  "lastmod": "2026-12-09",
+  "lastmod": "2026-12-16",
   "lat": 40.07196,
   "lng": -74.24132,
   "name": "Prospect Heights",
   "town": "Lakewood"
  },
- "neighborhoods/raintree/": {
-  "hash": "959111e07052db25",
+ "neighborhoods/prospect/": {
+  "hash": "e63e9ccd9bd45f39",
   "kind": "area",
-  "lastmod": "2026-12-09",
+  "lastmod": "2026-12-16",
+  "lat": 40.07301,
+  "lng": -74.23181,
+  "name": "Prospect",
+  "town": "Lakewood"
+ },
+ "neighborhoods/raintree/": {
+  "hash": "962362b42ba7a3ed",
+  "kind": "area",
+  "lastmod": "2026-12-16",
   "lat": 40.0968,
   "lng": -74.16462,
   "name": "Raintree",
   "town": "Lakewood"
  },
  "neighborhoods/ramtown/": {
-  "hash": "f99686dfae08bf99",
+  "hash": "a228d89446c55f8a",
   "kind": "area",
-  "lastmod": "2026-12-09",
+  "lastmod": "2026-12-16",
   "lat": 40.12095,
   "lng": -74.14375,
   "name": "Ramtown",
   "town": "Howell"
  },
  "neighborhoods/ridge/": {
-  "hash": "23cbe6c9f4f9a422",
+  "hash": "56101c60e74d76b9",
   "kind": "area",
-  "lastmod": "2026-12-09",
+  "lastmod": "2026-12-16",
   "lat": 40.09788,
   "lng": -74.20131,
   "name": "Ridge",
@@ -308,45 +344,45 @@
   "town": "Lakewood"
  },
  "neighborhoods/squankum/": {
-  "hash": "22a027b304802ecf",
+  "hash": "5f48666febc662b3",
   "kind": "area",
-  "lastmod": "2026-12-09",
+  "lastmod": "2026-12-16",
   "lat": 40.10518,
   "lng": -74.20526,
   "name": "Squankum",
   "town": "Lakewood"
  },
  "neighborhoods/the-70/": {
-  "hash": "664055a831f26e47",
+  "hash": "8d0e1c80bad056fc",
   "kind": "area",
-  "lastmod": "2026-12-09",
+  "lastmod": "2026-12-16",
   "lat": 40.04915,
   "lng": -74.19475,
   "name": "The 70",
   "town": "Lakewood"
  },
  "neighborhoods/the-fairways-at-lake-ridge-55-plus/": {
-  "hash": "a8e23e30894ea5e3",
+  "hash": "e602b7933b4c7cf7",
   "kind": "area",
-  "lastmod": "2026-12-09",
+  "lastmod": "2026-12-16",
   "lat": 40.05747,
   "lng": -74.23451,
   "name": "The Fairways at Lake Ridge (55+)",
   "town": "Lakewood"
  },
  "neighborhoods/the-reserve/": {
-  "hash": "84fa492c00425165",
+  "hash": "9338b3c78372c7e3",
   "kind": "area",
-  "lastmod": "2026-12-09",
+  "lastmod": "2026-12-16",
   "lat": 40.1219,
   "lng": -74.27709,
   "name": "The Reserve",
   "town": "Jackson"
  },
  "neighborhoods/toms-river/": {
-  "hash": "1521c23c994218a3",
+  "hash": "3f1b103740d5b339",
   "kind": "town",
-  "lastmod": "2026-12-09",
+  "lastmod": "2026-12-16",
   "lat": 39.98,
   "lng": -74.2,
   "name": "Toms River",
@@ -371,22 +407,22 @@
   "town": "Lakewood"
  },
  "neighborhoods/westgate/": {
-  "hash": "f2bf53bf1f71c199",
+  "hash": "3ef4e42fa549a7bd",
   "kind": "area",
-  "lastmod": "2026-12-09",
+  "lastmod": "2026-12-16",
   "lat": 40.08734,
   "lng": -74.25544,
   "name": "Westgate",
   "town": "Lakewood"
  },
  "rooms/": {
-  "hash": "2dc5890119611c51",
+  "hash": "378f9a104e88565e",
   "kind": "topic",
-  "lastmod": "2026-12-09"
+  "lastmod": "2026-12-16"
  },
  "short-term/": {
-  "hash": "3e1df84197a6fd54",
+  "hash": "fef64a3fd183b4bb",
   "kind": "topic",
-  "lastmod": "2026-12-09"
+  "lastmod": "2026-12-16"
  }
 }
