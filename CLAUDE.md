@@ -542,8 +542,8 @@ Ask the owner before acting on any of these.
   a place it took over the typed "rt 9", which must stay the whole road). **Owner confirmed (2026-12-16):** "490 Brewer Bridge"
   (490 Brewers Bridge Rd, Jackson) is in Flair; "Horizons" is Horizons at Woodlake Greens and counts as 55+; "Kenn." is Kennedy
   ("Squankum / Kenn." is the Squankum & E Kennedy corner). Spelled out in `parse.tidy_location`: "Kenn.", "Harmony Fm.",
-  "Harmony Farms Jk" and "Ln.off". "Wilson" is still unknown. **Not done:** `streets.json` was not rebuilt for the two new Jackson
-  places (Robin Estates, Whispering Grove), so streets around them may be missing from the street search.
+  "Harmony Farms Jk" and "Ln.off". "Wilson" is still unknown. `streets.json` was rebuilt the same day for the new places outside
+  Lakewood (2,519 -> 2,700 streets).
 - **A corner the street data cannot find:** OpenStreetMap names the block of 9th Street at Princeton plain "9th Street", so "Princeton & E.9th"
   matches no crossing. Its `places.json` entry is `"list_only": true` with the printed text as `aka`: it puts the listing in the Street list
   and is never a typed suggestion (the same flag the 55+ row uses).
