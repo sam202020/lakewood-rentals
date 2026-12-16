@@ -117,6 +117,10 @@ ABBREVIATIONS = [
     (r"\bSqnkm\.?(?=\s|/|,|$)",         "Squankum",   re.I),
     (r"\bSquankm\.?(?=\s|/|,|$)",       "Squankum",   re.I),     # misprint, Dec. 9, 2026 list
     (r"\bMonm\.(?=\s|/|,|$)",           "Monmouth",   re.I),     # "Squankum / Monm."
+    (r"\bKenn\.(?=\s|/|,|$)",           "Kennedy",    re.I),     # "Squankum / Kenn." (owner, 2026-12-16)
+    (r"\bHarmony\s+Fm\.?(?=\s|/|,|$)",  "Harmony Farms", re.I),   # "Harmony Fm. / Jackson", Dec. 16, 2026 list
+    (r"(?<=\bHarmony Farms )Jk\.?$",     "Jackson",    re.I),     # "Harmony Farms Jk"
+    (r"\b(Ln|Rd|St|Ct|Dr|Ave)\.off(?=\s+[A-Z])", r"\1. off", 0),   # "Shady Ln.off Miller" is "Shady Ln. off Miller"
     # a misprint in the PDF (owner, 2026-12-09): the street is Clearstream Road in Jackson
     (r"\bClearsteam\b",                 "Clearstream", re.I),
     # the PDF glues "off" to the name before it ("Danieloff Marc Dr." is "Daniel off Marc Dr."); 5+ letters first, so

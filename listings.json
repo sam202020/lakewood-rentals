@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T10:09:11+00:00",
+  "generated_at": "2026-12-16T19:24:48+00:00",
   "list_date": "Wednesday, Dec. 16, 2026",
   "source_url": "https://masaumatan.com/MasaRentals.pdf",
   "source_site": "https://masaumatan.com",
@@ -78,7 +78,7 @@
       "comments": "Great, 55+.2 floors. Living room/dining room, large family room & den. Patio. Appliances. All amenities included.",
       "areas": [
         "Enclave",
-        "55+ Communities (Fairways / Enclave)"
+        "55+ Communities"
       ],
       "lat": 40.05623,
       "lng": -74.22761,
@@ -267,7 +267,7 @@
       "comments": "Beautifully renovated, near several Shuls, full basement.",
       "areas": [
         "Fairways",
-        "55+ Communities (Fairways / Enclave)"
+        "55+ Communities"
       ],
       "lat": 40.05747,
       "lng": -74.23451,
@@ -297,7 +297,7 @@
       "comments": "Available immediately.",
       "areas": [
         "55+Community",
-        "55+ Communities (Fairways / Enclave)"
+        "55+ Communities"
       ],
       "lat": 40.05685,
       "lng": -74.23106,
@@ -1021,13 +1021,13 @@
       ],
       "furnished": false,
       "comments": "Driveway, large backyard. Washer/dryer in basement. Near Sephardic & Ashkenaz shul.",
-      "lat": 40.12763,
-      "lng": -74.29612,
+      "lat": 40.12753,
+      "lng": -74.29449,
       "geo": "town",
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "geo_area_miles": 2.5
+      "geo_area_miles": 2.4
     },
     {
       "id": "U1HH154_1015:18",
@@ -1285,13 +1285,13 @@
       ],
       "furnished": false,
       "comments": "Near Hope Chapel & East Veterans. Near new BMG Jackson location. Available November.",
-      "lat": 40.12763,
-      "lng": -74.29612,
+      "lat": 40.12753,
+      "lng": -74.29449,
       "geo": "town",
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "geo_area_miles": 2.5
+      "geo_area_miles": 2.4
     },
     {
       "id": "11TT72_1049:10",
@@ -1367,7 +1367,7 @@
       "comments": "55+ neighborhood. Newly-renovated. Available immediately.",
       "areas": [
         "Fairways",
-        "55+ Communities (Fairways / Enclave)"
+        "55+ Communities"
       ],
       "lat": 40.05747,
       "lng": -74.23451,
@@ -2355,7 +2355,7 @@
       "comments": "55+community. Fully renovated. Pesach kitchen. Appliances. Walking distance to 2 shuls.",
       "areas": [
         "Fairways",
-        "55+ Communities (Fairways / Enclave)"
+        "55+ Communities"
       ],
       "lat": 40.05747,
       "lng": -74.23451,
@@ -2490,13 +2490,13 @@
       "areas": [
         "Jackson"
       ],
-      "lat": 40.12763,
-      "lng": -74.29612,
+      "lat": 40.12753,
+      "lng": -74.29449,
       "geo": "town",
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "geo_area_miles": 2.5
+      "geo_area_miles": 2.4
     },
     {
       "id": "UA1123_954:6",
@@ -4340,7 +4340,7 @@
       "comments": "Small charming home near shuls. Partially l furnished. Sunroom. Available immediately.",
       "areas": [
         "Fairways",
-        "55+ Communities (Fairways / Enclave)"
+        "55+ Communities"
       ],
       "lat": 40.05747,
       "lng": -74.23451,
@@ -5562,7 +5562,7 @@
       "bedrooms": "4",
       "bedrooms_num": 4,
       "baths": "3",
-      "location": "Harmony Fm. / Jackson",
+      "location": "Harmony Farms / Jackson",
       "rent": 4300,
       "rent_period": "month",
       "negotiable": false,
@@ -5574,15 +5574,12 @@
       ],
       "furnished": false,
       "comments": "Beautiful renovated, spacious & immaculate Fenced yard, deck, garage. Available immediately.",
-      "lat": 40.12763,
-      "lng": -74.29612,
-      "geo": "town",
-      "geo_unknown": [
-        "harmony fm"
-      ],
+      "lat": 40.13064,
+      "lng": -74.25709,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0,
-      "geo_area_miles": 2.5
+      "geo_spread": 0
     },
     {
       "id": "UHH1181_1062:7",
@@ -5629,12 +5626,10 @@
       ],
       "furnished": false,
       "comments": "Fully finished bi-level, excellent cond, new kitchen, pool, deck. Available January long term optionally",
-      "lat": null,
-      "lng": null,
-      "geo": null,
-      "geo_unknown": [
-        "robin estates"
-      ],
+      "lat": 40.11989,
+      "lng": -74.2977,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0
     },
@@ -5657,12 +5652,10 @@
       ],
       "furnished": false,
       "comments": "Excellent condition, large fenced property, nice crowd, Eruv, 3 Shuls, Ashkenaz/Sfard.",
-      "lat": null,
-      "lng": null,
-      "geo": null,
-      "geo_unknown": [
-        "robin estates"
-      ],
+      "lat": 40.11989,
+      "lng": -74.2977,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0
     },
@@ -5673,7 +5666,7 @@
       "bedrooms": "5",
       "bedrooms_num": 5,
       "baths": "3½",
-      "location": "Squankum Road, Kenn., Lakewood",
+      "location": "East Kennedy Boulevard & Squankum Road, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -5685,15 +5678,13 @@
       ],
       "furnished": false,
       "comments": "Brand new fully upgraded duplex. Available January for 2 year lease.",
-      "lat": 40.10518,
-      "lng": -74.20526,
+      "lat": 40.10587,
+      "lng": -74.20447,
       "geo": "place",
-      "geo_unknown": [
-        "kenn"
-      ],
+      "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Squankum / Kenn."
+      "location_printed": "Squankum / Kennedy"
     },
     {
       "id": "U11TT81_1062:12",
@@ -5756,7 +5747,7 @@
       "bedrooms": "4",
       "bedrooms_num": 4,
       "baths": "3",
-      "location": "Harmony Farms Jk",
+      "location": "Harmony Farms Jackson",
       "rent": 4300,
       "rent_period": "month",
       "negotiable": false,
@@ -5768,12 +5759,10 @@
       ],
       "furnished": false,
       "comments": "Beautiful, renovated, spacious & immaculate. Fenced yard, deck, garage. Available immediately.",
-      "lat": null,
-      "lng": null,
-      "geo": null,
-      "geo_unknown": [
-        "harmony farms jk"
-      ],
+      "lat": 40.13064,
+      "lng": -74.25709,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0
     },
@@ -5796,12 +5785,10 @@
       ],
       "furnished": false,
       "comments": "2729 square feet. 1 acre property in Jackson.",
-      "lat": null,
-      "lng": null,
-      "geo": null,
-      "geo_unknown": [
-        "whispering grove"
-      ],
+      "lat": 40.14645,
+      "lng": -74.326,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0
     },
@@ -5824,15 +5811,16 @@
       ],
       "furnished": false,
       "comments": "Move in condition, pool. Pictures on Zillow. Available immediately.",
-      "lat": null,
-      "lng": null,
-      "geo": null,
-      "geo_unknown": [
-        "490 brewer bridge"
+      "areas": [
+        "Flair"
       ],
+      "lat": 40.11425,
+      "lng": -74.2746,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "geo_neighborhood": null
+      "geo_neighborhood": "flair"
     },
     {
       "id": "U1TT166_1036:8",
@@ -5937,13 +5925,13 @@
       ],
       "furnished": false,
       "comments": "Internet included.",
-      "lat": 40.12763,
-      "lng": -74.29612,
+      "lat": 40.12753,
+      "lng": -74.29449,
       "geo": "town",
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "geo_area_miles": 2.5
+      "geo_area_miles": 2.4
     },
     {
       "id": "UH1181_1062:6",
@@ -5964,12 +5952,10 @@
       ],
       "furnished": true,
       "comments": "Furnished, brand new, 6 month lease. Available immediately.",
-      "lat": null,
-      "lng": null,
-      "geo": null,
-      "geo_unknown": [
-        "davids ct"
-      ],
+      "lat": 40.04832,
+      "lng": -74.2028,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
       "location_printed": "Davids Ct."
@@ -5993,12 +5979,14 @@
       ],
       "furnished": true,
       "comments": "Adult community. Stunning furnished home. Amazing layout. Nice backyard!",
-      "lat": null,
-      "lng": null,
-      "geo": null,
-      "geo_unknown": [
-        "horizons"
+      "areas": [
+        "Horizons",
+        "55+ Communities"
       ],
+      "lat": 40.09096,
+      "lng": -74.16667,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0
     },
@@ -6021,12 +6009,10 @@
       ],
       "furnished": true,
       "comments": "Beautiful spacious fully-furnished home in desirable neighborhood for long term rental.",
-      "lat": null,
-      "lng": null,
-      "geo": null,
-      "geo_unknown": [
-        "walden woods toms river"
-      ],
+      "lat": 40.04486,
+      "lng": -74.24601,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0
     },
@@ -6042,7 +6028,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "Squankum Road, Kenn., Lakewood",
+      "location": "East Kennedy Boulevard & Squankum Road, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -6054,15 +6040,13 @@
       ],
       "furnished": true,
       "comments": "Brand new beautifully furnished apartment. Available January.",
-      "lat": 40.10518,
-      "lng": -74.20526,
+      "lat": 40.10587,
+      "lng": -74.20447,
       "geo": "place",
-      "geo_unknown": [
-        "kenn"
-      ],
+      "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Squankum / Kenn."
+      "location_printed": "Squankum / Kennedy"
     },
     {
       "id": "11A81_1061:14",
@@ -6332,12 +6316,10 @@
       ],
       "furnished": false,
       "comments": "Fully upgraded & soundproofed. Available mid-January/February 1.",
-      "lat": null,
-      "lng": null,
-      "geo": null,
-      "geo_unknown": [
-        "the 70 phase 2"
-      ],
+      "lat": 40.0488,
+      "lng": -74.2031,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0
     },
@@ -6434,7 +6416,7 @@
       "bedrooms": "2",
       "bedrooms_num": 2,
       "baths": "3",
-      "location": "Rt.9 & Cross St.",
+      "location": "Route 9 & Cross Street, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -6446,14 +6428,13 @@
       ],
       "furnished": false,
       "comments": "Vinyl flooring, freshly painted.",
-      "lat": 40.07929,
-      "lng": -74.21653,
+      "lat": 40.05431,
+      "lng": -74.22061,
       "geo": "place",
-      "geo_unknown": [
-        "cross st"
-      ],
+      "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Rt.9 & Cross St."
     },
     {
       "id": "U1AA181_1062:5",
@@ -6479,12 +6460,10 @@
       ],
       "furnished": false,
       "comments": "Beautiful well maintained airy apartment in corner house. Available February.",
-      "lat": null,
-      "lng": null,
-      "geo": null,
-      "geo_unknown": [
-        "cedarwood hills"
-      ],
+      "lat": 40.07483,
+      "lng": -74.18093,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0
     },
@@ -6495,7 +6474,7 @@
       "bedrooms": "2",
       "bedrooms_num": 2,
       "baths": "1",
-      "location": "Apollo Road, Lakewood",
+      "location": "Appolo Road, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -6507,12 +6486,10 @@
       ],
       "furnished": false,
       "comments": "Brand new. In private house.",
-      "lat": null,
-      "lng": null,
-      "geo": null,
-      "geo_unknown": [
-        "apollo rd"
-      ],
+      "lat": 40.10953,
+      "lng": -74.20356,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
       "location_printed": "Apollo Rd."
@@ -6577,7 +6554,7 @@
       "bedrooms": "2",
       "bedrooms_num": 2,
       "baths": "1",
-      "location": "Shady Ln.off Miller",
+      "location": "Shady Lane, Lakewood",
       "rent": 1850,
       "rent_period": "month",
       "negotiable": false,
@@ -6589,14 +6566,13 @@
       ],
       "furnished": false,
       "comments": "Really beautiful walk-out apartment, brand new condition. Full windows. Separate meters. Available January 1.",
-      "lat": null,
-      "lng": null,
-      "geo": null,
-      "geo_unknown": [
-        "shady ln miller"
-      ],
+      "lat": 40.09628,
+      "lng": -74.24189,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Shady Ln. off Miller"
     },
     {
       "id": "11AA81_1061:10",
@@ -6643,12 +6619,10 @@
       ],
       "furnished": false,
       "comments": "New upgraded apartment. Vinyl throughout. Living area with fully above-ground windows. Available January 15.",
-      "lat": null,
-      "lng": null,
-      "geo": null,
-      "geo_unknown": [
-        "medina road"
-      ],
+      "lat": 40.09377,
+      "lng": -74.17316,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
       "location_printed": "Medina Road"
@@ -7082,14 +7056,10 @@
     },
     {
       "name": "Harmony Farms",
-      "n": 0
-    },
-    {
-      "name": "Harmony Farms Jk",
       "n": 1
     },
     {
-      "name": "Harmony Fm.",
+      "name": "Harmony Farms Jackson",
       "n": 1
     },
     {
@@ -7209,12 +7179,8 @@
       "n": 0
     },
     {
-      "name": "Kenn.",
-      "n": 2
-    },
-    {
       "name": "Kennedy",
-      "n": 1
+      "n": 3
     },
     {
       "name": "Kol Shimshon",
@@ -7513,7 +7479,7 @@
       "n": 1
     },
     {
-      "name": "Shady Ln.off Miller",
+      "name": "Shady Ln. off Miller",
       "n": 1
     },
     {
@@ -8089,8 +8055,8 @@
     },
     "jackson": {
       "name": "Jackson",
-      "lat": 40.12763,
-      "lng": -74.29612
+      "lat": 40.12753,
+      "lng": -74.29449
     },
     "jackson 21": {
       "name": "Jackson 21",
@@ -9081,6 +9047,46 @@
       "name": "Sunset Grove",
       "lat": 40.0798,
       "lng": -74.225
+    },
+    "robin estates": {
+      "name": "Robin Estates",
+      "lat": 40.11989,
+      "lng": -74.2977
+    },
+    "whispering grove": {
+      "name": "Whispering Grove",
+      "lat": 40.14645,
+      "lng": -74.326
+    },
+    "davids court": {
+      "name": "Davids Court",
+      "lat": 40.04832,
+      "lng": -74.2028
+    },
+    "horizons": {
+      "name": "Horizons at Woodlake Greens (55+)",
+      "lat": 40.09096,
+      "lng": -74.16667
+    },
+    "walden woods": {
+      "name": "Walden Woods",
+      "lat": 40.04486,
+      "lng": -74.24601
+    },
+    "cedarwood hills": {
+      "name": "Cedarwood Hills",
+      "lat": 40.07483,
+      "lng": -74.18093
+    },
+    "rt 9 cross st": {
+      "name": "Route 9 & Cross Street",
+      "lat": 40.05431,
+      "lng": -74.22061
+    },
+    "490 brewer bridge": {
+      "name": "490 Brewers Bridge Rd",
+      "lat": 40.11425,
+      "lng": -74.2746
     }
   },
   "picker": [
@@ -9109,7 +9115,7 @@
       ]
     },
     {
-      "name": "55+ Communities (Fairways / Enclave)",
+      "name": "55+ Communities",
       "lat": 40.05685,
       "lng": -74.23106,
       "town": "Lakewood",
@@ -9161,7 +9167,8 @@
       "aka": [
         "Apollo Road",
         "Appolo off Squankum",
-        "Appolo Squankum"
+        "Appolo Squankum",
+        "Apollo Rd"
       ]
     },
     {
@@ -9337,6 +9344,16 @@
       "town": "Lakewood"
     },
     {
+      "name": "Cedarwood Hills",
+      "lat": 40.07483,
+      "lng": -74.18093,
+      "town": "Lakewood",
+      "shul": true,
+      "aka": [
+        "Bais Medrash of Cedarwood Hills"
+      ]
+    },
+    {
       "name": "Central Avenue",
       "lat": 40.0905,
       "lng": -74.2377,
@@ -9473,7 +9490,11 @@
       "name": "Cross Street",
       "lat": 40.0663,
       "lng": -74.238,
-      "town": "Lakewood"
+      "town": "Lakewood",
+      "aka": [
+        "Cross St",
+        "Cross Street"
+      ]
     },
     {
       "name": "Cross Street & Massachusetts Avenue",
@@ -9621,7 +9642,12 @@
       "name": "Harmony Farms",
       "lat": 40.13064,
       "lng": -74.25709,
-      "town": "Jackson"
+      "town": "Jackson",
+      "aka": [
+        "Harmony Fm",
+        "Harmony Farms Jk",
+        "Harmony Farms Jackson"
+      ]
     },
     {
       "name": "Harmony Hills",
@@ -9694,6 +9720,15 @@
       "town": "Lakewood"
     },
     {
+      "name": "Horizons at Woodlake Greens (55+)",
+      "lat": 40.09096,
+      "lng": -74.16667,
+      "town": "Lakewood",
+      "aka": [
+        "Horizons"
+      ]
+    },
+    {
       "name": "Howell",
       "lat": 40.15201,
       "lng": -74.22036
@@ -9712,8 +9747,8 @@
     },
     {
       "name": "Jackson",
-      "lat": 40.12763,
-      "lng": -74.29612
+      "lat": 40.12753,
+      "lng": -74.29449
     },
     {
       "name": "Jackson 21",
@@ -9851,7 +9886,10 @@
       "name": "Medina Road",
       "lat": 40.09377,
       "lng": -74.17316,
-      "town": "Lakewood"
+      "town": "Lakewood",
+      "aka": [
+        "Medina Road"
+      ]
     },
     {
       "name": "Miller",
@@ -10136,6 +10174,12 @@
       "town": "Toms River"
     },
     {
+      "name": "Robin Estates",
+      "lat": 40.11989,
+      "lng": -74.2977,
+      "town": "Jackson"
+    },
+    {
       "name": "Rodeo Drive",
       "lat": 40.14958,
       "lng": -74.30668,
@@ -10149,6 +10193,16 @@
       "lat": 40.04689,
       "lng": -74.20229,
       "town": "Lakewood"
+    },
+    {
+      "name": "Route 9 & Cross Street",
+      "lat": 40.05431,
+      "lng": -74.22061,
+      "town": "Lakewood",
+      "aka": [
+        "Rt.9 & Cross St."
+      ],
+      "list_only": true
     },
     {
       "name": "Saint Katherine Place & Hope Chapel Road",
@@ -10181,7 +10235,9 @@
       "lng": -74.24189,
       "town": "Lakewood",
       "aka": [
-        "Shady Lane"
+        "Shady Lane",
+        "Shady Ln off Miller",
+        "Shady Lane off Miller"
       ]
     },
     {
@@ -10306,7 +10362,10 @@
       "name": "The 70 Phase II",
       "lat": 40.0488,
       "lng": -74.2031,
-      "town": "Lakewood"
+      "town": "Lakewood",
+      "aka": [
+        "The 70 Phase 2"
+      ]
     },
     {
       "name": "The Concord",
@@ -10400,6 +10459,16 @@
       "town": "Jackson"
     },
     {
+      "name": "Walden Woods",
+      "lat": 40.04486,
+      "lng": -74.24601,
+      "town": "Lakewood",
+      "aka": [
+        "Walden Woods Toms River",
+        "Walden Woods Drive"
+      ]
+    },
+    {
       "name": "Westgate",
       "lat": 40.08734,
       "lng": -74.25544,
@@ -10408,6 +10477,12 @@
       "aka": [
         "Bais Medrash Of Westgate"
       ]
+    },
+    {
+      "name": "Whispering Grove",
+      "lat": 40.14645,
+      "lng": -74.326,
+      "town": "Jackson"
     },
     {
       "name": "White Oak",
@@ -12161,13 +12236,6 @@
       -74.20893,
       "Lakewood",
       "501 Arlington Ave"
-    ],
-    [
-      "Bais Medrash of Cedarwood Hills",
-      40.07482,
-      -74.18093,
-      "Lakewood",
-      "1 Flannery Ave"
     ],
     [
       "Bais Medrash of High Street",

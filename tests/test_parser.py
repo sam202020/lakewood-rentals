@@ -375,7 +375,10 @@ class BrookwoodSpelledOut(unittest.TestCase):
         for raw, want in [("Outside Brookwd 1", "Brookwood 1"), ("Brookwd 3", "Brookwood 3"), ("Brookwood 4 Jackson", "Brookwood 4 Jackson"),
                           ("Clearsteam", "Clearstream"), ("Clearstream Rd.", "Clearstream Rd."),       # a misprint in the PDF
                           ("Kennedy/Squankm", "Kennedy / Squankum"), ("Squankum/Monm.", "Squankum / Monmouth"),
-                          ("Monmouth Views", "Monmouth Views"), ("Saratogaoffthe70", "Saratoga off the 70")]:
+                          ("Monmouth Views", "Monmouth Views"), ("Saratogaoffthe70", "Saratoga off the 70"),
+                          # Dec. 16, 2026 list ("Kenn." is Kennedy: owner)
+                          ("Squankum/Kenn.", "Squankum / Kennedy"), ("W.Kennedy", "W. Kennedy"), ("Harmony Fm./Jackson", "Harmony Farms / Jackson"),
+                          ("Harmony Farms Jk", "Harmony Farms Jackson"), ("Shady Ln.off Miller", "Shady Ln. off Miller")]:
             self.assertEqual(P.clean_loc(raw)[0], want, raw)
 
 

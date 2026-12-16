@@ -10,12 +10,12 @@
   "lastmod": "2026-12-16"
  },
  "furnished/": {
-  "hash": "9773e92d50ff0a70",
+  "hash": "84e26b6067d8d9e0",
   "kind": "topic",
   "lastmod": "2026-12-16"
  },
  "neighborhoods/": {
-  "hash": "c40aeba387ac37fb",
+  "hash": "dbacea99e94c51e6",
   "kind": "index",
   "lastmod": "2026-12-16"
  },
@@ -154,6 +154,15 @@
   "name": "Harfield",
   "town": "Jackson"
  },
+ "neighborhoods/harmony-farms/": {
+  "hash": "6d92e6f6cd929e79",
+  "kind": "area",
+  "lastmod": "2026-12-16",
+  "lat": 40.13064,
+  "lng": -74.25709,
+  "name": "Harmony Farms",
+  "town": "Jackson"
+ },
  "neighborhoods/heritage-point/": {
   "hash": "747da6ae5f0fc47b",
   "kind": "area",
@@ -191,7 +200,7 @@
   "town": "Jackson"
  },
  "neighborhoods/jackson/": {
-  "hash": "5fdc2dd3ed21f437",
+  "hash": "6e9c3efb3a61a489",
   "kind": "town",
   "lastmod": "2026-12-16",
   "lat": 40.1,
@@ -334,6 +343,15 @@
   "name": "Ridge",
   "town": "Lakewood"
  },
+ "neighborhoods/robin-estates/": {
+  "hash": "1fc7b8480cf99482",
+  "kind": "area",
+  "lastmod": "2026-12-16",
+  "lat": 40.11989,
+  "lng": -74.2977,
+  "name": "Robin Estates",
+  "town": "Jackson"
+ },
  "neighborhoods/saratoga/": {
   "hash": "074a89b43e2717a1",
   "kind": "area",
@@ -344,12 +362,21 @@
   "town": "Lakewood"
  },
  "neighborhoods/squankum/": {
-  "hash": "5f48666febc662b3",
+  "hash": "3897e9d193f80ac8",
   "kind": "area",
   "lastmod": "2026-12-16",
   "lat": 40.10518,
   "lng": -74.20526,
   "name": "Squankum",
+  "town": "Lakewood"
+ },
+ "neighborhoods/the-70-phase-ii/": {
+  "hash": "45680073fdedf0f3",
+  "kind": "area",
+  "lastmod": "2026-12-16",
+  "lat": 40.0488,
+  "lng": -74.2031,
+  "name": "The 70 Phase II",
   "town": "Lakewood"
  },
  "neighborhoods/the-70/": {

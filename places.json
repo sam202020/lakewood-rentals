@@ -68,8 +68,8 @@
   "lat": 40.05685,
   "lng": -74.23106,
   "source": "manual",
-  "note": "Owner's guess: average of the Fairways and the Enclave, the Lakewood 55+ communities on Massachusetts Ave. Owner 2026-11-26: shown in the neighbourhood lists as one 55+ row (Fairways, Enclave and vague '55+Community' listings); not offered while typing, where '55+' offers the 55+ filter.",
-  "label": "55+ Communities (Fairways / Enclave)",
+  "note": "Owner's guess: average of the Fairways and the Enclave, the Lakewood 55+ communities on Massachusetts Ave. Owner 2026-11-26: shown in the neighbourhood lists as one 55+ row (Fairways, Enclave and vague '55+Community' listings); not offered while typing, where '55+' offers the 55+ filter. Owner 2026-12-16: Horizons at Woodlake Greens is counted in this row too, so the row is called just '55+ Communities'; the pin stays between the Fairways and the Enclave.",
+  "label": "55+ Communities",
   "list_only": true,
   "aka": [
    "55+ Community",
@@ -139,7 +139,8 @@
   "aka": [
    "Apollo Road",
    "Appolo off Squankum",
-   "Appolo Squankum"
+   "Appolo Squankum",
+   "Apollo Rd"
   ]
  },
  "arlington": {
@@ -503,7 +504,11 @@
   "lat": 40.0663,
   "lng": -74.238,
   "source": "manual",
-  "note": "Owner: Cross is a street in west Lakewood (middle of the long western segment)."
+  "note": "Owner: Cross is a street in west Lakewood (middle of the long western segment).",
+  "aka": [
+   "Cross St",
+   "Cross Street"
+  ]
  },
  "cross mass": {
   "name": "Cross St & Massachusetts Ave",
@@ -614,7 +619,12 @@
   "lat": 40.13064,
   "lng": -74.25709,
   "source": "manual",
-  "note": "Google Maps: Harmony Farms Ln, Jackson."
+  "note": "Google Maps: Harmony Farms Ln, Jackson.",
+  "aka": [
+   "Harmony Fm",
+   "Harmony Farms Jk",
+   "Harmony Farms Jackson"
+  ]
  },
  "harmony hills jackson": {
   "name": "Harmony Hills, Jackson",
@@ -931,7 +941,10 @@
   "source": "manual",
   "match": "Medina Road, Greenville, Lakewood Township, Ocean County, New Jersey, 08701, United States",
   "kind": "highway/residential",
-  "note": "Checked on Google Maps: matches the OSM pin."
+  "note": "Checked on Google Maps: matches the OSM pin.",
+  "aka": [
+   "Medina Road"
+  ]
  },
  "miller": {
   "name": "Miller",
@@ -1315,7 +1328,9 @@
   "kind": "highway/residential",
   "note": "Checked on Google Maps: matches the OSM pin.",
   "aka": [
-   "Shady Lane"
+   "Shady Lane",
+   "Shady Ln off Miller",
+   "Shady Lane off Miller"
   ]
  },
  "shonny": {
@@ -1470,7 +1485,10 @@
   "lat": 40.0488,
   "lng": -74.2031,
   "source": "manual",
-  "note": "Owner: Shlav Beis = The 70 Phase II, south side of Route 70 between Vermont Ave (40.0486,-74.2094) and New Hampshire Ave (40.0505,-74.1967); APPROXIMATE midpoint."
+  "note": "Owner: Shlav Beis = The 70 Phase II, south side of Route 70 between Vermont Ave (40.0486,-74.2094) and New Hampshire Ave (40.0505,-74.1967); APPROXIMATE midpoint.",
+  "aka": [
+   "The 70 Phase 2"
+  ]
  },
  "the reserve": {
   "name": "The Reserve",
@@ -2496,5 +2514,77 @@
   "lng": -74.225,
   "source": "manual",
   "note": "Owner 2026-12-09, from the Aug. 26 list (every place is kept). Sunset Grove is at Sunset & James, same point as 'sunset james'; the shopping across the street is NPGS - South Lake (Google Maps 40.07858,-74.22574)."
+ },
+ "robin estates": {
+  "name": "Robin Estates",
+  "lat": 40.11989,
+  "lng": -74.2977,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-16: 'Robin Estates Shul', 578 Bennetts Mills Rd, Jackson (40.1198909,-74.2976993); the neighbourhood is pinned at its shul, as Flair is. Dec. 16, 2026 list (an ad says 'Eruv, 3 Shuls')."
+ },
+ "whispering grove": {
+  "name": "Whispering Grove",
+  "lat": 40.14645,
+  "lng": -74.326,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-16: place 'Whispering Grove', Jackson (40.1464498,-74.3259964). Dec. 16, 2026 list ('1 acre property in Jackson')."
+ },
+ "davids court": {
+  "name": "Davids Court",
+  "lat": 40.04832,
+  "lng": -74.2028,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-16: Davids Ct, Lakewood 08701 (40.0483236,-74.2028032), beside The 70 Phase II. A street: offered from streets.json (its whole line), so this saved point is not a suggestion of its own.",
+  "aka": [
+   "Davids Ct"
+  ],
+  "hide": true
+ },
+ "horizons": {
+  "name": "Horizons at Woodlake Greens (55+)",
+  "lat": 40.09096,
+  "lng": -74.16667,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-16: 'Horizon Woodlake Grns' (40.090956,-74.1666686), the only Horizons in Lakewood, by Joe Parker Rd. Owner 2026-12-16: this is the 'Horizons' of the list (an adult community) and it is counted in the 55+ row.",
+  "aka": [
+   "Horizons"
+  ]
+ },
+ "walden woods": {
+  "name": "Walden Woods",
+  "lat": 40.04486,
+  "lng": -74.24601,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-16: Walden Woods Dr, Toms River 08755 (40.0448563,-74.2460116), 0.2 mi from Saratoga. Printed 'Walden Woods Toms River'.",
+  "aka": [
+   "Walden Woods Toms River",
+   "Walden Woods Drive"
+  ]
+ },
+ "cedarwood hills": {
+  "name": "Cedarwood Hills",
+  "lat": 40.07483,
+  "lng": -74.18093,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-16: 'Bais Medrash of Cedarwood Hills', 1 Flannery Ave, Lakewood (40.0748254,-74.1809324); the neighbourhood is pinned at its shul."
+ },
+ "rt 9 cross st": {
+  "name": "Route 9 & Cross Street",
+  "lat": 40.05431,
+  "lng": -74.22061,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-16: intersection River Ave (Route 9) & Cross St, Lakewood (40.0543099,-74.2206123). Printed 'Rt.9 & Cross St.'. \"list_only\": typed, 'rt 9' must stay the whole road (Route 9, from the street data), which a corner offered as a place would take over; this entry pins the listing and puts it in the Street list.",
+  "list_only": true,
+  "aka": [
+   "Rt.9 & Cross St."
+  ]
+ },
+ "490 brewer bridge": {
+  "name": "490 Brewers Bridge Rd",
+  "lat": 40.11425,
+  "lng": -74.2746,
+  "source": "manual",
+  "note": "Street address, not a neighbourhood. Owner confirmed 2026-12-16 it lies in Flair (Jackson); uses that neighbourhood's coordinates. Google Maps, checked 2026-12-16: 490 Brewers Bridge Rd, Jackson 08527 is at 40.1119049,-74.2728789, 0.19 mi from the Bais Medrash of Flair. Printed '490 Brewer Bridge'.",
+  "neighborhood": "flair"
  }
 }

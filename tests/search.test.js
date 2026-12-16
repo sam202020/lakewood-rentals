@@ -2140,7 +2140,7 @@ test("browse list: a neighborhood written with its town ('New Prospect Jackson')
   assert.equal(of("Harmony Hills Jackson"), "Harmony Hills");
   assert.equal(of("Mackenzie Area Toms River"), "Mackenzie");
   assert.equal(of("Jackson"), "Jackson");                       // a town on its own is not stripped away
-  assert.equal(of("55+Community"), "55+ Communities (Fairways / Enclave)");   // the one 55+ row (owner)
+  assert.equal(of("55+Community"), "55+ Communities");   // the one 55+ row (owner)
   assert.equal(of("Prime Jackson"), null);                      // owner: never its own row (listed under Jackson)
 });
 
@@ -2349,7 +2349,7 @@ test("lists: Medina Road and Ridge are in both the Neighborhood and the Street l
 
 test("lists: 55+ is one row (Fairways, Enclave and a vague '55+Community'), not a typed suggestion", () => {
   const { data, streets, shuls, listings, ids } = pageLists();
-  const row = "55+ Communities (Fairways / Enclave)";
+  const row = "55+ Communities";
   const expected = listings.filter((x) => /fairways|enclave|55\+/i.test(x.location)).map((x) => x.id).sort();
   assert.deepEqual(ids("nb", row).sort(), expected);
   for (const q of ["55", "55+", "fairways", "enclave"]) {

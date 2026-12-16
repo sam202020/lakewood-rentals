@@ -262,7 +262,7 @@ class Addresses(unittest.TestCase):
 
     def test_neighbourhoods_are_not_addresses(self):
         for n in ("13th & Princeton", "5th & Lexington", "7th Street", "14th Street Area", "55+Community",
-                  "55+ Communities (Fairways / Enclave)", "Brookwood 1", "Jackson 21", "The 70", "The 70 Phase II",
+                  "55+ Communities", "Brookwood 1", "Jackson 21", "The 70", "The 70 Phase II",
                   "Club at Jackson 21", "Route 88", "E.7th & Nowlan", "", None):
             self.assertFalse(geo.looks_like_address(n), n)
 
@@ -387,7 +387,7 @@ class NotNeighbourhoods(unittest.TestCase):
         names = [p["name"] for p in picker]
         self.assertTrue(places["prime jackson"].get("hide"))                            # never offered anywhere
         self.assertNotIn("Prime Jackson Area", names)
-        row = next(p for p in picker if p["name"] == "55+ Communities (Fairways / Enclave)")
+        row = next(p for p in picker if p["name"] == "55+ Communities")
         self.assertTrue(row.get("list_only"))                  # owner 2026-11-26: in the neighbourhood list, not typed
         for key in ("prime jackson", "55+community"):
             self.assertIsNotNone(places[key]["lat"])                                   # listings keep their pin
@@ -1029,7 +1029,7 @@ class OwnerPlacements(unittest.TestCase):
 
     def test_fairways_enclave_and_vague_55_share_the_55_row(self):
         for location in ("Fairways", "Enclave", "22 Enclave Blvd.", "55+Community"):
-            self.assertIn("55+ Communities (Fairways / Enclave)", self.areas(location), location)
+            self.assertIn("55+ Communities", self.areas(location), location)
 
     def test_heart_of_ridge_is_ridge(self):
         places = geo.load_places()
@@ -1114,3 +1114,46 @@ class DescriptionWordsAreNotNeighbourhoods(unittest.TestCase):
             self.assertFalse(geo.looks_like_description(real), real)
         counts = geo.neighborhood_counts([{"location": "Raintree"}], ["KITCHENETTE. PRIVATE", "Westgate"])
         self.assertEqual(counts, {"Raintree": 1, "Westgate": 0})
+
+
+class Dec16ListPlaces(unittest.TestCase):
+    """Names first printed in the Dec. 16, 2026 list, each checked on Google Maps that day; three settled by the owner."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.places = geo.load_places()
+        cls.also = geo.load_neighborhood_also()
+
+    def at(self, location, lat, lng):
+        g = geo.resolve(location, self.places)
+        self.assertEqual(g["unknown"], [], location)
+        self.assertLess(geo.haversine_miles(g["lat"], g["lng"], lat, lng), 0.02, location)
+
+    def test_new_neighbourhoods(self):
+        self.at("Robin Estates", 40.11989, -74.2977)             # Robin Estates Shul, Jackson
+        self.at("Whispering Grove", 40.14645, -74.326)           # Jackson
+        self.at("Walden Woods Toms River", 40.04486, -74.24601)
+        self.at("Cedarwood Hills", 40.07483, -74.18093)          # Bais Medrash of Cedarwood Hills
+        self.at("Davids Ct.", 40.04832, -74.2028)
+        self.at("Rt.9 & Cross St.", 40.05431, -74.22061)
+
+    def test_other_spellings_of_saved_places(self):
+        for printed, key in (("Medina Road", "medina rd"), ("Apollo Rd.", "appolo"), ("Harmony Farms / Jackson", "harmony farms"),
+                             ("Harmony Farms Jackson", "harmony farms"), ("The 70 Phase 2", "the 70 phase ii"),
+                             ("Shady Ln. off Miller", "shady ln"), ("Squankum / Kennedy", "kennedy squankum")):
+            e = self.places[key]
+            self.at(printed, e["lat"], e["lng"])
+
+    def test_horizons_is_woodlake_greens_and_in_the_55_row(self):
+        """Owner 2026-12-16."""
+        self.at("Horizons", 40.09096, -74.16667)
+        self.assertIn("55+ Communities", geo.listing_areas("Horizons", self.also, self.places))
+
+    def test_490_brewers_bridge_is_in_flair(self):
+        """Owner 2026-12-16: the address lies in Flair."""
+        e, flair = self.places["490 brewer bridge"], self.places["flair"]
+        self.assertTrue(geo.looks_like_address("490 Brewer Bridge"))
+        self.assertEqual(e["neighborhood"], "flair")
+        self.assertEqual((e["lat"], e["lng"]), (flair["lat"], flair["lng"]))
+        self.assertIn("Flair", geo.listing_areas("490 Brewer Bridge", self.also, self.places))
+

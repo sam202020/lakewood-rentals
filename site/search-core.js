@@ -311,8 +311,8 @@ var LakewoodSearch = (function () {
       x._concepts = {};
       Object.keys(stems).forEach(function (s) { (WORD_CONCEPTS[s] || []).forEach(function (id) { x._concepts[id] = true; }); });
       PHRASES.forEach(function (p) { if (x._text.indexOf(p.text) !== -1) x._concepts[p.concept] = true; });
-      // a listing is a 55+ one if it says so, or if it is in one of the 55+ communities (Fairways, Enclave)
-      x._age55 = !!x._concepts[AGE55] || /\b(fairways|enclave)\b/.test(x._text);
+      // a listing is a 55+ one if it says so, or if it is in one of the 55+ communities (Fairways, Enclave, Horizons: owner 2026-12-16)
+      x._age55 = !!x._concepts[AGE55] || /\b(fairways|enclave|horizons)\b/.test(x._text);
       x._furnished = !!x.furnished || /furnish/i.test(x.comments || "");
       x._short = SHORT_RE.test(x.comments || "");
       x._tags = [];

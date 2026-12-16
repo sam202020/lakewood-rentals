@@ -130,8 +130,9 @@ where it belongs, add `"neighborhood": "<place key>"` and its listings are count
   2080 W County Line Rd), near Brookwood 1.
 - **"Fairways" is the neighbourhood** (owner, 2026-11-26), typed and in the lists, not the street Fairways Boulevard
   (`"aka"` on the `fairways` place).
-- **55+** (owner, 2026-11-26): the lists have one row, "55+ Communities (Fairways / Enclave)", pinned midway between the
-  two. The Fairways, the Enclave, the Enclave address and a vague "55+Community" are counted in it
+- **55+** (owner, 2026-11-26): the lists have one row, "55+ Communities" (called "55+ Communities (Fairways / Enclave)" until
+  2026-12-16, when the owner put Horizons in it too), pinned midway between the Fairways and the Enclave. The Fairways, the Enclave,
+  the Enclave address, Horizons (Horizons at Woodlake Greens, by Joe Parker Rd) and a vague "55+Community" are counted in it
   (`data/neighborhood_also.json`). It is `"list_only": true`: never a typed suggestion, where "55+" offers the 55+ filter.
 - Description words that slip into a location ("KITCHENETTE. PRIVATE") are never places: no `places.json` entry
   (`geo.looks_like_description`; the geocoding tool skips them).
@@ -536,6 +537,13 @@ Ask the owner before acting on any of these.
   "Wilson / Yesodei Ct." (no Wilson street in Lakewood and the owner does not know it; the listing is pinned at Yesodei Court).
   **Owner confirmed (2026-12-09):** "Chesterfield" is Chesterfield Court, "Cov.:Governors" is Governors Road in Coventry ("Cov.:" before a
   street means Coventry), and "Glen Area" is Glen Avenue.
+- **Dec. 16 list (worked through 2026-12-16, each place checked on Google Maps):** saved Robin Estates and Whispering Grove (Jackson),
+  Walden Woods (Toms River), Cedarwood Hills, Davids Court, Horizons and the corner Route 9 & Cross Street (`"list_only"`: offered as
+  a place it took over the typed "rt 9", which must stay the whole road). **Owner confirmed (2026-12-16):** "490 Brewer Bridge"
+  (490 Brewers Bridge Rd, Jackson) is in Flair; "Horizons" is Horizons at Woodlake Greens and counts as 55+; "Kenn." is Kennedy
+  ("Squankum / Kenn." is the Squankum & E Kennedy corner). Spelled out in `parse.tidy_location`: "Kenn.", "Harmony Fm.",
+  "Harmony Farms Jk" and "Ln.off". "Wilson" is still unknown. **Not done:** `streets.json` was not rebuilt for the two new Jackson
+  places (Robin Estates, Whispering Grove), so streets around them may be missing from the street search.
 - **A corner the street data cannot find:** OpenStreetMap names the block of 9th Street at Princeton plain "9th Street", so "Princeton & E.9th"
   matches no crossing. Its `places.json` entry is `"list_only": true` with the printed text as `aka`: it puts the listing in the Street list
   and is never a typed suggestion (the same flag the 55+ row uses).

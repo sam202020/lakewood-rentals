@@ -23,7 +23,7 @@ MAX_NEARBY = 8
 MIN_AREA_LISTINGS = 2                  # a neighbourhood with one listing is a thin page; once published it stays
 
 TOWN_PAGES = ("Jackson", "Toms River", "Howell", "Manchester", "Brick")      # Lakewood is the main page
-NOT_PAGES = {"Lakewood", "55+ Communities (Fairways / Enclave)"}            # the second is the 55+ topic page
+NOT_PAGES = {"Lakewood", "55+ Communities"}            # the second is the 55+ topic page
 NEAR_NOT_IN = {"BMG", "Beis Shalom", "Aisle 9"}                             # a building or a shop: "near", not "in"
 
 # slug, title, one paragraph, test(listing, info)
