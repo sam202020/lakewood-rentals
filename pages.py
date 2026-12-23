@@ -8,6 +8,8 @@ build.py calls build() after it writes the main page. To look at the pages witho
 Rules (business plan 5.3): no page per listing and none per shul; a neighbourhood page that has been published is
 never removed (with no listings it says so and points to the nearest ones); phone numbers are not in the HTML, a
 "Show phone" button puts them there; a page's sitemap date moves only when its listings change.
+The site's own words on a page (title, paragraph, headings, tags) describe the home or the lease and never who the
+tenant should be (owner, 2026-12-23); an ad's own text is shown as printed.
 """
 import argparse, base64, hashlib, html, json, pathlib, re, shutil, subprocess
 
@@ -26,17 +28,23 @@ TOWN_PAGES = ("Jackson", "Toms River", "Howell", "Manchester", "Brick")      # L
 NOT_PAGES = {"Lakewood", "55+ Communities"}            # the second is the 55+ topic page
 NEAR_NOT_IN = {"BMG", "Beis Shalom", "Aisle 9"}                             # a building or a shop: "near", not "in"
 
+def is_furnished(x, i):
+    return bool(i["furnished"]) and not re.search(r"\bnot furnished\b", x.get("comments") or "", re.I)
+
+
 # slug, title, one paragraph, test(listing, info)
+# A title and its paragraph are the site's own words: they describe the home or the lease, never who the tenant should be,
+# and a page is picked by facts about the home, not by such words in the ad (owner, 2026-12-23; see CLAUDE.md).
 TOPICS = [
     ("55-plus", "55+ community rentals", "Homes in 55+ (age-restricted) communities, including the Fairways and the "
      "Enclave.", lambda x, i: i["age55"]),
-    ("choson-kallah", "Choson / Kallah apartments", "Listings that say they suit a Choson and Kallah.",
-     lambda x, i: "Choson / Kallah" in i["tags"]),
+    # the address it was published at (2026-12-15) stays; the page was "Choson / Kallah apartments" until 2026-12-23
+    ("choson-kallah", "Furnished one-bedroom apartments", "Furnished apartments with one bedroom.",
+     lambda x, i: x.get("type") == "Apartment" and x.get("bedrooms_num") == 1 and is_furnished(x, i)),
     ("short-term", "Short-term rentals", "Listings that offer a short term: by the night, the week or a few months.",
      lambda x, i: i["short"]),
     ("rooms", "Rooms for rent", "A room in a shared house or apartment.", lambda x, i: x.get("type") == "Room"),
-    ("furnished", "Furnished rentals", "Listings that are furnished, or offered with or without furniture.",
-     lambda x, i: i["furnished"] and not re.search(r"\bnot furnished\b", x.get("comments") or "", re.I)),
+    ("furnished", "Furnished rentals", "Listings that are furnished, or offered with or without furniture.", is_furnished),
 ]
 
 PHONE = re.compile(r"(?<!\d)(?:\(?\d{3}\)?[-. ]?)?\d{3}[-. ]\d{4}(?!\d)|(?<!\d)\d{10}(?!\d)")
@@ -108,6 +116,8 @@ def render(path, title, summary, body, data):
             ("property", "og:description", summary), ("property", "og:url", url), ("property", "og:image", seo.IMAGE_URL)]
     metas = "\n".join(f'<meta {kind}="{key}" content="{esc(value)}">' for kind, key, value in head)
     font = ("https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&display=swap")
+    address = data.get("report") or ""           # data/contact.json; with none set the fine print gives no address
+    report = f' To report an ad, write to <a href="mailto:{esc(address)}">{esc(address)}</a>.' if address else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -133,6 +143,7 @@ def render(path, title, summary, body, data):
 <p>An unofficial index of the Masa U&rsquo;Matan Lakewood Rental List ({esc(day)}), not affiliated with Masa U&rsquo;Matan.
 Always confirm details with the landlord. <a href="{esc(data["source_site"])}" rel="noopener">masaumatan.com</a> &middot;
 <a href="{esc(data["source_url"])}" rel="noopener">original PDF&nbsp;list</a>.</p>
+<p>Each ad is the advertiser&rsquo;s own text from Masa U&rsquo;Matan&rsquo;s list, with abbreviations spelled out.{report}</p>
 <p>To list your property, or once a unit is rented, contact Masa U&rsquo;Matan at 732-364-9392.</p>
 <p id="countLine" hidden>Visits (new or returning) and call taps are counted anonymously, without cookies.</p>
 <p id="countNote" hidden><b>Not counting this device (add #count to the address to count it again).</b></p>
@@ -256,7 +267,7 @@ def build(data, out_dir):
         return [(p, v["name"], count_note(len(v["rows"]))) for p, v in
                 sorted(places.items(), key=lambda pv: pv[1]["name"].lower()) if v["kind"] == kind and v["rows"]]
 
-    body = ("<h2>By need</h2>" + links_html(topics) + "<h2>By town</h2>" + links_html(index_of("town")) +
+    body = ("<h2>By kind of rental</h2>" + links_html(topics) + "<h2>By town</h2>" + links_html(index_of("town")) +
             "<h2>By neighborhood</h2>" + links_html(index_of("area")))
     written["neighborhoods/"] = render("neighborhoods/", "Rentals by neighborhood, Lakewood NJ area",
                                        "Apartments, houses and rooms for rent by neighborhood in and around Lakewood, NJ.",

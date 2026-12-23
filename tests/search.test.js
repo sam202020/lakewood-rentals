@@ -84,7 +84,7 @@ test("tags are derived from comments", () => {
   assert.deepEqual(tags(rows[0]), ["Available now", "Backyard"]);
   assert.ok(tags(rows[1]).includes("Pool"));
   assert.ok(tags(rows[1]).includes("Basement"));
-  assert.ok(tags(rows[3]).includes("Choson / Kallah"));
+  assert.ok(!tags(rows[3]).some((t) => /choson|kallah/i.test(t)));      // a tag never says who a rental is for (owner, 2026-12-23)
   assert.ok(tags(rows[3]).includes("Short-term OK"));
   assert.ok(tags(rows[3]).includes("Long-term"));
 });
@@ -829,7 +829,7 @@ function openPage(phone, listings, saved, how) {
     el(id).heard.filter((l) => l.type === "click").forEach((l) => inPage(l.fn, { type: "click", timeStamp: now, target: { closest: (sel) => (sel === "button" || sel.includes("[" + attr) ? button : null) } }));
     later(wait);
   };
-  el("payload").textContent = JSON.stringify(Object.assign(pagePayload(), { listings, count: listings.length }));
+  el("payload").textContent = JSON.stringify(Object.assign(pagePayload(), { listings, count: listings.length }, how && "report" in how ? { report: how.report } : {}));
   // the phone's map pane: under a 158px header; the legend is one line (29px) high and ends 104px above the bottom edge
   const legend = whatever({ getBoundingClientRect: () => ({ top: 812 - 104 - legendHigh, bottom: 812 - 104, height: legendHigh }) });
   Object.assign(el("mappane"), { querySelector: (sel) => (sel === ".mappane__note" ? legend : null), getBoundingClientRect: () => ({ top: 158, bottom: 812, height: 654, width: 375 }) });
@@ -949,6 +949,70 @@ function openPage(phone, listings, saved, how) {
     }
   };
 }
+
+// ---- the site's own words never say who a rental is for (owner, 2026-12-23) ----
+// Housing-ad law is stricter about a site's own words than about what its advertisers wrote. The words for a kind of
+// tenant (the first three CONCEPTS groups) are in the search so that a visitor's own typed word finds the ads that use
+// them. The site itself never offers one: not as a tag, not as a keyword in the empty search box, and not as a page
+// (tests/test_pages.py). The list's HUD column is not in the page at all.
+const TENANT_WORDS = S.CONCEPTS.slice(0, 3).flat();
+function tenantWordIn(text) {
+  const t = " " + String(text).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim() + " ";
+  return TENANT_WORDS.find((w) => t.includes(" " + w + " ")) || null;
+}
+
+test("a tag never says who a rental is for, whatever the ad says", () => {
+  assert.ok(S.CONCEPTS[0].includes("bochur") && S.CONCEPTS[1].includes("girl") && S.CONCEPTS[2].includes("kallah"));
+  assert.ok(S.CONCEPTS[3].includes("shul"));                       // the tenant groups are the first three, and only those
+  assert.equal(tenantWordIn("Choson / Kallah"), "choson");         // what the check is for
+  assert.equal(tenantWordIn("Great for a young couple"), "couple");
+  assert.equal(tenantWordIn("Short-term OK"), null);
+  for (const rule of S.TAGRULES) assert.equal(tenantWordIn(rule[0]), null, rule[0]);
+  // the patterns too: an ad that uses every such word, and says it takes HUD, gets no tag from any of it
+  const ad = S.enrich([L({ comments: TENANT_WORDS.join(", ") + ". Choson/Kallah apt. HUD approved, Section 8 ok." })])[0];
+  assert.deepEqual(ad._tags, []);
+});
+
+test("typing a word for a kind of tenant still finds the ads that use it, in any spelling", () => {
+  for (const q of ["choson", "kallah", "choson/kallah", "chosson kallah", "chasan", "newlywed", "couple"]) assert.equal(ids(run({ q })), "d", q);
+  for (const q of ["men", "guys", "bochurim"]) assert.equal(ids(run({ q })), "e", q);     // "Private room for working men."
+  assert.ok(S.relatedWords("couple").includes("kallah"));          // and the page still says which other words it matched
+});
+
+test("template: the keywords the empty search box offers are never words for a kind of tenant", () => {
+  const list = JSON.parse(templateHtml.match(/var KEYWORDS = (\[[^\]]*\]);/)[1]);
+  assert.ok(list.includes("furnished") && list.includes("pool") && list.length > 10);
+  for (const w of list) assert.equal(tenantWordIn(w), null, w);
+  // nor is one a topic the box suggests by itself: the only topic is the 55+ communities
+  assert.deepEqual([...fs.readFileSync(path.join(ROOT, "site", "search-core.js"), "utf8").matchAll(/kind: "topic", name: "([^"]+)"/g)].map((m) => m[1]), ["55+ communities"]);
+});
+
+test("the list's HUD column is nowhere in the page: not in its data, its script or its words", () => {
+  // New Jersey protects a tenant's source of lawful income (housing vouchers): never a filter, a tag, a sort or a page
+  const own = { "template.html": templateHtml };
+  for (const name of ["search-core.js", "pages.js"]) own[name] = fs.readFileSync(path.join(ROOT, "site", name), "utf8");
+  for (const name in own) assert.doesNotMatch(own[name], /accepts_hud|\bhud\b|section\s*8|voucher/i, name);
+  assert.match(fs.readFileSync(path.join(__dirname, "fixtures", "week.json"), "utf8"), /"accepts_hud": true/);   // the parser reads it
+  const week = pagePayload().listings;
+  assert.ok(week.length > 100 && week.every((x) => !("accepts_hud" in x)));                                       // the build drops it
+  assert.deepEqual(Object.keys(S.defaultState()).filter((k) => /hud|voucher|income/i.test(k)), []);
+});
+
+test("page: the fine print says whose words the ads are, and names a report address only when one is set", () => {
+  assert.ok(templateHtml.includes("<p>Each ad is the advertiser&rsquo;s own text from Masa U&rsquo;Matan&rsquo;s list, with abbreviations spelled out."));
+  assert.match(templateHtml, /<span id="reportLine" hidden>\s*To report an ad, write to <a id="reportLink"><\/a>\.<\/span><\/p>/);
+  const listing = [L({ id: "a", lat: 40.1, lng: -74.2 })];
+  const without = openPage(false, listing, {}, { report: "" });    // no address in data/contact.json: the page leaves the line alone
+  assert.equal(typeof pagePayload().report, "string");             // the build always says which it is
+  assert.notEqual(typeof without.el("reportLink").href, "string");
+  assert.equal(without.el("reportLink").textContent, "");
+  const page = openPage(false, listing, {}, { report: "ads@example.com" });
+  assert.equal(page.el("reportLink").href, "mailto:ads@example.com");
+  assert.equal(page.el("reportLink").textContent, "ads@example.com");
+  assert.equal(page.el("reportLine").hidden, false);
+  assert.match(templateHtml, /if \(DATA\.report\) \{[^}]*getElementById\("reportLine"\)\.hidden = false;\s*\}/);
+});
+
 // three listings that share a pin (one with two numbers) and one on a pin of its own
 const AT = { lat: 40.1, lng: -74.2 }, ALONE = { lat: 40.12, lng: -74.22 };
 function onePinAndAnother() {

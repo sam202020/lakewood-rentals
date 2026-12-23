@@ -36,6 +36,23 @@ def counter_code(path=ROOT / "data" / "analytics.json"):
     return code if re.fullmatch(r"[a-z0-9][a-z0-9-]{0,62}", code) else ""
 
 
+def report_email(path=ROOT / "data" / "contact.json"):
+    """The address the fine print gives for reporting an ad (data/contact.json), or "" (no such line) if unset or not a
+    plain e-mail address."""
+    try:
+        address = str(json.loads(pathlib.Path(path).read_text()).get("report_email", "")).strip()
+    except (OSError, ValueError, AttributeError):
+        return ""
+    return address if re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._+-]*@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+", address) else ""
+
+
+# What parse.py reads from the PDF and the site does not publish, in the page's data or in listings.json (owner,
+# 2026-12-23). accepts_hud is the list's HUD column: New Jersey law protects a tenant's source of lawful income (housing
+# vouchers), so the site's own words never say, show or sort by whether an ad takes them (an ad's own text is shown as
+# printed). Never a filter, a tag or a page.
+NOT_PUBLISHED = ("accepts_hud",)
+
+
 def previous_count():
     try:
         return json.loads(DATA.read_text()).get("count")
@@ -84,7 +101,12 @@ def locate(listings, places):
 def make_data(listings, list_date, places, centers, seen):
     """Everything the page needs, from located listings and the curated files. Writes nothing.
 
-    `seen` is the neighbourhood names earlier builds showed (data/neighborhoods_seen.json)."""
+    `seen` is the neighbourhood names earlier builds showed (data/neighborhoods_seen.json).
+    The listings lose the fields in NOT_PUBLISHED here: the page, listings.json and the pages for search engines are all
+    written from this data, so none of them can carry such a field."""
+    for x in listings:
+        for key in NOT_PUBLISHED:
+            x.pop(key, None)
     # the permanent record of every place name a list has used (data/neighborhoods_seen.json). The page's own
     # Neighborhood and Street lists show only places with a current listing (owner, 2026-11-26)
     nb_counts = geo.neighborhood_counts(listings, sorted({P.tidy_location(n) for n in seen}))
@@ -127,6 +149,7 @@ def make_data(listings, list_date, places, centers, seen):
         data["shuls"] = [[s["name"], s["lat"], s["lng"], s["town"], s["address"]] + ([s["aka"]] if s["aka"] else [])
                          for s in shuls]
     data["counter"] = counter_code()          # anonymous visit / call-tap counts ("" = off)
+    data["report"] = report_email()           # where the fine print says to report an ad ("" = it gives no address)
     return data
 
 

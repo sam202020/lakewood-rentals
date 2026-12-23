@@ -45,6 +45,62 @@ class Pages(unittest.TestCase):
         xml = seo.sitemap(self.data["list_date"], entries.items())
         self.assertIn(f"<loc>{seo.SITE_URL}neighborhoods/jackson/</loc><lastmod>", xml)
 
+    def test_the_page_at_the_choson_kallah_address_lists_furnished_one_bedroom_apartments(self):
+        # owner, 2026-12-23: the site's own words describe the home, and the page is picked by the home's facts, not by the
+        # words Choson / Kallah in an ad. The address it was published at stays.
+        entries = self.build(self.data)
+        self.assertIn("choson-kallah/", entries)
+        text = (self.out / "choson-kallah/index.html").read_text()
+        self.assertIn("<title>Furnished one-bedroom apartments in the Lakewood NJ area | ", text)
+        self.assertIn("<h1>Furnished one-bedroom apartments in the Lakewood NJ area</h1>", text)
+        self.assertIn('<p class="lead">Furnished apartments with one bedroom.</p>', text)
+        info = pages.groups_from_node(self.data)["info"]
+        want = [x for x in self.data["listings"] if x["type"] == "Apartment" and x["bedrooms_num"] == 1
+                and pages.is_furnished(x, info[x["id"]])]
+        items = re.findall(r'<li class="item">.*?</li>', text, re.S)
+        self.assertGreater(len(want), 10)
+        self.assertEqual(len(items), len(want))
+        for item in items:
+            self.assertIn('<p class="facts">Apartment · 1 bed', item)
+        said = re.compile(r"chos+[oe]n|kall?ah?\b", re.I)
+        self.assertTrue([x for x in want if not said.search(x["comments"])])          # there for what the home is
+        self.assertTrue([x for x in self.data["listings"] if said.search(x.get("comments") or "") and x not in want])
+        index = (self.out / "neighborhoods/index.html").read_text()
+        self.assertIn("<h2>By kind of rental</h2>", index)
+        self.assertIn('<a href="/choson-kallah/">Furnished one-bedroom apartments</a>', index)
+
+    def test_the_sites_own_words_on_a_page_never_say_who_a_rental_is_for(self):
+        # Whatever the ads say: here every ad names every kind of tenant and says it takes HUD. What is left of a page once
+        # the list's own text (an ad's location and description), the shuls' names and the one address published before
+        # this rule are taken out is the site's wording: titles, headings, tags, links and fine print.
+        data = copy.deepcopy(self.data)
+        for x in data["listings"]:
+            x["comments"] = ("Choson/Kallah apartment, great for a young couple, newlyweds, a single man, bochurim, boys, "
+                             "girls or a family. HUD approved, Section 8 vouchers welcome.")
+            x["accepts_hud"] = True
+        self.build(data)
+        tenant = re.compile(r"chos+[oe]n|chas+an|kall?ah?\b|newlywed|couple|bochur|bachur|\bboys?\b|\bgirls?\b|\b(wo)?m[ae]n\b|"
+                            r"\bsingles?\b|\bladies\b|famil(y|ies)|accepts_hud|\bhud\b|section\s*8|voucher", re.I)
+        pages_seen = self.html()
+        self.assertGreater(len([t for t in pages_seen.values() if '<li class="item">' in t]), 10)
+        for name, text in pages_seen.items():
+            if '<li class="item">' in text:                                           # an ad's own words are shown as printed
+                self.assertIn("Choson/Kallah apartment, great for a young couple, newlyweds, a single man", text, name)
+            own = re.sub(r'<p class="text">.*?</p>|<h3>.*?</h3>|<h2>Shuls near .*?</ul>', "", text, flags=re.S)
+            own = own.replace("choson-kallah/", "").replace("css2?family=", "")       # and the web font's address
+            self.assertNotRegex(own, tenant, name)
+
+    def test_the_fine_print_says_whose_words_the_ads_are_and_names_a_report_address_only_when_one_is_set(self):
+        line = "<p>Each ad is the advertiser&rsquo;s own text from Masa U&rsquo;Matan&rsquo;s list, with abbreviations spelled out."
+        self.build(dict(self.data, report=""))
+        for name, text in self.html().items():
+            self.assertIn(line + "</p>", text, name)
+            self.assertNotIn("To report an ad", text, name)
+            self.assertNotIn("mailto:", text, name)
+        self.build(dict(self.data, report="ads@example.com"))
+        for name, text in self.html().items():
+            self.assertIn(line + ' To report an ad, write to <a href="mailto:ads@example.com">ads@example.com</a>.</p>', text, name)
+
     def test_a_neighbourhood_needs_two_listings_for_a_page_and_keeps_it(self):
         entries = self.build(self.data)
         one = [n for n in pages.groups_from_node(self.data)["neighborhoods"]

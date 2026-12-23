@@ -947,6 +947,8 @@
           <a href="https://masaumatan.com" target="_blank" rel="noopener">masaumatan.com</a> &middot;
           <a href="https://masaumatan.com/MasaRentals.pdf" target="_blank" rel="noopener">original PDF&nbsp;list</a>.
           Locations are neighborhoods, not addresses, so map pins are approximate.</p>
+          <p>Each ad is the advertiser&rsquo;s own text from Masa U&rsquo;Matan&rsquo;s list, with abbreviations spelled out.<span id="reportLine" hidden>
+          To report an ad, write to <a id="reportLink"></a>.</span></p>
           <p><a href="neighborhoods/">Browse rentals by neighborhood</a></p>
           <p><span id="osmCredit" hidden>Street shapes &amp; map &copy;
           <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</span>
@@ -1257,7 +1259,8 @@
     { kind: "hint", name: "Keyword", note: "e.g. pool, furnished, basement", browse: "kw" }
   ];
   // Clicking a kind of search opens the list to choose from (not an example typed for you).
-  var KEYWORDS = ["pool", "basement", "furnished", "washer", "dryer", "garage", "backyard", "porch", "short term", "long term", "choson", "kallah",
+  // Words about the home, the lease or what is near it: never a word for who the tenant should be (owner, 2026-12-23).
+  var KEYWORDS = ["pool", "basement", "furnished", "washer", "dryer", "garage", "backyard", "porch", "short term", "long term",
                   "parking", "office", "renovated", "new", "shul", "yeshiva"];
   // neighbourhoods and streets with their listing counts: one grouping for the browse lists and the Table view's side list
   var groupsCache = null;
@@ -2329,6 +2332,12 @@
     ? g.toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" }) +
       " at " + g.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })
     : "—";
+  // where to report an ad (data/contact.json): with no address set the fine print gives none
+  if (DATA.report) {
+    var reportLink = document.getElementById("reportLink");
+    reportLink.href = "mailto:" + DATA.report; reportLink.textContent = DATA.report;
+    document.getElementById("reportLine").hidden = false;
+  }
   rentVal.textContent = "Any";
 
   render();

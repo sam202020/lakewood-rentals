@@ -86,6 +86,9 @@ var LakewoodSearch = (function () {
   // Each CONCEPT is a group of words that mean (nearly) the same thing in these listings; a search word
   // matches a listing that uses ANY word of its group. Add a line here to teach the search a new group.
   // Words are compared as whole words (so "men" does not match "women" or "apartment").
+  // The first three groups are words for who a tenant is. They are here only so that a visitor's own typed word finds the
+  // ads that use another spelling of it: the site never offers these words itself, as a tag, a page or a suggested keyword
+  // in the empty search box (owner, 2026-12-23).
   var CONCEPTS = [
     // single men / yeshiva boys
     ["bochur", "bochurim", "bachur", "bachurim", "bocher", "bocherim", "bochor", "bocur", "boy", "boys", "yeshiva boy",
@@ -267,8 +270,9 @@ var LakewoodSearch = (function () {
   var SHORT_RE = /short[\s-]?term|short\/long|weekly|nightly|\/night|per night/i;
 
   // [label, pattern, highlight]
+  // A tag is the site's own wording, so it says something about the home or the lease and never who the tenant should be
+  // (owner, 2026-12-23: the "Choson / Kallah" tag was taken out). The ad's own words still show, and typing them finds the ad.
   var TAGRULES = [
-    ["Choson / Kallah", /choson|chosson|chas[sa]n|kalla/i, false],
     ["Short-term OK", /short[\s-]?term|short\/long|weekly|nightly|per night|\/night/i, false],
     ["Long-term", /long[\s-]?term|long\/short|\byear\b|10[\s-]?month|annual/i, false],
     ["Available now", /available imm|av\.? ?imm|immediately|avail\. now/i, false],

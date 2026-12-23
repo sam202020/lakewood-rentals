@@ -407,6 +407,41 @@ pinned inside its borders), `55-plus/`, `choson-kallah/`, `short-term/`, `rooms/
 - Not done from plan 5.3: plain-HTML listings on the main page, shareable filter links. Known: the main page counts a house
   marked "(not furnished)" as furnished (`x._furnished`); the furnished page leaves it out.
 
+## The site's own words never say who a rental is for (owner, 2026-12-23)
+
+About one ad in eight names a kind of tenant ("for single man", "Choson/Kallah apt.", "girls"; 30 of 239 on the Dec. 16 list). Those are
+the advertisers' words and are shown as printed. **What the site writes itself (a page title, a heading, a tag, a suggested keyword, a
+filter) describes the home or the lease, never who the tenant should be.**
+
+Why: housing-ad law reaches whoever publishes an ad that states a preference (federal Fair Housing Act, 42 U.S.C. 3604(c): religion,
+sex, familial status and others; New Jersey's Law Against Discrimination, N.J.S.A. 10:5-12(g)(3), has more grounds, among them marital
+status and source of lawful income, and the Division on Civil Rights' rule N.J.A.C. 13:9-1.1 names "any person, including any newspaper
+or publication"). A website is generally shielded for what its advertisers wrote (47 U.S.C. 230) but not for wording and categories it
+adds itself (Fair Housing Council v. Roommates.com, 9th Cir. 2008; that court's rulings do not bind New Jersey's courts). **This is
+research (2026-12-22 and 23), not legal advice, and no lawyer has looked at it.** A New Jersey lawyer is the one to settle what the
+site may say; the owner chose the changes below without one.
+
+- The page at `choson-kallah/` is **"Furnished one-bedroom apartments"**: furnished apartments with one bedroom, picked by those facts
+  (`pages.TOPICS`), not by words in the ad. It was "Choson / Kallah apartments" from 2026-12-15 to 2026-12-23. The address stays (a
+  published page is never removed). The index heading is "By kind of rental" (was "By need").
+- No tag says it: `TAGRULES` in `search-core.js` has no rule about the tenant (the "Choson / Kallah" tag is gone; a card already shows
+  "1 bd" and "Furnished").
+- The empty search box does not offer "choson" or "kallah" (`KEYWORDS` in the template). **Typing them still finds the ads.** The first
+  three `CONCEPTS` groups (single men, women, newlyweds) stay: they only widen a visitor's own typed search, and the "Also matching
+  related words" line and the "related" suggestions answer what the visitor typed.
+- The 55+ page, chip and list row stay: a 55+ community is a kind of housing both laws provide for, not a preference the site adds.
+- **The list's HUD column is never published.** `parse.py` reads it (`accepts_hud`); `build.make_data` drops every field named in
+  `build.NOT_PUBLISHED`, so it is in neither the page's data, `listings.json` nor any page. Never a filter, a tag, a sort or a page (in
+  2020 a listing service working with New Jersey's Division on Civil Rights took out the checkboxes that said whether an owner accepted
+  Section 8 vouchers). An ad's own text ("HUD approved") stays as printed.
+- Fine print, on the main page and at the foot of the pages: "Each ad is the advertiser's own text from Masa U'Matan's list, with
+  abbreviations spelled out." A second sentence, "To report an ad, write to (address)", shows only when `data/contact.json` has a
+  `report_email` (`build.report_email`, the same way the counter's code works). **The owner chose to give an address and has not named
+  one yet: ask, never make one up.** It is published, so it should be one made for the site, not a private one. Not built: a way to
+  take a reported ad off the site before the next list (a skip-list the build would read).
+- Before adding a tag, a topic page, a suggested keyword or a filter, ask whether it describes the home or the tenant. Tests:
+  `tests/search.test.js` (under "the site's own words never say who a rental is for"), `tests/test_pages.py`, `tests/test_page.py`.
+
 ## Owner neighbourhood calls (2026-11-26)
 
 - **Chestnut** and **Locust** are streets, but people mean them as neighbourhoods ("near Chestnut"): each is its own neighbourhood entry,

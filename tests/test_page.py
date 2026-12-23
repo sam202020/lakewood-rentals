@@ -3,6 +3,7 @@ import json
 import pathlib
 import re
 import sys
+import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -59,6 +60,45 @@ class Page(unittest.TestCase):
         self.assertTrue(self.page.rstrip().endswith("</body>\n</html>"))
         self.assertNotIn("__BODY__", self.page)
         self.assertTrue((ROOT / "docs" / "favicon.svg").exists())
+
+    def test_the_lists_hud_column_is_not_published_and_is_no_filter_tag_or_page(self):
+        # owner, 2026-12-23: New Jersey protects a tenant's source of lawful income (housing vouchers), so the site's own
+        # words and data never say whether an ad takes them. parse.py reads the column; build.make_data drops it, and the
+        # page, listings.json and the pages for search engines are all written from that data.
+        self.assertIn('"accepts_hud": true', week_data.FIXTURE.read_text())
+        self.assertIn("accepts_hud", build.NOT_PUBLISHED)
+        self.assertFalse([x["id"] for x in self.data["listings"] if "accepts_hud" in x])
+        self.assertNotIn("accepts_hud", self.page)
+        words = re.compile(r"accepts_hud|\bhud\b|section\s*8|voucher", re.I)
+        for name in ("pages.py", "seo.py", "site/template.html", "site/search-core.js", "site/pages.js", "tools/page_groups.js"):
+            self.assertNotRegex((ROOT / name).read_text(), words, name)
+
+    def test_the_fine_print_says_whose_words_the_ads_are(self):
+        self.assertIn("<p>Each ad is the advertiser&rsquo;s own text from Masa U&rsquo;Matan&rsquo;s list, with abbreviations "
+                      "spelled out.", self.page)
+        self.assertIn('<span id="reportLine" hidden>', self.page)      # shown by the page only when an address is set
+        self.assertRegex(payload(self.page), r'"report":"[^"]*"')
+
+
+class ReportAddress(unittest.TestCase):
+    """data/contact.json: the address the fine print gives for reporting an ad."""
+
+    def address(self, text):
+        with tempfile.TemporaryDirectory() as d:
+            f = pathlib.Path(d) / "contact.json"
+            f.write_text(text)
+            return build.report_email(f)
+
+    def test_only_a_plain_address_puts_a_report_line_in_the_fine_print(self):
+        self.assertEqual(self.address(json.dumps({"report_email": " ads@lakewoodnjrentals.com "})), "ads@lakewoodnjrentals.com")
+        for bad in ("", "ads", "ads@", "@x.com", "a b@x.com", "a@x", 'x"><script>@x.com', "mailto:a@x.com", "a@x.com?subject=1"):
+            self.assertEqual(self.address(json.dumps({"report_email": bad})), "", bad)
+        self.assertEqual(self.address("not json"), "")
+        self.assertEqual(build.report_email(pathlib.Path("/no/such/file")), "")
+
+    def test_the_checked_in_setting_is_valid(self):
+        value = json.loads((ROOT / "data" / "contact.json").read_text())["report_email"]
+        self.assertEqual(build.report_email(), value.strip())
 
 
 if __name__ == "__main__":
