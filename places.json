@@ -2702,9 +2702,9 @@
  },
  "village park": {
   "name": "Village Park",
-  "lat": 40.10493,
-  "lng": -74.18967,
+  "lat": 40.10289,
+  "lng": -74.19673,
   "source": "manual",
-  "note": "Owner 2026-12-23: Village Park is off Brook Road, southwest of County Line Road. APPROXIMATE: Google Maps, checked 2026-12-23, has no place called Village Park in Lakewood; pinned at the two streets that lie southwest of the corner E County Line Rd & Brook Rd (40.1052262,-74.1869977): Soncino Pl (40.1048549,-74.1896789) and Bartenura Rd (40.1049997,-74.1896635), 0.14 mi from the corner. Which streets the name covers is not confirmed. Dec. 23, 2026 list."
+  "note": "Owner 2026-12-23: Village Park is Cabinfield Circle (off Brook Road, southwest of County Line Road). Google Maps, checked 2026-12-23: Cabinfield Cir, Lakewood 08701 (40.1028858,-74.1967287); Google has no place called Village Park. A neighbourhood name: the street itself is offered from streets.json. Dec. 23, 2026 list."
  }
 }

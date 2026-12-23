@@ -1203,13 +1203,11 @@ class Dec23ListPlaces(unittest.TestCase):
         self.assertEqual(geo.standard_location("Laurel / Ocean Area", "House on rent-stabilized program, Laurel Avenue/Ocean Avenue.",
                                                self.places, index), ("Laurel Avenue & Ocean Avenue Area, Lakewood", []))
 
-    def test_village_park_is_off_brook_road_southwest_of_county_line(self):
-        """Owner 2026-12-23. Google Maps has no such place; pinned at Soncino Place / Bartenura Road."""
-        self.at("Village Park", 40.10493, -74.18967)
+    def test_village_park_is_cabinfield_circle(self):
+        """Owner 2026-12-23: Village Park is Cabinfield Circle, southwest of County Line Road & Brook Road. Google Maps has the street."""
+        self.at("Village Park", 40.10289, -74.19673)
         corner = (40.1052262, -74.1869977)                       # E County Line Rd & Brook Rd
         e = self.places["village park"]
         self.assertLess(e["lat"], corner[0])
         self.assertLess(e["lng"], corner[1])
-        self.assertLess(geo.haversine_miles(e["lat"], e["lng"], *corner), 0.25)
-        self.assertIn("APPROXIMATE", e["note"])
-
+        self.assertEqual(geo.standard_location("Village Park", "", self.places, geo.load_street_index())[0], None)   # a neighbourhood: shown as printed

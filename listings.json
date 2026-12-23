@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T18:53:47+00:00",
+  "generated_at": "2026-12-23T18:55:37+00:00",
   "list_date": "Wednesday, Dec. 23, 2026",
   "source_url": "https://masaumatan.com/MasaRentals.pdf",
   "source_site": "https://masaumatan.com",
@@ -5294,8 +5294,8 @@
       ],
       "furnished": false,
       "comments": "Spacious apartment, recently renovated. Washer/dryer. Full kitchen. Large backyard. Available mid-January.",
-      "lat": 40.10493,
-      "lng": -74.18967,
+      "lat": 40.10289,
+      "lng": -74.19673,
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
@@ -8823,8 +8823,8 @@
     },
     "village park": {
       "name": "Village Park",
-      "lat": 40.10493,
-      "lng": -74.18967
+      "lat": 40.10289,
+      "lng": -74.19673
     }
   },
   "picker": [
@@ -10227,8 +10227,8 @@
     },
     {
       "name": "Village Park",
-      "lat": 40.10493,
-      "lng": -74.18967,
+      "lat": 40.10289,
+      "lng": -74.19673,
       "town": "Lakewood"
     },
     {
