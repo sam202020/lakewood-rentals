@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T10:09:26+00:00",
+  "generated_at": "2026-12-23T18:43:50+00:00",
   "list_date": "Wednesday, Dec. 23, 2026",
   "source_url": "https://masaumatan.com/MasaRentals.pdf",
   "source_site": "https://masaumatan.com",
@@ -927,8 +927,8 @@
       ],
       "furnished": false,
       "comments": "Near Hope Chapel & East Veterans. Near new BMG Jackson location. Available November.",
-      "lat": 40.12834,
-      "lng": -74.30174,
+      "lat": 40.12884,
+      "lng": -74.30346,
       "geo": "town",
       "geo_unknown": [],
       "geo_unverified": [],
@@ -1991,8 +1991,8 @@
       "areas": [
         "Jackson"
       ],
-      "lat": 40.12834,
-      "lng": -74.30174,
+      "lat": 40.12884,
+      "lng": -74.30346,
       "geo": "town",
       "geo_unknown": [],
       "geo_unverified": [],
@@ -3137,7 +3137,7 @@
       "bedrooms": "3",
       "bedrooms_num": 3,
       "baths": "2½",
-      "location": "Ocean Avenue & Laurel Avenue Area, Laurel, Lakewood",
+      "location": "Laurel Avenue & Ocean Avenue Area, Lakewood",
       "rent": 2800,
       "rent_period": "month",
       "negotiable": false,
@@ -3149,18 +3149,13 @@
       ],
       "furnished": false,
       "comments": "House on rent-stabilized program, Laurel Avenue/Ocean Avenue. Available immediately.",
-      "lat": 40.08734,
-      "lng": -74.18049,
+      "lat": 40.09066,
+      "lng": -74.20625,
       "geo": "place",
-      "geo_unknown": [
-        "laurel"
-      ],
+      "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Laurel / Ocean Area",
-      "areas": [
-        "Laurel Avenue"
-      ]
+      "location_printed": "Laurel / Ocean Area"
     },
     {
       "id": "1HH178_1058:2",
@@ -3181,8 +3176,8 @@
       ],
       "furnished": false,
       "comments": "Huge bilevel, over acre property, near Shuls. Easy access to shopping. Available immediately.",
-      "lat": 40.15407,
-      "lng": -74.22573,
+      "lat": 40.15435,
+      "lng": -74.22354,
       "geo": "town",
       "geo_unknown": [],
       "geo_unverified": [],
@@ -3287,8 +3282,8 @@
       ],
       "furnished": false,
       "comments": "Two-floor house on lake on cul de sac. Dock, heated garage. Available January.",
-      "lat": 40.15407,
-      "lng": -74.22573,
+      "lat": 40.15435,
+      "lng": -74.22354,
       "geo": "town",
       "geo_unknown": [],
       "geo_unverified": [],
@@ -4776,8 +4771,8 @@
       ],
       "furnished": false,
       "comments": "Internet included.",
-      "lat": 40.12834,
-      "lng": -74.30174,
+      "lat": 40.12884,
+      "lng": -74.30346,
       "geo": "town",
       "geo_unknown": [],
       "geo_unverified": [],
@@ -4890,7 +4885,7 @@
         "848-525-9586"
       ],
       "furnished": true,
-      "comments": "Stunning furnished apartment. Upgradedsoundprf. Spacious kitchen. Large windows. Available immediately.",
+      "comments": "Stunning furnished apartment. Upgraded soundproofing. Spacious kitchen. Large windows. Available immediately.",
       "lat": 40.09183,
       "lng": -74.20638,
       "geo": "place",
@@ -5006,7 +5001,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "MLK Area",
+      "location": "Martin Luther King Drive Area, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -5018,14 +5013,13 @@
       ],
       "furnished": true,
       "comments": "Mint condition gorgeous very upgraded furnished Choson/Kallah. Short/long. Available January 5.",
-      "lat": null,
-      "lng": null,
-      "geo": null,
-      "geo_unknown": [
-        "mlk"
-      ],
+      "lat": 40.08169,
+      "lng": -74.21109,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "MLK Area"
     },
     {
       "id": "1AA136_986:13",
@@ -5163,12 +5157,10 @@
       ],
       "furnished": false,
       "comments": "Beautiful apartment in great neighborhood. Above-ground windows. Available immediately.",
-      "lat": null,
-      "lng": null,
-      "geo": null,
-      "geo_unknown": [
-        "spruce street"
-      ],
+      "lat": 40.07152,
+      "lng": -74.20888,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
       "location_printed": "Spruce Street"
@@ -5492,7 +5484,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "Payne Avenue, Off Massachusetts, Lakewood",
+      "location": "Massachusetts Avenue & Payne Avenue, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -5504,12 +5496,10 @@
       ],
       "furnished": true,
       "comments": "Fully furnished, Payne Avenue (the Loop). Available end January for long term.",
-      "lat": null,
-      "lng": null,
-      "geo": null,
-      "geo_unknown": [
-        "massachusetts"
-      ],
+      "lat": 40.05365,
+      "lng": -74.23052,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
       "location_printed": "Off Massachusetts",
@@ -5593,7 +5583,7 @@
         "646-919-6440"
       ],
       "furnished": true,
-      "comments": "Spacious furnished apartment. Parking. Separate meters. Long-termdiscount available.",
+      "comments": "Spacious furnished apartment. Parking. Separate meters. Long-term discount available.",
       "lat": 40.07555,
       "lng": -74.22147,
       "geo": "place",
@@ -5609,7 +5599,7 @@
       "bedrooms": "1",
       "bedrooms_num": 1,
       "baths": "1",
-      "location": "Central Avenue, New Cent., Lakewood",
+      "location": "Central Avenue, New Central, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -5621,15 +5611,13 @@
       ],
       "furnished": true,
       "comments": "Furnished, full kitchen, washer/dryer. Available beginning of January.",
-      "lat": 40.0905,
-      "lng": -74.2377,
+      "lat": 40.09231,
+      "lng": -74.24677,
       "geo": "place",
-      "geo_unknown": [
-        "new cent"
-      ],
+      "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0,
-      "location_printed": "Central / New Cent."
+      "geo_spread": 1.0,
+      "location_printed": "Central / New Central"
     },
     {
       "id": "11A82_1063:11",
@@ -5674,7 +5662,7 @@
       "bedrooms": "2",
       "bedrooms_num": 2,
       "baths": "1½",
-      "location": "Cov.:Stratford",
+      "location": "Stratford Place, Lakewood",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -5686,14 +5674,13 @@
       ],
       "furnished": true,
       "comments": "Furnished, Available immediately by the week or month.",
-      "lat": null,
-      "lng": null,
-      "geo": null,
-      "geo_unknown": [
-        "cov stratford"
-      ],
+      "lat": 40.10684,
+      "lng": -74.20752,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Cov.:Stratford"
     },
     {
       "id": "1HH181_1061:8",
@@ -5792,12 +5779,10 @@
       ],
       "furnished": false,
       "comments": "Desirable location, duplex, corner lot, finished attic. (Lake wood)",
-      "lat": null,
-      "lng": null,
-      "geo": null,
-      "geo_unknown": [
-        "hampshire heights"
-      ],
+      "lat": 40.0784,
+      "lng": -74.18161,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0
     },
@@ -5861,7 +5846,7 @@
       "bedrooms": "5",
       "bedrooms_num": 5,
       "baths": "3",
-      "location": "Tasha / Howell",
+      "location": "Tasha Lane, Howell",
       "rent": null,
       "rent_period": "month",
       "negotiable": false,
@@ -5873,15 +5858,13 @@
       ],
       "furnished": false,
       "comments": "Built just 3 years ago! Guest room on main floor, great price. Near Oak Glen.",
-      "lat": 40.15407,
-      "lng": -74.22573,
-      "geo": "town",
-      "geo_unknown": [
-        "tasha"
-      ],
+      "lat": 40.15781,
+      "lng": -74.19734,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "geo_area_miles": 1.6
+      "location_printed": "Tasha / Howell"
     },
     {
       "id": "U1HH182_1064:10",
@@ -5942,7 +5925,7 @@
       "bedrooms": "4",
       "bedrooms_num": 4,
       "baths": "3",
-      "location": "Carlton / Central Av.",
+      "location": "Carlton Avenue & Central Avenue, Lakewood",
       "rent": 4000,
       "rent_period": "month",
       "negotiable": false,
@@ -5954,15 +5937,13 @@
       ],
       "furnished": false,
       "comments": "Available immediately for short term.",
-      "lat": null,
-      "lng": null,
-      "geo": null,
-      "geo_unknown": [
-        "carlton",
-        "central av"
-      ],
+      "lat": 40.09048,
+      "lng": -74.23814,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Carlton / Central Ave."
     },
     {
       "id": "11HH82_1063:14",
@@ -6050,7 +6031,7 @@
       "bedrooms": "3",
       "bedrooms_num": 3,
       "baths": "2",
-      "location": "Robin Estate Jcksn.",
+      "location": "Robin Estate Jackson",
       "rent": 3300,
       "rent_period": "month",
       "negotiable": false,
@@ -6062,12 +6043,10 @@
       ],
       "furnished": false,
       "comments": "Ranch on 1.3 acres. Pool, garage. Available January 20, long term. Imperial Real Estate.",
-      "lat": null,
-      "lng": null,
-      "geo": null,
-      "geo_unknown": [
-        "robin estate jcksn"
-      ],
+      "lat": 40.11989,
+      "lng": -74.2977,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0
     },
@@ -6143,12 +6122,10 @@
       ],
       "furnished": false,
       "comments": "Brand new, in Jackson. Finished basement, 2-car garage. Available March.",
-      "lat": null,
-      "lng": null,
-      "geo": null,
-      "geo_unknown": [
-        "grande harmony"
-      ],
+      "lat": 40.1455,
+      "lng": -74.30338,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0
     },
@@ -6189,7 +6166,7 @@
       "bedrooms": "5",
       "bedrooms_num": 5,
       "baths": "2",
-      "location": "Bedford Rd. Jackson",
+      "location": "Bedford Road, Jackson",
       "rent": 2800,
       "rent_period": "month",
       "negotiable": false,
@@ -6201,14 +6178,13 @@
       ],
       "furnished": false,
       "comments": "Beautiful bilevel, recently redone. Upgraded bathrooms and more. Available immediately long term.",
-      "lat": null,
-      "lng": null,
-      "geo": null,
-      "geo_unknown": [
-        "bedford rd jackson"
-      ],
+      "lat": 40.13962,
+      "lng": -74.37273,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "location_printed": "Bedford Rd. Jackson"
     },
     {
       "id": "11HH82_1063:13",
@@ -6529,7 +6505,7 @@
       "n": 2
     },
     {
-      "name": "Central Av.",
+      "name": "Central Ave.",
       "n": 1
     },
     {
@@ -6981,12 +6957,8 @@
       "n": 0
     },
     {
-      "name": "New Cent.",
-      "n": 1
-    },
-    {
       "name": "New Central",
-      "n": 2
+      "n": 3
     },
     {
       "name": "New Central Ave.",
@@ -7125,7 +7097,7 @@
       "n": 4
     },
     {
-      "name": "Robin Estate Jcksn.",
+      "name": "Robin Estate Jackson",
       "n": 1
     },
     {
@@ -7758,8 +7730,8 @@
     },
     "howell": {
       "name": "Howell",
-      "lat": 40.15407,
-      "lng": -74.22573
+      "lat": 40.15435,
+      "lng": -74.22354
     },
     "hyson": {
       "name": "Hyson",
@@ -7773,8 +7745,8 @@
     },
     "jackson": {
       "name": "Jackson",
-      "lat": 40.12834,
-      "lng": -74.30174
+      "lat": 40.12884,
+      "lng": -74.30346
     },
     "jackson 21": {
       "name": "Jackson 21",
@@ -8805,6 +8777,51 @@
       "name": "490 Brewers Bridge Rd",
       "lat": 40.11425,
       "lng": -74.2746
+    },
+    "martin luther king drive": {
+      "name": "Martin Luther King Drive",
+      "lat": 40.08169,
+      "lng": -74.21109
+    },
+    "payne avenue": {
+      "name": "Payne Avenue",
+      "lat": 40.07113,
+      "lng": -74.22858
+    },
+    "cov stratford": {
+      "name": "Stratford Place",
+      "lat": 40.10684,
+      "lng": -74.20752
+    },
+    "hampshire heights": {
+      "name": "Hampshire Heights",
+      "lat": 40.0784,
+      "lng": -74.18161
+    },
+    "tasha lane": {
+      "name": "Tasha Lane",
+      "lat": 40.15781,
+      "lng": -74.19734
+    },
+    "carlton central": {
+      "name": "Carlton Avenue & Central Avenue",
+      "lat": 40.09048,
+      "lng": -74.23814
+    },
+    "grande harmony": {
+      "name": "Grande Harmony",
+      "lat": 40.1455,
+      "lng": -74.30338
+    },
+    "bedford road": {
+      "name": "Bedford Road",
+      "lat": 40.13962,
+      "lng": -74.37273
+    },
+    "laurel ocean": {
+      "name": "Laurel Avenue & Ocean Avenue",
+      "lat": 40.09066,
+      "lng": -74.20625
     }
   },
   "picker": [
@@ -9351,6 +9368,25 @@
       ]
     },
     {
+      "name": "Grande Harmony",
+      "lat": 40.1455,
+      "lng": -74.30338,
+      "town": "Jackson",
+      "aka": [
+        "Grande Harmony Jackson"
+      ]
+    },
+    {
+      "name": "Hampshire Heights",
+      "lat": 40.0784,
+      "lng": -74.18161,
+      "town": "Lakewood",
+      "shul": true,
+      "aka": [
+        "Hampshire Heights Shul"
+      ]
+    },
+    {
       "name": "Harfield",
       "lat": 40.14318,
       "lng": -74.27047,
@@ -9448,8 +9484,8 @@
     },
     {
       "name": "Howell",
-      "lat": 40.15407,
-      "lng": -74.22573
+      "lat": 40.15435,
+      "lng": -74.22354
     },
     {
       "name": "Hyson",
@@ -9465,8 +9501,8 @@
     },
     {
       "name": "Jackson",
-      "lat": 40.12834,
-      "lng": -74.30174
+      "lat": 40.12884,
+      "lng": -74.30346
     },
     {
       "name": "Jackson 21",
@@ -9518,6 +9554,12 @@
       "aka": [
         "Lakewood Commons Shul"
       ]
+    },
+    {
+      "name": "Laurel Avenue & Ocean Avenue",
+      "lat": 40.09066,
+      "lng": -74.20625,
+      "town": "Lakewood"
     },
     {
       "name": "Lawrence Avenue",
@@ -9591,7 +9633,10 @@
       "lng": -74.23052,
       "town": "Lakewood",
       "aka": [
-        "Massachusts"
+        "Massachusts",
+        "Massachusetts",
+        "Massachusetts Ave",
+        "Massachusetts Avenue"
       ]
     },
     {
@@ -9895,7 +9940,12 @@
       "name": "Robin Estates",
       "lat": 40.11989,
       "lng": -74.2977,
-      "town": "Jackson"
+      "town": "Jackson",
+      "aka": [
+        "Robin Estate",
+        "Robin Estate Jackson",
+        "Robin Estate Jcksn"
+      ]
     },
     {
       "name": "Rodeo Drive",
@@ -10000,7 +10050,10 @@
       "name": "Spruce Street",
       "lat": 40.07152,
       "lng": -74.20888,
-      "town": "Lakewood"
+      "town": "Lakewood",
+      "aka": [
+        "Spruce Street"
+      ]
     },
     {
       "name": "Squankum",
@@ -10045,6 +10098,17 @@
       "lat": 40.0693,
       "lng": -74.21834,
       "town": "Lakewood"
+    },
+    {
+      "name": "Stratford Place",
+      "lat": 40.10684,
+      "lng": -74.20752,
+      "town": "Lakewood",
+      "aka": [
+        "Cov.:Stratford",
+        "Stratford Place",
+        "Stratford Pl"
+      ]
     },
     {
       "name": "Sunset Avenue",
@@ -12371,13 +12435,6 @@
       -74.1944,
       "Lakewood",
       "400 Boulevard of the Americas Ste 406"
-    ],
-    [
-      "Hampshire Heights Shul",
-      40.0784,
-      -74.18161,
-      "Lakewood",
-      "7 Hunter Dr"
     ],
     [
       "Hashuk",

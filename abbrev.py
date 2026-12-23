@@ -152,6 +152,7 @@ RULES = [
     (re.compile(B + r"fin\." + E, re.I), _make("finished", soft=True)),
     (re.compile(B + r"cond" + r"\." + E, re.I), _make("condition")),
     (re.compile(B + r"Upgr" + DOT + E, re.I), _make("upgraded", never_ends=True)),
+    (re.compile(B + r"Soundprf" + DOT + E, re.I), _make("soundproofing")),         # "Upgradedsoundprf.", Dec. 23, 2026 list
     (re.compile(B + r"beaut" + r"\." + E, re.I), _make("beautiful", never_ends=True)),
     (re.compile(B + r"Perf" + r"\." + E, re.I), _make("perfect", never_ends=True)),
     (re.compile(B + r"Opt" + r"\." + E, re.I), _opt),

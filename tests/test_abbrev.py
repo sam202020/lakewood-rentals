@@ -14,6 +14,8 @@ E = abbrev.expand
 
 # (what the PDF says, what the site should say)
 REAL = [
+    ("Stunning furnished apt. Upgraded soundprf. Spacious kitchen.",                       # Dec. 23, 2026 list
+     "Stunning furnished apartment. Upgraded soundproofing. Spacious kitchen."),
     ("Beautiful upgraded furnished apt. for Choson/Kallah. Must see. Av. immediately.",
      "Beautiful upgraded furnished apartment for Choson/Kallah. Must see. Available immediately."),
     ("Beautiful. Finished basement, stunning backyard. Short/long term. Av. imm.",

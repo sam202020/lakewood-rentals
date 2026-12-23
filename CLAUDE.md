@@ -544,6 +544,15 @@ Ask the owner before acting on any of these.
   ("Squankum / Kenn." is the Squankum & E Kennedy corner). Spelled out in `parse.tidy_location`: "Kenn.", "Harmony Fm.",
   "Harmony Farms Jk" and "Ln.off". "Wilson" is still unknown. `streets.json` was rebuilt the same day for the new places outside
   Lakewood (2,519 -> 2,700 streets).
+- **Dec. 23 list (worked through 2026-12-23, each place checked on Google Maps):** saved Hampshire Heights (pinned at its shul, 7 Hunter
+  Dr), Grande Harmony (Jackson, 502 Harmony Rd), Stratford Place ("Cov.:Stratford"), Martin Luther King Drive ("MLK Area"), Payne
+  Avenue, Tasha Lane (Howell), Bedford Road (Jackson) and the corners Carlton & Central and Laurel & Ocean (the same corner as Laurel &
+  Route 88). Spelled out in `parse.tidy_location`: "New Cent.", "Av.", "Jcksn."; other spellings added for Spruce Street, Laurel
+  Avenue, Massachusetts Avenue and Robin Estates. "A near B" is listed under A ("Lutzk near Westgate", `placeForName`), as it is
+  pinned. A description street that is one side of the title's corner is not added to the title again. **Still unknown:** "Village
+  Park" (Google Maps finds no such place in Lakewood; ask the owner) and "Wilson". **Not settled:** "Off Massachusetts" with "Payne
+  Avenue (the Loop)" in the description is pinned at the middle of Massachusetts Avenue, 1.2 mi south of Payne Avenue (the pin uses
+  the printed location only).
 - **A corner the street data cannot find:** OpenStreetMap names the block of 9th Street at Princeton plain "9th Street", so "Princeton & E.9th"
   matches no crossing. Its `places.json` entry is `"list_only": true` with the printed text as `aka`: it puts the listing in the Street list
   and is never a typed suggestion (the same flag the 55+ row uses).

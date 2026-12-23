@@ -922,7 +922,10 @@
   "label": "Massachusetts Avenue",
   "note": "Checked on Google Maps (Massachusetts Ave); replaced OSM pin 40.05774,-74.22981.",
   "aka": [
-   "Massachusts"
+   "Massachusts",
+   "Massachusetts",
+   "Massachusetts Ave",
+   "Massachusetts Avenue"
   ]
  },
  "meadow run": {
@@ -1397,7 +1400,10 @@
   "source": "manual",
   "match": "Spruce Street, Spruce Gardens, Lakewood Township, Ocean County, New Jersey, 08701, United ",
   "kind": "highway/residential",
-  "note": "Checked on Google Maps (Spruce St); replaced OSM pin 40.07103,-74.20387."
+  "note": "Checked on Google Maps (Spruce St); replaced OSM pin 40.07103,-74.20387.",
+  "aka": [
+   "Spruce Street"
+  ]
  },
  "squankum": {
   "name": "Squankum",
@@ -2006,7 +2012,11 @@
   "lng": -74.20274,
   "source": "manual",
   "note": "Google Maps, checked 2026-11-26: Laurel Ave (the one by Route 88; Google also lists one farther west). Saved from the Aug. 26 list (owner: every place is kept). A street: offered from streets.json (its whole line), so this saved point is not a suggestion of its own.",
-  "hide": true
+  "hide": true,
+  "aka": [
+   "Laurel",
+   "Laurel Ave"
+  ]
  },
  "linden": {
   "name": "Linden Avenue",
@@ -2520,7 +2530,12 @@
   "lat": 40.11989,
   "lng": -74.2977,
   "source": "manual",
-  "note": "Google Maps, checked 2026-12-16: 'Robin Estates Shul', 578 Bennetts Mills Rd, Jackson (40.1198909,-74.2976993); the neighbourhood is pinned at its shul, as Flair is. Dec. 16, 2026 list (an ad says 'Eruv, 3 Shuls')."
+  "note": "Google Maps, checked 2026-12-16: 'Robin Estates Shul', 578 Bennetts Mills Rd, Jackson (40.1198909,-74.2976993); the neighbourhood is pinned at its shul, as Flair is. Dec. 16, 2026 list (an ad says 'Eruv, 3 Shuls').",
+  "aka": [
+   "Robin Estate",
+   "Robin Estate Jackson",
+   "Robin Estate Jcksn"
+  ]
  },
  "whispering grove": {
   "name": "Whispering Grove",
@@ -2586,5 +2601,103 @@
   "source": "manual",
   "note": "Street address, not a neighbourhood. Owner confirmed 2026-12-16 it lies in Flair (Jackson); uses that neighbourhood's coordinates. Google Maps, checked 2026-12-16: 490 Brewers Bridge Rd, Jackson 08527 is at 40.1119049,-74.2728789, 0.19 mi from the Bais Medrash of Flair. Printed '490 Brewer Bridge'.",
   "neighborhood": "flair"
+ },
+ "martin luther king drive": {
+  "name": "Martin Luther King Drive",
+  "lat": 40.08169,
+  "lng": -74.21109,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-23: Dr Martin Luther King Dr, Lakewood 08701 (40.0816931,-74.211094). Dec. 23, 2026 list printed 'MLK Area'. A street: offered from streets.json (its whole line), so this saved point is not a suggestion of its own.",
+  "aka": [
+   "MLK",
+   "MLK Drive",
+   "MLK Dr",
+   "Martin Luther King",
+   "Martin Luther King Dr"
+  ],
+  "hide": true
+ },
+ "payne avenue": {
+  "name": "Payne Avenue",
+  "lat": 40.07113,
+  "lng": -74.22858,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-23: Payne Ave, Lakewood 08701 (40.071127,-74.2285802). Dec. 23, 2026 list: 'Off Massachusetts', description 'Payne Avenue (the Loop)'. A street: offered from streets.json (its whole line), so this saved point is not a suggestion of its own.",
+  "aka": [
+   "Payne Ave"
+  ],
+  "hide": true
+ },
+ "cov stratford": {
+  "name": "Stratford Place",
+  "lat": 40.10684,
+  "lng": -74.20752,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-23: Stratford Pl, Lakewood 08701 (40.1068352,-74.2075187), 0.15 mi from Coventry Drive. Owner 2026-12-09: 'Cov.:' before a street means Coventry. Dec. 23, 2026 list printed 'Cov.:Stratford'.",
+  "aka": [
+   "Cov.:Stratford",
+   "Stratford Place",
+   "Stratford Pl"
+  ]
+ },
+ "hampshire heights": {
+  "name": "Hampshire Heights",
+  "lat": 40.0784,
+  "lng": -74.18161,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-23: 'Hampshire Heights Shul', 7 Hunter Dr, Lakewood (40.0784018,-74.1816145); the neighbourhood is pinned at its shul, as Cedarwood Hills is. Dec. 23, 2026 list."
+ },
+ "tasha lane": {
+  "name": "Tasha Lane",
+  "lat": 40.15781,
+  "lng": -74.19734,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-23: Tasha Ln, Howell Township 07731 (40.1578114,-74.1973422), 0.8 mi south of Oak Glen. Dec. 23, 2026 list printed 'Tasha / Howell', description 'Near Oak Glen'. A street: offered from streets.json (its whole line), so this saved point is not a suggestion of its own.",
+  "aka": [
+   "Tasha",
+   "Tasha Ln"
+  ],
+  "hide": true
+ },
+ "carlton central": {
+  "name": "Carlton Avenue & Central Avenue",
+  "lat": 40.09048,
+  "lng": -74.23814,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-23: intersection 'Central Ave at Carlton Ave', Lakewood (40.090479,-74.238143). Dec. 23, 2026 list printed 'Carlton / Central Av.'.",
+  "aka": [
+   "Carlton / Central Av.",
+   "Carlton / Central Ave."
+  ]
+ },
+ "grande harmony": {
+  "name": "Grande Harmony",
+  "lat": 40.1455,
+  "lng": -74.30338,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-23: townhouse complex 'Grande Harmony - by JPOrleans', 502 Harmony Rd, Jackson (40.145495,-74.303382). Dec. 23, 2026 list ('Brand new, in Jackson').",
+  "aka": [
+   "Grande Harmony Jackson"
+  ]
+ },
+ "bedford road": {
+  "name": "Bedford Road",
+  "lat": 40.13962,
+  "lng": -74.37273,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-23: Bedford Rd, Jackson Township 08527 (40.1396188,-74.3727275), in the west of Jackson, 8.7 mi from Lakewood. Dec. 23, 2026 list printed 'Bedford Rd. Jackson'. A street: offered from streets.json (its whole line), so this saved point is not a suggestion of its own.",
+  "aka": [
+   "Bedford Rd",
+   "Bedford Rd Jackson",
+   "Bedford Road Jackson"
+  ],
+  "hide": true
+ },
+ "laurel ocean": {
+  "name": "Laurel Avenue & Ocean Avenue",
+  "lat": 40.09066,
+  "lng": -74.20625,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-23: intersection 'Laurel Ave & Ocean Ave', Lakewood 08701 (40.090656,-74.2062509). Ocean Avenue is Route 88 here, so this is the same corner as 'Laurel Ave & Route 88'. Dec. 23, 2026 list printed 'Laurel / Ocean Area'."
  }
 }

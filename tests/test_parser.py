@@ -378,7 +378,10 @@ class BrookwoodSpelledOut(unittest.TestCase):
                           ("Monmouth Views", "Monmouth Views"), ("Saratogaoffthe70", "Saratoga off the 70"),
                           # Dec. 16, 2026 list ("Kenn." is Kennedy: owner)
                           ("Squankum/Kenn.", "Squankum / Kennedy"), ("W.Kennedy", "W. Kennedy"), ("Harmony Fm./Jackson", "Harmony Farms / Jackson"),
-                          ("Harmony Farms Jk", "Harmony Farms Jackson"), ("Shady Ln.off Miller", "Shady Ln. off Miller")]:
+                          ("Harmony Farms Jk", "Harmony Farms Jackson"), ("Shady Ln.off Miller", "Shady Ln. off Miller"),
+                          # Dec. 23, 2026 list
+                          ("Central/New Cent.", "Central / New Central"), ("Carlton/Central Av.", "Carlton / Central Ave."),
+                          ("Robin Estate Jcksn.", "Robin Estate Jackson"), ("Cent.", "Cent.")]:
             self.assertEqual(P.clean_loc(raw)[0], want, raw)
 
 

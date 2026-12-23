@@ -37,7 +37,7 @@ MAX_MILES_FROM_LAKEWOOD = 20
 
 
 # Misspellings / short forms in the PDF that should resolve like the real name.
-ALIASES = {"jacksn": "jackson", "jksn": "jackson", "hwl": "howell", "prospct": "prospect",
+ALIASES = {"jacksn": "jackson", "jksn": "jackson", "jcksn": "jackson", "hwl": "howell", "prospct": "prospect",
            "somerst": "somerset", "hearthstn": "hearthstone", "brookwd": "brookwood",
            "sholom": "shalom", "lutsk": "lutzk", "howl": "howell"}
 
@@ -287,7 +287,8 @@ def standard_location(location, comments, places, index=None):
     added = []
     for cand in description_streets(comments):
         hit = _street_part(cand, places, t or "Lakewood", index) or _saved_street_pair(cand, places, t or "Lakewood")
-        if hit and hit["name"] not in [s["name"] for s in streets]:
+        # a street that is one side of a corner already in the title ("Laurel Avenue & Ocean Avenue") is not added again
+        if hit and hit["name"] not in [n for s in streets for n in [s["name"]] + s["name"].split(" & ")]:
             streets.append(hit)
             added.append(hit["name"])
     if not streets:

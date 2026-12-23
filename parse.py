@@ -121,6 +121,9 @@ ABBREVIATIONS = [
     (r"\bHarmony\s+Fm\.?(?=\s|/|,|$)",  "Harmony Farms", re.I),   # "Harmony Fm. / Jackson", Dec. 16, 2026 list
     (r"(?<=\bHarmony Farms )Jk\.?$",     "Jackson",    re.I),     # "Harmony Farms Jk"
     (r"\b(Ln|Rd|St|Ct|Dr|Ave)\.off(?=\s+[A-Z])", r"\1. off", 0),   # "Shady Ln.off Miller" is "Shady Ln. off Miller"
+    (r"\bNew\s+Cent\.(?=\s|/|,|$)",       "New Central", re.I),    # "Central / New Cent.", Dec. 23, 2026 list
+    (r"\bAv\.(?=\s|/|,|$)",              "Ave.",       0),        # "Carlton / Central Av."
+    (r"\bJcksn\.?(?=\s|/|,|$)",          "Jackson",    re.I),     # "Robin Estate Jcksn."
     # a misprint in the PDF (owner, 2026-12-09): the street is Clearstream Road in Jackson
     (r"\bClearsteam\b",                 "Clearstream", re.I),
     # the PDF glues "off" to the name before it ("Danieloff Marc Dr." is "Daniel off Marc Dr."); 5+ letters first, so

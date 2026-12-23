@@ -891,6 +891,8 @@ var LakewoodSearch = (function () {
     if (listed) return { kind: "place", name: listed.name, town: listed.town, lat: listed.lat, lng: listed.lng, aka: listed.aka || [] };
     var bare = String(name || "").replace(AROUND_WORDS, " ").replace(/\s+/g, " ").trim();
     var tries = [String(name || ""), bare, bare.replace(TRAILING_TOWN, "")];
+    var first = String(name || "").split(/\s+near\s+/i);       // "Lutzk near Westgate" is Lutzk (geo.resolve pins it there too)
+    if (first.length === 2 && first[0].trim()) tries.push(first[0].trim());
     for (var i = 0; i < tries.length; i++) {
       if (i && tries[i] === tries[i - 1]) continue;
       var r = placeIntent(tries[i], picker, streets, shuls, preferred);

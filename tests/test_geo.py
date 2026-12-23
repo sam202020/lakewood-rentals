@@ -1157,3 +1157,48 @@ class Dec16ListPlaces(unittest.TestCase):
         self.assertEqual((e["lat"], e["lng"]), (flair["lat"], flair["lng"]))
         self.assertIn("Flair", geo.listing_areas("490 Brewer Bridge", self.also, self.places))
 
+
+class Dec23ListPlaces(unittest.TestCase):
+    """Names first printed in the Dec. 23, 2026 list, each checked on Google Maps that day."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.places = geo.load_places()
+
+    def at(self, location, lat, lng):
+        g = geo.resolve(location, self.places)
+        self.assertEqual(g["unknown"], [], location)
+        self.assertLess(geo.haversine_miles(g["lat"], g["lng"], lat, lng), 0.02, location)
+
+    def test_new_places(self):
+        self.at("Hampshire Heights", 40.0784, -74.18161)         # Hampshire Heights Shul, 7 Hunter Dr
+        self.at("Grande Harmony", 40.1455, -74.30338)            # 502 Harmony Rd, Jackson
+        self.at("Cov.:Stratford", 40.10684, -74.20752)           # Stratford Place, in Coventry
+        self.at("MLK Area", 40.08169, -74.21109)                 # Martin Luther King Drive
+        self.at("Tasha / Howell", 40.15781, -74.19734)           # Tasha Lane
+        self.at("Bedford Rd. Jackson", 40.13962, -74.37273)
+        self.at("Carlton / Central Ave.", 40.09048, -74.23814)
+        self.at("Carlton / Central Av.", 40.09048, -74.23814)
+        self.at("Payne Avenue", 40.07113, -74.22858)
+        for key in ("hampshire heights", "grande harmony", "cov stratford", "martin luther king drive", "tasha lane",
+                    "bedford road", "carlton central", "payne avenue"):
+            e = self.places[key]
+            self.assertEqual(e["source"], "manual", key)
+            self.assertTrue(geo.plausible(e["lat"], e["lng"]), key)
+
+    def test_other_spellings_of_saved_places(self):
+        for printed, key in (("Spruce Street", "spruce st"), ("Off Massachusetts", "mass"), ("Laurel Avenue", "laurel avenue"),
+                             ("Laurel", "laurel avenue"), ("Laurel / Ocean Area", "laurel ocean"),
+                             ("Robin Estate Jackson", "robin estates"), ("Robin Estate Jcksn.", "robin estates")):
+            e = self.places[key]
+            self.at(printed, e["lat"], e["lng"])
+
+    def test_titles(self):
+        index = geo.load_street_index()
+        for printed, title in (("MLK Area", "Martin Luther King Drive Area, Lakewood"), ("Tasha / Howell", "Tasha Lane, Howell"),
+                               ("Cov.:Stratford", "Stratford Place, Lakewood"), ("Bedford Rd. Jackson", "Bedford Road, Jackson"),
+                               ("Carlton / Central Ave.", "Carlton Avenue & Central Avenue, Lakewood")):
+            self.assertEqual(geo.standard_location(printed, "", self.places, index)[0], title, printed)
+        # the description repeats the corner's two streets: neither is added to the title a second time
+        self.assertEqual(geo.standard_location("Laurel / Ocean Area", "House on rent-stabilized program, Laurel Avenue/Ocean Avenue.",
+                                               self.places, index), ("Laurel Avenue & Ocean Avenue Area, Lakewood", []))

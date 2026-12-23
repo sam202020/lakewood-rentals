@@ -2136,6 +2136,7 @@ test("browse list: a neighborhood written with its town ('New Prospect Jackson')
   const shuls = (data.shuls || []).map((a) => ({ name: a[0], lat: a[1], lng: a[2], town: a[3], address: a[4], aka: a[5] || [] }));
   const of = (n) => { const it = S.placeForName(n, data.picker, streets, shuls, data.preferred); return it && it.name; };
   assert.equal(of("New Prospect Jackson"), "New Prospect");
+  assert.equal(of("Lutzk near Westgate"), "Lutzk");                      // "A near B" is listed under A (Dec. 23, 2026 list)
   assert.equal(of("Brookwood 4 Jackson"), "Brookwood 4");
   assert.equal(of("Harmony Hills Jackson"), "Harmony Hills");
   assert.equal(of("Mackenzie Area Toms River"), "Mackenzie");
