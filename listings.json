@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T18:43:50+00:00",
+  "generated_at": "2026-12-23T18:53:47+00:00",
   "list_date": "Wednesday, Dec. 23, 2026",
   "source_url": "https://masaumatan.com/MasaRentals.pdf",
   "source_site": "https://masaumatan.com",
@@ -5294,12 +5294,10 @@
       ],
       "furnished": false,
       "comments": "Spacious apartment, recently renovated. Washer/dryer. Full kitchen. Large backyard. Available mid-January.",
-      "lat": null,
-      "lng": null,
-      "geo": null,
-      "geo_unknown": [
-        "village park"
-      ],
+      "lat": 40.10493,
+      "lng": -74.18967,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0
     },
@@ -8822,6 +8820,11 @@
       "name": "Laurel Avenue & Ocean Avenue",
       "lat": 40.09066,
       "lng": -74.20625
+    },
+    "village park": {
+      "name": "Village Park",
+      "lat": 40.10493,
+      "lng": -74.18967
     }
   },
   "picker": [
@@ -10220,6 +10223,12 @@
       "name": "Van Buren",
       "lat": 40.09471,
       "lng": -74.24924,
+      "town": "Lakewood"
+    },
+    {
+      "name": "Village Park",
+      "lat": 40.10493,
+      "lng": -74.18967,
       "town": "Lakewood"
     },
     {

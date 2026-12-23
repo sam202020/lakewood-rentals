@@ -2699,5 +2699,12 @@
   "lng": -74.20625,
   "source": "manual",
   "note": "Google Maps, checked 2026-12-23: intersection 'Laurel Ave & Ocean Ave', Lakewood 08701 (40.090656,-74.2062509). Ocean Avenue is Route 88 here, so this is the same corner as 'Laurel Ave & Route 88'. Dec. 23, 2026 list printed 'Laurel / Ocean Area'."
+ },
+ "village park": {
+  "name": "Village Park",
+  "lat": 40.10493,
+  "lng": -74.18967,
+  "source": "manual",
+  "note": "Owner 2026-12-23: Village Park is off Brook Road, southwest of County Line Road. APPROXIMATE: Google Maps, checked 2026-12-23, has no place called Village Park in Lakewood; pinned at the two streets that lie southwest of the corner E County Line Rd & Brook Rd (40.1052262,-74.1869977): Soncino Pl (40.1048549,-74.1896789) and Bartenura Rd (40.1049997,-74.1896635), 0.14 mi from the corner. Which streets the name covers is not confirmed. Dec. 23, 2026 list."
  }
 }

@@ -1202,3 +1202,14 @@ class Dec23ListPlaces(unittest.TestCase):
         # the description repeats the corner's two streets: neither is added to the title a second time
         self.assertEqual(geo.standard_location("Laurel / Ocean Area", "House on rent-stabilized program, Laurel Avenue/Ocean Avenue.",
                                                self.places, index), ("Laurel Avenue & Ocean Avenue Area, Lakewood", []))
+
+    def test_village_park_is_off_brook_road_southwest_of_county_line(self):
+        """Owner 2026-12-23. Google Maps has no such place; pinned at Soncino Place / Bartenura Road."""
+        self.at("Village Park", 40.10493, -74.18967)
+        corner = (40.1052262, -74.1869977)                       # E County Line Rd & Brook Rd
+        e = self.places["village park"]
+        self.assertLess(e["lat"], corner[0])
+        self.assertLess(e["lng"], corner[1])
+        self.assertLess(geo.haversine_miles(e["lat"], e["lng"], *corner), 0.25)
+        self.assertIn("APPROXIMATE", e["note"])
+

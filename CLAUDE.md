@@ -549,8 +549,10 @@ Ask the owner before acting on any of these.
   Avenue, Tasha Lane (Howell), Bedford Road (Jackson) and the corners Carlton & Central and Laurel & Ocean (the same corner as Laurel &
   Route 88). Spelled out in `parse.tidy_location`: "New Cent.", "Av.", "Jcksn."; other spellings added for Spruce Street, Laurel
   Avenue, Massachusetts Avenue and Robin Estates. "A near B" is listed under A ("Lutzk near Westgate", `placeForName`), as it is
-  pinned. A description street that is one side of the title's corner is not added to the title again. **Still unknown:** "Village
-  Park" (Google Maps finds no such place in Lakewood; ask the owner) and "Wilson". **Not settled:** "Off Massachusetts" with "Payne
+  pinned. A description street that is one side of the title's corner is not added to the title again. **Village Park** (owner, 2026-12-23) is off Brook
+  Road, southwest of County Line Road; Google Maps has no such place, so it is pinned APPROXIMATE at Soncino Place / Bartenura Road,
+  the streets southwest of that corner (which streets the name covers is not confirmed). "Wilson" was placed in another session
+  (Wilson Avenue, by Yesodei Court), not yet committed when this was written. **Not settled:** "Off Massachusetts" with "Payne
   Avenue (the Loop)" in the description is pinned at the middle of Massachusetts Avenue, 1.2 mi south of Payne Avenue (the pin uses
   the printed location only).
 - **A corner the street data cannot find:** OpenStreetMap names the block of 9th Street at Princeton plain "9th Street", so "Princeton & E.9th"
