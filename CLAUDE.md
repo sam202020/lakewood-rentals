@@ -430,10 +430,10 @@ site may say; the owner chose the changes below without one.
   three `CONCEPTS` groups (single men, women, newlyweds) stay: they only widen a visitor's own typed search, and the "Also matching
   related words" line and the "related" suggestions answer what the visitor typed.
 - The 55+ page, chip and list row stay: a 55+ community is a kind of housing both laws provide for, not a preference the site adds.
-- **The list's HUD column is never published.** `parse.py` reads it (`accepts_hud`); `build.make_data` drops every field named in
-  `build.NOT_PUBLISHED`, so it is in neither the page's data, `listings.json` nor any page. Never a filter, a tag, a sort or a page (in
-  2020 a listing service working with New Jersey's Division on Civil Rights took out the checkboxes that said whether an owner accepted
-  Section 8 vouchers). An ad's own text ("HUD approved") stays as printed.
+- **The list's HUD column is never published** (owner's choice, 2026-12-23). Whatever the parser reads of it, `build.make_data` drops
+  every field named in `build.NOT_PUBLISHED` (`accepts_hud`), so it is in neither the page's data, `listings.json` nor any page.
+  Never a filter, a tag, a sort or a page (in 2020 a listing service working with New Jersey's Division on Civil Rights took out
+  the checkboxes that said whether an owner accepted Section 8 vouchers). An ad's own text ("HUD approved") stays as printed.
 - Fine print, on the main page and at the foot of the pages: "Each ad is the advertiser's own text from Masa U'Matan's list, with
   abbreviations spelled out." A second sentence, "To report an ad, write to (address)", shows only when `data/contact.json` has a
   `report_email` (`build.report_email`, the same way the counter's code works). **The owner chose to give an address and has not named

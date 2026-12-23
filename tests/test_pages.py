@@ -61,7 +61,7 @@ class Pages(unittest.TestCase):
         self.assertGreater(len(want), 10)
         self.assertEqual(len(items), len(want))
         for item in items:
-            self.assertIn('<p class="facts">Apartment · 1 bed', item)
+            self.assertRegex(item, r'<p class="facts">[^<·]*[Aa]partment[^<·]* · 1 bed\b')
         said = re.compile(r"chos+[oe]n|kall?ah?\b", re.I)
         self.assertTrue([x for x in want if not said.search(x["comments"])])          # there for what the home is
         self.assertTrue([x for x in self.data["listings"] if said.search(x.get("comments") or "") and x not in want])

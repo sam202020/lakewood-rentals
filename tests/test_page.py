@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tests"))
 
 import build  # noqa: E402
+import geo  # noqa: E402
 import week_data  # noqa: E402
 
 HOSTILE = 'Nice apartment </script><img src=x onerror=alert(1)> <!-- <script> /*__SEARCH_CORE__*/'
@@ -63,11 +64,21 @@ class Page(unittest.TestCase):
 
     def test_the_lists_hud_column_is_not_published_and_is_no_filter_tag_or_page(self):
         # owner, 2026-12-23: New Jersey protects a tenant's source of lawful income (housing vouchers), so the site's own
-        # words and data never say whether an ad takes them. parse.py reads the column; build.make_data drops it, and the
-        # page, listings.json and the pages for search engines are all written from that data.
-        self.assertIn('"accepts_hud": true', week_data.FIXTURE.read_text())
+        # words and data never say whether an ad takes them. Whatever the parser reads of that column, build.make_data
+        # drops it, and the page, listings.json and the pages for search engines are all written from that data. Here
+        # every listing of the week carries the field, as the parser gave it until this rule.
+        saved = json.loads(week_data.FIXTURE.read_text())
+        listings = saved["listings"]
+        for x in listings:
+            x["accepts_hud"] = True
+        places = geo.load_places()
+        data = build.make_data(listings, saved["list_date"], places, build.locate(listings, places), saved["neighborhoods_seen"])
         self.assertIn("accepts_hud", build.NOT_PUBLISHED)
-        self.assertFalse([x["id"] for x in self.data["listings"] if "accepts_hud" in x])
+        self.assertGreater(len(data["listings"]), 100)
+        self.assertFalse([x["id"] for x in data["listings"] if [k for k in x if "hud" in k.lower()]])
+        self.assertNotIn("accepts_hud", build.render_page(data))
+        self.assertNotIn("accepts_hud", json.dumps({k: v for k, v in data.items() if k != "streets"}))      # listings.json
+        self.assertFalse([x["id"] for x in self.data["listings"] if [k for k in x if "hud" in k.lower()]])
         self.assertNotIn("accepts_hud", self.page)
         words = re.compile(r"accepts_hud|\bhud\b|section\s*8|voucher", re.I)
         for name in ("pages.py", "seo.py", "site/template.html", "site/search-core.js", "site/pages.js", "tools/page_groups.js"):

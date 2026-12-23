@@ -46,10 +46,10 @@ def report_email(path=ROOT / "data" / "contact.json"):
     return address if re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._+-]*@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+", address) else ""
 
 
-# What parse.py reads from the PDF and the site does not publish, in the page's data or in listings.json (owner,
-# 2026-12-23). accepts_hud is the list's HUD column: New Jersey law protects a tenant's source of lawful income (housing
-# vouchers), so the site's own words never say, show or sort by whether an ad takes them (an ad's own text is shown as
-# printed). Never a filter, a tag or a page.
+# Fields the site never publishes, in the page's data or in listings.json, whatever the parser reads (owner, 2026-12-23).
+# accepts_hud is the list's HUD column: New Jersey law protects a tenant's source of lawful income (housing vouchers), so
+# the site never says, shows or sorts by whether an ad takes them (an ad's own text is shown as printed). Never a filter,
+# a tag or a page.
 NOT_PUBLISHED = ("accepts_hud",)
 
 
@@ -102,8 +102,8 @@ def make_data(listings, list_date, places, centers, seen):
     """Everything the page needs, from located listings and the curated files. Writes nothing.
 
     `seen` is the neighbourhood names earlier builds showed (data/neighborhoods_seen.json).
-    The listings lose the fields in NOT_PUBLISHED here: the page, listings.json and the pages for search engines are all
-    written from this data, so none of them can carry such a field."""
+    A listing that has a field named in NOT_PUBLISHED loses it here: the page, listings.json and the pages for search
+    engines are all written from this data, so none of them can carry such a field."""
     for x in listings:
         for key in NOT_PUBLISHED:
             x.pop(key, None)

@@ -29,6 +29,7 @@ NOT_PAGES = {"Lakewood", "55+ Communities"}            # the second is the 55+ t
 NEAR_NOT_IN = {"BMG", "Beis Shalom", "Aisle 9"}                             # a building or a shop: "near", not "in"
 
 def is_furnished(x, i):
+    """Furnished, as the "Furnished rentals" page below decides it."""
     return bool(i["furnished"]) and not re.search(r"\bnot furnished\b", x.get("comments") or "", re.I)
 
 
@@ -44,7 +45,8 @@ TOPICS = [
     ("short-term", "Short-term rentals", "Listings that offer a short term: by the night, the week or a few months.",
      lambda x, i: i["short"]),
     ("rooms", "Rooms for rent", "A room in a shared house or apartment.", lambda x, i: x.get("type") == "Room"),
-    ("furnished", "Furnished rentals", "Listings that are furnished, or offered with or without furniture.", is_furnished),
+    ("furnished", "Furnished rentals", "Listings that are furnished, or offered with or without furniture.",
+     lambda x, i: i["furnished"] and not re.search(r"\bnot furnished\b", x.get("comments") or "", re.I)),
 ]
 
 PHONE = re.compile(r"(?<!\d)(?:\(?\d{3}\)?[-. ]?)?\d{3}[-. ]\d{4}(?!\d)|(?<!\d)\d{10}(?!\d)")

@@ -829,10 +829,12 @@ function openPage(phone, listings, saved, how) {
     el(id).heard.filter((l) => l.type === "click").forEach((l) => inPage(l.fn, { type: "click", timeStamp: now, target: { closest: (sel) => (sel === "button" || sel.includes("[" + attr) ? button : null) } }));
     later(wait);
   };
-  el("payload").textContent = JSON.stringify(Object.assign(pagePayload(), { listings, count: listings.length }, how && "report" in how ? { report: how.report } : {}));
+  el("payload").textContent = JSON.stringify(Object.assign(pagePayload(), { listings, count: listings.length }));
   // the phone's map pane: under a 158px header; the legend is one line (29px) high and ends 104px above the bottom edge
   const legend = whatever({ getBoundingClientRect: () => ({ top: 812 - 104 - legendHigh, bottom: 812 - 104, height: legendHigh }) });
   Object.assign(el("mappane"), { querySelector: (sel) => (sel === ".mappane__note" ? legend : null), getBoundingClientRect: () => ({ top: 158, bottom: 812, height: 654, width: 375 }) });
+  // `how.report`: the address data/contact.json gives for reporting an ad ("" = none), in place of the one the build put in the data
+  if (how && "report" in how) el("payload").textContent = JSON.stringify(Object.assign(JSON.parse(el("payload").textContent), { report: how.report }));
 
   const tell = (type, more) => (onMapEvent[type] || []).slice().forEach((fn) => inPage(fn, Object.assign({ type }, more)));
   // 4 (cut: something ends the flight without a word, a finger on the map say; stray: another move ends `stray` ms into it)
@@ -992,9 +994,9 @@ test("the list's HUD column is nowhere in the page: not in its data, its script 
   const own = { "template.html": templateHtml };
   for (const name of ["search-core.js", "pages.js"]) own[name] = fs.readFileSync(path.join(ROOT, "site", name), "utf8");
   for (const name in own) assert.doesNotMatch(own[name], /accepts_hud|\bhud\b|section\s*8|voucher/i, name);
-  assert.match(fs.readFileSync(path.join(__dirname, "fixtures", "week.json"), "utf8"), /"accepts_hud": true/);   // the parser reads it
+  // whatever the parser reads of that column, the build drops it (tests/test_page.py puts the field on every listing and looks)
   const week = pagePayload().listings;
-  assert.ok(week.length > 100 && week.every((x) => !("accepts_hud" in x)));                                       // the build drops it
+  assert.ok(week.length > 100 && week.every((x) => !Object.keys(x).some((k) => /hud/i.test(k))));
   assert.deepEqual(Object.keys(S.defaultState()).filter((k) => /hud|voucher|income/i.test(k)), []);
 });
 
