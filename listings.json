@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T18:55:37+00:00",
+  "generated_at": "2026-12-24T20:01:20+00:00",
   "list_date": "Wednesday, Dec. 23, 2026",
   "source_url": "https://masaumatan.com/MasaRentals.pdf",
   "source_site": "https://masaumatan.com",
@@ -30,7 +30,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-09-09",
+        "2026-09-30"
+      ],
+      "listed_since": "Sept. 2026",
+      "new_this_week": false
     },
     {
       "id": "1HH166_1037:9",
@@ -56,7 +62,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-03-25",
+        "2026-08-12"
+      ],
+      "listed_since": "2026",
+      "new_this_week": false
     },
     {
       "id": "UHH1153_1014:6",
@@ -82,7 +94,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2025-12-24",
+        "2026-05-13"
+      ],
+      "listed_since": "2025–2026",
+      "new_this_week": false
     },
     {
       "id": "U1HH170_1044:13",
@@ -112,7 +130,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-09-09",
+        "2026-09-30"
+      ],
+      "listed_since": "Sept. 2026",
+      "new_this_week": false
     },
     {
       "id": "UHH1171_1045:3",
@@ -142,7 +166,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-09-16",
+        "2026-10-07"
+      ],
+      "listed_since": "Sept.–Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "UHH1171_1045:7",
@@ -168,7 +198,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-09-16",
+        "2026-10-07"
+      ],
+      "listed_since": "Sept.–Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "U1HH171_1045:18",
@@ -194,7 +230,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-09-16",
+        "2026-10-07"
+      ],
+      "listed_since": "Sept.–Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "11H71_1045:10",
@@ -220,7 +262,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-09-16",
+        "2026-10-07"
+      ],
+      "listed_since": "Sept.–Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "1A104_915:8",
@@ -251,7 +299,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2025-01-15",
+        "2025-06-04"
+      ],
+      "listed_since": "2025",
+      "new_this_week": false
     },
     {
       "id": "1A150_1008:3",
@@ -283,7 +337,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "7th & Princeton"
+      "location_printed": "7th & Princeton",
+      "listed": [
+        "2025-12-03",
+        "2026-04-22"
+      ],
+      "listed_since": "2025–2026",
+      "new_this_week": false
     },
     {
       "id": "11AA71_1045:12",
@@ -310,7 +370,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "7th & Princeton"
+      "location_printed": "7th & Princeton",
+      "listed": [
+        "2026-09-16",
+        "2026-10-07"
+      ],
+      "listed_since": "Sept.–Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "1AA058_829:13",
@@ -338,7 +404,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2023-12-13",
+        "2024-02-28"
+      ],
+      "listed_since": "2023–2024",
+      "new_this_week": false
     },
     {
       "id": "1AA035_785:18",
@@ -370,7 +442,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Congress Street"
+      "location_printed": "Congress Street",
+      "listed": [
+        "2023-07-05",
+        "2023-09-20"
+      ],
+      "listed_since": "2023",
+      "new_this_week": false
     },
     {
       "id": "1AA069_846:15",
@@ -401,7 +479,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2024-02-28",
+        "2024-05-15"
+      ],
+      "listed_since": "2024",
+      "new_this_week": false
     },
     {
       "id": "11A72_1048:13",
@@ -428,7 +512,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-09-23",
+        "2026-10-14"
+      ],
+      "listed_since": "Sept.–Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "1A080_869:6",
@@ -454,7 +544,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2024-05-15",
+        "2024-07-31"
+      ],
+      "listed_since": "2024",
+      "new_this_week": false
     },
     {
       "id": "1A076_862:5",
@@ -485,7 +581,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2024-04-17",
+        "2024-07-03"
+      ],
+      "listed_since": "2024",
+      "new_this_week": false
     },
     {
       "id": "1A113_932:2",
@@ -517,7 +619,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Squankum / Appolo"
+      "location_printed": "Squankum / Appolo",
+      "listed": [
+        "2025-03-19",
+        "2025-08-06"
+      ],
+      "listed_since": "2025",
+      "new_this_week": false
     },
     {
       "id": "1A070_848:15",
@@ -549,7 +657,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Route 88 & Clover"
+      "location_printed": "Route 88 & Clover",
+      "listed": [
+        "2024-03-06",
+        "2024-05-22"
+      ],
+      "listed_since": "2024",
+      "new_this_week": false
     },
     {
       "id": "1A172_1049:3",
@@ -580,7 +694,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-09-23",
+        "2026-10-14"
+      ],
+      "listed_since": "Sept.–Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "1A172_1049:8",
@@ -606,7 +726,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-09-23",
+        "2026-10-14"
+      ],
+      "listed_since": "Sept.–Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "1R105_916:9",
@@ -638,7 +764,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0.4,
-      "location_printed": "Central / Monterey"
+      "location_printed": "Central / Monterey",
+      "listed": [
+        "2025-01-22",
+        "2025-06-11"
+      ],
+      "listed_since": "2025",
+      "new_this_week": false
     },
     {
       "id": "1R172_1049:4",
@@ -669,7 +801,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-09-23",
+        "2026-10-14"
+      ],
+      "listed_since": "Sept.–Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "U1HH154_1015:18",
@@ -695,7 +833,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2025-12-31",
+        "2026-05-20"
+      ],
+      "listed_since": "2025–2026",
+      "new_this_week": false
     },
     {
       "id": "11TT20_944:20",
@@ -722,7 +866,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2025-05-07",
+        "2025-09-24"
+      ],
+      "listed_since": "2025",
+      "new_this_week": false
     },
     {
       "id": "11TT72_1046:12",
@@ -748,7 +898,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-09-23",
+        "2026-10-14"
+      ],
+      "listed_since": "Sept.–Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "p2r4",
@@ -775,7 +931,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "geo_area_miles": 0.6
+      "geo_area_miles": 0.6,
+      "listed": [
+        "2026-09-02",
+        "2026-11-18"
+      ],
+      "listed_since": "2026",
+      "new_this_week": false
     },
     {
       "id": "UHH1172_1047:7",
@@ -802,7 +964,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Jackson, Dunhill Rd."
+      "location_printed": "Jackson, Dunhill Rd.",
+      "listed": [
+        "2026-09-23",
+        "2026-10-14"
+      ],
+      "listed_since": "Sept.–Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "UHH1172_1047:9",
@@ -828,7 +996,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-09-23",
+        "2026-10-14"
+      ],
+      "listed_since": "Sept.–Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "U1HH172_1047:10",
@@ -854,7 +1028,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-09-23",
+        "2026-10-14"
+      ],
+      "listed_since": "Sept.–Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "U1HH172_1047:11",
@@ -880,7 +1060,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-09-23",
+        "2026-10-14"
+      ],
+      "listed_since": "Sept.–Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "U1HH172_1047:17",
@@ -906,7 +1092,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-09-23",
+        "2026-10-14"
+      ],
+      "listed_since": "Sept.–Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "U1HH172_1047:18",
@@ -933,7 +1125,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "geo_area_miles": 2.4
+      "geo_area_miles": 2.4,
+      "listed": [
+        "2026-09-23",
+        "2026-10-14"
+      ],
+      "listed_since": "Sept.–Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "11TT72_1049:10",
@@ -960,7 +1158,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-09-23",
+        "2026-10-14"
+      ],
+      "listed_since": "Sept.–Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "11HH72_1049:11",
@@ -986,7 +1190,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-09-23",
+        "2026-10-14"
+      ],
+      "listed_since": "Sept.–Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "UHH1172_1048:2",
@@ -1012,7 +1222,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-09-23",
+        "2026-10-14"
+      ],
+      "listed_since": "Sept.–Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "1HH172_1046:8",
@@ -1038,7 +1254,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-09-23",
+        "2026-10-14"
+      ],
+      "listed_since": "Sept.–Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "1HH173_1051:8",
@@ -1064,7 +1286,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-09-30",
+        "2026-10-21"
+      ],
+      "listed_since": "Sept.–Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "U1TT173_1050:1",
@@ -1090,7 +1318,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-09-30",
+        "2026-10-21"
+      ],
+      "listed_since": "Sept.–Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "UHH1173_1050:5",
@@ -1116,7 +1350,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-09-30",
+        "2026-10-21"
+      ],
+      "listed_since": "Sept.–Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "UHH1173_1050:6",
@@ -1142,7 +1382,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-09-30",
+        "2026-10-21"
+      ],
+      "listed_since": "Sept.–Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "U11TT73_1050:18",
@@ -1168,7 +1414,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-09-30",
+        "2026-10-21"
+      ],
+      "listed_since": "Sept.–Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "11HH73_1049:16",
@@ -1194,7 +1446,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-09-30",
+        "2026-10-21"
+      ],
+      "listed_since": "Sept.–Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "U1R173_1050:11",
@@ -1226,7 +1484,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Shady Ln."
+      "location_printed": "Shady Ln.",
+      "listed": [
+        "2026-09-30",
+        "2026-10-21"
+      ],
+      "listed_since": "Sept.–Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "1R174_1052:8",
@@ -1257,7 +1521,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-10-07",
+        "2026-10-28"
+      ],
+      "listed_since": "Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "11A73_1051:15",
@@ -1284,7 +1554,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "James Street"
+      "location_printed": "James Street",
+      "listed": [
+        "2026-09-30",
+        "2026-10-21"
+      ],
+      "listed_since": "Sept.–Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "11A73_1051:10",
@@ -1319,7 +1595,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "geo_neighborhood": "w kennedy"
+      "geo_neighborhood": "w kennedy",
+      "listed": [
+        "2026-09-30",
+        "2026-10-21"
+      ],
+      "listed_since": "Sept.–Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "11A50_1007:18",
@@ -1345,7 +1627,13 @@
       "geo": "town",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2025-12-03",
+        "2026-04-22"
+      ],
+      "listed_since": "2025–2026",
+      "new_this_week": false
     },
     {
       "id": "11A73_1049:19",
@@ -1376,7 +1664,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-09-30",
+        "2026-10-21"
+      ],
+      "listed_since": "Sept.–Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "U1A173_1050:4",
@@ -1403,7 +1697,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Dewey Ave."
+      "location_printed": "Dewey Ave.",
+      "listed": [
+        "2026-09-30",
+        "2026-10-21"
+      ],
+      "listed_since": "Sept.–Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "1A161_1026:7",
@@ -1435,7 +1735,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Lawrence Avenue"
+      "location_printed": "Lawrence Avenue",
+      "listed": [
+        "2026-02-18",
+        "2026-07-08"
+      ],
+      "listed_since": "2026",
+      "new_this_week": false
     },
     {
       "id": "1A090_890:18",
@@ -1466,7 +1772,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2024-10-09",
+        "2025-02-26"
+      ],
+      "listed_since": "2024–2025",
+      "new_this_week": false
     },
     {
       "id": "1A115_936:7",
@@ -1497,7 +1809,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2025-04-02",
+        "2025-08-20"
+      ],
+      "listed_since": "2025",
+      "new_this_week": false
     },
     {
       "id": "1A174_1052:3",
@@ -1528,7 +1846,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-10-07",
+        "2026-10-28"
+      ],
+      "listed_since": "Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "11A74_1051:18",
@@ -1560,7 +1884,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Marc Drive"
+      "location_printed": "Marc Drive",
+      "listed": [
+        "2026-10-07",
+        "2026-10-28"
+      ],
+      "listed_since": "Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "U1R156_1019:12",
@@ -1592,7 +1922,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Prospect / Mass."
+      "location_printed": "Prospect / Mass.",
+      "listed": [
+        "2026-01-14",
+        "2026-06-03"
+      ],
+      "listed_since": "2026",
+      "new_this_week": false
     },
     {
       "id": "1H131_977:15",
@@ -1618,7 +1954,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2025-07-23",
+        "2025-12-10"
+      ],
+      "listed_since": "2025",
+      "new_this_week": false
     },
     {
       "id": "1AA117_939:18",
@@ -1644,7 +1986,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2025-04-16",
+        "2025-09-03"
+      ],
+      "listed_since": "2025",
+      "new_this_week": false
     },
     {
       "id": "UHH1133_982:20",
@@ -1671,7 +2019,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "South Lake Dr."
+      "location_printed": "South Lake Dr.",
+      "listed": [
+        "2025-08-06",
+        "2025-12-24"
+      ],
+      "listed_since": "2025",
+      "new_this_week": false
     },
     {
       "id": "UHH1174_1053:7",
@@ -1699,7 +2053,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Jackson Pines Rd."
+      "location_printed": "Jackson Pines Rd.",
+      "listed": [
+        "2026-10-07",
+        "2026-10-28"
+      ],
+      "listed_since": "Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "UHH1174_1053:9",
@@ -1725,7 +2085,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-10-07",
+        "2026-10-28"
+      ],
+      "listed_since": "Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "U1HH174_1053:13",
@@ -1751,7 +2117,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-10-07",
+        "2026-10-28"
+      ],
+      "listed_since": "Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "1HH096_902:17",
@@ -1778,7 +2150,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Glen Avenue"
+      "location_printed": "Glen Avenue",
+      "listed": [
+        "2024-11-20",
+        "2025-04-09"
+      ],
+      "listed_since": "2024–2025",
+      "new_this_week": false
     },
     {
       "id": "U11TT73_1050:16",
@@ -1805,7 +2183,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Rt.9 / James St."
+      "location_printed": "Rt.9 / James St.",
+      "listed": [
+        "2026-09-30",
+        "2026-10-21"
+      ],
+      "listed_since": "Sept.–Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "U1TT175_1054:7",
@@ -1833,7 +2217,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Rose Ct."
+      "location_printed": "Rose Ct.",
+      "listed": [
+        "2026-10-14",
+        "2026-11-04"
+      ],
+      "listed_since": "Oct.–Nov. 2026",
+      "new_this_week": false
     },
     {
       "id": "U1HH162_1028:19",
@@ -1863,7 +2253,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-02-25",
+        "2026-07-15"
+      ],
+      "listed_since": "2026",
+      "new_this_week": false
     },
     {
       "id": "11TT75_1053:15",
@@ -1889,7 +2285,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-10-14",
+        "2026-11-04"
+      ],
+      "listed_since": "Oct.–Nov. 2026",
+      "new_this_week": false
     },
     {
       "id": "11HH74_1053:18",
@@ -1915,7 +2317,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-10-07",
+        "2026-10-28"
+      ],
+      "listed_since": "Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "11HH74_1053:19",
@@ -1941,7 +2349,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-10-07",
+        "2026-10-28"
+      ],
+      "listed_since": "Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "11TT75_1052:15",
@@ -1967,7 +2381,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-10-14",
+        "2026-11-04"
+      ],
+      "listed_since": "Oct.–Nov. 2026",
+      "new_this_week": false
     },
     {
       "id": "11H75_1053:20",
@@ -1997,7 +2417,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "geo_area_miles": 2.4
+      "geo_area_miles": 2.4,
+      "listed": [
+        "2026-10-14",
+        "2026-11-04"
+      ],
+      "listed_since": "Oct.–Nov. 2026",
+      "new_this_week": false
     },
     {
       "id": "UA1123_954:6",
@@ -2029,7 +2455,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Spruce St.Area"
+      "location_printed": "Spruce St.Area",
+      "listed": [
+        "2025-05-28",
+        "2025-10-15"
+      ],
+      "listed_since": "2025",
+      "new_this_week": false
     },
     {
       "id": "1A105_915:9",
@@ -2061,7 +2493,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Oak & Vine"
+      "location_printed": "Oak & Vine",
+      "listed": [
+        "2025-01-22",
+        "2025-06-11"
+      ],
+      "listed_since": "2025",
+      "new_this_week": false
     },
     {
       "id": "11AA75_1054:18",
@@ -2088,7 +2526,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Cedar Court"
+      "location_printed": "Cedar Court",
+      "listed": [
+        "2026-10-14",
+        "2026-11-04"
+      ],
+      "listed_since": "Oct.–Nov. 2026",
+      "new_this_week": false
     },
     {
       "id": "U1AA176_1055:4",
@@ -2115,7 +2559,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "High St."
+      "location_printed": "High St.",
+      "listed": [
+        "2026-10-21",
+        "2026-11-11"
+      ],
+      "listed_since": "Oct.–Nov. 2026",
+      "new_this_week": false
     },
     {
       "id": "1AA176_1056:1",
@@ -2146,7 +2596,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0.4
+      "geo_spread": 0.4,
+      "listed": [
+        "2026-10-21",
+        "2026-11-11"
+      ],
+      "listed_since": "Oct.–Nov. 2026",
+      "new_this_week": false
     },
     {
       "id": "11A75_1055:19",
@@ -2178,7 +2634,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "5th & Lexington"
+      "location_printed": "5th & Lexington",
+      "listed": [
+        "2026-10-14",
+        "2026-11-04"
+      ],
+      "listed_since": "Oct.–Nov. 2026",
+      "new_this_week": false
     },
     {
       "id": "U1A163_1030:15",
@@ -2209,7 +2671,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0.0
+      "geo_spread": 0.0,
+      "listed": [
+        "2026-03-04",
+        "2026-07-22"
+      ],
+      "listed_since": "2026",
+      "new_this_week": false
     },
     {
       "id": "11TT75_1055:17",
@@ -2235,7 +2703,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0.1
+      "geo_spread": 0.1,
+      "listed": [
+        "2026-10-14",
+        "2026-11-04"
+      ],
+      "listed_since": "Oct.–Nov. 2026",
+      "new_this_week": false
     },
     {
       "id": "11HH75_1054:12",
@@ -2261,7 +2735,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-10-14",
+        "2026-11-04"
+      ],
+      "listed_since": "Oct.–Nov. 2026",
+      "new_this_week": false
     },
     {
       "id": "11TT75_1054:13",
@@ -2287,7 +2767,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-10-14",
+        "2026-11-04"
+      ],
+      "listed_since": "Oct.–Nov. 2026",
+      "new_this_week": false
     },
     {
       "id": "11TT75_1054:14",
@@ -2314,7 +2800,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Harmony"
+      "location_printed": "Harmony",
+      "listed": [
+        "2026-10-14",
+        "2026-11-04"
+      ],
+      "listed_since": "Oct.–Nov. 2026",
+      "new_this_week": false
     },
     {
       "id": "11HH75_1054:19",
@@ -2340,7 +2832,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-10-14",
+        "2026-11-04"
+      ],
+      "listed_since": "Oct.–Nov. 2026",
+      "new_this_week": false
     },
     {
       "id": "11TT75_1054:20",
@@ -2366,7 +2864,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-10-14",
+        "2026-11-04"
+      ],
+      "listed_since": "Oct.–Nov. 2026",
+      "new_this_week": false
     },
     {
       "id": "U1HH176_1055:11",
@@ -2393,7 +2897,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Clearstream"
+      "location_printed": "Clearstream",
+      "listed": [
+        "2026-10-21",
+        "2026-11-11"
+      ],
+      "listed_since": "Oct.–Nov. 2026",
+      "new_this_week": false
     },
     {
       "id": "U1HH176_1055:13",
@@ -2420,7 +2930,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0.8,
-      "location_printed": "W. County Ln. / Hope"
+      "location_printed": "W. County Ln. / Hope",
+      "listed": [
+        "2026-10-21",
+        "2026-11-11"
+      ],
+      "listed_since": "Oct.–Nov. 2026",
+      "new_this_week": false
     },
     {
       "id": "U11TT76_1055:14",
@@ -2446,7 +2962,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-10-21",
+        "2026-11-11"
+      ],
+      "listed_since": "Oct.–Nov. 2026",
+      "new_this_week": false
     },
     {
       "id": "UHH1174_1053:1",
@@ -2474,7 +2996,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-10-07",
+        "2026-10-28"
+      ],
+      "listed_since": "Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "U11TT77_1056:16",
@@ -2501,7 +3029,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0.4,
-      "location_printed": "Rose Ct. / Locust"
+      "location_printed": "Rose Ct. / Locust",
+      "listed": [
+        "2026-11-18",
+        "2026-11-18"
+      ],
+      "listed_since": "Nov. 18, 2026",
+      "new_this_week": false
     },
     {
       "id": "U11TT77_1056:17",
@@ -2527,7 +3061,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0.0
+      "geo_spread": 0.0,
+      "listed": [
+        "2026-11-18",
+        "2026-11-18"
+      ],
+      "listed_since": "Nov. 18, 2026",
+      "new_this_week": false
     },
     {
       "id": "U1HH177_1056:18",
@@ -2553,7 +3093,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-11-18",
+        "2026-11-18"
+      ],
+      "listed_since": "Nov. 18, 2026",
+      "new_this_week": false
     },
     {
       "id": "1HH177_1056:3",
@@ -2580,7 +3126,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Case Road Area"
+      "location_printed": "Case Road Area",
+      "listed": [
+        "2025-03-26",
+        "2025-08-13"
+      ],
+      "listed_since": "2025",
+      "new_this_week": false
     },
     {
       "id": "11TT73_1051:9",
@@ -2606,7 +3158,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-09-30",
+        "2026-10-21"
+      ],
+      "listed_since": "Sept.–Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "UHH1166_1036:1",
@@ -2633,7 +3191,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "geo_area_miles": 0.6
+      "geo_area_miles": 0.6,
+      "listed": [
+        "2026-03-25",
+        "2026-08-12"
+      ],
+      "listed_since": "2026",
+      "new_this_week": false
     },
     {
       "id": "1HH177_1056:4",
@@ -2659,7 +3223,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-11-18",
+        "2026-11-18"
+      ],
+      "listed_since": "Nov. 18, 2026",
+      "new_this_week": false
     },
     {
       "id": "11TT77_1056:5",
@@ -2685,7 +3255,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-11-18",
+        "2026-11-18"
+      ],
+      "listed_since": "Nov. 18, 2026",
+      "new_this_week": false
     },
     {
       "id": "1HH177_1056:6",
@@ -2712,7 +3288,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "geo_area_miles": 0.6
+      "geo_area_miles": 0.6,
+      "listed": [
+        "2026-11-18",
+        "2026-11-18"
+      ],
+      "listed_since": "Nov. 18, 2026",
+      "new_this_week": false
     },
     {
       "id": "1HH177_1056:7",
@@ -2739,7 +3321,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "geo_area_miles": 0.0
+      "geo_area_miles": 0.0,
+      "listed": [
+        "2026-11-18",
+        "2026-11-18"
+      ],
+      "listed_since": "Nov. 18, 2026",
+      "new_this_week": false
     },
     {
       "id": "U11TT77_1056:12",
@@ -2766,7 +3354,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-11-18",
+        "2026-11-18"
+      ],
+      "listed_since": "Nov. 18, 2026",
+      "new_this_week": false
     },
     {
       "id": "1A131_977:15",
@@ -2792,7 +3386,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2025-07-23",
+        "2025-12-10"
+      ],
+      "listed_since": "2025",
+      "new_this_week": false
     },
     {
       "id": "1R115_935:2",
@@ -2824,7 +3424,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "14th & Lexington"
+      "location_printed": "14th & Lexington",
+      "listed": [
+        "2025-04-02",
+        "2025-08-20"
+      ],
+      "listed_since": "2025",
+      "new_this_week": false
     },
     {
       "id": "U1RR177_1056:19",
@@ -2851,7 +3457,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "geo_area_miles": 0.6
+      "geo_area_miles": 0.6,
+      "listed": [
+        "2026-11-18",
+        "2026-11-18"
+      ],
+      "listed_since": "Nov. 18, 2026",
+      "new_this_week": false
     },
     {
       "id": "U1AA177_1056:8",
@@ -2877,7 +3489,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-11-18",
+        "2026-11-18"
+      ],
+      "listed_since": "Nov. 18, 2026",
+      "new_this_week": false
     },
     {
       "id": "U1AA177_1056:11",
@@ -2903,7 +3521,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-11-18",
+        "2026-11-18"
+      ],
+      "listed_since": "Nov. 18, 2026",
+      "new_this_week": false
     },
     {
       "id": "1AA127_963:3",
@@ -2929,7 +3553,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2025-06-25",
+        "2025-11-12"
+      ],
+      "listed_since": "2025",
+      "new_this_week": false
     },
     {
       "id": "1A178_1057:9",
@@ -2960,7 +3590,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-11-25",
+        "2026-11-25"
+      ],
+      "listed_since": "Nov. 25, 2026",
+      "new_this_week": false
     },
     {
       "id": "U1A178_1057:16",
@@ -2991,7 +3627,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-11-25",
+        "2026-11-25"
+      ],
+      "listed_since": "Nov. 25, 2026",
+      "new_this_week": false
     },
     {
       "id": "U1A154_1016:3",
@@ -3018,7 +3660,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Laurel / Rt.88"
+      "location_printed": "Laurel / Rt.88",
+      "listed": [
+        "2025-12-31",
+        "2026-05-20"
+      ],
+      "listed_since": "2025–2026",
+      "new_this_week": false
     },
     {
       "id": "1A112_930:2",
@@ -3049,7 +3697,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2025-03-12",
+        "2025-07-30"
+      ],
+      "listed_since": "2025",
+      "new_this_week": false
     },
     {
       "id": "1H142_996:15",
@@ -3076,7 +3730,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0.9,
-      "location_printed": "Hope / New Central"
+      "location_printed": "Hope / New Central",
+      "listed": [
+        "2025-10-08",
+        "2026-02-25"
+      ],
+      "listed_since": "2025–2026",
+      "new_this_week": false
     },
     {
       "id": "U1HH165_1034:13",
@@ -3102,7 +3762,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-03-18",
+        "2026-08-05"
+      ],
+      "listed_since": "2026",
+      "new_this_week": false
     },
     {
       "id": "U11TT78_1057:11",
@@ -3128,7 +3794,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-11-25",
+        "2026-11-25"
+      ],
+      "listed_since": "Nov. 25, 2026",
+      "new_this_week": false
     },
     {
       "id": "11HH75_1054:16",
@@ -3155,7 +3827,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Laurel / Ocean Area"
+      "location_printed": "Laurel / Ocean Area",
+      "listed": [
+        "2026-10-14",
+        "2026-11-04"
+      ],
+      "listed_since": "Oct.–Nov. 2026",
+      "new_this_week": false
     },
     {
       "id": "1HH178_1058:2",
@@ -3182,7 +3860,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "geo_area_miles": 1.6
+      "geo_area_miles": 1.6,
+      "listed": [
+        "2025-04-02",
+        "2025-08-20"
+      ],
+      "listed_since": "2025",
+      "new_this_week": false
     },
     {
       "id": "11TT61_1026:4",
@@ -3208,7 +3892,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-02-18",
+        "2026-07-08"
+      ],
+      "listed_since": "2026",
+      "new_this_week": false
     },
     {
       "id": "U11T78_1057:17",
@@ -3235,7 +3925,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Wyndham 2"
+      "location_printed": "Wyndham 2",
+      "listed": [
+        "2026-11-25",
+        "2026-11-25"
+      ],
+      "listed_since": "Nov. 25, 2026",
+      "new_this_week": false
     },
     {
       "id": "11TT78_1057:4",
@@ -3261,7 +3957,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-11-25",
+        "2026-11-25"
+      ],
+      "listed_since": "Nov. 25, 2026",
+      "new_this_week": false
     },
     {
       "id": "1HH178_1057:6",
@@ -3288,7 +3990,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "geo_area_miles": 1.6
+      "geo_area_miles": 1.6,
+      "listed": [
+        "2026-11-25",
+        "2026-11-25"
+      ],
+      "listed_since": "Nov. 25, 2026",
+      "new_this_week": false
     },
     {
       "id": "11TT78_1057:7",
@@ -3315,7 +4023,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Yesodei Court"
+      "location_printed": "Yesodei Court",
+      "listed": [
+        "2026-11-25",
+        "2026-11-25"
+      ],
+      "listed_since": "Nov. 25, 2026",
+      "new_this_week": false
     },
     {
       "id": "1HH179_1058:6",
@@ -3342,7 +4056,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Sunset & James"
+      "location_printed": "Sunset & James",
+      "listed": [
+        "2026-09-23",
+        "2026-10-14"
+      ],
+      "listed_since": "Sept.–Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "U11TT66_1036:16",
@@ -3368,7 +4088,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-03-25",
+        "2026-08-12"
+      ],
+      "listed_since": "2026",
+      "new_this_week": false
     },
     {
       "id": "11TT79_1058:14",
@@ -3395,7 +4121,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 1.0,
-      "location_printed": "Cross / Massachusts"
+      "location_printed": "Cross / Massachusts",
+      "listed": [
+        "2026-12-02",
+        "2026-12-02"
+      ],
+      "listed_since": "Dec. 2, 2026",
+      "new_this_week": false
     },
     {
       "id": "11HH79_1058:15",
@@ -3421,7 +4153,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-12-02",
+        "2026-12-02"
+      ],
+      "listed_since": "Dec. 2, 2026",
+      "new_this_week": false
     },
     {
       "id": "11HH79_1058:16",
@@ -3448,7 +4186,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0.1,
-      "location_printed": "Jackson"
+      "location_printed": "Jackson",
+      "listed": [
+        "2026-12-02",
+        "2026-12-02"
+      ],
+      "listed_since": "Dec. 2, 2026",
+      "new_this_week": false
     },
     {
       "id": "11HH79_1058:17",
@@ -3474,7 +4218,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-12-02",
+        "2026-12-02"
+      ],
+      "listed_since": "Dec. 2, 2026",
+      "new_this_week": false
     },
     {
       "id": "11HH79_1058:18",
@@ -3506,7 +4256,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-12-02",
+        "2026-12-02"
+      ],
+      "listed_since": "Dec. 2, 2026",
+      "new_this_week": false
     },
     {
       "id": "U1HH179_1059:10",
@@ -3533,7 +4289,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-12-02",
+        "2026-12-02"
+      ],
+      "listed_since": "Dec. 2, 2026",
+      "new_this_week": false
     },
     {
       "id": "U11TT79_1059:12",
@@ -3560,7 +4322,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Ridge"
+      "location_printed": "Ridge",
+      "listed": [
+        "2026-12-02",
+        "2026-12-02"
+      ],
+      "listed_since": "Dec. 2, 2026",
+      "new_this_week": false
     },
     {
       "id": "U11TT79_1059:13",
@@ -3587,7 +4355,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-12-02",
+        "2026-12-02"
+      ],
+      "listed_since": "Dec. 2, 2026",
+      "new_this_week": false
     },
     {
       "id": "U11TT79_1059:15",
@@ -3614,7 +4388,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Wyndham 2"
+      "location_printed": "Wyndham 2",
+      "listed": [
+        "2026-12-02",
+        "2026-12-02"
+      ],
+      "listed_since": "Dec. 2, 2026",
+      "new_this_week": false
     },
     {
       "id": "U1HH179_1059:16",
@@ -3640,7 +4420,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-12-02",
+        "2026-12-02"
+      ],
+      "listed_since": "Dec. 2, 2026",
+      "new_this_week": false
     },
     {
       "id": "UH1127_964:15",
@@ -3667,7 +4453,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2025-06-25",
+        "2025-11-12"
+      ],
+      "listed_since": "2025",
+      "new_this_week": false
     },
     {
       "id": "11H79_1059:18",
@@ -3693,7 +4485,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-12-09",
+        "2026-12-09"
+      ],
+      "listed_since": "Dec. 9, 2026",
+      "new_this_week": false
     },
     {
       "id": "1A128_967:14",
@@ -3725,7 +4523,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0.4,
-      "location_printed": "Arlington / Melville"
+      "location_printed": "Arlington / Melville",
+      "listed": [
+        "2025-07-02",
+        "2025-11-19"
+      ],
+      "listed_since": "2025",
+      "new_this_week": false
     },
     {
       "id": "1AA125_958:5",
@@ -3751,7 +4555,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2025-06-11",
+        "2025-10-29"
+      ],
+      "listed_since": "2025",
+      "new_this_week": false
     },
     {
       "id": "U1AA179_1059:11",
@@ -3777,7 +4587,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-12-02",
+        "2026-12-02"
+      ],
+      "listed_since": "Dec. 2, 2026",
+      "new_this_week": false
     },
     {
       "id": "1AA076_861:1",
@@ -3803,7 +4619,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2024-04-17",
+        "2024-07-03"
+      ],
+      "listed_since": "2024",
+      "new_this_week": false
     },
     {
       "id": "11AA79_1058:13",
@@ -3830,7 +4652,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 1.0,
-      "location_printed": "Cross / Massachusts"
+      "location_printed": "Cross / Massachusts",
+      "listed": [
+        "2026-12-02",
+        "2026-12-02"
+      ],
+      "listed_since": "Dec. 2, 2026",
+      "new_this_week": false
     },
     {
       "id": "U1AA179_1059:52",
@@ -3857,7 +4685,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0.5,
-      "location_printed": "Raintree / Alamitos"
+      "location_printed": "Raintree / Alamitos",
+      "listed": [
+        "2026-12-02",
+        "2026-12-02"
+      ],
+      "listed_since": "Dec. 2, 2026",
+      "new_this_week": false
     },
     {
       "id": "1AA180_1061:1",
@@ -3889,7 +4723,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Ridge / Bergen"
+      "location_printed": "Ridge / Bergen",
+      "listed": [
+        null,
+        "2022-10-19"
+      ],
+      "listed_since": "2022 or earlier",
+      "new_this_week": false
     },
     {
       "id": "11A61_1025:19",
@@ -3921,7 +4761,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Brook / Ridge / E.7th"
+      "location_printed": "Brook / Ridge / E.7th",
+      "listed": [
+        "2026-02-18",
+        "2026-07-08"
+      ],
+      "listed_since": "2026",
+      "new_this_week": false
     },
     {
       "id": "1AA180_1061:3",
@@ -3947,7 +4793,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        null,
+        "2022-12-07"
+      ],
+      "listed_since": "2022 or earlier",
+      "new_this_week": false
     },
     {
       "id": "U1AA179_1059:6",
@@ -3973,7 +4825,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0.0
+      "geo_spread": 0.0,
+      "listed": [
+        "2026-12-02",
+        "2026-12-02"
+      ],
+      "listed_since": "Dec. 2, 2026",
+      "new_this_week": false
     },
     {
       "id": "U1AA180_1060:15",
@@ -4000,7 +4858,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Sterling Place"
+      "location_printed": "Sterling Place",
+      "listed": [
+        "2026-12-09",
+        "2026-12-09"
+      ],
+      "listed_since": "Dec. 9, 2026",
+      "new_this_week": false
     },
     {
       "id": "U1AA180_1060:19",
@@ -4027,7 +4891,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Chesterfield"
+      "location_printed": "Chesterfield",
+      "listed": [
+        "2026-12-09",
+        "2026-12-09"
+      ],
+      "listed_since": "Dec. 9, 2026",
+      "new_this_week": false
     },
     {
       "id": "1AA180_1060:4",
@@ -4053,7 +4923,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-12-09",
+        "2026-12-09"
+      ],
+      "listed_since": "Dec. 9, 2026",
+      "new_this_week": false
     },
     {
       "id": "11A80_1060:11",
@@ -4084,7 +4960,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-12-09",
+        "2026-12-09"
+      ],
+      "listed_since": "Dec. 9, 2026",
+      "new_this_week": false
     },
     {
       "id": "1A180_1060:7",
@@ -4111,7 +4993,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Glen Area"
+      "location_printed": "Glen Area",
+      "listed": [
+        "2026-12-09",
+        "2026-12-09"
+      ],
+      "listed_since": "Dec. 9, 2026",
+      "new_this_week": false
     },
     {
       "id": "1A180_1060:8",
@@ -4143,7 +5031,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-12-09",
+        "2026-12-09"
+      ],
+      "listed_since": "Dec. 9, 2026",
+      "new_this_week": false
     },
     {
       "id": "1A136_988:5",
@@ -4174,7 +5068,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2025-08-27",
+        "2026-01-14"
+      ],
+      "listed_since": "2025–2026",
+      "new_this_week": false
     },
     {
       "id": "1A166_1035:8",
@@ -4201,7 +5101,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0.5,
-      "location_printed": "Squankum / County Ln"
+      "location_printed": "Squankum / County Ln",
+      "listed": [
+        "2026-03-25",
+        "2026-08-12"
+      ],
+      "listed_since": "2026",
+      "new_this_week": false
     },
     {
       "id": "11R64_1031:18",
@@ -4234,7 +5140,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "7th & Madison"
+      "location_printed": "7th & Madison",
+      "listed": [
+        "2026-03-11",
+        "2026-07-29"
+      ],
+      "listed_since": "2026",
+      "new_this_week": false
     },
     {
       "id": "U11TT80_1060:13",
@@ -4260,7 +5172,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-12-09",
+        "2026-12-09"
+      ],
+      "listed_since": "Dec. 9, 2026",
+      "new_this_week": false
     },
     {
       "id": "11TT80_1061:4",
@@ -4287,7 +5205,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Cov.:Governors"
+      "location_printed": "Cov.:Governors",
+      "listed": [
+        null,
+        "2021-09-22"
+      ],
+      "listed_since": "2021 or earlier",
+      "new_this_week": false
     },
     {
       "id": "1HH172_1046:9",
@@ -4314,7 +5238,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "geo_area_miles": 0.6
+      "geo_area_miles": 0.6,
+      "listed": [
+        "2026-09-23",
+        "2026-10-14"
+      ],
+      "listed_since": "Sept.–Oct. 2026",
+      "new_this_week": false
     },
     {
       "id": "U11TT80_1060:16",
@@ -4340,7 +5270,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-12-09",
+        "2026-12-09"
+      ],
+      "listed_since": "Dec. 9, 2026",
+      "new_this_week": false
     },
     {
       "id": "U11TT80_1060:17",
@@ -4369,7 +5305,13 @@
       ],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Wilson / Yesodei Ct."
+      "location_printed": "Wilson / Yesodei Ct.",
+      "listed": [
+        "2026-12-09",
+        "2026-12-09"
+      ],
+      "listed_since": "Dec. 9, 2026",
+      "new_this_week": false
     },
     {
       "id": "U1HH180_1060:18",
@@ -4395,7 +5337,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-12-09",
+        "2026-12-09"
+      ],
+      "listed_since": "Dec. 9, 2026",
+      "new_this_week": false
     },
     {
       "id": "1HH180_1060:1",
@@ -4422,7 +5370,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Regent Place"
+      "location_printed": "Regent Place",
+      "listed": [
+        "2026-12-09",
+        "2026-12-09"
+      ],
+      "listed_since": "Dec. 9, 2026",
+      "new_this_week": false
     },
     {
       "id": "1HH180_1060:2",
@@ -4452,7 +5406,13 @@
       "location_printed": "Chestnut Estates",
       "areas": [
         "Evergreen Avenue"
-      ]
+      ],
+      "listed": [
+        "2026-12-09",
+        "2026-12-09"
+      ],
+      "listed_since": "Dec. 9, 2026",
+      "new_this_week": false
     },
     {
       "id": "1HH180_1060:6",
@@ -4479,7 +5439,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Glen Area"
+      "location_printed": "Glen Area",
+      "listed": [
+        "2026-12-09",
+        "2026-12-09"
+      ],
+      "listed_since": "Dec. 9, 2026",
+      "new_this_week": false
     },
     {
       "id": "UHH1181_1062:2",
@@ -4505,7 +5471,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-12-16",
+        "2026-12-16"
+      ],
+      "listed_since": "Dec. 16, 2026",
+      "new_this_week": false
     },
     {
       "id": "UHH1181_1062:7",
@@ -4531,7 +5503,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-12-16",
+        "2026-12-16"
+      ],
+      "listed_since": "Dec. 16, 2026",
+      "new_this_week": false
     },
     {
       "id": "UHH1181_1062:8",
@@ -4557,7 +5535,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-12-16",
+        "2026-12-16"
+      ],
+      "listed_since": "Dec. 16, 2026",
+      "new_this_week": false
     },
     {
       "id": "UHH1181_1062:9",
@@ -4583,7 +5567,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-12-16",
+        "2026-12-16"
+      ],
+      "listed_since": "Dec. 16, 2026",
+      "new_this_week": false
     },
     {
       "id": "U11TT81_1062:12",
@@ -4610,7 +5600,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Yesodei Ct."
+      "location_printed": "Yesodei Ct.",
+      "listed": [
+        "2026-12-16",
+        "2026-12-16"
+      ],
+      "listed_since": "Dec. 16, 2026",
+      "new_this_week": false
     },
     {
       "id": "11TT81_1061:7",
@@ -4637,7 +5633,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Oak & Vine"
+      "location_printed": "Oak & Vine",
+      "listed": [
+        "2026-12-16",
+        "2026-12-16"
+      ],
+      "listed_since": "Dec. 16, 2026",
+      "new_this_week": false
     },
     {
       "id": "U1HH181_1062:15",
@@ -4663,7 +5665,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-12-16",
+        "2026-12-16"
+      ],
+      "listed_since": "Dec. 16, 2026",
+      "new_this_week": false
     },
     {
       "id": "U1HH181_1062:17",
@@ -4693,7 +5701,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "geo_neighborhood": "flair"
+      "geo_neighborhood": "flair",
+      "listed": [
+        "2026-12-16",
+        "2026-12-16"
+      ],
+      "listed_since": "Dec. 16, 2026",
+      "new_this_week": false
     },
     {
       "id": "U1TT166_1036:8",
@@ -4719,7 +5733,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-03-25",
+        "2026-08-12"
+      ],
+      "listed_since": "2026",
+      "new_this_week": false
     },
     {
       "id": "UHH1179_1059:8",
@@ -4745,7 +5765,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-12-02",
+        "2026-12-02"
+      ],
+      "listed_since": "Dec. 2, 2026",
+      "new_this_week": false
     },
     {
       "id": "URR1181_1062:3",
@@ -4777,7 +5803,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "geo_area_miles": 2.4
+      "geo_area_miles": 2.4,
+      "listed": [
+        "2026-12-16",
+        "2026-12-16"
+      ],
+      "listed_since": "Dec. 16, 2026",
+      "new_this_week": false
     },
     {
       "id": "UH1181_1062:6",
@@ -4804,7 +5836,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Davids Ct."
+      "location_printed": "Davids Ct.",
+      "listed": [
+        "2026-12-16",
+        "2026-12-16"
+      ],
+      "listed_since": "Dec. 16, 2026",
+      "new_this_week": false
     },
     {
       "id": "1H181_1061:5",
@@ -4834,7 +5872,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-12-16",
+        "2026-12-16"
+      ],
+      "listed_since": "Dec. 16, 2026",
+      "new_this_week": false
     },
     {
       "id": "1H181_1061:6",
@@ -4860,7 +5904,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-12-16",
+        "2026-12-16"
+      ],
+      "listed_since": "Dec. 16, 2026",
+      "new_this_week": false
     },
     {
       "id": "11A81_1061:14",
@@ -4892,7 +5942,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Congress Street"
+      "location_printed": "Congress Street",
+      "listed": [
+        "2026-12-16",
+        "2026-12-16"
+      ],
+      "listed_since": "Dec. 16, 2026",
+      "new_this_week": false
     },
     {
       "id": "U1A146_1001:14",
@@ -4924,7 +5980,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Glen Ave.Area"
+      "location_printed": "Glen Ave.Area",
+      "listed": [
+        "2025-11-05",
+        "2026-03-25"
+      ],
+      "listed_since": "2025–2026",
+      "new_this_week": false
     },
     {
       "id": "1A090_890:19",
@@ -4955,7 +6017,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2024-10-09",
+        "2025-02-26"
+      ],
+      "listed_since": "2024–2025",
+      "new_this_week": false
     },
     {
       "id": "U1A178_1057:13",
@@ -4987,7 +6055,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Glen Ave."
+      "location_printed": "Glen Ave.",
+      "listed": [
+        "2026-11-25",
+        "2026-11-25"
+      ],
+      "listed_since": "Nov. 25, 2026",
+      "new_this_week": false
     },
     {
       "id": "1A083_876:10",
@@ -5019,7 +6093,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "MLK Area"
+      "location_printed": "MLK Area",
+      "listed": [
+        "2024-06-05",
+        "2024-08-21"
+      ],
+      "listed_since": "2024",
+      "new_this_week": false
     },
     {
       "id": "1AA136_986:13",
@@ -5051,7 +6131,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0.6,
-      "location_printed": "Prospect / Williams"
+      "location_printed": "Prospect / Williams",
+      "listed": [
+        "2025-08-27",
+        "2026-01-14"
+      ],
+      "listed_since": "2025–2026",
+      "new_this_week": false
     },
     {
       "id": "11AA81_1061:15",
@@ -5077,7 +6163,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2025-04-16",
+        "2025-09-03"
+      ],
+      "listed_since": "2025",
+      "new_this_week": false
     },
     {
       "id": "U1AA181_1062:13",
@@ -5104,7 +6196,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Yesodei Ct."
+      "location_printed": "Yesodei Ct.",
+      "listed": [
+        "2026-12-16",
+        "2026-12-16"
+      ],
+      "listed_since": "Dec. 16, 2026",
+      "new_this_week": false
     },
     {
       "id": "U1AA181_1062:14",
@@ -5136,7 +6234,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Rt.9 & Cross St."
+      "location_printed": "Rt.9 & Cross St.",
+      "listed": [
+        "2026-12-16",
+        "2026-12-16"
+      ],
+      "listed_since": "Dec. 16, 2026",
+      "new_this_week": false
     },
     {
       "id": "11AA81_1061:16",
@@ -5163,7 +6267,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Spruce Street"
+      "location_printed": "Spruce Street",
+      "listed": [
+        "2026-12-23",
+        "2026-12-23"
+      ],
+      "listed_since": "Dec. 23, 2026",
+      "new_this_week": true
     },
     {
       "id": "U1AA181_1062:18",
@@ -5189,7 +6299,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-12-16",
+        "2026-12-16"
+      ],
+      "listed_since": "Dec. 16, 2026",
+      "new_this_week": false
     },
     {
       "id": "11AA81_1061:10",
@@ -5215,7 +6331,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-12-16",
+        "2026-12-16"
+      ],
+      "listed_since": "Dec. 16, 2026",
+      "new_this_week": false
     },
     {
       "id": "11A81_1061:12",
@@ -5242,7 +6364,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0.2,
-      "location_printed": "Ridge / Park"
+      "location_printed": "Ridge / Park",
+      "listed": [
+        "2026-12-16",
+        "2026-12-16"
+      ],
+      "listed_since": "Dec. 16, 2026",
+      "new_this_week": false
     },
     {
       "id": "11AA81_1061:13",
@@ -5268,7 +6396,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-12-16",
+        "2026-12-16"
+      ],
+      "listed_since": "Dec. 16, 2026",
+      "new_this_week": false
     },
     {
       "id": "U1AA133_982:11",
@@ -5299,7 +6433,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2025-08-06",
+        "2025-12-24"
+      ],
+      "listed_since": "2025",
+      "new_this_week": false
     },
     {
       "id": "1AA039_796:10",
@@ -5325,7 +6465,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2023-08-02",
+        "2023-10-18"
+      ],
+      "listed_since": "2023",
+      "new_this_week": false
     },
     {
       "id": "11AA82_1063:10",
@@ -5357,7 +6503,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Glen Avenue"
+      "location_printed": "Glen Avenue",
+      "listed": [
+        "2026-12-23",
+        "2026-12-23"
+      ],
+      "listed_since": "Dec. 23, 2026",
+      "new_this_week": true
     },
     {
       "id": "U1AA182_1064:1",
@@ -5386,7 +6538,13 @@
       ],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Wilson / Yesodei Ct."
+      "location_printed": "Wilson / Yesodei Ct.",
+      "listed": [
+        "2026-12-23",
+        "2026-12-23"
+      ],
+      "listed_since": "Dec. 23, 2026",
+      "new_this_week": true
     },
     {
       "id": "U1AA182_1064:7",
@@ -5415,7 +6573,13 @@
       ],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Wilson / Yesodei Ct."
+      "location_printed": "Wilson / Yesodei Ct.",
+      "listed": [
+        "2026-12-23",
+        "2026-12-23"
+      ],
+      "listed_since": "Dec. 23, 2026",
+      "new_this_week": true
     },
     {
       "id": "U1AA182_1064:13",
@@ -5441,7 +6605,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-12-23",
+        "2026-12-23"
+      ],
+      "listed_since": "Dec. 23, 2026",
+      "new_this_week": true
     },
     {
       "id": "1AA178_1057:8",
@@ -5468,7 +6638,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Yesodei Court"
+      "location_printed": "Yesodei Court",
+      "listed": [
+        "2026-11-25",
+        "2026-11-25"
+      ],
+      "listed_since": "Nov. 25, 2026",
+      "new_this_week": false
     },
     {
       "id": "1A182_1063:1",
@@ -5503,7 +6679,13 @@
       "location_printed": "Off Massachusetts",
       "areas": [
         "Payne Avenue"
-      ]
+      ],
+      "listed": [
+        "2026-12-23",
+        "2026-12-23"
+      ],
+      "listed_since": "Dec. 23, 2026",
+      "new_this_week": true
     },
     {
       "id": "A1140_993:5",
@@ -5535,7 +6717,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Off Miller Road"
+      "location_printed": "Off Miller Road",
+      "listed": [
+        "2025-09-24",
+        "2026-02-11"
+      ],
+      "listed_since": "2025–2026",
+      "new_this_week": false
     },
     {
       "id": "1A100_907:0",
@@ -5561,7 +6749,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2024-12-18",
+        "2025-05-07"
+      ],
+      "listed_since": "2024–2025",
+      "new_this_week": false
     },
     {
       "id": "1A182_1063:9",
@@ -5588,7 +6782,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Williams St.Area"
+      "location_printed": "Williams St.Area",
+      "listed": [
+        "2026-12-23",
+        "2026-12-23"
+      ],
+      "listed_since": "Dec. 23, 2026",
+      "new_this_week": true
     },
     {
       "id": "U1A182_1064:9",
@@ -5615,7 +6815,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 1.0,
-      "location_printed": "Central / New Central"
+      "location_printed": "Central / New Central",
+      "listed": [
+        "2026-12-23",
+        "2026-12-23"
+      ],
+      "listed_since": "Dec. 23, 2026",
+      "new_this_week": true
     },
     {
       "id": "11A82_1063:11",
@@ -5646,7 +6852,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-12-23",
+        "2026-12-23"
+      ],
+      "listed_since": "Dec. 23, 2026",
+      "new_this_week": true
     },
     {
       "id": "U1T182_1064:8",
@@ -5678,7 +6890,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Cov.:Stratford"
+      "location_printed": "Cov.:Stratford",
+      "listed": [
+        "2026-12-23",
+        "2026-12-23"
+      ],
+      "listed_since": "Dec. 23, 2026",
+      "new_this_week": true
     },
     {
       "id": "1HH181_1061:8",
@@ -5704,7 +6922,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-12-16",
+        "2026-12-16"
+      ],
+      "listed_since": "Dec. 16, 2026",
+      "new_this_week": false
     },
     {
       "id": "1TT129_969:4",
@@ -5730,7 +6954,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2025-07-09",
+        "2025-11-26"
+      ],
+      "listed_since": "2025",
+      "new_this_week": false
     },
     {
       "id": "U1TT176_1055:1",
@@ -5756,7 +6986,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-10-21",
+        "2026-11-11"
+      ],
+      "listed_since": "Oct.–Nov. 2026",
+      "new_this_week": false
     },
     {
       "id": "U1TT182_1064:2",
@@ -5782,7 +7018,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-12-23",
+        "2026-12-23"
+      ],
+      "listed_since": "Dec. 23, 2026",
+      "new_this_week": true
     },
     {
       "id": "UHH1182_1064:4",
@@ -5808,7 +7050,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-12-23",
+        "2026-12-23"
+      ],
+      "listed_since": "Dec. 23, 2026",
+      "new_this_week": true
     },
     {
       "id": "UHH1182_1064:5",
@@ -5835,7 +7083,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "geo_area_miles": 0.6
+      "geo_area_miles": 0.6,
+      "listed": [
+        "2026-12-23",
+        "2026-12-23"
+      ],
+      "listed_since": "Dec. 23, 2026",
+      "new_this_week": true
     },
     {
       "id": "UHH1182_1064:6",
@@ -5862,7 +7116,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Tasha / Howell"
+      "location_printed": "Tasha / Howell",
+      "listed": [
+        "2026-12-23",
+        "2026-12-23"
+      ],
+      "listed_since": "Dec. 23, 2026",
+      "new_this_week": true
     },
     {
       "id": "U1HH182_1064:10",
@@ -5888,7 +7148,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-12-23",
+        "2026-12-23"
+      ],
+      "listed_since": "Dec. 23, 2026",
+      "new_this_week": true
     },
     {
       "id": "U11TT82_1064:11",
@@ -5914,7 +7180,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-12-23",
+        "2026-12-23"
+      ],
+      "listed_since": "Dec. 23, 2026",
+      "new_this_week": true
     },
     {
       "id": "U1HH182_1064:12",
@@ -5941,7 +7213,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Carlton / Central Ave."
+      "location_printed": "Carlton / Central Ave.",
+      "listed": [
+        "2026-12-23",
+        "2026-12-23"
+      ],
+      "listed_since": "Dec. 23, 2026",
+      "new_this_week": true
     },
     {
       "id": "11HH82_1063:14",
@@ -5968,7 +7246,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Congress Street"
+      "location_printed": "Congress Street",
+      "listed": [
+        "2026-12-23",
+        "2026-12-23"
+      ],
+      "listed_since": "Dec. 23, 2026",
+      "new_this_week": true
     },
     {
       "id": "11HH49_1005:11",
@@ -5994,7 +7278,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2025-11-26",
+        "2026-04-15"
+      ],
+      "listed_since": "2025–2026",
+      "new_this_week": false
     },
     {
       "id": "11TT82_1063:2",
@@ -6020,7 +7310,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-12-23",
+        "2026-12-23"
+      ],
+      "listed_since": "Dec. 23, 2026",
+      "new_this_week": true
     },
     {
       "id": "1HH182_1063:3",
@@ -6046,7 +7342,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-12-23",
+        "2026-12-23"
+      ],
+      "listed_since": "Dec. 23, 2026",
+      "new_this_week": true
     },
     {
       "id": "1HH182_1063:4",
@@ -6072,7 +7374,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-12-23",
+        "2026-12-23"
+      ],
+      "listed_since": "Dec. 23, 2026",
+      "new_this_week": true
     },
     {
       "id": "11HH82_1063:5",
@@ -6099,7 +7407,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "geo_area_miles": 0.6
+      "geo_area_miles": 0.6,
+      "listed": [
+        "2026-12-23",
+        "2026-12-23"
+      ],
+      "listed_since": "Dec. 23, 2026",
+      "new_this_week": true
     },
     {
       "id": "11TT82_1063:6",
@@ -6125,7 +7439,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2026-12-23",
+        "2026-12-23"
+      ],
+      "listed_since": "Dec. 23, 2026",
+      "new_this_week": true
     },
     {
       "id": "11TT82_1063:7",
@@ -6155,7 +7475,13 @@
       "location_printed": "Oak & Vine",
       "areas": [
         "Providence Avenue"
-      ]
+      ],
+      "listed": [
+        "2026-12-23",
+        "2026-12-23"
+      ],
+      "listed_since": "Dec. 23, 2026",
+      "new_this_week": true
     },
     {
       "id": "1HH182_1063:8",
@@ -6182,7 +7508,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Bedford Rd. Jackson"
+      "location_printed": "Bedford Rd. Jackson",
+      "listed": [
+        "2026-12-23",
+        "2026-12-23"
+      ],
+      "listed_since": "Dec. 23, 2026",
+      "new_this_week": true
     },
     {
       "id": "11HH82_1063:13",
@@ -6209,7 +7541,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Laurel Avenue"
+      "location_printed": "Laurel Avenue",
+      "listed": [
+        "2026-12-23",
+        "2026-12-23"
+      ],
+      "listed_since": "Dec. 23, 2026",
+      "new_this_week": true
     },
     {
       "id": "URR1182_1064:3",
@@ -6236,7 +7574,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Coventry"
+      "location_printed": "Coventry",
+      "listed": [
+        "2026-12-23",
+        "2026-12-23"
+      ],
+      "listed_since": "Dec. 23, 2026",
+      "new_this_week": true
     },
     {
       "id": "11RR82_1063:12",
@@ -6263,7 +7607,13 @@
       "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "location_printed": "Cov.:Princeton"
+      "location_printed": "Cov.:Princeton",
+      "listed": [
+        "2026-12-23",
+        "2026-12-23"
+      ],
+      "listed_since": "Dec. 23, 2026",
+      "new_this_week": true
     },
     {
       "id": "1R090_890:12",
@@ -6294,7 +7644,13 @@
       "geo": "place",
       "geo_unknown": [],
       "geo_unverified": [],
-      "geo_spread": 0
+      "geo_spread": 0,
+      "listed": [
+        "2024-10-09",
+        "2025-02-26"
+      ],
+      "listed_since": "2024–2025",
+      "new_this_week": false
     }
   ],
   "neighborhoods": [
@@ -13369,5 +14725,18 @@
       "109 Pier Ave"
     ]
   ],
-  "counter": "lakewoodnjrentals"
+  "counter": "lakewoodnjrentals",
+  "issue_dates": {
+    "1011": "2022-12-21",
+    "1015": "2023-01-18",
+    "1030": "2023-05-31",
+    "1087": "2024-09-18",
+    "1168": "2026-08-26",
+    "1177": "2026-11-18",
+    "1178": "2026-11-25",
+    "1179": "2026-12-02",
+    "1180": "2026-12-09",
+    "1181": "2026-12-16",
+    "1182": "2026-12-23"
+  }
 }

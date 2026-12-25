@@ -762,6 +762,7 @@
   .thsort span { font-size: 9px; opacity: .45; letter-spacing: 0; }
   .thsort:hover, .thsort.on { color: var(--accent-ink); } .thsort.on span { opacity: 1; }
   .thsort:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .since { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
   .tag.newtag { background: var(--accent); color: #fff; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tag.newtag { color: #10231A; } }
   :root[data-theme="dark"] .tag.newtag { color: #10231A; }
@@ -1019,6 +1020,9 @@
   function starBtn(x) {
     return '<button type="button" class="star" data-star="' + esc(x.id) + '" aria-pressed="' + (x._star ? "true" : "false") + '" aria-label="' + esc(starLabel(x)) +
       '" title="' + (x._star ? "Saved. Click to remove the star" : "Save this listing") + '">' + STAR_SVG + "</button>";
+  }
+  function sinceLine(x) {
+    return x.listed_since ? '<p class="since">' + esc(LakewoodSearch.listedSince(x)) + "</p>" : "";
   }
   function noteLine(x) {
     return '<div class="mynote" data-noteline="' + esc(x.id) + '"' + (x._note ? "" : " hidden") + "><b>My note:</b> <bdi>" + esc(x._note) + "</bdi></div>";
@@ -1631,6 +1635,7 @@
     if (x.negotiable) tags.push('<span class="tag">Negotiable</span>');
     x._tags.forEach(function (t) { tags.push('<span class="tag' + (t[1] ? " flag" : "") + '">' + esc(t[0]) + "</span>"); });
 
+    var since = sinceLine(x);
     var calls = (x.phones || []).map(function (p) {
       return '<a class="call" href="' + telHref(p) + '"' + areaAttr(x) + '>' +
         phoneIcon(14) + " " +
@@ -1653,7 +1658,7 @@
         '<p class="card__desc">' + esc(x.comments) + "</p>" + noteLine(x) + "</div>" +
         (first ? '<a class="prow__call" href="' + telHref(first) + '"' + areaAttr(x) + ' aria-label="Call ' + esc(first) + " about " + esc(x.location || "this listing") + '">' + phoneIcon(22) + "</a>" : "") +
         '<div class="prow__more">' + (meta.length ? '<div class="card__meta">' + meta.join("") + "</div>" : "") +
-        (extra.length ? '<div class="tags">' + extra.join("") + "</div>" : "") +
+        (extra.length ? '<div class="tags">' + extra.join("") + "</div>" : "") + since +
         '<div class="card__calls">' + calls + (onMapToo ? '<button type="button" class="showmap" data-showmap="' + esc(x.id) + '">Show on map</button>' : "") + "</div>" +
         (x.id === selectedId ? noteBox(x) : "") + "</div>";
       return d;
@@ -1664,7 +1669,7 @@
       '<div class="card__nb"><h3 class="card__loc">' + esc(x.location || "Location in PDF") + "</h3> · " + esc(x.type.replace(" / Attached", "")) + "</div>" +
       (meta.length ? '<div class="card__meta">' + meta.join("") + "</div>" : "") +
       (tags.length ? '<div class="tags">' + tags.join("") + "</div>" : "") +
-      '<p class="card__desc">' + esc(x.comments) + "</p>" + noteLine(x) +
+      '<p class="card__desc">' + esc(x.comments) + "</p>" + since + noteLine(x) +
       '<div class="card__calls">' + calls + '<button type="button" class="softbtn" data-noteopen="' + esc(x.id) + '">' + (x._note ? "Edit note" : "Add note") + "</button></div>" +
       (x.id === noteOpenId ? noteBox(x) : "");
     return d;
@@ -1842,7 +1847,8 @@
       return '<div class="mpop__more">' +
         ((x.phones || []).map(function (p) { return call(x, p); }).join("") || '<div class="mpop__facts">No phone listed — see PDF</div>') +
         (facts ? '<div class="mpop__facts">' + facts + "</div>" : "") +
-        (x.comments ? '<div class="mpop__desc">' + esc(x.comments) + "</div>" : "") + note(x) + "</div>";
+        (x.comments ? '<div class="mpop__desc">' + esc(x.comments) + "</div>" : "") +
+        (x.listed_since ? '<div class="mpop__facts">' + esc(LakewoodSearch.listedSince(x)) + "</div>" : "") + note(x) + "</div>";
     }
     var foot = "<small>Approximate area</small></div>";
     if (g.rows.length === 1) {
@@ -2156,7 +2162,7 @@
         var tg = (x._furnished ? ["Furnished"] : []).concat(x._tags.map(function (t) { return t[0]; })).join(" · ");
         h += '<tr class="detail"><td colspan="' + cols + '"><div class="detail__in"><div class="detail__txt">' + esc(x.comments) +
           (phone ? '<div class="range__val">' + type + (x.utilities_included && x.utilities_included.length ? " · " + esc(x.utilities_included.join(", ")) + " included" : "") + "</div>" : "") +
-          (tg ? '<div class="range__val">' + esc(tg) + "</div>" : "") + '</div>' + (phone ? phones.replace(/<br>/g, "") : "") +
+          (tg ? '<div class="range__val">' + esc(tg) + "</div>" : "") + sinceLine(x) + '</div>' + (phone ? phones.replace(/<br>/g, "") : "") +
           (typeof x.lat === "number" && MAPPED ? '<button type="button" class="showmap" data-showmap="' + esc(x.id) + '">Show on map</button>' : "") +
           (phone ? '<button type="button" class="softbtn" data-star="' + esc(x.id) + '" aria-pressed="' + (x._star ? "true" : "false") + '">' + (x._star ? "\u2605 Saved" : "\u2606 Save") + "</button>" : "") +
           noteBox(x) + "</div></td></tr>";

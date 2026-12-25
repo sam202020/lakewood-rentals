@@ -280,29 +280,72 @@ var LakewoodSearch = (function () {
 
   /** Add the derived (_-prefixed) fields the filters rely on. Mutates and returns the list. */
   // ---- which listings are new ----
-  // A listing's code ends in "..._1057:7": the number before the colon is the Masa U'Matan issue the ad was placed in. It stays
-  // the same while the ad runs and goes up by about one a week (checked across the Aug. 26, Nov. 18 and Nov. 25 lists: 190 of
-  // 194 carried-over ads kept their number, and every ad with the Nov. 25 list's top number was new that week).
+  // An ad's code has two numbers that say when it was placed, as in "11TT81_1061:7" and "U1AA181_1062:13".
+  //  - The digits before the underscore, letters left out (1181 in both), are the issue of the paper the ad was placed for.
+  //  - The number before the colon (1061, 1062) is the batch the ad was entered in: batches fill up in order, about twenty
+  //    ads each, so a week's new ads sit in one, two or three batches, and a batch can begin with a few ads that still
+  //    carry last week's issue number: they were entered after last week's list was made, and nearly all of them are
+  //    renewals, an ad that ran before, entered again under a new code.
+  // The build works out each ad's date and says which are new (`new_this_week`, listed.py). The rule here is for data without
+  // that word. "New this week" is therefore every ad placed for the newest issue, in the batches that issue's ads are in (checked on
+  // the lists of Nov. 25 to Dec. 23, 2026: no ad so marked was in the list of the week before, by its code or by what it
+  // says). An ad of last week's issue in those batches is not new. Until 2026-12-23 the page took the batch for the
+  // issue and marked only the highest batch, which left out a week's earlier batches: 11 of 28 new ads on Dec. 2, 10
+  // of 29 on Dec. 16, 14 of 27 on Dec. 23. The order "newest first" goes by batch, which is the order the ads came in.
   function issueNumber(x) {
     var m = /(\d{3,4}):\d+$/.exec(String(x.id || ""));
     return m ? +m[1] : null;
   }
-  /** This week's issue number: the highest one that at least 3 listings share (a single garbled code must not count). */
-  function newestIssue(listings) {
-    var count = {}, best = null;
-    listings.forEach(function (x) { var n = issueNumber(x); if (n !== null) count[n] = (count[n] || 0) + 1; });
-    Object.keys(count).forEach(function (k) { if (count[k] >= 3 && (best === null || +k > best)) best = +k; });
+  /** The issue of the paper an ad was placed for: "11TT81_1061:7" and "U1AA181_1062:13" are both 1181. null if unreadable. */
+  function paperIssue(x) {
+    var m = /^([^_]*)_+\d+:\d+$/.exec(String(x.id || "")), d = m ? m[1].replace(/\D/g, "") : "";
+    return d.length >= 3 && d.length <= 5 ? +d : null;
+  }
+  /** The highest value of `number(x)` that at least 3 listings share (a single garbled code must not count), or null. */
+  function highestShared(listings, number) {
+    var best = null;
+    Object.keys(sharedBy(listings, number)).forEach(function (k) { if (best === null || +k > best) best = +k; });
     return best;
   }
-  /** Newest first: later issue first, then the list's own order; a listing without a code number goes last. */
+  /** The values of `number(x)` that at least 3 listings share, as {value: true}. */
+  function sharedBy(listings, number) {
+    var count = {}, out = {};
+    listings.forEach(function (x) { var n = number(x); if (n !== null) count[n] = (count[n] || 0) + 1; });
+    Object.keys(count).forEach(function (k) { if (count[k] >= 3) out[k] = true; });
+    return out;
+  }
+  /** The highest batch number that at least 3 listings share. Only the fallback for codes that show no issue. */
+  function newestIssue(listings) { return highestShared(listings, issueNumber); }
+  /** The batches this week's new ads are in, as {batch: true}, or null when the codes show no issue of the paper. A batch
+   *  counts when it holds an ad of the newest issue and lies within 3 of the batch that the middle one of those ads is in:
+   *  one misread code, far from the others, never makes an old batch new. */
+  function newBatches(listings) {
+    var issue = highestShared(listings, paperIssue), per = {}, total = 0;
+    if (issue === null) return null;
+    listings.forEach(function (x) {
+      var b = issueNumber(x);
+      if (b !== null && paperIssue(x) === issue) { per[b] = (per[b] || 0) + 1; total++; }
+    });
+    var batches = Object.keys(per).map(Number).sort(function (a, b) { return a - b; }), seen = 0, middle = null, out = {};
+    batches.forEach(function (b) { if (middle === null && (seen += per[b]) * 2 >= total) middle = b; });
+    batches.forEach(function (b) { if (Math.abs(b - middle) <= 3) out[b] = true; });
+    return out;
+  }
+  /** "Listed since Dec. 9, 2026", or "" for an ad whose date is not known. */
+  function listedSince(x) { return x.listed_since ? "Listed since " + x.listed_since : ""; }
+  /** Newest first: later batch first, then the list's own order; a listing without a code number goes last. */
   function newestFirst(a, b) { return (b._issue || 0) - (a._issue || 0) || a._i - b._i; }
 
   function enrich(listings) {
-    var newest = newestIssue(listings);
+    var batches = newBatches(listings), newest = batches ? null : newestIssue(listings);
+    var issue = batches ? highestShared(listings, paperIssue) : null, issues = batches ? sharedBy(listings, paperIssue) : {};
     listings.forEach(function (x, i) {
       x._i = i;
       x._issue = issueNumber(x);
-      x._new = newest !== null && x._issue !== null && x._issue >= newest;
+      var placed = paperIssue(x);
+      x._new = typeof x.new_this_week === "boolean" ? x.new_this_week
+        : batches ? !!batches[x._issue] && (placed === issue || !issues[placed])        // an ad of another real issue is a renewed one
+        : newest !== null && x._issue !== null && x._issue >= newest;
       x._baths = bathNum(x.baths);
       x._text = glueSlashes([x.location, x.comments, (x.phones || []).join(" "), x.type].join(" "));
       x._words = wordsOf(x._text).filter(function (w, i, a) { return a.indexOf(w) === i; });
@@ -1161,6 +1204,9 @@ var LakewoodSearch = (function () {
     sortRows: sortRows,
     nextColumnSort: nextColumnSort,
     issueNumber: issueNumber,
+    paperIssue: paperIssue,
+    newBatches: newBatches,
+    listedSince: listedSince,
     newestIssue: newestIssue,
     TYPE_ORDER: TYPE_ORDER,
     COLUMN_SORTS: COLUMN_SORTS,

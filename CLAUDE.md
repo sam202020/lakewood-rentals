@@ -439,11 +439,31 @@ such as "Outside Brookwd 1" counts under its neighbourhood (Brookwood 1, through
 
 ## Default order is newest first (owner, 2026-11-26)
 
-The number before the colon in a listing's code (`11TT78_1057:7` -> 1057) is the Masa U'Matan issue the ad was placed in: it stays while the ad runs and
-rises about one a week (checked on the Aug. 26, Nov. 18 and Nov. 25 lists). `issueNumber` / `newestIssue` (highest number at least 3 ads share) /
-`newestFirst` in search-core.js: newest issue first, list order within an issue, ads without a code number last; ties in every other sort are newest
-first too (in nearest-first, listings at the same spot that name the picked place come before the others, then newest). This week's ads get a "New this week" tag (cards) / "New" (table). Nothing is stored between weeks, so the weekly routine needs no change.
-If the codes ever change shape, the tags disappear and the order falls back to the list order: check this when that happens.
+An ad's code has two numbers that say when it was placed (`11TT81_1061:7`). **The digits before the underscore, letters left out
+(1181), are the issue of the paper**, up by exactly one with every list. **The number before the colon (1061) is the batch it was
+entered in** (`issueNumber`, a name from before this was understood): about twenty ads each, so a week's new ads sit in one to three
+batches. Both stay while the ad runs. The default order is newest batch first, list order within a batch, ads without a code last
+(`newestFirst`); ties in every other sort are newest first too (in nearest-first, listings at the same spot that name the picked
+place come before the others, then newest).
+
+## "Listed since" and "New this week" (listed.py; owner, 2026-12-24)
+
+Every ad says when it was first listed: "Listed since Dec. 9, 2026" (cards, an opened table row, a phone's map pop-up, the search
+pages). `listed.mark` sets `listed` ([first, last] possible day), `listed_since` (the words) and `new_this_week` on each ad.
+- **The date comes from the issue number.** `data/issue_dates.json` holds the issues whose date was read from a real list (Dec. 2022 to
+  Dec. 2026); the build remembers later ones by itself in `listings.json` (`issue_dates`), so the weekly routine needs no change.
+  The paper skips some weeks (3 between Aug. 26 and Nov. 18, 2026; about nine a year), so an issue between two known ones is a
+  **range, never a guess**: "Sept.–Oct. 2026", "2025", "2022 or earlier". An old PDF makes its weeks exact: add its newest issue
+  (the highest one three ads share) and its date to that file.
+- **A renewed ad has a new code and keeps its first date.** The build looks for each ad in the `listings.json` it replaces: by code, by
+  code without the type letters (the paper redraws them), or by its phone, place and words (`ad_print`). Where the remembered date and the
+  code disagree, the remembered one stays. The marks of the Dec. 23 list were made by replaying the seven lists saved in git.
+- **"New this week" = first listed in this list.** An ad of last week's issue that was not in last week's list was entered late and
+  is new now. Until 2026-12-24 only the highest batch was tagged: 13 ads on Dec. 23, where 28 were new. `newBatches` in
+  search-core.js answers from the codes alone, only for data without `new_this_week`.
+- A code whose issue and batch do not fit each other was misread (`10RR64_1032:16`): neither is believed, and the ad is dated by the
+  list it first stood in.
+- An older ad that comes back after weeks away keeps its old code, so it is not new and shows its old date.
 
 ## Numbers glued into a description
 

@@ -80,6 +80,8 @@ def listing_html(x, i):
         parts.append(f'<p class="text">{description(x["comments"], i["area"])}</p>')
     if x.get("utilities_included"):
         parts.append(f'<p class="facts">Landlord pays: {esc(", ".join(x["utilities_included"]))}</p>')
+    if x.get("listed_since"):
+        parts.append(f'<p class="small">Listed since {esc(x["listed_since"])}</p>')
     parts.append('<p class="call">' + " ".join(phone_button(p, i["area"]) for p in x.get("phones") or []) + "</p></li>")
     return "".join(parts)
 

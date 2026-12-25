@@ -14,6 +14,7 @@ import argparse, json, pathlib, re, shutil, subprocess, sys, datetime
 
 import checks
 import geo
+import listed
 import pages
 import parse as P
 import seo
@@ -36,11 +37,13 @@ def counter_code(path=ROOT / "data" / "analytics.json"):
     return code if re.fullmatch(r"[a-z0-9][a-z0-9-]{0,62}", code) else ""
 
 
-def previous_count():
+def previous_build():
+    """The listings.json this build replaces, or {} when there is none to read."""
     try:
-        return json.loads(DATA.read_text()).get("count")
+        old = json.loads(DATA.read_text())
     except (OSError, ValueError):
-        return None
+        return {}
+    return old if isinstance(old, dict) else {}
 
 
 def locate(listings, places):
@@ -193,8 +196,12 @@ def main():
 
     places = geo.load_places()
     centers = locate(listings, places)
+    previous = previous_build()
+    issue_dates = listed.mark(listings, list_date, previous)       # "Listed since" and "New this week"
+    if not previous.get("listings"):
+        print("WARN: no earlier listings.json to read, so a renewed ad shows the date of its new code")
 
-    errors, warnings = checks.check(listings, previous_count())
+    errors, warnings = checks.check(listings, previous.get("count"))
     for w in warnings:
         print(f"WARN: {w}")
     if errors:
@@ -209,7 +216,9 @@ def main():
     geo.NEIGHBORHOODS_SEEN_FILE.write_text(
         json.dumps(sorted(n["name"] for n in data["neighborhoods"]), indent=2, ensure_ascii=False) + "\n")
     # listings.json stays small and readable: the street lines live in streets.json and only go into the page
-    DATA.write_text(json.dumps({k: v for k, v in data.items() if k != "streets"}, indent=2, ensure_ascii=False))
+    # (issue_dates is for the next build: listed.py)
+    DATA.write_text(json.dumps({**{k: v for k, v in data.items() if k != "streets"}, "issue_dates": issue_dates},
+                               indent=2, ensure_ascii=False))
 
     OUT.write_text(render_page(data))
     # for search engines, next to the page

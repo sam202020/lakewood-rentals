@@ -2262,6 +2262,94 @@ test("newest first on this week's list: about a batch of new ads, all at the top
   assert.ok(sorted.slice(0, fresh).every((x) => x._new));
 });
 
+// The codes of the Dec. 16, 2026 list's last three batches, as printed. Batch 1061 opens with three ads that still carry
+// last week's issue (1180). They are renewals: each was in the Dec. 9 list word for word under an older code
+// (1AA002_726:6, 1AA009_740:12, 9TT46_665:13), so on Dec. 16 they are not new.
+const RENEWED = ["1AA180_1061:1", "1AA180_1061:3", "11TT80_1061:4"];
+const DEC16 = {
+  1060: ["U1AA180_1060:15", "U1AA180_1060:19", "1AA180_1060:4", "11A80_1060:11", "1A180_1060:7", "1A180_1060:8", "U11TT80_1060:13", "U11TT80_1060:16",
+         "U11TT80_1060:17", "U1HH180_1060:18", "1HH180_1060:1", "1HH180_1060:2", "11TT80_1060:3", "1HH180_1060:6"],
+  1061: ["1AA180_1061:1", "1AA180_1061:3", "11TT80_1061:4", "11TT81_1061:7", "1HH181_1061:8", "1H181_1061:5", "1H181_1061:6", "11A81_1061:14",
+         "1AA181_1061:9", "11AA81_1061:10", "11AA81_1061:11", "11A81_1061:12", "11AA81_1061:13"],
+  1062: ["UHH1181_1062:1", "UHH1181_1062:2", "UHH1181_1062:4", "UHH1181_1062:7", "U11TT81_1062:10", "U11TT81_1062:12", "U1HH181_1062:15",
+         "URR1181_1062:3", "UH1181_1062:6", "U1A181_1062:11", "U1AA181_1062:13", "U1AA181_1062:14", "U1AA181_1062:5"]
+};
+const OLDER = ["1HH178_1058:2", "11HH79_1058:18", "U1AA179_1059:5", "U1AA179_1059:9", "1HH074_858:4", "1A070_848:15", "1R172_1049:4", "p2r18"];
+const dec16 = (more) => S.enrich(OLDER.concat(DEC16[1060], DEC16[1061], DEC16[1062], more || []).map((id) => L({ id })));
+const newIds = (rows) => rows.filter((x) => x._new).map((x) => x.id);
+
+test("new this week: the issue is the digits before the underscore, the batch the number before the colon", () => {
+  assert.equal(S.paperIssue({ id: "11TT81_1061:7" }), 1181);
+  assert.equal(S.paperIssue({ id: "U1AA181_1062:13" }), 1181);
+  assert.equal(S.paperIssue({ id: "UHH1181_1062:1" }), 1181);
+  assert.equal(S.paperIssue({ id: "1AA180_1061:3" }), 1180);
+  assert.equal(S.paperIssue({ id: "1A070_848:15" }), 1070);
+  assert.equal(S.paperIssue({ id: "AA943_663:9" }), 943);                                    // an ad that has run for years
+  for (const id of ["p2r18", "RCF916:9", "", undefined, "a_1057:1", "1AA1811234_1062:1"]) assert.equal(S.paperIssue({ id }), null, String(id));
+  assert.equal(S.issueNumber({ id: "U1AA181_1062:13" }), 1062);
+});
+
+test("new this week: every ad of the newest issue, in each batch that holds them (Dec. 16: both batches, not only the last)", () => {
+  const rows = dec16();
+  assert.deepEqual(S.newBatches(rows), { 1061: true, 1062: true });
+  const fresh = DEC16[1061].concat(DEC16[1062]).filter((id) => !RENEWED.includes(id));
+  assert.deepEqual(newIds(rows).sort(), fresh.slice().sort());                          // 23 here; the rule before marked the 13 of batch 1062
+  assert.equal(fresh.length, 23);
+  for (const id of RENEWED) assert.ok(!rows.find((x) => x.id === id)._new, id + ": last week's issue in this week's batch is a renewed ad");
+  assert.ok(!rows.find((x) => x.id === "1HH180_1060:6")._new, "last week's batch");
+  const order = S.sortRows(rows.slice(), "default").map((x) => S.issueNumber(x));
+  assert.deepEqual(order.slice(0, 26), Array(13).fill(1062).concat(Array(13).fill(1061)));      // newest first goes by batch
+  assert.equal(order[order.length - 1], null);                                                    // no code: last
+});
+
+test("new this week: one misread code never makes an old batch new, or a new issue", () => {
+  // an ad of the newest issue whose batch number came out garbled (771), and the real old ads of that batch
+  let rows = dec16(["U1AA181_771:4", "1A070_771:2", "1A070_771:9"]);
+  assert.deepEqual(S.newBatches(rows), { 1061: true, 1062: true });
+  assert.deepEqual(newIds(rows).filter((id) => /_771:/.test(id)), []);
+  // one code that reads as a far higher issue is not "the newest issue": three ads must share it
+  rows = dec16(["U1AA999_1062:20", "U1AA999_640:1"]);
+  assert.deepEqual(S.newBatches(rows), { 1061: true, 1062: true });
+  assert.ok(!rows.find((x) => x.id === "U1AA999_640:1")._new);
+  // ... and it takes no tag away: the week's 23 new ads keep theirs, and the garbled one has the tag its batch gives it
+  assert.deepEqual(newIds(rows).sort(), DEC16[1061].concat(DEC16[1062], ["U1AA999_1062:20"]).filter((id) => !RENEWED.includes(id)).sort());
+  assert.equal(newIds(dec16(["11TT82_1062:30"])).length, 24);                           // read as next week's issue: the same
+  // next week: three ads of issue 1182 in a new batch are the new ones, and last week's batches are not
+  rows = dec16(["11AA82_1063:10", "1A182_1063:1", "11TT82_1063:2", "11AA81_1061:15"]);
+  assert.deepEqual(S.newBatches(rows), { 1063: true });
+  assert.deepEqual(newIds(rows).sort(), ["11AA82_1063:10", "11TT82_1063:2", "1A182_1063:1"]);
+});
+
+test("new this week: what the build says goes before the code's own answer", () => {
+  const rows = S.enrich(DEC16[1062].concat(OLDER).map((id) => L({ id, new_this_week: id === "p2r18" })));
+  assert.deepEqual(newIds(rows), ["p2r18"]);
+});
+
+test("listed since: in an opened table row, on a card and in a phone's map pop-up, and nothing for an ad without a date", () => {
+  assert.equal(S.listedSince({ listed_since: "Dec. 9, 2026" }), "Listed since Dec. 9, 2026");
+  assert.equal(S.listedSince({}), "");
+  assert.equal((templateHtml.match(/sinceLine\(x\)/g) || []).length, 3);          // its definition, the cards, the table
+  const rows = onePinAndAnother().map((x, i) => (i ? x : Object.assign({}, x, { listed_since: "Sept.\u2013Oct. 2026" })));
+  const page = mapOf(true, rows);
+  page.pin(AT).tap();
+  page.tapRow("a");
+  assert.match(page.popup().html, /Listed since Sept\.\u2013Oct\. 2026/);
+  assertOurMarkup(page.popup().html);
+  page.tapRow("b");
+  assert.doesNotMatch(page.popup().html, /Listed since/);
+  page.showTable();                                                              // opens the row last picked on the map
+  assert.doesNotMatch(page.el("tablewrap").innerHTML, /Listed since/);
+});
+
+test("listed since: the Table's opened row says it", () => {
+  const rows = onePinAndAnother().map((x) => Object.assign({}, x, { listed_since: "2024 or earlier" }));
+  const page = mapOf(true, rows);
+  page.pin(AT).tap();
+  page.tapRow("a");
+  page.showTable();
+  assert.equal((page.el("tablewrap").innerHTML.match(/Listed since 2024 or earlier/g) || []).length, 1);
+});
+
 // ---- anonymous visit and call-tap counts ---------------------------------------
 test("counting: only the public site, never a device switched off with #nocount", () => {
   assert.equal(S.countsHere("lakewoodnjrentals.com", null), true);
