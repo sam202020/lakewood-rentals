@@ -161,7 +161,9 @@
   "aka": [
    "Bais Shalom",
    "BMG Beis Shalom",
-   "BMG Alumni"
+   "BMG Alumni",
+   "Bais Sholom",
+   "Beis Sholom"
   ]
  },
  "beaver crossing": {
@@ -988,7 +990,10 @@
   "source": "manual",
   "match": "North Apple Street, Lakewood Township, Ocean County, New Jersey, 08701, United States",
   "kind": "highway/residential",
-  "note": "Checked on Google Maps: matches the OSM pin."
+  "note": "Checked on Google Maps: matches the OSM pin.",
+  "aka": [
+   "North Apple"
+  ]
  },
  "negba st": {
   "name": "Negba St",
@@ -1567,7 +1572,10 @@
   "source": "manual",
   "match": "West Kennedy Boulevard, Lakewood Township, Ocean County, New Jersey, 07831, United States",
   "kind": "highway/residential",
-  "note": "Checked on Google Maps (W Kennedy Blvd); replaced OSM pin 40.10816,-74.23164."
+  "note": "Checked on Google Maps (W Kennedy Blvd); replaced OSM pin 40.10816,-74.23164.",
+  "aka": [
+   "West Kennedy"
+  ]
  },
  "westgate": {
   "name": "Westgate",
@@ -2706,5 +2714,27 @@
   "lng": -74.19673,
   "source": "manual",
   "note": "Owner 2026-12-23: Village Park is Cabinfield Circle (off Brook Road, southwest of County Line Road). Google Maps, checked 2026-12-23: Cabinfield Cir, Lakewood 08701 (40.1028858,-74.1967287); Google has no place called Village Park. A neighbourhood name: the street itself is offered from streets.json. Dec. 23, 2026 list."
+ },
+ "wilson avenue": {
+  "name": "Wilson Avenue",
+  "lat": 40.06787,
+  "lng": -74.20217,
+  "source": "manual",
+  "note": "Printed 'Wilson / Yesodei Ct.' (Dec. 9 and Dec. 16, 2026 lists). A Lakewood Township street that no map shows: a 50-ft right-of-way on the Township tax map (sheet 110.01) and in the Township street list, running north-south one block (about 230 ft) west of Yesodei Court, between Lakewood Commons (Coles Way) and the Yesodei Court blocks; woods until 2025. Planning Board file SD 2605, 'Yesodei Court & Wilson Avenue' (Block 821 Lot 1, approved 2025-01-07): 18 townhouses, 13 of them facing Wilson Avenue; the applicant's cover letter is headed 'Wilson Ave / Yesodei Ct', and the tax lists address 17 of the 18 homes 101-152 Wilson Avenue (the other is 136 Yesodei Court). Found 2026-12-16 (the owner did not know the name) and saved on the owner's say-so. APPROXIMATE: Google Maps, checked 2026-12-16, has no Wilson Avenue in Lakewood and its satellite picture still shows woods; this point is the middle of the stretch built beside the new homes, worked out from the state parcel outline and the approved plan. Not in streets.json (OpenStreetMap does not have it): when it is, set \"hide\": true here; when Google Maps shows the street, take the point from Google.",
+  "aka": [
+   "Wilson",
+   "Wilson Ave"
+  ]
+ },
+ "wilson yesodei ct": {
+  "name": "Wilson Avenue & Yesodei Court",
+  "lat": 40.06787,
+  "lng": -74.2018,
+  "source": "manual",
+  "note": "Printed 'Wilson / Yesodei Ct.' (the spellings with Ave. or Avenue, in either order, find this point too): a brand-new townhouse among the 18 built between Wilson Avenue and Yesodei Court (Planning Board file SD 2605, Block 821; see 'wilson avenue'). APPROXIMATE: the centre of the 18 homes, worked out from the state parcel outline and the approved plan (every home is within about 225 ft of it); which of the 18 is advertised is not known. Google Maps, checked 2026-12-16: no Wilson Avenue, woods in the satellite picture; the nearest address it knows, 136 Yesodei Ct (one of the 18, 'not precise'), is at 40.0677014,-74.2015303, 0.02 mi from this point. Not a suggestion of its own: the drop-down offers Wilson Avenue and Yesodei Court.",
+  "aka": [
+   "Wilson Ave / Yesodei Ct",
+   "Wilson Avenue / Yesodei Court"
+  ]
  }
 }

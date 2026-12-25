@@ -493,11 +493,20 @@ test("the computer's switch reads Table | Map, and Cards only when there is no m
 });
 
 test("template: phone rows, table call buttons and map pop-ups all file a call tap", () => {
-  for (const cls of ["prow__call", "tcall", "call", "mpop__call"])
-    assert.ok(templateHtml.includes(`<a class="${cls}" href="' + telHref(`), cls);
-  assert.match(templateHtml, /class="prow__call" href="' \+ telHref\(first\) \+ '"' \+ areaAttr\(x\)/);
-  assert.match(templateHtml, /class="tcall" href="' \+ telHref\(first\) \+ '"' \+ areaAttr\(x\)/);
-  assert.match(templateHtml, /class="mpop__call" href="' \+ telHref\(p\) \+ '"' \+ areaAttr\(x\)/);
+  // every call link is written by one of two functions, and each puts the listing's area on it for the counter
+  assert.match(templateHtml, /'<a class="' \+ cls \+ '" href="' \+ telHref\(p\) \+ '"' \+ attrs \+ ">"/);                 // contactLinks
+  assert.match(templateHtml, /'<a class="' \+ cls \+ '" href="' \+ telHref\(p\) \+ '"' \+ areaAttr\(x\) \+ ' aria-label="Call '/);   // firstContact
+  assert.match(templateHtml, /class="mpop__call" href="' \+ telHref\(p\) \+ '"' \+ areaAttr\(x\)/);                          // a computer's short pop-up
+  for (const cls of ["prow__call", "tcall"]) assert.ok(templateHtml.includes(`firstContact(x, ct, "${cls}", `), cls);
+  const uses = [...templateHtml.matchAll(/contactLinks\(([^;\n]*?), (?:14|15|0), (areaAttr\(x\)|' data-nocount="1"')(?:, own)?\)/g)].map((m) => m[2]);
+  assert.equal(uses.length, 4);                                         // cards, a phone's pop-up, the table, "No longer listed"
+  assert.equal([...templateHtml.matchAll(/contactLinks\(/g)].length, 5);      // those four and the function itself: no use this test does not see
+  assert.equal(uses.filter((a) => a === "areaAttr(x)").length, 3);
+  assert.equal(uses.filter((a) => a.includes('data-nocount="1"')).length, 1);      // a listing that has left the list is never counted
+  // a text link is not a call: the counter hears only tel: links, and no text link is one
+  assert.match(templateHtml, /e\.target\.closest\('a\[href\^="tel:"\]'\)/);
+  assert.equal(count(templateHtml, `href="' + smsHref(p) + '"`), 3);              // contactLinks, firstContact, the short pop-up
+  assert.doesNotMatch(templateHtml, /href="' \+ smsHref\(p\) \+ '"' \+ (?:areaAttr|attrs)/);
 });
 
 // ---- the map's pop-ups (owner, 2026-12-13: on a phone, tapping a listing in a spot that several share showed nothing) ----
@@ -723,7 +732,7 @@ test("template: the pop-up's layout does not depend on the screen's height", () 
   }
   assert.doesNotMatch(sheet, /\.mpop[^{]*\{[^}]*\border:/);                       // and nothing in a pop-up is drawn out of the page's order
   // what follows the last number keeps clear of its button
-  assert.ok(sheet.includes(".mpop__more a.mpop__call + div { margin-top: 8px; }"));
+  assert.ok(sheet.includes(".mpop__more > a.mpop__call + div, .mpop__more > .callpair + div { margin-top: 8px; }"));
 });
 
 // ---- the page itself: its whole script, as written, run against stand-ins for the browser and for Leaflet ----
@@ -763,8 +772,8 @@ function whatever(known) {
  *  5. a pin taken off the map loses its pop-up and cannot open it again;
  *  6. a pop-up has its own copy of the options it was made with, and L.setOptions changes them.
  *  And two things of the page's own style sheet: while a pop-up's text has the class "mpop--moved", taps do not reach
- *  its call links, and while it has the class "mpop--wait", taps do not reach
- *  its rows and links (pointer-events: none).
+ *  its call links or the Text links beside them (both have the class "mpop__call"), and while it has the class
+ *  "mpop--wait", taps do not reach its rows and links (pointer-events: none).
  *  A ResizeObserver here speaks only when a test says the map changed size (mapResized), not once when it starts to watch.
  *  The map's pictures load, as on the site, unless a test says they are blocked (`how.noPictures`): then the page draws the
  *  streets itself four seconds after the map is built, and its legend says so. `how.cannotFly`: a browser that cannot animate the map.
@@ -774,7 +783,7 @@ function openPage(phone, listings, saved, how) {
   assert.match(templateHtml, /leaflet\/1\.9\.4\/leaflet\.min\.js/, "another Leaflet: check the six things above against it");
   assert.ok(templateHtml.includes("#map .mpop--wait { pointer-events: none; }"));
   assert.ok(templateHtml.includes("#map .mpop--moved a.mpop__call { pointer-events: none; }"));
-  const els = {}, store = Object.assign({}, saved), counted = [], onMapEvent = {}, heardByPage = [], START = Date.UTC(2026, 11, 13, 17);
+  const els = {}, store = Object.assign({}, saved), counted = [], onMapEvent = {}, heardByPage = [], made = [], START = Date.UTC(2026, 11, 13, 17);
   let open = null, pins = [], timers = [], now = 0, ticket = 0, moved = 0, flight = 0, cut = false, stray = null, atStray = null, legendHigh = 29;
   const watching = [];                                 // what the page asked a ResizeObserver to tell it
   let resizing = false, rowsTop = 0;                   // where on the screen a pop-up's rows are drawn (all at one height: there is no layout)
@@ -814,7 +823,8 @@ function openPage(phone, listings, saved, how) {
   // thing itself, then on the way up Leaflet's own listener on the map (it was there first), the page's, and the page's on the document
   const click = (target) => {
     const stopped = (cls) => open && target.pop === open && open.box.classList.contains(cls);              // the page's style rules
-    if (stopped("mpop--wait") || (stopped("mpop--moved") && target.closest('a[href^="tel:"]'))) target = open.frame;
+    const contactLink = target.getAttribute && /\bmpop__call\b/.test(target.getAttribute("class") || "");      // a call link, or a text link beside it
+    if (stopped("mpop--wait") || (stopped("mpop--moved") && contactLink)) target = open.frame;
     if (target.focus) target.focus();                                              // a click leaves the keyboard on the button
     const e = { type: "click", target, timeStamp: now }, on = (list, capture) => list.filter((l) => l.type === "click" && l.capture === capture).forEach((l) => inPage(l.fn, e));
     on(heardByPage, true); on(el("map").heard, true);
@@ -830,6 +840,7 @@ function openPage(phone, listings, saved, how) {
     later(wait);
   };
   el("payload").textContent = JSON.stringify(Object.assign(pagePayload(), { listings, count: listings.length }));
+  el("fineprint").parentNode = whatever({});          // the fine print is always inside the list or the table, which the page puts it in
   // the phone's map pane: under a 158px header; the legend is one line (29px) high and ends 104px above the bottom edge
   const legend = whatever({ getBoundingClientRect: () => ({ top: 812 - 104 - legendHigh, bottom: 812 - 104, height: legendHigh }) });
   Object.assign(el("mappane"), { querySelector: (sel) => (sel === ".mappane__note" ? legend : null), getBoundingClientRect: () => ({ top: 158, bottom: 812, height: 654, width: 375 }) });
@@ -901,8 +912,16 @@ function openPage(phone, listings, saved, how) {
                          panBy: (by, o) => { assert.ok(o && o.animate === false, "the page only moves the map by hand at once"); return jump(); },
                          getContainer: () => el("map"), getZoom: () => 13, closePopup: () => { open = null; } });
   for (const name of ["stop", "flyTo", "panTo", "setZoom", "zoomIn", "zoomOut", "setZoomAround", "panInsideBounds", "fitWorld"]) MAP[name] = notModelled(name);
+  // a computer's filter drop-downs and a phone's chips: the page writes on each what is chosen (refreshDrops)
+  const drops = ["type", "beds", "rent", "utils", "more"].map((k) => {
+    const val = element(), btn = element();
+    return Object.assign(element(), { kind: k, val, getAttribute: (n) => (n === "data-drop" ? k : null), querySelector: (sel) => (sel === ".fdrop__val" ? val : btn) });
+  });
+  const chips = ["beds", "rent", "type"].map((k) => Object.assign(element(), { kind: k, getAttribute: (n) => (n === "data-group" ? k : null) }));
   Object.assign(page, { getElementById: el, body: (els.body = element()), documentElement: element(), activeElement: null, addEventListener: hears(heardByPage),
-                        querySelector: () => element(), querySelectorAll: () => [], createElement: element, createDocumentFragment: element });
+                        querySelector: () => element(), querySelectorAll: (sel) => (sel === ".fdrop" ? drops : sel === ".pchip" ? chips : []),
+                        createElement: () => { const e = element(); made.push(e); return e; },
+                        createDocumentFragment: element });
   sandbox = vm.createContext({
     LakewoodSearch: S, LakewoodNotes: require("../site/notes-sync.js"), crypto: globalThis.crypto, console, setTimeout, clearTimeout, Date: Clock,
     LF: whatever({ map: () => MAP, marker, layerGroup, divIcon: (o) => o, setOptions: (o, options) => Object.assign(o.options, options), Browser: { any3d: !cannotFly },
@@ -923,6 +942,7 @@ function openPage(phone, listings, saved, how) {
   const part = (what, test) => { const p = open && open.parts.find(test); assert.ok(p, "no " + what + " in an open pop-up"); return p; };
   const row = (id) => part("row for " + id, (p) => p.getAttribute("data-pick") === id);
   const call = (digits) => part("call link for " + digits, (p) => p.getAttribute("href") === "tel:+1" + digits);
+  const text = (digits) => part("text link for " + digits, (p) => p.getAttribute("href") === "sms:+1" + digits);
   return {
     el, store, counted, moves: () => moved, cutFlights: () => { cut = true; }, wait: (ms) => later(ms),
     strayMoveIn: (ms) => { stray = ms; }, atStrayMove: () => atStray,               // another move of the map ends `ms` into the next flight
@@ -932,12 +952,66 @@ function openPage(phone, listings, saved, how) {
     legendIs: (high) => { legendHigh = high; },
     rowsAt: (top) => { rowsTop = top; },                                            // from the next draw on, a pop-up's rows are this far down the screen
     showMap: () => (phone ? press("viewbar", "data-view", "map") : press("modeToggle", "data-mode", "cards")),
+    // the "My notes" chip (the page hears it on the document), and the "No longer listed" section it then shows
+    pressMine: () => {
+      const chip = { id: "mineBtn", getAttribute: () => null, hasAttribute: () => false };
+      later(1000);
+      heardByPage.filter((l) => l.type === "click").forEach((l) => inPage(l.fn, { type: "click", timeStamp: now, target: { closest: (sel) => (sel.includes("#mineBtn") ? chip : null) } }));
+      later();
+    },
+    goneHtml: () => { const e = made.find((m) => m.className === "gone"); return e ? e.innerHTML : ""; },
     showTable: (wait, gap) => (phone ? press("viewbar", "data-view", "table", wait, gap) : press("modeToggle", "data-mode", "table", wait, gap)),
+    // the cards: a phone's List, a computer's cards beside the map
+    showList: (wait, gap) => (phone ? press("viewbar", "data-view", "cards", wait, gap) : press("modeToggle", "data-mode", "cards", wait, gap)),
+    // the visitor types in the search box: the rows the drop-down under it then offers, each as "name | what it is"
+    // A browser runs the page's own handler first (q.oninput: what the words mean, and the list drawn again), then the
+    // listeners (the drop-down). The line under the box after it is `under()`: "Nearest first to X ...", "Did you
+    // mean X? ...", or "" while the words stay a word search.
+    typeSearch: (text) => {
+      const from = made.length, near = el("nearStatus"), UNSET = "\u0000";
+      const was = near.innerHTML === "" ? String(near.textContent) : String(near.innerHTML).replace(/<[^>]+>/g, "");
+      el("q").value = text;
+      near.innerHTML = near.textContent = UNSET;                                  // which of the two the page writes, if either
+      assert.equal(typeof el("q").oninput, "function", "the page no longer handles a typed word in q.oninput");
+      inPage(el("q").oninput, { type: "input", target: el("q") });
+      const line = near.innerHTML !== UNSET ? String(near.innerHTML).replace(/<[^>]+>/g, "") : near.textContent !== UNSET ? String(near.textContent) : was;
+      near.innerHTML = ""; near.textContent = line;                               // as a browser leaves it: one text, however it was written
+      el("q").heard.filter((l) => l.type === "input").forEach((l) => inPage(l.fn, { type: "input", target: el("q") }));
+      return made.slice(from).map((m) => String(m.innerHTML)).filter((h) => h.includes("sugg__name"))
+        .map((h) => unescaped(h.replace(/<\/span><span[^>]*>/, " | ").replace(/<[^>]+>/g, "")));
+    },
+    under: () => unescaped(String(el("nearStatus").textContent)),                 // the line under the search box, after typeSearch
+    // a key pressed in the search box (Enter, ArrowDown ...): true when the page took the key for itself
+    pressKey: (key) => {
+      let taken = false;
+      later(1000);
+      el("q").heard.filter((l) => l.type === "keydown").forEach((l) => inPage(l.fn, { type: "keydown", key, target: el("q"), preventDefault: () => { taken = true; } }));
+      later();
+      return taken;
+    },
+    near: () => (el("nearChip").hidden ? "" : unescaped(String(el("nearLabel").textContent))),      // what the "Near" chip says; "" when there is none
+    clearNear: () => { later(1000); inPage(el("nearClear").onclick); later(); },                    // the chip's x
+    // the card as last drawn (on a phone, the List's row) whose markup has `words`
+    card: (words) => { const c = made.filter((m) => /^card\b/.test(String(m.className || "")) && String(m.innerHTML).includes(words)).pop(); assert.ok(c, "no card says " + words); return String(c.innerHTML); },
+    // a click on a row of the Table, not on a link in it: the row opens, its details in a row under it (returned)
+    openRow: (id, wait, gap) => {
+      const tr = { getAttribute: (n) => (n === "data-id" ? id : null), getBoundingClientRect: () => ({ top: 0 }) };
+      later(gap === undefined ? 1000 : gap);
+      el("tablewrap").heard.filter((l) => l.type === "click").forEach((l) => inPage(l.fn, { type: "click", timeStamp: now, target: { closest: (sel) => (sel === "tr.r" ? tr : null) } }));
+      later(wait);
+      const m = /<tr class="detail">[\s\S]*?<\/tr>/.exec(el("tablewrap").innerHTML);
+      return m ? m[0] : "";
+    },
+    // a filter's checkbox ticked or cleared, "Reset all filters", and what a drop-down's button and a phone's chip then say
+    check: (id, on) => { later(1000); el(id).checked = on; inPage(el(id).onchange, { target: el(id) }); later(); },
+    pressReset: () => { later(1000); inPage(el("reset").onclick); later(); },
+    dropSays: (k) => String(drops.find((d) => d.kind === k).val.textContent), chipSays: (k) => String(chips.find((c) => c.kind === k).textContent),
     showOnMap: (id, wait, gap) => press("tablewrap", "data-showmap", id, wait, gap),      // "Show on map" in a row of the Table
     pin: (x) => { const m = pins.find((p) => p.listing && p.at[0] === x.lat && p.at[1] === x.lng); assert.ok(m, "no pin for " + x.id); return m; },
     popup: () => open, closePopup: () => { open = null; },                          // closePopup: the visitor taps the pop-up's x
     focused: () => page.activeElement,
     tapRow: (id, wait, gap) => tap(row(id), wait, gap), tapCall: (digits, wait, gap) => tap(call(digits), wait, gap),
+    tapText: (digits, wait, gap) => tap(text(digits), wait, gap),
     // a double tap. Both taps on the row before the page has drawn anything (`gap` 0), or the second one `gap` ms later on
     // whatever is under the finger by then: the same row if it was held in place, its call button if it was not
     tapRowTwice: (id, gap, under) => {
@@ -962,13 +1036,14 @@ function onePinAndAnother() {
 }
 function mapOf(phone, listings, saved, how) { const page = openPage(phone, listings || onePinAndAnother(), saved, how); page.showMap(); return page; }
 const numbersIn = (html) => [...html.matchAll(/href="tel:\+1(\d+)"/g)].map((m) => m[1]);
-// every tag is one of ours, written whole (attributes in double quotes, none of them a handler, links only tel:), and no stray angle bracket
+const textsIn = (html) => [...html.matchAll(/href="sms:\+1(\d+)"/g)].map((m) => m[1]);
+// every tag is one of ours, written whole (attributes in double quotes, none of them a handler, links only tel: or sms:), and no stray angle bracket
 function assertOurMarkup(html) {
   for (const tag of html.match(/<[^>]*>/g) || []) {
-    assert.match(tag, /^<\/?(div|b|br|small|button|a|svg|path)( [a-zA-Z-]+="[^"<>]*")*\/?>$/, tag);
+    assert.match(tag, /^<\/?(div|b|br|small|span|button|a|svg|path)( [a-zA-Z-]+="[^"<>]*")*\/?>$/, tag);
     for (const [, name, value] of tag.matchAll(/ ([a-zA-Z-]+)="([^"]*)"/g)) {
       assert.doesNotMatch(name, /^on/i, tag);
-      if (name === "href") assert.match(value, /^tel:\+1\d+$/, tag);
+      if (name === "href") assert.match(value, /^(tel|sms):\+1\d+$/, tag);
     }
   }
   assert.doesNotMatch(html.replace(/<[^>]*>/g, ""), /[<>]/);
@@ -1861,7 +1936,8 @@ test("template: a 55+ chip in the search bar, wired to the filter and to the top
   assert.match(templateHtml, /function setAge55\(on\)/);
   assert.match(templateHtml, /pl\.kind === "topic"\) \{ setAge55\(true\)/);
   assert.match(templateHtml, /only 55\+ listings/);
-  assert.match(templateHtml, /LakewoodSearch\.normalizeQuery\(S\.q\)/);
+  assert.match(templateHtml, /LakewoodSearch\.queryTerms\(S\.q\)/);          // the typed words, normalised ("55 plus" is 55+)
+  assert.deepEqual([S.queryTerms("55 plus"), S.queryTerms("over 55, pool")], [["55+"], ["55+", "pool"]]);
 });
 
 test("real listings: the 55+ filter finds the Fairways, the Enclave and the 55+ listing", () => {
@@ -2327,6 +2403,7 @@ test("new this week: what the build says goes before the code's own answer", () 
 
 test("listed since: in an opened table row, on a card and in a phone's map pop-up, and nothing for an ad without a date", () => {
   assert.equal(S.listedSince({ listed_since: "Dec. 9, 2026" }), "Listed since Dec. 9, 2026");
+  assert.equal(S.listedSince({ listed_since: "Dec. 9, 2026", back: true }), "Back in the list since Dec. 9, 2026");
   assert.equal(S.listedSince({}), "");
   assert.equal((templateHtml.match(/sinceLine\(x\)/g) || []).length, 3);          // its definition, the cards, the table
   const rows = onePinAndAnother().map((x, i) => (i ? x : Object.assign({}, x, { listed_since: "Sept.\u2013Oct. 2026" })));
@@ -2504,6 +2581,26 @@ test("titles: a listing is grouped by what the PDF printed, so the lists do not 
   assert.ok(g.st.concat(g.nb).some((e) => Object.keys(e.ids).includes("c")));
 });
 
+test("Wilson is Wilson Avenue: a street no map shows, typed and in the Street list (found 2026-12-16)", () => {
+  const rows = [L({ id: "w", location: "Wilson Avenue & Yesodei Court, Lakewood", location_printed: "Wilson / Yesodei Ct." }),
+                L({ id: "y", location: "Yesodei Court, Lakewood", location_printed: "Yesodei Ct." })];
+  const { data, streets, shuls, ids, listings, g } = pageLists(rows);
+  const sorts = (q) => { const r = S.placeIntent(q, data.picker, streets, shuls, data.preferred); return r && r.item.name; };
+  for (const typed of ["wilson", "wilson ave", "Wilson Avenue", "wilsn"]) assert.equal(sorts(typed), "Wilson Avenue", typed);
+  assert.equal(sorts("yesodei"), "Yesodei Court");
+  for (const typed of ["will", "william", "willow"]) assert.equal(sorts(typed), null, typed);     // many streets: still a keyword
+  assert.ok(!streets.some((s) => /^wilson/i.test(s.n)));                 // the street data has no line for it, the saved place stands in
+  assert.deepEqual(S.unlisted(listings, g).map((x) => x.id), []);
+  assert.deepEqual(ids("st", "Wilson Avenue"), ["w"]);
+  assert.deepEqual(ids("st", "Yesodei Court").sort(), ["w", "y"]);
+  assert.ok(!g.nb.concat(g.st).some((e) => /&/.test(e.name)));           // no third row for the pair
+  assert.ok(!g.nb.some((e) => /wilson/i.test(e.name)));                  // a street, not a neighbourhood
+  S.markListed(listings, g);
+  assert.equal(S.placeLabel(listings[0], "Wilson Avenue"), "On Wilson Avenue");
+  assert.equal(S.placeLabel(listings[0], "Yesodei Court"), "On Yesodei Court");
+  assert.equal(S.placeLabel(listings[1], "Wilson Avenue"), "");
+});
+
 test("rent suffixes still read /wk and /mo (the slash is only escaped in the source)", () => {
   assert.equal(S.PER_WEEK, "/wk");
   assert.equal(S.PER_MONTH, "/mo");
@@ -2659,4 +2756,1698 @@ test("'Brook' is Brook Road and 'Monmouth' is Monmouth Avenue (owner, 2026-12-09
   assert.deepEqual(ids("st", "Monmouth Avenue"), ["s"]);
   assert.deepEqual(ids("st", "Brook Road"), ["k"]);                      // and Brook is not Brook Hill
   assert.deepEqual(ids("nb", "Brook Hill"), []);
+});
+
+// ---- what the paper says with its type and drawings (parse.py row_marks): basements, texts, notes, the furnished box ----
+test("new this week: a code whose issue does not read keeps the tag its batch gives it; only another real issue is a renewal", () => {
+  // codes of this week's batch 1062 that came out garbled: the issue's first digit lost (181), no issue, no underscore, too long
+  const garbled = ["UAA181_1062:21", "UAA_1062:22", "RCF1062:23", "1AA1811234_1062:24"];
+  let rows = dec16(garbled.concat(["UAA181_1060:30", "UAA_858:9"]));                  // the same slips in older batches
+  assert.deepEqual(garbled.map((id) => S.paperIssue({ id })), [181, null, null, null]);
+  assert.deepEqual(S.newBatches(rows), { 1061: true, 1062: true });
+  for (const id of garbled) assert.ok(rows.find((x) => x.id === id)._new, id);
+  assert.ok(!rows.find((x) => x.id === "UAA181_1060:30")._new && !rows.find((x) => x.id === "UAA_858:9")._new);
+  for (const id of RENEWED) assert.ok(!rows.find((x) => x.id === id)._new, id);       // 1180 is a real issue: 17 ads carry it
+  assert.equal(newIds(rows).length, 23 + garbled.length);
+});
+
+test("new this week: codes that show no issue fall back to the highest batch three ads share", () => {
+  const rows = S.enrich(["a_1056:4", "b_1057:1", "c_1057:2", "e_1057:3", "p3r21"].map((id) => L({ id })));
+  assert.equal(S.newBatches(rows), null);
+  assert.deepEqual(newIds(rows), ["b_1057:1", "c_1057:2", "e_1057:3"]);
+});
+
+test("the kind of home: a skinny A is a basement apartment, a bold A is not, and other types say nothing of it", () => {
+  assert.equal(S.typeLabel({ type: "Apartment", basement: true }), "Basement apartment");
+  assert.equal(S.typeLabel({ type: "Apartment", basement: true }, true), "Basement apt.");
+  assert.equal(S.typeLabel({ type: "Apartment", basement: false }), "Apartment (not basement)");
+  assert.equal(S.typeLabel({ type: "Apartment", basement: false }, true), "Apartment");
+  assert.equal(S.typeLabel({ type: "Apartment" }), "Apartment");                                  // an older list: the type alone
+  assert.equal(S.typeLabel({ type: "Townhouse / Attached" }), "Townhouse");
+  assert.equal(S.typeLabel({ type: "House", basement: true }), "House");
+  assert.equal(S.typeLabel({}), "");
+});
+
+test("no basement apartments: the filter drops basement apartments and apartments the paper does not mark either way; the word finds them", () => {
+  const rows = S.enrich([L({ id: "skinny", basement: true, comments: "Bright and new." }), L({ id: "bold", basement: false, comments: "Ground floor." }),
+    L({ id: "unknown", comments: "Great basement. Pool." }), L({ id: "house", type: "House", comments: "Finished basement." }),
+    L({ id: "room", type: "Room", comments: "Basement room." }), L({ id: "town", type: "Townhouse / Attached" }), L({ id: "other", type: "Other" })]);
+  const st = S.defaultState();
+  assert.equal(st.noBasement, false);
+  assert.equal(S.search(rows, st).length, 7);
+  st.noBasement = true;
+  // a house with a basement is not a basement apartment; an apartment whose letter was not read may well be one (13 in 14 are).
+  // Only apartments are left out: a room, a townhouse and a home of no known kind stay.
+  assert.deepEqual(S.search(rows, st).map((x) => x.id), ["bold", "house", "room", "town", "other"]);
+  assert.equal(S.activeFilterCount(st), 1);
+  const found = S.searchAll(rows, Object.assign(S.defaultState(), { q: "basement" })).matches.map((x) => x.id);
+  assert.deepEqual(found.sort(), ["house", "room", "skinny", "unknown"]);                     // its words never say so: its type does
+  assert.deepEqual(rows[0]._tags.map((t) => t[0]).filter((t) => t === "Basement"), []);
+  assert.ok(rows[2]._tags.some((t) => t[0] === "Basement"));                                  // the tag still marks words that say basement
+  const again = S.enrich([L({ id: "both", basement: true, comments: "Basement apartment, private entrance." })]);
+  assert.deepEqual(again[0]._tags.map((t) => t[0]).filter((t) => t === "Basement"), []);     // "Basement apartment" already says it
+});
+
+test("bedrooms: '2 or 3' passes a 3+ filter, '3+' is three, and they sort between the whole numbers", () => {
+  const rows = S.enrich([L({ id: "two", bedrooms: "2", bedrooms_num: 2 }), L({ id: "range", bedrooms: "2–3", bedrooms_num: 2, bedrooms_max: 3 }),
+    L({ id: "three", bedrooms: "3", bedrooms_num: 3 }), L({ id: "plus", bedrooms: "3+", bedrooms_num: 3 }), L({ id: "four", bedrooms: "4", bedrooms_num: 4 }),
+    L({ id: "den", bedrooms: "2+", bedrooms_num: 2, den: true, comments: "Fully renovated." }), L({ id: "none", bedrooms: "", bedrooms_num: null })]);
+  assert.equal(S.mostBedrooms(rows[1]), 3);
+  assert.equal(S.mostBedrooms(rows[3]), 3);
+  assert.equal(S.mostBedrooms(rows[6]), 0);
+  const beds = (n) => S.search(rows, Object.assign(S.defaultState(), { beds: n })).map((x) => x.id).sort();
+  assert.deepEqual(beds(3), ["four", "plus", "range", "three"]);
+  assert.deepEqual(beds(4), ["four"]);
+  assert.deepEqual(beds(2), ["den", "four", "plus", "range", "three", "two"]);
+  assert.deepEqual(S.sortRows(rows.slice(), "beds-desc").map((x) => x.id), ["four", "plus", "three", "range", "den", "two", "none"]);
+  assert.deepEqual(S.sortRows(rows.slice(), "beds-asc").map((x) => x.id), ["two", "den", "range", "three", "plus", "four", "none"]);
+  assert.ok(rows[5]._tags.some((t) => t[0] === "Den"));
+  assert.deepEqual(S.searchAll(rows, Object.assign(S.defaultState(), { q: "den" })).matches.map((x) => x.id), ["den"]);
+});
+
+test("baths: a count with two half baths ('3 2/2' in the paper) reads as such and sorts as four", () => {
+  assert.equal(S.bathsLabel({ baths: "2½" }), "2½");
+  assert.equal(S.bathsLabel({ baths: "2½" }, true), "2½");
+  assert.equal(S.bathsLabel({ baths: "3", half_baths: 2 }), "3 + 2 half");
+  assert.equal(S.bathsLabel({ baths: "3", half_baths: 2 }, true), "3\u2009\u00b2\u2044\u2082");
+  assert.equal(S.bathsLabel({ baths: "", half_baths: 2 }), "2 half");
+  assert.equal(S.bathsLabel({}), "");
+  const rows = S.enrich([L({ id: "a", baths: "3" }), L({ id: "b", baths: "3", half_baths: 2 }), L({ id: "c", baths: "3½" }), L({ id: "d", baths: "" })]);
+  assert.deepEqual(rows.map((x) => x._baths), [3, 4, 3.5, null]);
+  assert.deepEqual(S.sortRows(rows.slice(), "baths-desc").map((x) => x.id), ["b", "c", "a", "d"]);
+});
+
+test("furnished: the paper's grey box and the ad's words together decide the filter; the tag never overstates", () => {
+  const says = S.saysFurnished;
+  for (const t of ["Furnished ground floor apartment.", "Partly furnished. Huge backyard.", "Option to be furnished.", "Small newer furnished/unfurnished.",
+                   "Fully-furnished ranch", "Unfurnished, can be furnished.", "New furnishings."]) assert.equal(says(t), true, t);
+  for (const t of ["Entire house (not furnished), new kitchen", "Unfurnished basement.", "Non-furnished room.", "Un-furnished.", "No furniture.", "", undefined])
+    assert.equal(says(t), false, String(t));
+  const rows = S.enrich([
+    L({ id: "light", furnishing: "furnished", furnished: true, comments: "For Bochur. Separate entrance." }),          // the box alone
+    L({ id: "split", furnishing: "optional", furnished: true, comments: "Small newer furnished/unfurnished." }),
+    L({ id: "partly", furnishing: "unfurnished", furnished: true, comments: "Partly furnished. Huge backyard." }),      // a dark box, but the ad says so
+    L({ id: "not", furnishing: "unfurnished", furnished: false, comments: "Entire house (not furnished), large deck." }),
+    L({ id: "dark", furnishing: "unfurnished", furnished: false, comments: "Split level with playroom." }),
+    L({ id: "oldyes", furnished: true, comments: "Beautiful furnished apartment." }),                                   // lists read before the box was
+    L({ id: "oldnot", furnished: true, comments: "Entire house (not furnished)." }),
+    L({ id: "oldflag", furnished: true, comments: "Nice place." })]);
+  const got = Object.fromEntries(rows.map((x) => [x.id, [x._furnished, S.furnishedLabel(x)]]));
+  assert.deepEqual(got, { light: [true, "Furnished"], split: [true, "Furnished or unfurnished"], partly: [true, ""], not: [false, ""], dark: [false, ""],
+                          oldyes: [true, "Furnished"], oldnot: [false, ""], oldflag: [true, "Furnished"] });
+  const st = Object.assign(S.defaultState(), { furnished: true });
+  assert.deepEqual(S.search(rows, st).map((x) => x.id), ["light", "split", "partly", "oldyes", "oldflag"]);
+  assert.deepEqual(S.searchAll(rows, Object.assign(S.defaultState(), { q: "furnished" })).matches.map((x) => x.id).includes("light"), true);
+});
+
+test("how an ad asks to be reached: italics offer a text, the note under the number decides the rest", () => {
+  const of = (over) => S.contactOf(Object.assign({ phones: ["732-555-0101", "848-555-0102"] }, over));
+  assert.deepEqual(of({}), { note: "", noCall: false, texts: [], first: "call", noteFor: "" });
+  assert.deepEqual(of({ texts: ["732-555-0101"] }), { note: "", noCall: false, texts: ["732-555-0101"], first: "call", noteFor: "" });
+  assert.deepEqual(of({ texts: ["732-555-0101"], contact_note: "Prefer text" }), { note: "Prefer text", noCall: false, texts: ["732-555-0101"], first: "text", noteFor: "" });
+  assert.deepEqual(of({ texts: ["732-555-0101"], contact_note: "Text or WhatsApp" }).first, "text");
+  assert.deepEqual(of({ texts: ["732-555-0101"], contact_note: "WhatsApp or text" }).first, "text");
+  assert.deepEqual(of({ texts: ["732-555-0101"], contact_note: "Call or text" }).first, "call");
+  assert.deepEqual(of({ texts: ["732-555-0101"], contact_note: "Text only" }), { note: "Text only", noCall: true, texts: ["732-555-0101", "848-555-0102"], first: "text", noteFor: "" });
+  assert.deepEqual(of({ contact_note: "No calls" }), { note: "No calls", noCall: true, texts: ["732-555-0101", "848-555-0102"], first: "text", noteFor: "" });
+  assert.deepEqual(of({ texts: ["732-555-0101"], contact_note: "Call only" }), { note: "Call only", noCall: false, texts: [], first: "call", noteFor: "" });
+  assert.deepEqual(of({ texts: ["732-555-0101"], contact_note: "No text" }).texts, []);
+  assert.deepEqual(of({ contact_note: "Prefer text" }), { note: "Prefer text", noCall: false, texts: ["732-555-0101"], first: "text", noteFor: "" });   // the note says so, italics or not
+  assert.deepEqual(of({ texts: ["732-555-0101"], contact_note: "Extension 102" }), { note: "Extension 102", noCall: false, texts: ["732-555-0101"], first: "call", noteFor: "" });
+  assert.deepEqual(of({ texts: ["732-555-0101"], contact_note: "Text, leave message" }).first, "text");
+  assert.deepEqual(of({ texts: ["732-555-0101"], contact_note: "Call, leave message" }).first, "call");
+  assert.deepEqual(of({ texts: ["999-555-0000"] }).texts, []);                                    // a number the listing does not have is never offered
+  assert.deepEqual(S.contactOf({ phones: [], contact_note: "Text only" }), { note: "Text only", noCall: false, texts: [], first: "call", noteFor: "" });
+  assert.deepEqual(S.contactOf({}), { note: "", noCall: false, texts: [], first: "call", noteFor: "" });
+});
+
+test("how an ad asks to be reached: other ways of saying texts only, calls only and please text", () => {
+  const of = (note, italic) => { const c = S.contactOf({ phones: ["732-555-0101"], texts: italic === false ? [] : ["732-555-0101"], contact_note: note }); return [c.noCall ? "no call" : "call", c.texts.length ? "text" : "no text", c.first].join(", "); };
+  // texts only: never a call link
+  for (const note of ["Text only", "Texts only", "Only text", "WhatsApp only", "Text or WhatsApp only", "No calls", "No phone calls", "Don't call", "No calls please", "No calls, text only",
+                      "Don\u2019t call", "Do not call", "Text message only", "Text messages only", "No voice calls", "No voice calls please",
+                      // a refusal is outright whatever comes after it, unless that says when
+                      "No calls (text only)", "No calls or text only", "No calls text only", "No calls \u2013 text only", "No calls\u2014text", "No calls: text", "No calls at all",
+                      "No calls - text after 6", "No calls. Text after 9", "No calls, text after 9", "No calls (text after 6)", "No calls: text after 6",
+                      "No calls; text after 6", "No calls! Text after 6", "No calls \u2013 text after 6", "No calls\u2014text after 6",
+                      "No calling", "Don\u2018t call", "Don`t call", "Don\u02bct call", "No calls pls text", "No calls after 9. No calls please",
+                      "Text only, no calls after 9", "WhatsApp only, no texts"])
+    for (const italic of [true, false]) assert.equal(of(note, italic), "no call, text, text", note);
+  // ... but a note that only says when not to call keeps its call link (the note beside it says the rest), and "or" is not "only"
+  for (const note of ["No calls after 9", "No calls after 9pm", "No calls on Shabbos", "No calls or texts on Shabbos", "Call or text only", "Calls or texts only", "Call or text",
+                      "No texts after 10", "No texts or calls on Shabbos", "No texting after 10pm", "Don\u2019t text after 10",
+                      "No calls 9-5", "No calls 9\u20135", "No calls before 9am", "No calls from agents", "No calls Fri night", "No calls until Sunday", "No calls unless urgent",
+                      "No calls during work hours", "No text on Shabbos", "No texts late at night", "No texts motzei Shabbos", "Don't call or text after 10",
+                      "No calls after 9. No texts after 10", "No calls extension 12 after 9", "No calls Fri", "No calls Sundays", "No texts Sat",
+                      "No calls Wednesday or Thurs", "No texts Tues"])
+    assert.equal(of(note), "call, text, call", note);
+  for (const note of ["Text or call only", "Text or calls only"]) assert.equal(of(note), "call, text, text", note);       // both, text named first
+  // calls only: never a Text link, italics or not
+  for (const note of ["Call only", "Calls only", "Only calls", "No text", "No texts", "No texting", "Don't text", "Don\u2019t text", "Do not text", "No text messages",
+                      "No texts please", "No text, call only",
+                      // "no text" goes on in other words: still no Text link (a text to a landline is lost unheard)
+                      "No text or WhatsApp", "No texts or WhatsApp", "No text or call only", "No text call only", "No text just call", "Landline (no text)",
+                      "No text (landline)", "No texts (landline)", "No text: landline", "No text \u2013 call", "No texts\u2014call only", "No texts accepted", "No text msgs",
+                      "No texts on this number", "No texts to this number", "No texts or emails", "No texts will be answered", "Don't text call",
+                      "Don\u2019t text this number", "Do not text or WhatsApp", "No text at all", "No texts. Call after 6", "No texts extension 12",
+                      "No texts after 10, no texts at all",
+                      "Calls only, no WhatsApp", "Call only, no WhatsApp",
+                      // both refused: the ad must still be reached, and a call is not lost unheard
+                      "No texts or calls", "No calls or texts", "No calls, no texts", "No calls. No texts.", "No calls/texts", "No calls & texts", "No calls nor texts",
+                      "Don't call or text", "No texts, no calls"])
+    for (const italic of [true, false]) assert.equal(of(note, italic), "call, no text, call", note);
+  // whatever a note says, an ad with a number is never left with no link at all, one number or two
+  for (const note of ["No calls, no texts", "No texts, WhatsApp only", "WhatsApp only, no texts", "No calls. Call only", "Text only. No text", "No calls or texts or WhatsApp",
+                      "Only calls only text", "No text no calls no nothing", "Don't call don't text", "no", "only", "No", "\u05d8\u05e7\u05e1\u05d8 \u05d1\u05dc\u05d1\u05d3", "constructor"])
+    for (const texts of [[], ["732-555-0101"]]) for (const phones of [["732-555-0101"], ["732-555-0101", "848-555-0102"]]) {
+      const c = S.contactOf({ phones, texts, contact_note: note });
+      assert.ok(!c.noCall || c.texts.length > 0, note);
+    }
+  // "WhatsApp only" with a "no texts" beside it is still an ad to write to: every number gets its Text link
+  assert.deepEqual(S.contactOf({ phones: ["732-555-0101", "848-555-0102"], contact_note: "WhatsApp only, no texts" }).texts, ["732-555-0101", "848-555-0102"]);
+  // a text is asked for: the phone's one button texts
+  for (const note of ["Prefer text", "Prefers text", "Prefer a text", "Prefer to text", "Preferred text", "Please text", "Texts preferred", "Text or WhatsApp",
+                      "WhatsApp or text", "Text or voicemail", "Text, leave message"])
+    for (const italic of [true, false]) assert.equal(of(note, italic), "call, text, text", note);
+  // nothing asked: a call, and a Text link only for a number in italics
+  for (const note of ["", "Extension 102", "Call, leave message"]) { assert.equal(of(note), "call, text, call", note); assert.equal(of(note, false), "call, no text, call", note); }
+});
+
+test("how an ad asks to be reached: a refused call is taken at its word only where the note leaves no doubt", () => {
+  const of = (note, italic) => { const c = S.contactOf({ phones: ["732-555-0101"], texts: italic === false ? [] : ["732-555-0101"], contact_note: note }); return [c.noCall ? "no call" : "call", c.texts.length ? "text" : "no text", c.first].join(", "); };
+  // the note goes on to say when, spelled any way, in brackets or after a mark: that link stays, with the note beside it
+  for (const when of ["on Shabbas", "Shabbes", "on Sabbath", "on Y.T.", "yontif", "holidays", "Chol Hamoed", "tonight", "at work", "business hours", "wkends", "eves", "at nite",
+                      "overnight", "lunch time", "in the a.m.", "a.m", "in the p.m.", "p. m.", "10 p.m.-8 a.m.", "at noon", "supper time", "after dark", "weekdays", "Mon-Thurs", "from agents",
+                      "(after 9)", ": 10pm-8am", "- after 9pm", ", after 9pm", "- Shabbos", "[Shabbos]"])
+    for (const refused of ["No calls", "No texts"]) {
+      const note = refused + (/^[:,]/.test(when) ? "" : " ") + when;
+      assert.equal(of(note), "call, text, call", note); assert.equal(of(note, false), "call, no text, call", note);
+    }
+  // a refused call that goes on in words nobody listed (of whom, or anything else): in doubt the ad can still be called
+  for (const note of ["No calls agents", "No calls by agents", "No calls realtors", "No calls returned w/o message", "No calls week-ends", "No calls mid-day",
+                      "No calls or messages", "No call backs"])
+    { assert.equal(of(note), "call, text, call", note); assert.equal(of(note, false), "call, no text, call", note); }
+  // a refusal that says nothing more is outright: no call link, and a Text link on every number
+  for (const note of ["No calls thanks", "No calls thank you", "No calls pls", "No calls plz", "No calls whatsoever", "No calls ever", "No calls, period", "No calls accepted",
+                      "No calls will be answered", "No calls on this number", "No calls landline", "No calls!!", "No calls...", "Never call", "Can't call", "Cannot call",
+                      "Can\u2019t call", "Cant call", "Don\u00b4t call", "Don\u2032t call", "Dont call",
+                      // the next way the note names ends what the refusal says: the hour is the text's, with any mark or none between
+                      "No calls text after 6", "No calls-text after 6", "No calls -text after 6", "No calls- text after 6pm", "No calls please text 9-9", "No calls pls text 9-9",
+                      "No calls text 24/7", "No calls WhatsApp 9-5", "No calls [text after 6]", "No calls txt after 6", "No calls sms after 6", "No calls texting after 6",
+                      // calls and one more way refused, and the note asks for the third
+                      "Text only, no calls or WhatsApp", "Text only. No calls or WhatsApp", "Text only no calls or WhatsApp", "No calls or WhatsApp, text only",
+                      "No calls or messages - text only", "No calls or messages, text only", "Text only, no calls or messages", "No calls or WhatsApp", "No calls/WhatsApp",
+                      "WhatsApp only, no calls or texts", "No calls or texts, WhatsApp only", "No calls or voicemail, text only"])
+    for (const italic of [true, false]) assert.equal(of(note, italic), "no call, text, text", note);
+  // a refused text is taken at its word unless the note says when: a text to a number that takes none is lost unheard
+  for (const note of ["No texts agents", "No texts realtors", "No text week-ends", "Can't text", "Cannot text", "Cant text", "Never text", "No sms", "No SMS please",
+                      "No text call after 6", "No text-call after 6", "No text. Call after 6", "No texts call 9-5", "No text or WhatsApp call after 6"])
+    for (const italic of [true, false]) assert.equal(of(note, italic), "call, no text, call", note);
+  for (const note of ["No texts on Shabbas", "No text in the a.m.", "No texts (after 10)", "No sms after 10", "No texts or WhatsApp after 10", "Never text after 10"])
+    assert.equal(of(note), "call, text, call", note);
+  // said twice, the firmer one counts; and two refusals each keep their own words
+  assert.equal(of("No calls after 9. No calls please"), "no call, text, text");
+  assert.equal(of("No calls please. No calls after 9"), "no call, text, text");
+  assert.equal(of("No calls after 9, no texts"), "call, no text, call");
+  assert.equal(of("No texts, no calls after 9"), "call, no text, call");
+  assert.equal(of("No calls, no texts after 9"), "no call, text, text");
+  // "or", "and" and a slash join what is refused, and what follows is said of both; a comma parts two refusals
+  for (const note of ["No calls/texts", "No calls & texts", "No calls and texts", "No calls nor texts", "Don't call or text"])
+    for (const italic of [true, false]) assert.equal(of(note, italic), "call, no text, call", note);
+  assert.equal(of("No calls or no texts after 9"), "call, text, call");
+  assert.equal(of("No calls and no texts after 9"), "call, text, call");
+  assert.equal(of("No calls, don't WhatsApp, text me"), "no call, text, text");          // a second refusal ends the first one's words
+  assert.equal(of("Text only. No calls after 9"), "no call, text, text");               // "Text only" is said of every hour
+  // other ways of saying texts only, calls only, and of asking for a text
+  for (const note of ["Texting only", "Text-only", "Texts-only", "SMS only", "Only texting", "Only SMS", "WhatsApp-only", "Text msgs only", "Text - only"])
+    for (const italic of [true, false]) assert.equal(of(note, italic), "no call, text, text", note);
+  for (const note of ["Calling only", "Call-only", "Only calling"]) for (const italic of [true, false]) assert.equal(of(note, italic), "call, no text, call", note);
+  for (const note of ["Texting preferred", "Text preferred", "Texts are preferred", "Text is preferable", "Preferably text", "Prefer WhatsApp", "Prefer SMS", "Best to text",
+                      "Better to text", "Pls text", "Plz text", "SMS or call"])
+    for (const italic of [true, false]) assert.equal(of(note, italic), "call, text, text", note);
+  // "Text if no answer" is a call first; the Text link is the italics' to give
+  for (const note of ["Text if no answer", "If no answer text", "No answer? Text", "No answer text"])
+    { assert.equal(of(note), "call, text, call", note); assert.equal(of(note, false), "call, no text, call", note); }
+  // "only" with a when is said of those hours: by day the ad can be called, and it still asks for a text
+  for (const note of ["Text only before 10am", "Text only after 9pm", "After 9pm text only", "Text only on Shabbos", "Texts only until noon", "Only text after 9", "WhatsApp only on weekends"])
+    for (const italic of [true, false]) assert.equal(of(note, italic), "call, text, text", note);
+  for (const note of ["Only call after 7pm", "Calls only after 7pm", "Call only Sun-Thurs", "Before 9pm calls only"])
+    { assert.equal(of(note), "call, text, call", note); assert.equal(of(note, false), "call, no text, call", note); }
+  for (const note of ["Text only 24/7", "Text only x102", "Text only extension 4", "No calls 24/7", "Text only. No calls after 9", "No calls after 9. Text only",
+                      "Text only 732-555-0199", "Text only (347)578-4191", "Text only 905-0200", "No calls 732-555-0199", "No calls 347.578.4191 x12"])   // a number in a note is no hour
+    for (const italic of [true, false]) assert.equal(of(note, italic), "no call, text, text", note);
+  for (const note of ["No texts 732-555-0199", "Call only 732-555-0199", "Calls only (347) 578-4191"])
+    for (const italic of [true, false]) assert.equal(of(note, italic), "call, no text, call", note);
+  for (const note of ["Text only 9-5", "Text only 9.30-5", "Text only 10-12"])                          // hours, not a number
+    for (const italic of [true, false]) assert.equal(of(note, italic), "call, text, text", note);
+  for (const note of ["No calls 9.30-11.30", "No calls 9.30-11.30 2.30-4.30", "No calls 9.30-11.30, 2.30-4.30"])   // one range of hours or two
+    { assert.equal(of(note), "call, text, call", note); assert.equal(of(note, false), "call, no text, call", note); }
+  // a refusal may name what the number does not do
+  for (const note of ["Can't take calls", "Cannot take calls", "Can not take calls", "Does not take calls", "Doesn't accept calls", "Text only, can't take calls"])
+    for (const italic of [true, false]) assert.equal(of(note, italic), "no call, text, text", note);
+  for (const note of ["Cannot receive texts", "Can't receive texts", "Doesn't get texts", "Does not accept texts", "No WhatsApp or texts", "Can't receive text messages"])
+    for (const italic of [true, false]) assert.equal(of(note, italic), "call, no text, call", note);
+  // an extension's figure is no hour
+  assert.equal(of("No calls extension 12"), "no call, text, text");
+  assert.equal(of("No calls ext. 12"), "no call, text, text");
+  assert.equal(of("No calls x12 after 9"), "call, text, call");
+  // the note asks for a text and no number is in italics: the Text link goes to the number the note stands beside
+  const two = { phones: ["732-555-0101", "848-555-0102"], contact_note: "Prefer text" };
+  assert.deepEqual(S.contactOf(Object.assign({ contact_note_for: "848-555-0102" }, two)).texts, ["848-555-0102"]);
+  assert.deepEqual(S.contactOf(two).texts, ["732-555-0101"]);                                             // under them both: the first
+  assert.deepEqual(S.contactOf(Object.assign({ contact_note_for: "999-555-0000" }, two)).texts, ["732-555-0101"]);
+  assert.deepEqual(S.contactOf(Object.assign({ contact_note_for: "848-555-0102", texts: ["732-555-0101"] }, two)).texts, ["732-555-0101"]);   // italics say which
+  assert.deepEqual(S.contactOf({ phones: ["732-555-0101"], contact_note: "Prefer text", contact_note_for: "732-555-0101" }).texts, ["732-555-0101"]);
+});
+
+test("how an ad asks to be reached: the words that lead up to the next way are that way's, not the refusal's", () => {
+  const of = (note, italic) => { const c = S.contactOf({ phones: ["732-555-0101"], texts: italic === false ? [] : ["732-555-0101"], contact_note: note }); return [c.noCall ? "no call" : "call", c.texts.length ? "text" : "no text", c.first].join(", "); };
+  // "No calls - leave text": the refusal says nothing more, and "leave" is the text's word. No call link.
+  for (const note of ["No calls - leave text", "No calls, send text", "No calls send a text", "No calls. You can text", "No calls use WhatsApp", "No phone calls - use WhatsApp",
+                      "Do not call - via text", "Don't call! Leave text", "No calling or can text", "No voice calls, leave text", "Please no calls - prefer text",
+                      "No calls, preferably text", "No calls, best to text", "No calls I prefer text", "No calls kindly text", "No calls just text", "No calls only text",
+                      "Please do not call, only texts", "Don't call - only texts", "No calls, ok to text", "No calls, rather text", "No calls. Please send me a text",
+                      "No calls, contact by text", "No calls - reach me by WhatsApp", "No calls or SMS. Use WhatsApp", "Don't call - only WhatsApp",
+                      // shorthand the tidy-up did not spell out is read all the same
+                      "Don't call (txts only)", "No calls only txts", "Please no calls- txts only", "Don't call txts", "Please don't call - only txts", "No calls txting only",
+                      // "calls or text preferred" (the paper's "CALLS/TEXT PREFERRED"): the text is asked for, not refused
+                      "Does not accept calls or text preferred", "Cannot take calls or text preferred", "Never call or text preferred", "No calls or text instead",
+                      "No calls or text me", "No calls or text messages only", "Don't call & text message only", "Cannot call & text msgs only",
+                      "No calls or text messages preferred", "No calls. Thank you. Text", "No calls thank you text", "No calls thanks, text",
+                      "No calls or text is okay", "No calls or text is better", "No calls or text us", "No calls or texts are preferable",
+                      // each word that leads up to the next way
+                      "No calls, using WhatsApp", "No calls - through WhatsApp", "No calls, reach us with a text", "No calls u can text", "No calls, may text",
+                      "No calls, could text", "No calls - should text", "No calls, must text", "No calls - instead text", "No calls, try text", "No calls, better text",
+                      "No calls, okay to text", "No calls, fine to text", "No calls, send an sms", "No calls, we text", "No calls, respond by text",
+                      "No calls, reply by text", "No calls, always text", "No calls, strictly text", "No calls, prefers text", "No calls, preferred: text",
+                      "No calls plz text", "No calls but text", "No calls and text only", "No calls, the text line"])
+    for (const italic of [true, false]) assert.equal(of(note, italic), "no call, text, text", note);
+  // what the refusal itself goes on to say still counts: a when keeps the call link, and so do words nobody listed
+  for (const note of ["No calls after 9, just text", "No calls on Shabbos - leave text", "No calls agents, you can text", "No calls mid-day - use WhatsApp"])
+    { assert.equal(of(note), "call, text, call", note); assert.equal(of(note, false), "call, no text, call", note); }
+  for (const note of ["No calls mid-day, please text", "No calls after 9 - prefer text"])
+    for (const italic of [true, false]) assert.equal(of(note, italic), "call, text, text", note);
+  // with no way named after them, such words are the refusal's own, and nobody listed them: the call link stays
+  for (const note of ["No calls leave", "No calls use email", "No calls preferred"])
+    { assert.equal(of(note), "call, text, call", note); assert.equal(of(note, false), "call, no text, call", note); }
+  // "message me" and "write" ask for words, not a call: the refusal is outright. A telephone call is a call.
+  for (const note of ["No calls message me", "No phone calls - msg me", "Can't take calls, message us", "No calls - write", "No voice calls (write me)",
+                      "Never call & pm me", "No tel. calls text only", "No telephone calls, text", "Text only no incoming calls",
+                      "Please don't call or text is ok", "No calls or text is fine", "Don't call & texts are best"])
+    for (const italic of [true, false]) assert.equal(of(note, italic), "no call, text, text", note);
+  // ... but "or messages" may refuse the text too, and an e-mail is no text: in doubt the call link stays
+  for (const note of ["No calls or message", "No calls or messages", "No calls email me", "No calls pm", "No calls shabb.", "No calls on Shab"])
+    { assert.equal(of(note), "call, text, call", note); assert.equal(of(note, false), "call, no text, call", note); }
+  assert.equal(of("Shabb. only text"), "call, text, text");                                // a day, however short: the call link stays
+  // a way the note refuses is never the one way it asks for
+  for (const note of ["No texts only", "No WhatsApp only", "Don't text - only if urgent"]) assert.ok(!S.contactOf({ phones: ["732-555-0101"], contact_note: note }).noCall, note);
+  // "call - only ..." after a refusal is not "calls only": the Text link stays
+  for (const note of ["No calls - only if urgent", "Don't call - only emergencies after 9"])
+    { assert.equal(of(note), "call, text, call", note); assert.equal(of(note, false), "call, no text, call", note); }
+});
+
+test("how an ad asks to be reached: three ways refused in one breath, words that say nothing more, and SMS", () => {
+  const of = (note, italic) => { const c = S.contactOf({ phones: ["732-555-0101"], texts: italic === false ? [] : ["732-555-0101"], contact_note: note }); return [c.noCall ? "no call" : "call", c.texts.length ? "text" : "no text", c.first].join(", "); };
+  // every way an "or" or a slash joins is refused, not only the first two: the call link stays, as for "No calls or texts"
+  for (const note of ["No calls or texts or WhatsApp", "No calls/texts/WhatsApp", "No calls nor texts nor WhatsApp", "No calls & texts & SMS"])
+    for (const italic of [true, false]) assert.equal(of(note, italic), "call, no text, call", note);
+  // a comma parts the refusal from what the ad asks for: no ad refuses every way to reach it
+  for (const italic of [true, false]) assert.equal(of("No calls, texts or WhatsApp", italic), "no call, text, text");
+  // words after a refusal that say neither when nor of whom leave it outright
+  for (const note of ["No calls just text", "No calls but text", "No calls here", "No calls on this line", "No calls taken",
+                      "No calls, just not on this line", "No calls just not here"])
+    for (const italic of [true, false]) assert.equal(of(note, italic), "no call, text, text", note);
+  // SMS is a text
+  for (const note of ["SMS only", "No calls or texts, SMS only", "No calls. SMS", "Only SMS"])
+    for (const italic of [true, false]) assert.equal(of(note, italic), "no call, text, text", note);
+  for (const italic of [true, false]) assert.equal(of("SMS or calls only", italic), "call, text, text");
+  for (const italic of [true, false]) assert.equal(of("No SMS", italic), "call, no text, call");
+  // a text asked for in the middle of a note, not at its beginning
+  for (const note of ["Calls ok but texting preferred", "Call or text, texting preferred", "Call, texts preferred"])
+    for (const italic of [true, false]) assert.equal(of(note, italic), "call, text, text", note);
+  // a call that fails, in other words than "no answer"
+  for (const note of ["Text if no reply", "No response? Text", "No pickup text", "No pick up - text", "If no reply please text",
+                      "Text when no reply", "Text when no pickup", "Text upon no response"])
+    { assert.equal(of(note), "call, text, call", note); assert.equal(of(note, false), "call, no text, call", note); }
+  // more ways to refuse, and the advertiser's own call back said with "you"
+  for (const note of ["Will not answer calls", "Will not take calls", "Text only, I\u2019ll call you back", "Text only. Will call you back", "No calls write me", "No calls, write"])
+    for (const italic of [true, false]) assert.equal(of(note, italic), "no call, text, text", note);
+  for (const note of ["Text not available", "Texts not possible", "Text not welcome"])
+    for (const italic of [true, false]) assert.equal(of(note, italic), "call, no text, call", note);
+});
+
+test("how an ad asks to be reached: hours in front of a refusal, the advertiser's own call, and a refusal said the other way round", () => {
+  const of = (note, italic) => { const c = S.contactOf({ phones: ["732-555-0101"], texts: italic === false ? [] : ["732-555-0101"], contact_note: note }); return [c.noCall ? "no call" : "call", c.texts.length ? "text" : "no text", c.first].join(", "); };
+  // "After 9pm no calls" is "No calls after 9pm": the hours limit the refusal wherever they stand, and the call link stays
+  for (const note of ["After 9pm no calls", "Shabbos no calls", "Fri or sat no calls", "Sat. no calls", "Shabb. no calls", "Call 9-5. after 5 no calls", "Evenings - no calls",
+                      "On Shabbat no calls", "Weekends: don't call", "After 9 no calls please", "Before 10am do not call", "Agents no calls", "Brokers: no calls",
+                      "No calls on Shabbat", "No calls Shabbath"])
+    { assert.equal(of(note), "call, text, call", note); assert.equal(of(note, false), "call, no text, call", note); }
+  for (const note of ["After 9pm no texts", "Shabbos no texts", "Weekends - no text"]) assert.equal(of(note), "call, text, call", note);
+  // a way is named in the same breath, and whose the hours are is not known: in doubt the ad can still be called ...
+  for (const note of ["Call until 9, then no calls", "Text after 6 no calls", "After 9 text only no calls", "Text only after 9 no calls", "Weekdays call, weekends no calls", "Text 9-5 no calls"])
+    assert.ok(!S.contactOf({ phones: ["732-555-0101"], contact_note: note }).noCall, note);
+  // ... and a refused text is not offered
+  for (const note of ["Call after 6 no texts", "Call 9-5 no texts", "Weekdays call no texts", "Agents no texts"])
+    for (const italic of [true, false]) assert.equal(of(note, italic), "call, no text, call", note);
+  // a full stop ends the sentence before: its hours are not the refusal's
+  for (const note of ["Text after 6. No calls", "Text 9-5. No calls please", "Prefer text after 6pm. Don't call"])
+    for (const italic of [true, false]) assert.equal(of(note, italic), "no call, text, text", note);
+  // what stands in front and says no when changes nothing
+  for (const note of ["Text only no calls", "Prefer text no calls", "Extension 102 no calls", "Text 732-555-0199 no calls", "Text 24/7 no calls", "Text me no calls", "WhatsApp or text no calls"])
+    for (const italic of [true, false]) assert.equal(of(note, italic), "no call, text, text", note);
+  // thanks, however short
+  for (const note of ["No calls thx", "No calls ty", "No calls tks", "No calls thanx", "No calls thnx", "No calls thx text"])
+    for (const italic of [true, false]) assert.equal(of(note, italic), "no call, text, text", note);
+  // "Text if interested" asks for a text ...
+  for (const note of ["Text if interested", "Text if possible", "Text if u can", "Text if you can", "Text if serious", "WhatsApp if interested", "Texts or WhatsApp", "Texting or WhatsApp",
+                      "Prefered text", "Prefer by text", "Preferred by text", "Prefer via WhatsApp",
+                      // a note that opens with the word asks for it, whatever it goes on to refuse in words nobody listed
+                      "Text don't phone", "Text do not phone", "Text not for calls", "Texts please", "Texting is best"])
+    for (const italic of [true, false]) assert.equal(of(note, italic), "call, text, text", note);
+  for (const note of ["Text don't call me", "Don't call me", "Please do not call us", "Text - never call me"])
+    for (const italic of [true, false]) assert.equal(of(note, italic), "no call, text, text", note);
+  // ... but a text for when the call fails is a call first, however it is asked for
+  for (const note of ["If no answer please text", "No answer? please text", "Call. if no answer please text", "Text only if no answer", "Text me if no answer", "Text or WhatsApp if no answer",
+                      "Text if busy", "Text if I don't answer", "Text if you can't reach me", "If not answered text", "If unavailable pls text", "Please text if no reply", "Text if line is busy",
+                      "Text if n/a", "Text when no answer", "If N.A. text"])
+    { assert.equal(of(note), "call, text, call", note); assert.equal(of(note, false), "call, no text, call", note); }
+  // the advertiser's own call is no way the note offers, and a refusal can be said the other way round
+  for (const note of ["Text only, will call back", "Text only - i'll call back", "Text only can't answer calls", "Calls not answered. text only", "Can't answer calls, text only", "Text not call",
+                      "Text only (not calls)", "Text only, will not answer calls", "Text only, calls not accepted", "Text only. Calls won't be answered", "Texts only - not calls",
+                      "WhatsApp messages only", "Only by text", "Text, not calls", "Not taking calls, text", "Won't answer calls - text", "Unable to take calls. Text", "Calls unanswered, text"])
+    for (const italic of [true, false]) assert.equal(of(note, italic), "no call, text, text", note);
+  for (const note of ["Text not accepted", "Texts not seen", "Texts won't be answered", "Call, not text", "Call only, texts not seen", "Texts won't be answered call", "Not text", "Can't read texts",
+                      "Texts are not monitored", "Calls only - texts unanswered"])
+    for (const italic of [true, false]) assert.equal(of(note, italic), "call, no text, call", note);
+  assert.equal(of("Leave message, will call back"), "call, text, call");
+  assert.equal(of("Leave message, will call back", false), "call, no text, call");
+  for (const italic of [true, false]) assert.equal(of("Text and I'll call you back", italic), "call, text, text");
+  assert.equal(of("No call backs"), "call, text, call");                                   // not the advertiser's call back: words nobody listed
+});
+
+test("how an ad asks to be reached: every word of the note reader's lists is asked for by name", () => {
+  // The sixth check dropped one word at a time from these lists and every test passed, though the page then gave an
+  // ad other links. Each wording here is one such word; the answers are the page's own, as CLAUDE.md gives them.
+  const of = (note, italic) => { const c = S.contactOf({ phones: ["732-555-0101"], texts: italic === false ? [] : ["732-555-0101"], contact_note: note }); return [c.noCall ? "no call" : "call", c.texts.length ? "text" : "no text", c.first].join(", "); };
+  const plain = (note) => { assert.equal(of(note), "call, text, call", note); assert.equal(of(note, false), "call, no text, call", note); };
+  const both = (note, want) => { for (const italic of [true, false]) assert.equal(of(note, italic), want, note); };
+  // a short day or hour with its full stop, and of whom, in front of a refusal: the call link stays
+  for (const note of ["Sun. no calls", "Mon. no calls", "Tue. no calls", "Tues. no calls", "Wed. no calls", "Thu. no calls", "Thur. no calls", "Thurs. no calls", "Fri. no calls",
+                      "Sat. no calls", "Shab. no calls", "Shabb. no calls", "Wkend. no calls", "Wkends. no calls", "Eve. no calls", "Eves. no calls",
+                      "Realtors no calls", "Agents no calls", "Brokers no calls"]) plain(note);
+  // text only, said with "only" in front
+  for (const note of ["Only via text", "Only by text", "Only through text", "Only a text", "Only text", "Only texts", "Only texting", "Only sms", "Only whatsapp"]) both(note, "no call, text, text");
+  // a text is asked for after a call was named
+  for (const note of ["Call or text, text is preferred", "Call, text preferable", "Call or text. texts are preferred", "Call or text, texting preferred", "Call or text, text prefered"])
+    both(note, "call, text, text");
+  // a text for when the call fails is a call first
+  for (const note of ["Text if unanswered", "Text if i cannot get through", "Text if line isn't answered", "Text if we don't answer", "Text if phone is busy", "Text if unavailable",
+                      "Text if unable to reach", "Text if you can't reach me", "Text if it doesn't ring", "Text if i didn't answer", "Text if number is n/a", "Text if no pickup",
+                      "Text if no pick up", "Text if the line is not answered", "Text if u cannot get through", "Text if we are not in", "Text if i am unavailable"]) plain(note);
+  // refusals, said either way round
+  for (const note of ["Cannot pick up calls", "Can't pick up calls", "Not answering calls", "Not taking calls", "Not accepting calls", "Not able to take calls", "Unable to take calls",
+                      "Will not take calls", "Does not take calls", "Can not take calls", "Calls never answered", "Calls aren't answered", "Calls are not answered", "Calls won't be answered",
+                      "Calls will not be answered", "Calls cannot be answered", "Calls can not be taken", "Calls not accepted", "Calls not taken", "Calls go unanswered",
+                      "Calls not possible", "Calls not welcome", "Calls not allowed", "Calls get unanswered", "No texts after 9 no calls", "Text after 6; no calls"])
+    both(note, "no call, text, text");
+  for (const note of ["Don't check texts", "Not checking texts", "Don't read texts", "Not reading texts", "Not receiving texts", "Not getting texts", "Cannot receive texts",
+                      "Texts are never read", "Texts not received", "Texts not seen", "Texts not checked", "Texts not monitored", "Texts not read", "Texts not available",
+                      "Texts aren't seen", "Texts don't get read", "Texts isn't possible", "Texts can't be received"]) both(note, "call, no text, call");
+  // every spelling of "shtiebel" the search knows, typed whole
+  const shuls = [{ name: "Mordy's Shtiebel", lat: 40.1186, lng: -74.2567, town: "Lakewood", address: "15 Delaware Trail", aka: [] },
+    { name: "Gerrer Shteibel", lat: 40.09, lng: -74.21, town: "Lakewood", address: "1 Fourth St", aka: [] },
+    { name: "Belz Shtibel - Toms River", lat: 40.0, lng: -74.2, town: "Toms River", address: "1 Main St", aka: [] }];
+  S.enrich([L({ id: "a", location: "Pawnee Area", comments: "Beautiful new short term, not far from Mordy's shteibel. Avoid Route 9." })]);
+  const place = (q) => { const r = S.placeIntent(q, [], [], shuls, {}); return r ? r.item.name + (r.typo ? " ?" : "") + (r.rest ? " + " + r.rest : "") : null; };
+  for (const w of ["shtiebel", "shteibel", "shtibel", "shtiebl", "shteibl", "shtibl", "shtieble", "shtible"]) {
+    assert.equal(place("mordy " + w), "Mordy's Shtiebel", w);
+    assert.equal(place("belz " + w), "Belz Shtibel - Toms River", w);
+    assert.equal(place(w), "Gerrer Shteibel", w);
+  }
+});
+
+test("how an ad asks to be reached: every word of the lists the sixth round added is asked for by name", () => {
+  // One word at a time was dropped from WAY_FAILS, CALL_FIRST, CALL_IF, CALL_AFTER, TEXT_SECOND, NOTHING_FAILS, NO_WHEN,
+  // HEDGED and SAID_OF_ALL (tools/faults.json), and for 128 of the 225 words no test failed. Each wording here holds one.
+  const of = (note, italic) => { const c = S.contactOf({ phones: ["732-555-0101"], texts: italic === false ? [] : ["732-555-0101"], contact_note: note }); return [c.noCall ? "no call" : "call", c.texts.length ? "text" : "no text", c.first].join(", "); };
+  const plain = (note) => { assert.equal(of(note), "call, text, call", note); assert.equal(of(note, false), "call, no text, call", note); };
+  const both = (note, want) => { for (const italic of [true, false]) assert.equal(of(note, italic), want, note); };
+  // a note that opens with texting and says it fails: no Text link, italics or not (the way, the helping verb, the refusing word, what fails)
+  for (const note of ["Text messages don't work", "Text msgs don't work", "SMS doesn't work", "Texting is disabled",
+                      "Texts are blocked", "Texts will be ignored", "Texts get blocked", "Text gets blocked",
+                      "Texts go to spam", "Texting goes to spam", "Texts didn't go through", "Texts won't go through",
+                      "Texts can't get through", "Texting isn't working", "Texts aren't working", "Texts never work",
+                      "Texts no longer work", "Texts don't come through", "Texts not coming through", "Texts don't get through",
+                      "Texts not getting through", "Texting not enabled", "Texting not supported", "Texting is not an option",
+                      "Texts not going through", "Texting fails", "Texts failed", "Texts failing",
+                      "Texts fail", "Texting off", "Texts to spam", "Texts do not work",
+                      "Texting does not work", "Texts did not go through", "Texts will not go through", "Texts cannot get through",
+                      "Texts can not get through", "Texts will not be working"]) both(note, "call, no text, call");
+  // WhatsApp failing leaves a plain text possible: the Text link is the italics' to give
+  for (const note of ["WhatsApp doesn't work", "WhatsApp does not work", "WhatsApp disabled"]) plain(note);
+  // a text for when the call fails is a call first: who does not answer, and how it is said
+  for (const note of ["Text if my line is busy", "Text if no one answers", "Text if noone picks up", "Text if the phone does not answer",
+                      "Text if I did not answer", "Text if call wasn't answered", "Text if unreachable", "Text if no luck",
+                      "Text if the voicemail picks up", "Text if my voicemail picks up", "Text if my mailbox is full", "Text if it goes to mailbox",
+                      "Text if you are unable", "Text if your call is missed", "Text if number is busy", "Text if we're busy",
+                      "Text if we are unavailable", "Text if I am not answering", "Text if line n/a", "Text if I cannot answer",
+                      "Text if it isn't answered", "Text if I didn't answer", "Text if phone doesn't answer", "Text if u can't reach me",
+                      "Text if no pickup", "Text if no response", "Text if calls unanswered"]) plain(note);
+  // the call is what the note falls back on: it asks for a text, and leads with it
+  for (const note of ["Text first - calls only if no reply", "Text first - calling only if no reply", "Text first - call me if no reply",
+                      "Text first, call us if no reply", "Text first - call when no reply", "Text first. If no response call",
+                      "Text first. If no pickup call", "Text first. If no pick up call", "Text first. If no answer call",
+                      "Text first. If not, call", "Text first. If not answered call", "Text first. If no reply then call",
+                      "Text first. If no reply please call", "Text first. If no reply pls call", "Text first. If no reply just call",
+                      "Text first. If no reply call me", "Text first. If no reply call us", "Text first. If no reply call or text again",
+                      "Text first. If no reply call and please text", "Text first if no reply call prefer text", "Text first. If no reply call please",
+                      "Text first. If no reply call pls", "Text first. If no reply call plz", "Text first if no reply call best to text",
+                      "Text first if no reply call better to text", "Text first if no reply call text preferred", "Text first. If no reply call, thanks",
+                      "Text first. If no reply call; thanks", "Text first. If no reply call!", "Text first (if no reply call)",
+                      "Text first. If no reply call - thanks"]) both(note, "call, text, text");
+  // ... unless the text is itself for when a call fails: then the call comes first, whatever call is named after it
+  for (const note of ["Texts if busy. No reply? Call", "Texting if busy. No reply? Call", "WhatsApp if busy. No reply? Call",
+                      "SMS if busy. No reply? Call", "Text me if busy. No reply? Call", "Text us if busy. No reply? Call",
+                      "Text only if busy. No reply? Call", "Text when busy. No reply? Call", "Text upon no answer. If no reply call",
+                      "Text if not answered. No reply? Call", "Text if n/a. No reply? Call", "Text if na. No reply? Call",
+                      "Text if unavailable. No reply? Call", "Text if I don't answer. No reply? Call", "Text if we don't answer. No reply? Call",
+                      "Text if you get no answer. No reply? Call", "Text if u get no answer. No reply? Call", "Text if line busy. No reply? Call",
+                      "Text if phone busy. No reply? Call"]) plain(note);
+  // ("no reply" and "no response" are said of a text)
+  for (const note of ["Text if no response. No reply? Call", "Text if no reply. No reply? Call"]) both(note, "call, text, text");
+  // the reply is the text's own, with its hours, or nothing fails: the note still asks for a text
+  for (const note of ["No reply on Shabbos - text only", "Text only. No answer till 9", "Text only. No reply before 9", "Text only, no reply until 9",
+                      "Text only - no reply till 9", "Text only. No reply during work", "Text only. No reply from 9-5", "Text only. No reply at night",
+                      "Text only. No reply Shabbos", "Text only. No response after 9", "Text only; no reply on Shabbos", "Text only: no reply on Shabbos",
+                      "Text only! No reply on Shabbos", "Text only (no reply on Shabbos)", "Text if it is not urgent", "Text if it's not urgent",
+                      "Text if not an emergency", "Text if not local", "Text if not a rush", "Please text if not urgent"]) both(note, "call, text, text");
+  // words in front of a flat refusal that say neither when nor of whom: no call link
+  for (const note of ["No agents, no calls", "No brokers, no calls", "No realtors, no calls", "No solicitors - no calls",
+                      "No telemarketers no calls", "We are closed - no calls", "Text 1st - no calls", "Text 2nd line - no calls",
+                      "Text 3rd - no calls", "Text 4th - no calls"]) both(note, "no call, text, text");
+  // a refusal that is only sometimes one: the call link stays
+  for (const note of ["May not answer calls", "Might not answer calls", "Maybe won't answer calls", "Sometimes can't answer calls",
+                      "Often can't answer calls", "Usually can't take calls", "Probably won't answer calls"]) plain(note);
+  // the words that may stand straight before "calls not answered" where it is said of every call
+  for (const note of ["Prefer texting calls not answered", "Send sms calls not answered", "Text msgs calls not answered",
+                      "Text me calls not answered", "Text us calls not answered", "Text please calls not answered", "Text pls calls not answered",
+                      "Text plz calls not answered", "Text preferred calls not answered", "Text only thanks calls not answered", "Thank you calls not answered",
+                      "Text ok but calls not answered", "Busy so calls not answered", "Any calls not answered", "All calls not answered",
+                      "Sorry calls not answered", "Text ok calls not answered", "Text okay calls not answered", "Text first calls not answered",
+                      "Text anytime calls not answered", "Text for info calls not answered", "WhatsApp too calls not answered", "WhatsApp also calls not answered",
+                      "Text is best calls not answered", "Text is better calls not answered", "Ext 4 calls not answered", "x102 calls not answered",
+                      "WhatsApp and calls not answered", "Text or calls not answered"]) both(note, "no call, text, text");
+  // "when", "unless" and "in case" before it: what happens if, not a refusal
+  for (const note of ["Call when texts not answered", "Call unless texts not answered", "Call in case text not answered"]) plain(note);
+  // every shorthand of thanks says nothing more
+  for (const note of ["No calls thx", "No calls thnx", "No calls thanx", "No calls tnx", "No calls tks", "No calls thks", "No calls thnks", "No calls ty"]) both(note, "no call, text, text");
+  // two ways refused together ("Texts and calls not answered" had a Text link and no call link): the call link stays and the Text link goes, as for "No calls or texts"
+  for (const note of ["Texts and calls not answered", "Calls and texts not answered", "Texts/calls not answered", "Texts & calls not accepted",
+                      "Texting or calls not possible", "Text messages and calls not answered", "Email. Texts and calls not answered", "Texts and calls unanswered",
+                      "No late calls/texts not received"]) both(note, "call, no text, call");
+  for (const note of ["Text msgs and calls not answered", "Texting and calls not answered", "Texts or calls not answered", "Text messages & calls unanswered"]) both(note, "call, no text, call");
+  // the helping words of a refusal said the other way round
+  for (const note of ["Texting is not possible", "Text goes unanswered", "Text gets unanswered"]) both(note, "call, no text, call");
+  for (const note of ["Calls don't get answered", "Calls won't get answered", "Calls not being answered"]) both(note, "no call, text, text");
+  for (const note of ["Both texts and calls not answered", "Sorry, texts and calls not answered", "All texts and calls not answered", "Any texts or calls not answered",
+                      "Email only, texts and calls not answered", "No texts/calls not answered", "Texts or WhatsApp not accepted"]) both(note, "call, no text, call");
+  // ... with a when, both links stay
+  for (const note of ["Texts and calls not answered on Shabbos", "Calls and texts not answered on Shabbos"]) plain(note);
+  // ... but a text asked for, and then calls refused, is no such pair
+  for (const note of ["Text, calls not answered", "Text and calls not answered", "Only texts, calls not answered", "Sms, calls not answered", "Only texts and calls not answered", "Prefer texts and calls not answered",
+                      "Prefer text and calls not answered"]) both(note, "no call, text, text");
+  // ... and a question is no statement: what to do when neither is answered
+  both("Texts and calls not answered? Email", "call, text, text");
+});
+
+test("how an ad asks to be reached: some calls only, a call nobody returns, words in front that say no when, and which way is the fallback", () => {
+  const of = (note, italic) => { const c = S.contactOf({ phones: ["732-555-0101"], texts: italic === false ? [] : ["732-555-0101"], contact_note: note }); return [c.noCall ? "no call" : "call", c.texts.length ? "text" : "no text", c.first].join(", "); };
+  const plain = (note) => { assert.equal(of(note), "call, text, call", note); assert.equal(of(note, false), "call, no text, call", note); };
+  const textOnly = (note) => { for (const italic of [true, false]) assert.equal(of(note, italic), "no call, text, text", note); };
+  // "Blocked calls not answered" is said of those calls: the others are answered, and the call link stays. "Calls not
+  // answered" is a refusal only where no word nobody listed stands straight before it.
+  for (const note of ["Blocked calls not answered", "Private calls not answered", "Restricted calls not answered", "Unknown calls not answered", "Spam calls not answered",
+                      "Anonymous calls not accepted", "Collect calls not accepted", "Missed calls not returned", "Missed calls won't be returned", "Sales calls not welcome",
+                      "Blocked calls unanswered", "Blocked calls not answered. text ok", "Blocked calls not answered - text", "Video calls not accepted",
+                      "International calls not accepted", "Picture calls unanswered"]) plain(note);
+  for (const note of ["Calls not answered", "Calls unanswered", "All calls unanswered", "Phone calls not answered", "Incoming calls not accepted", "Voice calls not accepted - text",
+                      "Calls not accepted, texts only", "Text only calls not answered", "Prefer text calls not answered", "Text me, calls not answered",
+                      "Please text - calls not answered", "Texts only. Calls never answered", "Calls aren't answered", "Calls go unanswered", "Calls not taken"]) textOnly(note);
+  // one call that is not answered is a call that fails, and a question is no statement: "Call not answered? Text" is a call first
+  for (const note of ["Call not answered? Text", "Call not answered - text", "Call not answered", "Calls not answered? Text"]) plain(note);
+  plain("Call if text not answered");                       // the text is the one that may fail: nothing is refused
+  plain("Call, if not text");
+  for (const italic of [true, false]) assert.equal(of("Text not answered? Call", italic), "call, text, text");
+  // a call that is not returned, or not always answered, is still a call that can be made
+  for (const note of ["Calls not returned", "Calls won't be returned", "Calls will not be returned", "Won't return calls", "Can't return calls", "Cannot return calls",
+                      "Don't return calls", "Not returning calls", "Unable to return calls", "Will not return calls", "May not answer calls", "Might not answer calls",
+                      "May not pick up calls", "I may not answer calls", "Leave message - calls not returned", "Won't return calls - call again", "Unable to return calls - text",
+                      "No calls returned", "No calls will be returned", "No calls returned w/o message"]) plain(note);
+  for (const note of ["Won't answer calls", "Not taking calls", "Cannot pick up calls", "Not able to take calls", "Not answering calls"]) textOnly(note);
+  for (const note of ["May not get texts", "Don't check texts", "Not receiving texts", "Texts are never read", "Texts not received", "No texts returned"])
+    for (const italic of [true, false]) assert.equal(of(note, italic), "call, no text, call", note);
+  // in front of "No calls", words that say neither when nor of whom change nothing: the brokers are refused themselves,
+  // "I am" is no hour, and "if interested" / "when ready" / "1st" belong to the text
+  for (const note of ["No brokers, no calls", "No agents no calls", "No agents/no calls", "I am deaf - no calls", "Text if interested - no calls", "Text when ready - no calls",
+                      "Text 1st - no calls", "If interested text no calls", "Owner. no agents no calls. text", "Moshe - no calls"]) textOnly(note);
+  for (const note of ["Work # - no calls", "If late no calls", "Erev Shabbos no calls", "Realtors no calls", "Sun. no calls", "Fri. no calls", "Wkends. no calls", "Eves. no calls"]) plain(note);
+  assert.ok(!S.contactOf({ phones: ["732-555-0101"], contact_note: "Call if urgent, otherwise no calls" }).noCall);     // a call offered in front: a doubt
+  // the call is what the note falls back on, the reply is the text's own, or nothing fails at all: the ad asks for a text
+  for (const note of ["Text first - call if no reply", "Prefer text. Call if no reply", "Text only. Call if no reply", "Text 1st if no answer call", "Text only. No reply on Shabbos",
+                      "Text only, no response after 9", "Please text if not urgent", "Prefer text if not urgent", "Text only if not urgent", "Prefer text, call if no reply",
+                      "Prefer text - if no reply call", "Prefer text if no reply call", "Please text if no reply call", "Text me if no reply call", "Best to text if no reply call",
+                      "Call if no reply, prefer text", "Call if no reply please text", "Call if no response - text preferred", "If no reply call, prefer text",
+                      "If no reply call please text", "If no reply call text preferred", "Text first - call if no answer"])
+    for (const italic of [true, false]) assert.equal(of(note, italic), "call, text, text", note);
+  // ... and a text for when the call fails is a call first, whoever does not answer
+  for (const note of ["Text if I'm busy", "Text if im busy", "Text if I do not answer", "Text if we do not answer", "Text if nobody answers", "Text if nobody picks up",
+                      "Text if we're not home", "Text if mailbox full", "Text if voicemail full", "Text if it goes to voicemail", "Text if missed", "Please text if I do not answer",
+                      "Text if no answer, call", "Text if unanswered", "Text if we don't answer", "Text if I cannot get through", "Text if line isn't answered", "Text if phone is busy",
+                      "Text if the line is busy", "Text if calls not answered", "Text if call not answered", "Text if your call is not answered", "Call if no answer please text",
+                      "Call if no answer text", "Call, if no answer text", "Call or text if no answer"]) plain(note);
+  for (const italic of [true, false]) assert.equal(of("Text or call if no answer", italic), "call, text, text");       // the call is the one with the "if"
+  // a note that opens with the word and says that way fails asks for no text, and a text to such a number is lost unheard
+  for (const note of ["Texts don't work", "Texts dont work", "Texts don't work - call", "Texts not working", "Texting doesn't work", "Texts don't go thru", "Texts blocked", "Texts off",
+                      "Texting disabled", "Texts not supported", "Texts will be ignored", "Texts go to spam", "Text doesn't work", "Text disabled"])
+    for (const italic of [true, false]) assert.equal(of(note, italic), "call, no text, call", note);
+  plain("WhatsApp not working");                            // a plain text may still arrive: the italics' Text link stays
+  for (const italic of [true, false]) assert.equal(of("Text off hours", italic), "call, text, text");
+});
+
+test("how an ad asks to be reached: a listing of another shape is answered, never a throw", () => {
+  const P = "732-555-0101";
+  for (const x of [null, undefined, {}, { phones: null }, { phones: P, contact_note: "Text only" }, { phones: 7325550101, contact_note: "Text only" }, { phones: [P], texts: 1 },
+                   { phones: [P], texts: P }, { phones: [P], texts: true }, { phones: [P], texts: {} }, { phones: [P], texts: null, contact_note: 5 },
+                   { phones: [P], contact_note: ["Text only"] }, { phones: [P], contact_note: {} }, { phones: [P, P], contact_note: "x", contact_note_for: 7 }]) {
+    const c = S.contactOf(x), said = JSON.stringify(x);
+    assert.ok(Array.isArray(c.texts), said);
+    assert.equal(typeof c.noCall, "boolean", said);
+    assert.ok(c.first === "call" || c.first === "text", said);
+    assert.equal(typeof c.note, "string", said);
+    assert.equal(typeof c.noteFor, "string", said);
+  }
+  assert.deepEqual(S.contactOf({ phones: P, contact_note: "Text only" }).texts, []);       // numbers that are no list: no number, no link
+  assert.deepEqual(S.contactOf({ phones: [P], texts: P }).texts, []);
+  assert.deepEqual(S.contactOf({ phones: [P], texts: [P] }).texts, [P]);
+});
+
+test("how an ad asks to be reached: a note beside one of several numbers belongs to that number", () => {
+  const two = { phones: ["732-555-0101", "848-555-0102"], texts: ["732-555-0101"], contact_note: "Extension 102" };
+  assert.equal(S.contactOf(Object.assign({ contact_note_for: "732-555-0101" }, two)).noteFor, "732-555-0101");
+  assert.equal(S.contactOf(Object.assign({ contact_note_for: "848-555-0102" }, two)).noteFor, "848-555-0102");
+  assert.equal(S.contactOf(two).noteFor, "");                                                             // under them both
+  assert.equal(S.contactOf(Object.assign({ contact_note_for: "999-555-0000" }, two)).noteFor, "");        // not one of its numbers
+  assert.equal(S.contactOf({ phones: ["732-555-0101"], contact_note: "Extension 102", contact_note_for: "732-555-0101" }).noteFor, "");   // one number: nothing to tell apart
+  assert.equal(S.contactOf({ phones: ["732-555-0101", "848-555-0102"], contact_note_for: "732-555-0101" }).noteFor, "");                  // no note
+  // how to reach the ad stays one answer for the whole ad: "Text only" beside one number means no call link on either
+  const only = S.contactOf({ phones: ["732-555-0101", "848-555-0102"], contact_note: "Text only", contact_note_for: "732-555-0101" });
+  assert.deepEqual([only.noCall, only.texts, only.noteFor], [true, ["732-555-0101", "848-555-0102"], "732-555-0101"]);
+});
+
+const mentions = (rows, q) => S.searchAll(rows, Object.assign(S.defaultState(), { q })).matches.map((x) => x.id).sort();
+
+test("search: the note under the number says how to reach the ad, not what the home is, so it is not searched", () => {
+  const rows = S.enrich([L({ id: "a", contact_note: "Text or WhatsApp", texts: ["732-555-0101"] }),
+    L({ id: "notext", basement: true, comments: "Bright and new.", contact_note: "No text" }),
+    L({ id: "prefer", comments: "Large rooms.", contact_note: "Prefer text" }),
+    L({ id: "ext", comments: "Quiet block.", contact_note: "Extension 55" }),
+    L({ id: "says", type: "House", comments: "No basement. Prefer a single. WhatsApp for pictures." })]);
+  assert.deepEqual(mentions(rows, "whatsapp"), ["says"]);
+  assert.deepEqual(mentions(rows, "prefer single"), ["says"]);
+  assert.deepEqual(mentions(rows, "no basement"), ["says"]);                 // not the basement apartment whose note says "No text"
+  assert.deepEqual(mentions(rows, "extension"), []);
+  // a note "Extension 55" does not make a 55+ listing, by the word or by the filter
+  assert.equal(rows.find((x) => x.id === "ext")._age55, false);
+  assert.deepEqual(mentions(rows, "55+"), []);
+  assert.deepEqual(mentions(rows, "55"), []);
+  assert.deepEqual(S.search(rows, Object.assign(S.defaultState(), { age55: true })), []);
+});
+
+test("search: a word of its own is never read as a typo of another (finished is not furnished); an ad's slip is still found", () => {
+  const rows = S.enrich([
+    L({ id: "finished", type: "House", comments: "Finished basement. Four bedrooms." }),
+    L({ id: "furnishedBsmt", comments: "Furnished basement apartment." }),
+    L({ id: "furnished", comments: "Fully furnished, one bedroom." }),
+    L({ id: "plain", comments: "Large porch. Renovated." }),
+    L({ id: "redo", comments: "We renovate every year." })]);
+  assert.deepEqual(mentions(rows, "finished basement"), ["finished"]);
+  assert.deepEqual(mentions(rows, "finished"), ["finished"]);
+  assert.deepEqual(mentions(rows, "furnished"), ["furnished", "furnishedBsmt"]);
+  assert.deepEqual(S.relatedWords("finished"), []);                        // and it is not offered as "also matching furnished"
+  // a real typo still finds its word, and a word still finds its own other forms
+  assert.deepEqual(mentions(rows, "furnishd"), ["furnished", "furnishedBsmt"]);
+  assert.deepEqual(mentions(rows, "basment"), ["finished", "furnishedBsmt"]);
+  assert.deepEqual(mentions(rows, "bedroom"), ["finished", "furnished"]);
+  assert.deepEqual(mentions(rows, "bedrooms"), ["finished", "furnished"]);
+  assert.deepEqual(mentions(rows, "renovatd"), ["plain", "redo"]);
+  assert.deepEqual(mentions(rows, "renovated"), ["plain", "redo"]);
+  assert.deepEqual(mentions(rows, "renovate"), ["plain", "redo"]);
+  // whatever a week's list says: here nobody says "finished", and it is still not "furnished" (nor the other way round)
+  const other = S.enrich([L({ id: "f", comments: "Fully furnished." }), L({ id: "g", comments: "Unfurnished. Big yard." }),
+                          L({ id: "h", type: "House", comments: "Unfinished basement." }),
+                          L({ id: "either", comments: "Unfurnished or furnished, as you like." })]);
+  assert.deepEqual(mentions(other, "finished"), []);
+  // a word that "un" turns round is not said: "unfinished basement" is no "finished basement", "unfurnished" not "furnished"
+  assert.deepEqual(mentions(other, "finished basement"), []);
+  assert.deepEqual(mentions(other, "unfinished basement"), ["h"]);
+  assert.deepEqual(mentions(other, "basement"), ["h"]);
+  assert.deepEqual(mentions(other, "unfinished"), ["h"]);
+  assert.deepEqual(mentions(other, "unfurnished"), ["either", "g"]);
+  assert.deepEqual(mentions(other, "furnished"), ["either", "f"]);
+  assert.deepEqual(mentions(other, "furnish"), ["either", "f"]);            // a piece of a word still finds it
+  assert.deepEqual(mentions(S.enrich([L({ id: "u", comments: "Sunroom. Laundry." })]), "room"), ["u"]);   // "un" inside a word is no "un-"
+  // ... and a listing that says the word both ways does say it
+  assert.deepEqual(mentions(S.enrich([L({ id: "both", type: "House", comments: "Unfinished attic, finished basement." })]), "finish"), ["both"]);
+  // the first list's words went with its listings: searching it again after another list was read gives the same answer
+  assert.deepEqual(mentions(rows, "finished basement"), ["finished"]);
+});
+
+test("search: family, minimum and required are words of their own even when one listing says them", () => {
+  // The published search read each by its sound as one of its own words: "family" as "female" (ads that say "girl"),
+  // "minimum" as "minyan" (19 ads that say "shul", Dec. 23, 2026), "required" as "retired" (a 55+ word).
+  const rows = S.enrich([
+    L({ id: "fam", comments: "Single family house." }),
+    L({ id: "girl", comments: "Prefer single girl." }),
+    L({ id: "min", comments: "Short term, minimum 2 months." }),
+    L({ id: "shul", comments: "Close to shul and shopping." }),
+    L({ id: "req", comments: "References required." }),
+    L({ id: "old", comments: "Quiet 55+ community." })]);
+  assert.deepEqual(mentions(rows, "family"), ["fam"]);
+  assert.deepEqual(mentions(rows, "minimum"), ["min"]);
+  assert.deepEqual(mentions(rows, "required"), ["req"]);
+  assert.deepEqual(S.relatedWords("family"), []);
+  assert.deepEqual(S.relatedWords("minimum"), []);
+  assert.deepEqual(S.relatedWords("required"), []);
+  // the search's own words still find their ads, and a real slip of one is still read
+  assert.deepEqual(mentions(rows, "female"), ["girl"]);
+  assert.deepEqual(mentions(rows, "minyan"), ["shul"]);
+  assert.deepEqual(mentions(rows, "retired"), ["old"]);
+  assert.deepEqual(mentions(rows, "minyon"), ["shul"]);
+});
+
+test("search: a word that three or more listings use is a word of its own; one that one or two use may be a slip", () => {
+  const many = (word, n, more) => Array.from({ length: n }, (_, i) => L({ id: word + (i + 1), comments: word + " number " + (i + 1) + "." })).concat(more);
+  // plurals and other endings are the same word however many listings use each
+  const forms = S.enrich(many("Floors", 3, many("Floor", 3, many("Months", 3, many("Month", 3, [])))));
+  assert.deepEqual(mentions(forms, "floors"), ["Floor1", "Floor2", "Floor3", "Floors1", "Floors2", "Floors3"]);
+  assert.deepEqual(mentions(forms, "months"), ["Month1", "Month2", "Month3", "Months1", "Months2", "Months3"]);
+  const endings = S.enrich(many("Upgraded", 3, many("Upgrades", 3, [])));
+  assert.deepEqual(mentions(endings, "upgraded"), ["Upgraded1", "Upgraded2", "Upgraded3", "Upgrades1", "Upgrades2", "Upgrades3"]);
+  assert.deepEqual(mentions(endings, "upgrades"), ["Upgraded1", "Upgraded2", "Upgraded3", "Upgrades1", "Upgrades2", "Upgrades3"]);
+  // two words that sound alike, each used by three listings, are two words ("minute" found every "month")
+  assert.deepEqual(mentions(S.enrich(many("Minute", 3, many("Month", 3, []))), "minute"), ["Minute1", "Minute2", "Minute3"]);
+  // ... and where only one or two listings use either of them, it may be a slip for the other, as it always was
+  assert.deepEqual(mentions(S.enrich(many("Minute", 2, many("Month", 3, []))), "minute"), ["Minute1", "Minute2", "Month1", "Month2", "Month3"]);
+  assert.deepEqual(mentions(S.enrich(many("Minute", 3, many("Month", 2, []))), "minute"), ["Minute1", "Minute2", "Minute3", "Month1", "Month2"]);
+  // "studio" is one of the search's own words, so it is a word however few listings use it: never a slip for "study"
+  assert.deepEqual(mentions(S.enrich(many("Studio", 1, many("Study", 3, []))), "studio"), ["Studio1"]);
+  // an advertiser's slip is found by the right spelling and the right spelling by the slip, also when two ads share it
+  const slip = S.enrich(many("Separate", 3, [L({ id: "oops1", comments: "Seperate entrance." }), L({ id: "oops2", comments: "Seperate entrance, new." })]));
+  assert.deepEqual(mentions(slip, "separate"), ["Separate1", "Separate2", "Separate3", "oops1", "oops2"]);
+  assert.deepEqual(mentions(slip, "seperate"), ["Separate1", "Separate2", "Separate3", "oops1", "oops2"]);
+  // one of the search's own words (garage) is a word whoever uses it: "garbage", used by three listings, is not it mistyped
+  const park = L({ id: "park", comments: "Parking for two cars." }), car = L({ id: "car", comments: "Two car garage." });
+  const three = S.enrich(many("Garbage", 3, [Object.assign({}, park), Object.assign({}, car)]));
+  assert.deepEqual(mentions(three, "garbage"), ["Garbage1", "Garbage2", "Garbage3"]);
+  assert.deepEqual(mentions(three, "garage"), ["car", "park"]);              // parking and garage are one group of words
+  // used once, "garbage" may be "garage" mistyped, as before: asked of this list the answer is this list's, not the last one's
+  const once = S.enrich(many("Garbage", 1, [Object.assign({}, park), Object.assign({}, car)]));
+  assert.deepEqual(mentions(once, "garbage"), ["Garbage1", "car", "park"]);
+  assert.deepEqual(mentions(three, "garbage"), ["Garbage1", "Garbage2", "Garbage3"]);
+  // a word counts once for a listing, however often the listing says it
+  const said = S.enrich([L({ id: "g", comments: "Garbage, garbage and more garbage. Garbage!" }), Object.assign({}, car)]);
+  assert.deepEqual(mentions(said, "garbage"), ["car", "g"]);
+});
+
+test("search: the paper's marks answer 'basement' and 'furnished', but not a search about a home's own basement or a 'no'", () => {
+  const rows = S.enrich([
+    L({ id: "skinny", basement: true, comments: "Newly finished. No pets. Full kitchen." }),           // a basement apartment that never says so
+    L({ id: "house", type: "House", comments: "Finished basement, full basement kitchen." }),
+    L({ id: "none", type: "House", comments: "No basement. Not furnished." }),
+    L({ id: "light", furnishing: "furnished", comments: "No smoking. Close to shul." }),               // a light box: furnished, in no words
+    L({ id: "split", furnishing: "optional", comments: "Top floor." }),                                // a split box: furnished or not, as the tenant likes
+    L({ id: "dark", furnishing: "unfurnished", comments: "New paint." }),                              // a dark box: not furnished
+    L({ id: "den", den: true, comments: "Without a porch." })]);
+  assert.deepEqual(mentions(rows, "basement"), ["house", "none", "skinny"]);
+  assert.deepEqual(mentions(rows, "furnished"), ["light", "none", "split"]);  // the keyword finds the words too; the Furnished filter does not take "Not furnished"
+  assert.deepEqual(S.search(rows, Object.assign(S.defaultState(), { furnished: true })).map((x) => x.id).sort(), ["light", "split"]);
+  assert.deepEqual(mentions(rows, "den"), ["den"]);
+  assert.deepEqual(mentions(rows, "basment"), ["house", "none", "skinny"]);  // a typo of the mark's word
+  for (const q of ["finished basement", "full basement", "unfinished basement", "partial basement", "walkout basement", "walk-out basement"])
+    assert.ok(!mentions(rows, q).includes("skinny"), q);
+  assert.deepEqual(mentions(rows, "finished basement"), ["house"]);
+  assert.deepEqual(mentions(rows, "full basement"), ["house"]);
+  assert.deepEqual(mentions(rows, "no basement"), ["none"]);
+  assert.deepEqual(mentions(rows, "not furnished"), ["none"]);
+  assert.deepEqual(mentions(rows, "without furnished"), []);
+  assert.deepEqual(mentions(rows, "basement kitchen"), ["house", "skinny"]);  // an ordinary second word: the mark still answers
+  // only the word straight after "no" or "full" is set aside: the mark still answers one further on, or one before it
+  assert.deepEqual(mentions(rows, "no smoking furnished"), ["light"]);
+  assert.deepEqual(mentions(rows, "furnished no smoking"), ["light"]);
+  assert.deepEqual(mentions(rows, "full kitchen basement"), ["house", "skinny"]);
+  // a mark is found by its word, from the word's beginning on, never by a piece of it as an ad's own words are
+  assert.deepEqual(mentions(rows, "basem"), ["house", "none", "skinny"]);
+  assert.deepEqual(mentions(rows, "furni"), ["light", "none", "split"]);
+  assert.deepEqual(mentions(rows, "ement"), ["house", "none"]);              // in "basement" as the ads wrote it
+  assert.deepEqual(mentions(rows, "shed"), ["house", "none", "skinny"]);     // in "finished" and "furnished" as the ads wrote them
+  assert.deepEqual(mentions(rows, "bas"), ["house", "none", "skinny"]);      // three letters: the beginning of a word, the mark's too
+});
+
+test("search: punctuation typed with a word is not part of the word", () => {
+  const rows = S.enrich([
+    L({ id: "skinny", basement: true, comments: "Bright and new." }),
+    L({ id: "light", furnishing: "furnished", furnished: true, comments: "Two rooms, washer/dryer." }),
+    L({ id: "both", basement: true, furnishing: "furnished", furnished: true, comments: "Quiet 55+ community." }),
+    L({ id: "says", type: "House", comments: "Furnished basement, $2,000 a month." }),
+    L({ id: "plain", type: "House", comments: "Top floor..." }),
+    L({ id: "feet", type: "House", comments: "A house of 2,000 square feet" }),
+    L({ id: "shul", type: "House", comments: "Next to the shul" })]);
+  assert.deepEqual(mentions(rows, "basement."), mentions(rows, "basement"));
+  assert.deepEqual(mentions(rows, "basement."), ["both", "says", "skinny"]);
+  for (const q of ["furnished, basement", "basement, furnished", "basement,furnished", "furnished; basement", "(furnished) basement!", "\"furnished\" basement",
+                   "furnished , basement", "furnished - basement", " ,furnished basement, ", "furnished,,basement", "furnished;basement"])
+    assert.deepEqual(mentions(rows, q), ["both", "says"], q);
+  assert.deepEqual(mentions(rows, "basement apt."), ["both", "skinny"]);
+  // what is inside a word stays: 55+, a slash, a hyphen, a figure with its comma
+  assert.deepEqual(mentions(rows, "55+"), ["both"]);
+  assert.deepEqual(mentions(rows, "55+,"), ["both"]);
+  assert.deepEqual(mentions(rows, "55+,basement"), ["both"]);              // a comma after a sign, or beside one figure, parts two words
+  assert.deepEqual(mentions(rows, "basement,55+"), ["both"]);
+  assert.deepEqual(mentions(rows, "house,2,000"), ["feet", "says"]);
+  assert.deepEqual(S.queryTerms("pool,3 br; $2,000,furnished"), ["pool", "3", "br", "$2,000", "furnished"]);
+  assert.deepEqual(mentions(rows, "washer/dryer."), ["light"]);
+  assert.deepEqual(mentions(rows, "w/d"), ["light"]);
+  assert.deepEqual(mentions(rows, "$2,000"), ["says"]);                    // the dollar sign is part of what was typed
+  assert.deepEqual(mentions(rows, "($2,000)"), ["says"]);
+  assert.deepEqual(mentions(rows, "2,000"), ["feet", "says"]);
+  assert.deepEqual(S.queryTerms(" Furnished,  basement. (55+) w/d walk out "), ["furnished", "basement", "55+", "w/d", "walkout"]);
+  assert.deepEqual([S.queryTerms(""), S.queryTerms("   "), S.queryTerms(undefined), S.queryTerms("?? ...")], [[], [], [], ["??", "..."]]);
+  assert.match(templateHtml, /LakewoodSearch\.queryTerms\(S\.q\)\.forEach\(function \(w\) \{[^\n]*\n\s*LakewoodSearch\.relatedWords\(w\)/);   // "also matching" reads the same words
+  assert.match(templateHtml, /function keywordRows\(text\) \{\s*var t = LakewoodSearch\.queryTerms\(text\)\.join\(" "\);/);                // ... and so do the suggestions
+  // a short word that no listing says is read forgivingly ("shull"), with its full stop or comma too
+  assert.deepEqual(mentions(rows, "shull"), ["shul"]);
+  for (const q of ["shull.", "shull,", "(shull)", "shull, house"]) assert.deepEqual(mentions(rows, q), ["shul"], q);
+  // a letter is never punctuation, whatever its alphabet: the word stays a word, and finds nothing here
+  assert.deepEqual(S.queryTerms("pool \u05e9\u05d5\u05dc"), ["pool", "\u05e9\u05d5\u05dc"]);
+  assert.deepEqual(S.queryTerms("caf\u00e9, \u201cbasement\u201d \u2013 se\u00f1or\u2026 \u00bfqu\u00e9? \u00abnu\u00bb"), ["caf\u00e9", "basement", "se\u00f1or", "qu\u00e9", "nu"]);
+  assert.deepEqual(mentions(rows, "basement \u05e9\u05d5\u05dc"), []);
+  assert.deepEqual(mentions(rows, "\u05d3\u05d9\u05e8\u05d4 basement"), []);
+  assert.deepEqual(mentions(rows, "caf\u00e9"), []);
+  assert.deepEqual(S.queryTerms("+basement+ $house$ 55+ $2,000 +55+"), ["basement+", "$house", "55+", "$2,000", "55+"]);   // "$" stays in front, "+" behind
+  // punctuation alone is looked for as typed, and never means "everything"
+  assert.deepEqual(mentions(rows, "..."), ["plain"]);
+  assert.deepEqual(mentions(rows, ","), ["feet", "light", "says"]);
+  assert.deepEqual(mentions(rows, "??"), []);
+});
+
+test("search: 'not a basement' is no more a basement apartment than 'not basement'", () => {
+  const rows = S.enrich([
+    L({ id: "skinny", basement: true, comments: "Fully furnished, not far from the shul." }),
+    L({ id: "says", comments: "Ground floor, not a basement. Full kitchen." }),
+    L({ id: "light", furnishing: "furnished", furnished: true, comments: "The whole floor, no smoking." })]);
+  assert.deepEqual(mentions(rows, "not basement"), ["says"]);
+  assert.deepEqual(mentions(rows, "not a basement"), ["says"]);
+  assert.deepEqual(mentions(rows, "without a basement"), []);
+  assert.deepEqual(mentions(rows, "not the basement"), []);
+  // only "a", "an" and "the" are stepped over: a word two places back does not set the marks aside
+  assert.deepEqual(mentions(rows, "no smoking furnished"), ["light"]);
+  assert.deepEqual(mentions(rows, "a basement"), ["says", "skinny"]);
+  assert.deepEqual(mentions(rows, "the basement"), ["skinny"]);
+});
+
+test("search: an ad that says walkout is found by 'basement', but 'walkout' finds only the ads that say it", () => {
+  const rows = S.enrich([
+    L({ id: "walk", type: "House", comments: "Walkout with two bedrooms." }),
+    L({ id: "walk2", type: "House", comments: "Large walk-out, new kitchen." }),
+    L({ id: "bsmt", type: "House", comments: "Finished basement." }),
+    L({ id: "skinny", basement: true, comments: "Bright and new." }),
+    L({ id: "plain", comments: "Top floor." })]);
+  assert.deepEqual(mentions(rows, "basement"), ["bsmt", "skinny", "walk", "walk2"]);
+  assert.deepEqual(mentions(rows, "cellar"), ["bsmt", "skinny", "walk", "walk2"]);       // another word for a basement
+  assert.deepEqual(mentions(rows, "walkout"), ["walk", "walk2"]);                        // it found every basement
+  assert.deepEqual(mentions(rows, "walk-out"), ["walk", "walk2"]);
+  assert.deepEqual(mentions(rows, "walkout basement"), ["walk", "walk2"]);
+  // typed as two words it is the same word
+  for (const q of ["walk out", "walk  out", "walk-out", "walk outs", "walk out basement", "Walk Out"]) assert.deepEqual(mentions(rows, q), ["walk", "walk2"], q);
+  assert.equal(S.normalizeQuery("Walk out basement"), "walkout basement");
+  assert.equal(S.normalizeQuery("a walk out of town"), "a walk out of town");
+  assert.deepEqual(S.relatedWords("walkout"), ["walk-out"]);
+  assert.deepEqual(S.relatedWords("basement").filter((w) => /walk/.test(w)), []);
+});
+
+test("search: an ad that prints 'walk out' in two words says walkout too, and it is a basement's unless the door leads somewhere", () => {
+  const rows = S.enrich([
+    L({ id: "one", type: "House", comments: "Walkout with two bedrooms." }),
+    L({ id: "two", type: "House", comments: "Finished walk out, new kitchen." }),          // two words, nothing after: a basement's
+    L({ id: "end", type: "House", comments: "Lower level, walk out." }),
+    L({ id: "outs", type: "House", comments: "Two walk outs." }),
+    L({ id: "yard", type: "House", comments: "Lower level with walk out to yard." }),      // says it, and where the door leads
+    L({ id: "deck", type: "House", comments: "You can walk out to the deck." }),           // ... which may be a kitchen's door
+    L({ id: "onto", type: "House", comments: "Kitchen has a walk out onto the patio." }),
+    L({ id: "of", type: "House", comments: "A short walk out of the development to the store." }),
+    L({ id: "stop", type: "House", comments: "Five minute walk. Out of town owner." }),
+    L({ id: "light", type: "House", furnishing: "furnished", comments: "Walk out to the deck." }),   // a mark beside it changes nothing
+    L({ id: "plain", comments: "Top floor." })]);
+  const says = ["deck", "end", "light", "one", "onto", "outs", "two", "yard"];
+  for (const q of ["walkout", "walk out", "walk-out", "Walk  Out", "walk outs"]) assert.deepEqual(mentions(rows, q), says, q);
+  assert.deepEqual(mentions(rows, "basement"), ["end", "one", "outs", "two"]);           // never a basement by a door to the deck
+  assert.deepEqual(mentions(rows, "walk out basement"), ["end", "one", "outs", "two"]);
+  assert.deepEqual(mentions(rows, "walk out to the deck"), ["deck", "light"]);
+  assert.deepEqual(mentions(rows, "walk out to"), ["deck", "light", "yard"]);
+  assert.deepEqual(mentions(rows, "furnished walk out"), ["light"]);
+  assert.deepEqual(mentions(rows, "walk out furnished"), []);                            // after "walkout" a word is the ad's own, not the paper's mark
+  assert.deepEqual(mentions(rows, "walk out of the development"), ["of"]);               // not a walkout: the words as typed
+  assert.deepEqual(mentions(rows, "walk"), ["deck", "end", "light", "of", "one", "onto", "outs", "stop", "two", "yard"]);
+});
+
+test("search: what cannot be seen, and a sign that is no letter, is no part of a typed word", () => {
+  const rows = S.enrich([L({ id: "pool", phones: ["732-905-0200"], comments: "Heated pool." }), L({ id: "yard", comments: "Pool and a yard, 2000 a month." }),
+    L({ id: "plain", comments: "Top floor." })]);
+  for (const q of ["pool\u200b", "\u200bpool", "\u200epool", "\u200fpool", "pool\u2060", "po\u00adol", "\ufeffpool", "p\u200do\u200col", "\u2068pool\u2069", "po\u2060ol", "po\ufeffol", "po\u202aol",      // unseen
+                   "pool\uff0c", "pool\uff0e", "pool\u3002", "\uff08pool\uff09", "pool\u05f3", "\u300cpool\u300d",                                          // other alphabets' marks
+                   "pool \ud83c\udfca", "\ud83c\udfca pool", "pool\ud83c\udfca", "pool\u00b0", "pool\u2122", "\u20acpool", "pool\u00b4", "\u00a9pool"])     // signs and pictures
+    assert.deepEqual(mentions(rows, q), ["pool", "yard"], JSON.stringify(q));
+  // a picture as a phone sends it carries a selector nobody sees (U+FE0F), and a keycap a mark of its own (U+20E3)
+  for (const q of ["pool \u2764\ufe0f", "pool\u2764\ufe0f", "\u2b50\ufe0f pool", "pool \u2600\ufe0f", "pool \ud83d\udecf\ufe0f", "pool\ufe0e", "pool \u2721\ufe0f \u2764\ufe0f"])
+    assert.deepEqual(mentions(rows, q), ["pool", "yard"], JSON.stringify(q));
+  assert.deepEqual(S.queryTerms("pool \u2764\ufe0f"), ["pool"]);
+  assert.deepEqual(S.queryTerms("2\ufe0f\u20e3 bedroom"), ["2", "bedroom"]);
+  assert.deepEqual(S.queryTerms("\u202a732-905-0200\u202c"), ["732-905-0200"]);            // a number as a phone copies it
+  assert.deepEqual(mentions(rows, "\u202a732-905-0200\u202c"), mentions(rows, "732-905-0200"));
+  assert.deepEqual(S.queryTerms("pool\uff0c yard"), ["pool", "yard"]);
+  assert.deepEqual(mentions(rows, "pool\uff0c yard"), ["yard"]);
+  assert.deepEqual(S.queryTerms("\u20ac2000"), ["2000"]);
+  assert.deepEqual(mentions(rows, "\u20ac2000"), ["yard"]);
+  // a letter or a figure of any alphabet stays, with what is inside the word, a "$" in front and a "+" behind
+  for (const [q, want] of [["caf\u00e9", ["caf\u00e9"]], ["\u05e9\u05d5\u05dc", ["\u05e9\u05d5\u05dc"]], ["\u05e8\u05f4\u05d7", ["\u05e8\u05f4\u05d7"]], ["$2,000", ["$2,000"]],
+                           ["55+", ["55+"]], ["(55+).", ["55+"]], ["w/d", ["w/d"]], ["c++", ["c++"]], ["+55", ["55"]], ["1\u00bd", ["1\u00bd"]], ["nin\u0303o", ["nin\u0303o"]],
+                           ["\u0661\u0662", ["\u0661\u0662"]], ["eat-in", ["eat-in"]], ["cafe\u0301", ["cafe\u0301"]], ["pool$", ["pool"]], ["+pool", ["pool"]], ["\ud83c\udfca", ["\ud83c\udfca"]], ["...", ["..."]]])
+    assert.deepEqual(S.queryTerms(q), want, JSON.stringify(q));
+  assert.deepEqual(mentions(rows, "pool \u05e9\u05d5\u05dc"), []);                           // a word no listing says is still a word
+});
+
+test("placeIntent: a shtiebel is the same shul however the word is spelled, also when an ad spells it its own way", () => {
+  // Dec. 16 and 23, 2026: an ad says "not far from Mordy's shteibel", so both typed words were the ads' words and the
+  // shul (saved as "Mordy's Shtiebel") was no longer offered for "mordy shteibel"
+  const shuls = [{ name: "Mordy's Shtiebel", lat: 40.1186, lng: -74.2567, town: "Lakewood", address: "15 Delaware Trail", aka: [] },
+    { name: "Gerrer Shteibel", lat: 40.09, lng: -74.21, town: "Lakewood", address: "1 Fourth St", aka: [] },
+    { name: "Belz Shtibel - Toms River", lat: 40.0, lng: -74.2, town: "Toms River", address: "1 Main St", aka: [] }];
+  S.enrich([L({ id: "a", location: "Pawnee Area", comments: "Beautiful new short term, not far from Mordy's shteibel. Avoid Route 9." })]);
+  const of = (q) => { const r = S.placeIntent(q, [], [], shuls, {}); return r ? r.item.name + (r.typo ? " ?" : "") : null; };
+  for (const q of ["mordy shteibel", "mordy shtiebel", "mordy's shteibel", "mordy's shtibel", "Mordy Shteibel.", "mordy shtiebl"])
+    assert.equal(of(q), "Mordy's Shtiebel", q);
+  assert.equal(of("mordys shtibel"), "Mordy's Shtiebel ?");                                // the name itself misspelt: "Did you mean"
+  for (const q of ["gerrer shtiebel", "gerrer shteibel", "gerrer shtibel"]) assert.equal(of(q), "Gerrer Shteibel", q);
+  assert.equal(of("belz shtiebel"), "Belz Shtibel - Toms River");
+  for (const q of ["shteibel", "shtiebel", "shtibel"])                                    // the word alone offers all three, however each is saved
+    assert.deepEqual(S.suggestAll([], [], q, 8, shuls, {}).filter((i) => i.kind === "shul").map((i) => i.name).sort(),
+      ["Belz Shtibel - Toms River", "Gerrer Shteibel", "Mordy's Shtiebel"], q);
+  // Half-typed, a spelling is still the beginning of the shul's name as that shul writes it. With every spelling made
+  // one word first, "shtei" began no name at all: the line said "Did you mean Gerrer Shteibel?" for a beginning typed
+  // right, and "belz shtib" was read as a neighbourhood called Belz with a search word.
+  for (const [q, name] of [["shte", "Gerrer Shteibel"], ["shtei", "Gerrer Shteibel"], ["shteib", "Gerrer Shteibel"], ["shteibe", "Gerrer Shteibel"],
+                           ["gerrer shte", "Gerrer Shteibel"], ["gerrer shtei", "Gerrer Shteibel"], ["gerrer shteibe", "Gerrer Shteibel"],
+                           ["shtib", "Belz Shtibel - Toms River"], ["shtibe", "Belz Shtibel - Toms River"], ["belz shtib", "Belz Shtibel - Toms River"],
+                           ["belz shtibe", "Belz Shtibel - Toms River"], ["mordy shti", "Mordy's Shtiebel"], ["mordy shtie", "Mordy's Shtiebel"]])
+    assert.equal(of(q), name, q);
+  assert.deepEqual(S.suggestAll([], [], "shtei", 8, shuls, {}).filter((i) => i.kind === "shul").map((i) => i.name + (i._fuzzy ? " ?" : ""))[0], "Gerrer Shteibel");
+  // beside a neighbourhood of the same first name, the shul whose name the typed words begin comes first
+  const belz = [{ name: "Belz Shlav Beis", lat: 40.06, lng: -74.2, town: "Lakewood" }];
+  assert.equal(S.placeIntent("belz shtib", belz, [], shuls, {}).item.name, "Belz Shtibel - Toms River");
+  assert.equal(S.placeIntent("belz shtib", belz, [], shuls, {}).rest, "");
+  assert.equal(S.placeIntent("belz", belz, [], shuls, {}).item.name, "Belz Shlav Beis");
+});
+
+test("placeIntent: a neighbourhood's own street typed with its suffix is that neighbourhood, with no search word left over", () => {
+  // "pawnee road" was read as Pawnee and the search word "road": the list was headed "N listings mention road" and the
+  // Pawnee listings came after every ad that says the word; "squankum rd" said that no listing mentions "rd".
+  const data = pagePayload(), streets = S.decodeStreets(data.streets), shuls = S.decodeShuls(data);
+  const of = (q, printed) => { const r = S.placeIntent(q, data.picker, streets, shuls, data.preferred, printed); return r ? [r.item.name, r.rest] : null; };
+  for (const [street, place] of [["Pawnee Road", "Pawnee"], ["Squankum Road", "Squankum"], ["Clover Street", "Clover"]])
+    assert.ok(streets.some((st) => st.n === street && st.dup) && data.picker.some((p) => p.name === place), street);
+  for (const [q, place] of [["pawnee road", "Pawnee"], ["pawnee rd", "Pawnee"], ["Pawnee Rd.", "Pawnee"], ["squankum rd", "Squankum"], ["squankum road", "Squankum"],
+                            ["clover street", "Clover"], ["clover st", "Clover"], ["pawnee roa", "Pawnee"], ["clover stre", "Clover"]])
+    assert.deepEqual(of(q), [place, ""], q);
+  // a word that is no part of the street's name is still a search word, and so is a word after the whole street
+  assert.deepEqual(of("pawnee pool"), ["Pawnee", "pool"]);
+  assert.deepEqual(of("clover pool"), ["Clover", "pool"]);
+  assert.deepEqual(of("pawnee court"), ["Pawnee", "court"]);                             // Pawnee's street is a road
+  // only the street the data flags as the neighbourhood's own: Monterey Court is another street than Monterey (Circle)
+  assert.ok(streets.some((st) => st.n === "Monterey Court" && !st.dup) && data.picker.some((p) => p.name === "Monterey"));
+  assert.deepEqual(of("monterey court"), ["Monterey", "court"]);
+  assert.deepEqual(of("pawnee road pool"), ["Pawnee", "road pool"]);                     // three words: left as it was (CLAUDE.md, Open items)
+  // a search word may stand before the street too, as before any other place
+  assert.deepEqual(of("basement squankum rd"), ["Squankum", "basement"]);
+  assert.deepEqual(of("pool pawnee road"), ["Pawnee", "pool"]);
+  assert.deepEqual(of("furnished clover street"), ["Clover", "furnished"]);
+  // Clifton Avenue is Clifton's own; the first step took the one street offered that begins so, Clifton Avenue South
+  assert.deepEqual(of("clifton avenue"), ["Clifton", ""]);
+  assert.deepEqual(of("clifton ave"), ["Clifton", ""]);
+  assert.deepEqual(of("clifton avenue south"), ["Clifton Avenue South", ""]);
+  // places saved with a one-letter direction, typed either way, with the street word or without
+  for (const q of ["w kennedy", "west kennedy", "w kennedy blvd", "west kennedy blvd", "w. kennedy boulevard"]) assert.deepEqual(of(q), ["W Kennedy", ""], q);
+  for (const q of ["n apple", "north apple", "n apple st", "north apple street"]) assert.deepEqual(of(q), ["N Apple", ""], q);
+  assert.equal(of("jackson pines rd")[0], "Jackson Pines Road");                         // not the town of Jackson and two words
+  // a pasted text is no place: every split of it was tried, and 320 words took ten seconds at every key
+  const long = ("ridge " + "nice basement apartment near everything ".repeat(60)).trim(), t0 = process.cpuUsage().user;
+  assert.equal(of(long), null);
+  assert.ok(process.cpuUsage().user - t0 < 500000);
+  assert.deepEqual(of("pawnee"), ["Pawnee", ""]);
+  assert.equal(of("clover & ocean")[1], "");
+  // a place as an ad prints it is read as before, so the Neighborhood and Street lists cannot move
+  assert.deepEqual(of("Pawnee Road", true), ["Pawnee", "road"]);
+  assert.deepEqual(of("Clover Street", true), ["Clover", "street"]);
+});
+
+test("search: a long run of signs in a pasted word is read in one pass, not once over for every sign", () => {
+  // "a", 3,000 pictures and "a" took the search 42 seconds: the end of the word was looked for from every sign in turn
+  const rows = S.enrich([L({ id: "pool", comments: "Heated pool." }), L({ id: "plain", comments: "Top floor." })]);
+  const data = pagePayload(), streets = S.decodeStreets(data.streets);
+  const started = Date.now();
+  for (const sign of [".", "!", "$", "\u00b0", "\ud83c\udfca", "-", "\u2026"]) {
+    const inside = "a" + sign.repeat(40000) + "a", after = "pool" + sign.repeat(40000), before = (sign === "$" ? "." : sign).repeat(40000) + "pool";
+    assert.deepEqual(S.queryTerms(inside), [inside]);                                    // what is inside a word stays
+    assert.deepEqual(S.queryTerms(after), ["pool"]);
+    assert.deepEqual(S.queryTerms(before), ["pool"]);
+    assert.deepEqual(mentions(rows, after), ["pool"]);
+    assert.deepEqual(mentions(rows, inside), []);
+    assert.equal(S.placeIntent(inside, data.picker, streets, [], data.preferred), null);
+  }
+  assert.deepEqual(S.queryTerms(".".repeat(40000)), [".".repeat(40000)]);                // signs alone stay as typed
+  assert.ok(Date.now() - started < 8000, "took " + (Date.now() - started) + " ms");
+});
+
+test("search: a browser too old to know a letter of every alphabet still takes the marks of English off a word", () => {
+  function Old(pattern, flags) {                                                         // RegExp as it was before 2018: no "u" flag with \p{L}
+    if (/u/.test(flags || "")) throw new SyntaxError("Invalid flags supplied to RegExp constructor 'u'");
+    return new RegExp(pattern, flags);
+  }
+  Old.prototype = RegExp.prototype;
+  const ctx = { RegExp: Old };
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, "site", "search-core.js"), "utf8") + "\nthis.LS = LakewoodSearch;", ctx);
+  for (const [q, want] of [["basement.", ["basement"]], ["\u201cpool\u201d", ["pool"]], ["(55+).", ["55+"]], ["($2,000)", ["$2,000"]], ["furnished, basement", ["furnished", "basement"]],
+                           ["pool\u2026", ["pool"]], ["pool\u200b", ["pool"]], ["\u202a732-905-0200\u202c", ["732-905-0200"]], ["caf\u00e9", ["caf\u00e9"]], ["w/d.", ["w/d"]],
+                           ["+pool", ["pool"]], ["pool$", ["pool"]], ["po\u00adol", ["pool"]], ["\u00a1pool!", ["pool"]], ["pool\u00bb", ["pool"]]])
+    assert.deepEqual(Array.from(ctx.LS.queryTerms(q)), want, JSON.stringify(q));
+  const rows = ctx.LS.enrich([L({ id: "pool", comments: "Heated pool." }), L({ id: "plain", comments: "Top floor." })]);
+  const found = (q) => ctx.LS.searchAll(rows, Object.assign(ctx.LS.defaultState(), { q })).matches.map((x) => x.id);
+  assert.deepEqual(Array.from(found("pool.")), ["pool"]);
+  assert.equal(ctx.LS.contactOf({ phones: ["732-555-0101"], contact_note: "No calls on Shabbos" }).noCall, false);
+  // One pass here too. Code that looks for the end of a word again from every sign needs four times as long for twice
+  // the signs: about six seconds for these, against a hundredth of a second in one pass. (With 40,000 signs and four
+  // seconds allowed, the slow code passed.)
+  const long = "a" + "!".repeat(100000) + "a", t0 = Date.now();
+  assert.deepEqual(Array.from(ctx.LS.queryTerms(long)), [long]);
+  assert.deepEqual(Array.from(ctx.LS.queryTerms("pool" + ".".repeat(100000))), ["pool"]);
+  assert.deepEqual(Array.from(ctx.LS.queryTerms("...")), ["..."]);
+  assert.ok(Date.now() - t0 < 1000, "took " + (Date.now() - t0) + " ms");
+  // ... and this test's own browser does know one: the page's rule is the wide one
+  assert.deepEqual(S.queryTerms("pool\uff0c"), ["pool"]);
+});
+
+test("placeIntent: a typed word is the same word with a mark after it, and a word the ads say is no misspelt street", () => {
+  const data = pagePayload();
+  const streets = S.decodeStreets(data.streets);
+  const shuls = (data.shuls || []).map((a) => ({ name: a[0], lat: a[1], lng: a[2], town: a[3], address: a[4], aka: a[5] || [] }));
+  const picker = data.picker.concat([{ name: "School House Court", lat: 40.09, lng: -74.21 }, { name: "Deck Court", lat: 40.08, lng: -74.2 },
+    { name: "Rena Lane", lat: 40.07, lng: -74.2 }, { name: "Marc Drive", lat: 40.06, lng: -74.2 }, { name: "Ner Dovid", lat: 40.05, lng: -74.2 },
+    { name: "Texas Drive", lat: 40.04, lng: -74.2 }, { name: "Moses Milch Drive", lat: 40.03, lng: -74.2 }, { name: "Ladys Lane", lat: 40.02, lng: -74.2 }]);
+  const of = (q, printed) => { const r = S.placeIntent(q, picker, streets, shuls, data.preferred, printed); return r ? r.item.name + (r.typo ? " ?" : "") + (r.rest ? " +" + r.rest : "") : null; };
+  S.enrich([L({ id: "a", type: "House", location: "Renna / Ridge", comments: "House for rent with a deck, new kitchen near shul. Available March. Call or text. Move in ready. Ladies only." }),
+    L({ id: "b", location: "School House Court", comments: "Basement apartment, quiet street." })]);
+  // one word with a mark typed after it (a phone writes a full stop for two spaces) is still the listings' word
+  for (const w of ["house", "deck", "apartment", "basement", "quiet", "shul", "minyan"])
+    for (const q of [w, w + ".", w + ". ", w + ",", w + "?", w + "!", "(" + w + ")", "\u201c" + w + "\u201d", w + " \ud83c\udfe0", w + "\u200b", " " + w + " . ",
+                     w + " \u2764\ufe0f", w + "\u2764\ufe0f", w + " \u2721\ufe0f"])
+      assert.equal(of(q), null, JSON.stringify(q));
+  // ... a place is still that place, and the owner's words still mean what the owner said
+  for (const [q, want] of [["raintree.", "Raintree"], ["(raintree)", "Raintree"], ["forest.", "Forest Avenue"], ["forest,", "Forest Avenue"], ["birch.", "Birch Street"],
+                           ["yeshiva.", "BMG"], ["\u201cyeshiva\u201d", "BMG"], ["school house court.", "School House Court"], ["school house.", "School House Court"],
+                           ["forest \u2764\ufe0f", "Forest Avenue"], ["yeshiva \u2764\ufe0f", "BMG"], ["raintree\u2b50\ufe0f", "Raintree"],
+                           ["raintree, pool.", "Raintree +pool"], ["spruce st.", "Spruce Street"], ["kol aryeh!", "Kol Aryeh"], ["foreset.", "Forest Avenue ?"]])
+    assert.equal(of(q), want, JSON.stringify(q));
+  // a sign that joins two streets stays where it was typed
+  for (const q of ["clover & ocean", "clover &ocean", "clover& ocean", "clover&ocean", "clover / ocean", "clover & ocean.", "(clover & ocean)"])
+    assert.equal(of(q), "Clover Street & Ocean Avenue", q);
+  assert.equal(of("clover ocean"), "Clover +ocean");                                       // without the sign: Clover, and a word
+  assert.equal(of("rain\u200btree"), "Raintree");                                         // what cannot be seen is not in the word
+  assert.equal(S.suggestAll(picker, streets, "forest.", 8, shuls, data.preferred)[0].name, "Forest Avenue");
+  assert.deepEqual(S.suggestAll(picker, streets, "house.", 8, shuls, data.preferred).map((i) => i.name), S.suggestAll(picker, streets, "house", 8, shuls, data.preferred).map((i) => i.name));
+  assert.equal(S.suggestAll(picker, streets, "shul.", 8, shuls, data.preferred)[0].kind, "hint");
+  assert.deepEqual(S.suggestAll(picker, streets, "\ud83c\udfe0", 8, shuls, data.preferred), []);
+  // words every one of which stands in an ad's text are the ads' words, however near a street's name they come
+  for (const q of ["rent", "march", "new near", "rent."]) assert.equal(of(q), null, q);
+  // The word must be the one an ad prints. Another form of it that no ad prints is read as before, as a slip of a
+  // place's name ("texts" is Texas Drive, "moves" Moses Milch Drive, Dec. 23, 2026): counted by its stem, "jacksons"
+  // would be the ads' "Jackson" too, and no longer "Did you mean Jackson?". Which of the two is the owner's to choose.
+  for (const q of ["text", "move", "text.", "new move"]) assert.equal(of(q), null, q);
+  assert.equal(of("texts"), "Texas Drive ?");
+  assert.equal(of("moves"), "Moses Milch Drive ?");
+  assert.equal(of("texa"), "Texas Drive");                                                 // the street's own beginning is still the street
+  assert.equal(of("texes"), "Texas Drive ?");                                              // and a slip of it that no ad says
+  // ... one word that no ad says is enough for a misspelt place, and the ads' places are not their text
+  assert.equal(of("renna"), "Rena Lane ?");
+  assert.equal(of("marc driv"), "Marc Drive");
+  assert.equal(of("marcc"), "Marc Drive ?");
+  assert.equal(of("ner dovd"), "Ner Dovid ?");
+  assert.equal(of("spruse street"), "Spruce Street ?");
+  // ... words that no one ad says together would find no listing: they are the place they come near
+  S.enrich([L({ id: "new", comments: "Brand new kitchen." }), L({ id: "near", comments: "Near shul." })]);
+  assert.equal(of("new near"), "Ner Dovid ?");
+  assert.equal(of("near new"), "Ner Dovid ?");
+  S.enrich([L({ id: "new", comments: "Brand new kitchen." }), L({ id: "both", comments: "Near shul. New paint, new floors." })]);
+  assert.equal(of("new near"), null);
+  assert.equal(of("near new"), null);
+  // a name the ads spell their own way is saved as another spelling of the place: "Bais Sholom" is Beis Shalom, and no search word
+  S.enrich([L({ id: "s", location: "10th & Lexington", comments: "Brand new apartment, Bais Sholom area." }), L({ id: "t", comments: "Renna model, near Etz Chaim shul." })]);
+  for (const q of ["sholom", "bais sholom", "beis sholom", "Bais Sholom.", "shalom", "bais shalom"]) assert.equal(of(q), "Beis Shalom", q);
+  assert.equal(of("renna"), null);                                                         // said in an ad's own text now: the ad's word
+  S.enrich([L({ id: "a", type: "House", location: "Renna / Ridge", comments: "House for rent with a deck, new kitchen near shul. Available March." })]);
+  // a place as an ad prints it is read by its spelling alone (the lists are made this way)
+  assert.equal(of("rent", true), "Rena Lane ?");
+  assert.equal(of("march", true), "Marc Drive ?");
+  assert.equal(of("Howl.", true), null);                                                   // ... as it stands: the lists do not change with the rules for typing
+  assert.equal(of("Howl."), "Howell ?");
+  assert.equal(of("Forest.", true), "Forest Park");                                        // (typed, the full stop is no part of the owner's word "forest")
+  assert.equal(of("Forest."), "Forest Avenue");
+  const rows = S.enrich([L({ id: "typo", location: "Rainttree", comments: "Nice basement for rent, by the Rainttree school bus." })]);
+  const groups = S.listGroups(Object.assign({}, data, { picker }), rows, streets, shuls);
+  assert.deepEqual(groups.nb.filter((g) => g.ids.typo).map((g) => g.name), ["Raintree"]);
+  assert.deepEqual(S.unlisted(rows, groups), []);
+  // a list of other ads: the same typed word is read by what those ads say
+  S.enrich([L({ id: "c", comments: "Top floor." })]);
+  assert.equal(of("rent"), "Rena Lane ?");
+});
+
+test("search: no word typed or printed is read as one of JavaScript's own", () => {
+  const words = ["constructor", "constructors", "__proto__", "prototype", "tostring", "valueof", "hasownproperty", "watch", "length"];
+  const rows = S.enrich([L({ id: "says", type: "House", comments: "Built by a constructor. __proto__ toString valueOf hasOwnProperty." }),
+    L({ id: "plain", comments: "Top floor." })]);                                         // an ad that says the word does not stop the page
+  for (const q of words.concat(["constructor.", "(constructor)", "constructor basement", "basement constructor"])) {
+    const got = mentions(rows, q);                                                        // and typing it does not stop the search
+    assert.ok(Array.isArray(got) && !got.includes("plain"), q);
+    assert.ok(Array.isArray(S.relatedWords(q)) && S.relatedWords(q).length === 0, q);
+  }
+  assert.deepEqual(mentions(rows, "constructor"), ["says"]);
+  for (const q of words) assert.equal(S.placeIntent(q, [], [], [], {}), null, q);
+  assert.deepEqual(S.contactOf({ phones: ["732-555-0101"], contact_note: "constructor" }).texts, []);
+  // a place printed as one of those words does not stop the lists, and the owner's list of street words is asked for its own words only
+  const odd = S.enrich(["constructor", "hasOwnProperty", "toString", "__proto__", "valueOf"].map((w, i) => L({ id: "odd" + i, location: w, comments: "Top floor." })));
+  assert.doesNotThrow(() => S.listGroups({ picker: [], preferred: {}, area_streets: {} }, odd, [], []));
+  for (const q of words) assert.deepEqual(S.suggestAll([], [], q, 8, [], { forest: "Forest Avenue" }), [], q);
+  // ... so that such a word, mistyped for one of the owner's, still finds the owner's street
+  assert.deepEqual(S.suggestAll([], STREETS, "constructor", 8, [], { constructors: "Clover Street" }).map((it) => it.name + (it._fuzzy ? " ?" : "")), ["Clover Street ?"]);
+  assert.deepEqual(S.suggestAll([], STREETS, "constructors", 8, [], { constructors: "Clover Street" }).map((it) => it.name + (it._fuzzy ? " ?" : "")), ["Clover Street"]);
+  assert.deepEqual(S.unlisted(odd, S.listGroups({ picker: [], preferred: {}, area_streets: {} }, odd, [], [])).map((x) => x.id), ["odd0", "odd1", "odd2", "odd3", "odd4"]);
+  // a shul may be named by one of them, and it is no word that every shul's name has
+  const named = [{ name: "Constructor Beis Medrash", lat: 40.09, lng: -74.21, town: "Lakewood" }];
+  assert.deepEqual(S.suggestShuls(named, "constructor", 5).map((s) => s.name), ["Constructor Beis Medrash"]);
+  assert.deepEqual(S.suggestShuls(named, "constructor shul", 5).map((s) => s.name), ["Constructor Beis Medrash"]);
+  assert.deepEqual(S.suggestShuls(named, "construct", 5).map((s) => s.name), ["Constructor Beis Medrash"]);
+});
+
+test("the page: a word typed in the search box is offered as a search word, whatever the word", () => {
+  const page = openPage(false, onePinAndAnother().concat([L(Object.assign({ id: "e", location: "Westgate", comments: "Built by a constructor, with a heated pool. For rent." }, ALONE))]));
+  assert.deepEqual(page.typeSearch("pool"), ["pool | keyword \u00b7 1 listing"]);
+  assert.deepEqual(page.typeSearch("pool."), ["pool | keyword \u00b7 1 listing"]);                 // its full stop is no part of the word
+  assert.deepEqual(page.typeSearch("constructor"), ["constructor | keyword \u00b7 1 listing"]);    // one of JavaScript's own words is a word like any other
+  assert.deepEqual(page.typeSearch("rent"), ["rent | keyword \u00b7 1 listing"]);                  // the ads' own word: no street that sounds like it
+  assert.equal(page.typeSearch("forest.")[0], "Forest Avenue | Lakewood");                       // a place is the place with a mark after it
+  assert.deepEqual(page.typeSearch("house."), ["house | keyword \u00b7 1 listing", "School House Court | Lakewood"]);
+  assert.deepEqual(page.typeSearch("house."), page.typeSearch("house"));
+  // ... and the page itself reads the word that way: the line under the box, and how many listings are counted
+  const typed = (text) => { page.typeSearch(text); return [page.under(), String(page.el("count").textContent)]; };
+  const all = typed("")[1];
+  assert.deepEqual(typed("rent"), ["", "1"]);                                          // was "Did you mean Rena Lane? Nearest first ..."
+  assert.deepEqual(typed("house."), typed("house"));                                   // was "Nearest first to School House Court ..."
+  assert.equal(typed("house.")[0], "");
+  assert.deepEqual(typed("pool."), ["", "1"]);
+  assert.deepEqual(typed("constructor"), ["", "1"]);
+  assert.deepEqual(typed("forest."), ["Nearest first to Forest Avenue \u00b7 press Enter to keep it \u00b7 search the word instead", all]);
+  assert.deepEqual(typed("forest"), typed("forest."));                                 // the same place: the line stays as it stood
+  assert.deepEqual(typed("foreset"), ["Did you mean Forest Avenue? Nearest first \u00b7 press Enter to keep it \u00b7 search the word instead", all]);
+  assert.deepEqual(typed("rent"), ["", "1"]);                                          // and back to a word: the line is gone
+  assert.deepEqual(typed(""), ["", all]);
+});
+
+test("the page: Enter keeps the place the line under the search box names, and leaves the words typed beside it in the box", () => {
+  // The line says "Nearest first to X . press Enter to keep it", and Enter took the drop-down's first row: Shannon Court
+  // in Howell for "shonny court" (the line named Shonny), Ohel Ahron for "beis aharno" (Beis Aharon), and nothing at
+  // all where the drop-down had no row ("raintree pool", "pawnee road").
+  const page = openPage(false, onePinAndAnother());
+  const kept = (text, keys) => {
+    if (page.near()) page.clearNear();
+    page.typeSearch("");
+    const rows = page.typeSearch(text), line = page.under();
+    (keys || []).forEach((k) => page.pressKey(k));
+    page.pressKey("Enter");
+    return { line: line.split(" \u00b7 ")[0], first: rows.length ? rows[0].split(" | ")[0] : "", near: page.near(), box: String(page.el("q").value),
+             count: String(page.el("count").textContent) };
+  };
+  const all = "4";
+  // the first row is another place than the one the line names
+  assert.deepEqual(kept("shonny court"), { line: "Nearest first to Shonny", first: "Shannon Court", near: "Shonny", box: "", count: all });
+  assert.deepEqual(kept("bruec street"), { line: "Did you mean Bruce Street? Nearest first", first: "Brook Road / Ridge Avenue / E 7th Street", near: "Bruce Street", box: "", count: all });
+  assert.deepEqual(kept("beis aharno"), { line: "Did you mean Beis Aharon? Nearest first", first: "Ohel Ahron", near: "Beis Aharon", box: "", count: all });
+  assert.deepEqual(kept("twin oaks drive"), { line: "Nearest first to Twin Oaks", first: "Twin Oak Drive", near: "Twin Oaks", box: "", count: all });
+  assert.deepEqual(kept("shtei"), { line: "Nearest first to Gerrer Shteibel", first: "Gerrer Shteibel", near: "Gerrer Shteibel", box: "", count: all });
+  // no row at all: the place and a word. The place is kept and the word stays in the box as the search
+  assert.deepEqual(kept("raintree basement"), { line: "Nearest first to Raintree", first: "", near: "Raintree", box: "basement", count: "1" });
+  assert.deepEqual(kept("westgate basement"), { line: "Nearest first to Westgate", first: "", near: "Westgate", box: "basement", count: "1" });
+  assert.equal(page.under(), "Nearest first \u00b7 distances are to the middle of each neighborhood");
+  assert.deepEqual(kept("pawnee road"), { line: "Nearest first to Pawnee", first: "", near: "Pawnee", box: "", count: all });
+  assert.deepEqual(kept("squankum rd"), { line: "Nearest first to Squankum", first: "", near: "Squankum", box: "", count: all });
+  // where the first row is the place the line names, nothing changes
+  assert.deepEqual(kept("raintree"), { line: "Nearest first to Raintree", first: "Raintree", near: "Raintree", box: "", count: all });
+  assert.deepEqual(kept("forest"), { line: "Nearest first to Forest Avenue", first: "Forest Avenue", near: "Forest Avenue", box: "", count: all });
+  assert.equal(kept("clover & ocean").near, "Clover Street & Ocean Avenue");
+  // a row the visitor walked to with the arrow keys is the one kept
+  assert.equal(kept("shonny court", ["ArrowDown"]).near, "Shannon Court");
+  assert.equal(kept("raintree", ["ArrowDown", "ArrowDown"]).near, "Khal Yaakov Akiva- Raintree Community Shul");
+  // a word that names no place stays a word search: Enter keeps nothing
+  assert.deepEqual(kept("basement"), { line: "", first: "basement", near: "", box: "basement", count: "1" });
+  assert.deepEqual(kept("zzzz"), { line: "", first: "", near: "", box: "zzzz", count: "0" });
+  // and with a place kept, typing is a word search again: Enter keeps the chip as it is
+  kept("raintree");
+  page.typeSearch("westgate");
+  page.pressKey("Enter");
+  assert.equal(page.near(), "Raintree");
+});
+
+test("what the landlord pays: the legend's letters, and a word the We-pay cell names beside them (HOA)", () => {
+  const rows = S.enrich([L({ id: "hoa", location: "Fairways", type: "House", utilities_included: [], landlord_pays_also: ["HOA"], comments: "Two bedroom ranch." }),
+    L({ id: "heat", utilities_included: ["Heat", "Water"] }), L({ id: "both", utilities_included: ["Gas", "Electric"], landlord_pays_also: ["HOA"] }), L({ id: "none" })]);
+  assert.deepEqual(rows.map((x) => S.paysList(x)), [["HOA"], ["Heat", "Water"], ["Gas", "Electric", "HOA"], []]);
+  assert.deepEqual(rows.map((x) => S.paysList(x, true)), [["HOA"], ["HW"], ["GE", "HOA"], []]);
+  assert.deepEqual(S.paysList({}), []);
+  // HOA is not Heat: the Landlord pays filter does not take it for one
+  assert.deepEqual(S.search(rows, Object.assign(S.defaultState(), { utils: new Set(["Heat"]) })).map((x) => x.id), ["heat"]);
+  assert.deepEqual(mentions(rows, "hoa"), ["both", "hoa"]);                  // and the word finds the ads whose landlord pays it
+  // typed in the search box it is that word, not a misspelt street (it was taken for Howard Drive)
+  const data = pagePayload(), streets = S.decodeStreets(data.streets), shuls = S.decodeShuls(data);
+  assert.ok(streets.some((st) => st.n === "Howard Drive"));
+  assert.equal(S.placeIntent("hoa", data.picker, streets, shuls, data.preferred), null);
+  assert.equal(S.placeIntent("howard", data.picker, streets, shuls, data.preferred).item.name, "Howard Drive");
+});
+
+test("notes: a note saved under an id the site once misread moves to the ad's right id, once, and only for the same ad", () => {
+  const store = S.parseNotes(null);
+  const was = AD({ id: "U1AA179_1059:52", location: "Raintree / Alamitos", location_printed: "Raintree / Alamitos", phones: ["732-555-0160"] });
+  S.setNote(store, was, { note: "asked about January", star: true }, "Wednesday, Dec. 16, 2026", 4);
+  const now = S.enrich([AD({ id: "U1AA179_1059:5", id_was: ["U1AA179_1059:52"], location: "Raintree / Alamitos", location_printed: "Raintree / Alamitos",
+                             phones: ["732-555-0160"], bedrooms: "2–3", bedrooms_num: 2, bedrooms_max: 3 })]);
+  assert.equal(S.markNotes(store, now, LIST), true);
+  assert.deepEqual(Object.keys(store.items), ["U1AA179_1059:5"]);
+  assert.deepEqual([now[0]._note, now[0]._star, store.items["U1AA179_1059:5"].t], ["asked about January", true, 4]);
+  assert.equal(store.items["U1AA179_1059:5"].seen.bedrooms, "2–3");
+  assert.deepEqual(S.goneNotes(store, now), []);                                           // not left behind as "No longer listed"
+  assert.equal(S.markNotes(store, now, LIST), false);                                      // nothing more to move
+  // a different ad at the old id (no phone, no printed place in common) keeps its own note: nothing moves
+  const other = S.parseNotes(null);
+  S.setNote(other, AD({ id: "U1AA179_1059:52", location: "Westgate", location_printed: "Westgate", phones: ["848-555-0199"] }), { note: "someone else's" }, LIST, 1);
+  const fresh = S.enrich([AD({ id: "U1AA179_1059:5", id_was: ["U1AA179_1059:52"], location: "Raintree / Alamitos", location_printed: "Raintree / Alamitos", phones: ["732-555-0160"] })]);
+  S.markNotes(other, fresh, LIST);
+  assert.deepEqual(Object.keys(other.items), ["U1AA179_1059:52"]);
+  assert.equal(fresh[0]._mine, false);
+  // a note already written under the right id is never overwritten by the old one
+  const both = S.parseNotes(null);
+  S.setNote(both, was, { note: "old" }, LIST, 1);
+  S.setNote(both, now[0], { note: "new" }, LIST, 2);
+  S.markNotes(both, now, LIST);
+  assert.equal(both.items["U1AA179_1059:5"].note, "new");
+  assert.equal(both.items["U1AA179_1059:52"].note, "old");
+  // and while the old id is itself on the list, its note stays with it
+  const listed = S.parseNotes(null);
+  S.setNote(listed, was, { note: "mine" }, LIST, 1);
+  S.markNotes(listed, S.enrich([was, now[0]]), LIST);
+  assert.deepEqual(Object.keys(listed.items), ["U1AA179_1059:52"]);
+});
+
+test("notes: what is remembered of a listing says how to reach it, so a gone 'Text only' ad offers no call", () => {
+  const store = S.parseNotes(null);
+  const x = AD({ type: "Apartment", basement: true, baths: "3", half_baths: 2, texts: ["732-555-0101"], contact_note: "Text only" });
+  const seen = S.setNote(store, x, { star: true }, LIST, 1).seen;
+  assert.deepEqual(seen, { location: "Ridge Avenue, Lakewood", printed: "ridge ave.", type: "Basement apartment", bedrooms: "2", baths: "3 + 2 half",
+                           rent: "$1,800/mo", phones: ["732-555-0101"], list: LIST, contact: "Text only", texts: ["732-555-0101"] });
+  assert.deepEqual(S.seenContact(seen), { note: "Text only", noCall: true, texts: ["732-555-0101"], first: "text", noteFor: "" });
+  assert.deepEqual(S.seenContact(S.parseNotes(JSON.stringify(store)).items[S.noteKey(x)].seen), S.seenContact(seen));      // through storage and back
+  assert.match(S.notesText(store, [], LIST), /Basement apartment, 2 bd, 3 \+ 2 half ba, \$1,800\/mo - 732-555-0101 \(Text only\)/);
+  // what an older visit saved (no contact, no texts) still reads: a plain call
+  assert.deepEqual(S.seenContact({ phones: ["732-555-0101"] }), { note: "", noCall: false, texts: [], first: "call", noteFor: "" });
+  for (const junk of [null, undefined, {}, { phones: "x", texts: 7, contact: ["a"], contactFor: 5 }]) assert.deepEqual(S.seenContact(junk), { note: "", noCall: false, texts: [], first: "call", noteFor: "" });
+});
+
+test("notes: what is remembered keeps a note with the number it was printed beside", () => {
+  const store = S.parseNotes(null);
+  const x = AD({ phones: ["732-555-0101", "848-555-0102"], texts: ["732-555-0101"], contact_note: "Extension 102", contact_note_for: "732-555-0101" });
+  const seen = S.setNote(store, x, { note: "ask for the office" }, LIST, 1).seen;
+  assert.equal(seen.contactFor, "732-555-0101");
+  assert.equal(S.seenContact(seen).noteFor, "732-555-0101");
+  assert.equal(S.seenContact(S.parseNotes(JSON.stringify(store)).items[S.noteKey(x)].seen).noteFor, "732-555-0101");      // through storage and back
+  assert.match(S.notesText(store, [], LIST), / - 732-555-0101 \(Extension 102\), 848-555-0102 \(last on the list of Dec\. 9\)\n/);
+  // a note under the numbers is about them all, as before
+  const both = S.setNote(S.parseNotes(null), AD({ phones: ["732-555-0101", "848-555-0102"], contact_note: "Prefer text" }), { star: true }, LIST, 1).seen;
+  assert.equal("contactFor" in both, false);
+  assert.match(S.seenLine(both), / - 732-555-0101, 848-555-0102 \(Prefer text\)$/);
+  // a kept copy whose number is no longer among its numbers reads as a note about them all
+  assert.equal(S.seenContact({ phones: ["848-555-0102", "848-555-0103"], contact: "Extension 102", contactFor: "732-555-0101" }).noteFor, "");
+  assert.match(S.seenLine({ location: "Ridge", phones: ["848-555-0102", "848-555-0103"], contact: "Extension 102", contactFor: "732-555-0101" }), /848-555-0102, 848-555-0103 \(Extension 102\)$/);
+  // the visit after the ad gained the mark: the kept copy is brought up to date, once
+  const old = S.parseNotes(null), row = [S.enrich([x])[0]];
+  S.setNote(old, AD({ phones: ["732-555-0101", "848-555-0102"], contact_note: "Extension 102" }), { star: true }, LIST, 1);
+  assert.equal(S.markNotes(old, row, LIST), true);
+  assert.equal(old.items[S.noteKey(x)].seen.contactFor, "732-555-0101");
+  assert.equal(S.markNotes(old, row, LIST), false);
+});
+
+// four listings on pins of their own, one for each way of being reached
+const HOW = { lat: 40.2, lng: -74.3 };
+function howToReach() {
+  const at = (n) => ({ lat: HOW.lat + n / 100, lng: HOW.lng });
+  return [
+    L(Object.assign({ id: "italic", location: "Raintree", phones: ["732-555-0111"], texts: ["732-555-0111"] }, at(0))),
+    L(Object.assign({ id: "textonly", location: "Westgate", phones: ["732-555-0122"], texts: ["732-555-0122"], contact_note: "Text only" }, at(1))),
+    L(Object.assign({ id: "callonly", location: "Arlington", phones: ["732-555-0133"], contact_note: "Call only" }, at(2))),
+    L(Object.assign({ id: "prefer", location: "Brook Hill", phones: ["732-555-0144", "848-555-0155"], texts: ["732-555-0144"], contact_note: "Prefer text",
+                      basement: true, baths: "3", half_baths: 2 }, at(3))),
+    L(Object.assign({ id: "plain", location: "Ridge", phones: ["732-555-0166"] }, at(4))),
+    L(Object.assign({ id: "second", location: "Clifton", phones: ["732-555-0177", "848-555-0188"], texts: ["848-555-0188"], contact_note: "Prefer text" }, at(5)))
+  ];
+}
+const rowOf = (html, id) => { const m = new RegExp('<tr class="r[^"]*"[^>]*data-id="' + id + '">[\\s\\S]*?</tr>').exec(html); assert.ok(m, "no row for " + id); return m[0]; };
+
+test("page, table: a number in italics gets a Text link beside its call link; 'Text only' gets no call link; 'Call only' no Text", () => {
+  for (const phone of [false, true]) {
+    const html = openPage(phone, howToReach()).el("tablewrap").innerHTML;
+    assert.deepEqual([numbersIn(rowOf(html, "italic")), textsIn(rowOf(html, "italic"))], phone ? [["7325550111"], []] : [["7325550111"], ["7325550111"]]);
+    assert.deepEqual([numbersIn(rowOf(html, "textonly")), textsIn(rowOf(html, "textonly"))], [[], ["7325550122"]], "Text only: never a call link");
+    assert.deepEqual([numbersIn(rowOf(html, "callonly")), textsIn(rowOf(html, "callonly"))], [["7325550133"], []]);
+    assert.deepEqual([numbersIn(rowOf(html, "plain")), textsIn(rowOf(html, "plain"))], [["7325550166"], []]);
+    // "Prefer text": the phone's one round button texts; a computer shows both numbers, the first with Text beside it
+    assert.deepEqual([numbersIn(rowOf(html, "prefer")), textsIn(rowOf(html, "prefer"))], phone ? [[], ["7325550144"]] : [["7325550144", "8485550155"], ["7325550144"]]);
+    // only the second number is in italics: that is the one a text goes to, never the first
+    assert.deepEqual([numbersIn(rowOf(html, "second")), textsIn(rowOf(html, "second"))], phone ? [[], ["8485550188"]] : [["7325550177", "8485550188"], ["8485550188"]]);
+    if (!phone) for (const note of ["Text only", "Call only", "Prefer text"]) assert.ok(html.includes('<span class="cnote">' + note + "</span>"), note);
+    assert.match(rowOf(html, "prefer"), phone ? /Basement apt\./ : />Basement apt\.</);
+    assert.match(rowOf(html, "prefer"), /3\u2009\u00b2\u2044\u2082/);                                   // "3 2/2", as the paper prints it
+    for (const a of html.match(/<a [^>]*href="sms:[^>]*>/g)) {
+      assert.match(a, / data-text="1" /, a);
+      assert.doesNotMatch(a, /data-area/, a);                                                            // a text link carries nothing to count
+    }
+  }
+});
+
+test("page, map pop-up: a tap on a Text link is never counted, a call still is; 'Text only' offers no number to call", () => {
+  for (const phone of [true, false]) {
+    const rows = howToReach(), page = mapOf(phone, rows), start = page.counted.length;
+    const pin = (id) => page.pin(rows.find((x) => x.id === id));
+    pin("textonly").tap();
+    assertOurMarkup(page.popup().html);
+    assert.deepEqual([numbersIn(page.popup().html), textsIn(page.popup().html)], [[], ["7325550122"]]);
+    assert.match(page.popup().html, /Text only/);
+    page.tapText("7325550122");
+    assert.equal(page.counted.length, start, "a text is not a call tap");
+    assert.ok(page.popup(), "the pop-up stays");
+    pin("prefer").tap();
+    assertOurMarkup(page.popup().html);
+    assert.match(page.popup().html, /Basement apt\. · 2 bd/);
+    if (phone) {                                                   // the phone's pop-up has every number, the way the ad asks
+      assert.deepEqual([numbersIn(page.popup().html), textsIn(page.popup().html)], [["7325550144", "8485550155"], ["7325550144"]]);
+      assert.match(page.popup().html, /Prefer text<\/span> · 3 ba · 2 half ba/);
+      page.tapText("7325550144");
+      assert.equal(page.counted.length, start);
+      page.tapCall("8485550155");
+      assert.deepEqual(page.counted.slice(start), ["call: Brook Hill"]);
+    } else {                                                       // a computer's short pop-up: the one number to try first
+      assert.deepEqual([numbersIn(page.popup().html), textsIn(page.popup().html)], [[], ["7325550144"]]);
+      page.tapText("7325550144");
+      assert.equal(page.counted.length, start);
+    }
+    pin("callonly").tap();
+    assert.deepEqual([numbersIn(page.popup().html), textsIn(page.popup().html)], [["7325550133"], []]);
+    pin("italic").tap();
+    assert.deepEqual([numbersIn(page.popup().html), textsIn(page.popup().html)], phone ? [["7325550111"], ["7325550111"]] : [["7325550111"], []]);
+    assert.doesNotMatch(page.counted.join(" "), /text|sms|\d{3}/i);
+  }
+});
+
+test("page, phone map: for 0.8 s after a row jumped, its Text link takes no tap either (a double tap never starts a text)", () => {
+  const at = { lat: 40.3, lng: -74.4 };
+  const page = mapOf(true, [L(Object.assign({ id: "a", location: "Raintree", phones: ["732-555-0111"] }, at)),
+                            L(Object.assign({ id: "b", location: "Raintree", phones: ["732-555-0122"], texts: ["732-555-0122"], contact_note: "Text only" }, at))]);
+  const has = (cls) => page.popup().box.classList.contains(cls), reached = () => page.focused() && page.focused().getAttribute("href");
+  page.pin(at).tap();
+  page.rowsAt(-60);                                                 // no room: the opened row ends 60px higher, its Text link where the finger is
+  page.tapRow("b", 0);                                              // the clock stands still at the pick
+  assert.deepEqual([has("mpop--wait"), has("mpop--moved")], [true, true]);
+  page.tapText("7325550122", 0, 100);                               // the second tap of a double tap: it reaches nothing
+  assert.equal(reached(), null);
+  page.tapText("7325550122", 0, 400);                               // half a second after the pick the rows answer again; the Text link still does not
+  assert.deepEqual([has("mpop--wait"), has("mpop--moved")], [false, true]);
+  assert.equal(reached(), null);
+  assert.deepEqual(textsIn(page.popup().html), ["7325550122"]);
+  page.tapText("7325550122", 0, 400);                               // 0.9 s after the pick the visitor means it
+  assert.equal(has("mpop--moved"), false);
+  assert.equal(reached(), "sms:+17325550122");
+  assert.deepEqual(page.counted.filter((c) => /^call/.test(c)), []);      // and a text is never a call tap
+});
+
+test("page: a saved note on a 'Text only' ad that left the list offers a Text link and no call link", () => {
+  const store = S.parseNotes(null);
+  S.setNote(store, AD({ id: "9A199_1001:1", location: "Westgate", location_printed: "Westgate", phones: ["732-555-0122"], texts: ["732-555-0122"], contact_note: "Text only" }),
+            { note: "wanted it" }, "Wednesday, Dec. 2, 2026", 1);
+  S.setNote(store, AD({ id: "9A199_1001:2", location: "Arlington", location_printed: "Arlington", phones: ["732-555-0133"] }), { star: true }, "Wednesday, Dec. 2, 2026", 2);
+  const page = openPage(false, onePinAndAnother(), { "lr-notes": JSON.stringify(store) });
+  assert.equal(page.goneHtml(), "");                                                                    // only while "My notes" is on
+  page.pressMine();
+  const gone = page.goneHtml();
+  assert.match(gone, /No longer listed \(2\)/);
+  assert.deepEqual([numbersIn(gone), textsIn(gone)], [["7325550133"], ["7325550122"]]);
+  assert.match(gone, /<span class="cnote">Text only<\/span>/);
+  for (const a of gone.match(/<a [^>]*href="tel:[^>]*>/g)) assert.match(a, /data-nocount="1"/);          // a gone listing is never counted
+});
+
+test("the page's data says nothing about HUD: the column is not read, and the page has no word for it", () => {
+  const data = pagePayload();
+  assert.deepEqual(data.listings.flatMap((x) => Object.keys(x)).filter((k) => /hud/i.test(k)), []);
+  for (const file of ["site/template.html", "site/search-core.js", "site/pages.js", "pages.py", "tools/page_groups.js"])
+    assert.doesNotMatch(fs.readFileSync(path.join(ROOT, file), "utf8"), /hud/i, file);
+});
+
+test("template: the Type filter has 'No basement apartments', it resets with the rest, and the phone chip shows it", () => {
+  assert.match(templateHtml, /<label class="check" id="noBasementBox"><input type="checkbox" id="noBasement"> No basement apartments<\/label>/);
+  assert.match(templateHtml, /\[hidden\] \{ display: none !important; \}/);            // the label is a flex box: hidden must still hide it
+  const rows = () => [L({ id: "skinny", location: "Raintree", basement: true }), L({ id: "bold", location: "Westgate", basement: false }),
+                      L({ id: "house", location: "Arlington", type: "House", comments: "Finished basement." })];
+  for (const phone of [false, true]) {
+    // offered only when the paper's mark was read: a list with no apartment marked either way could promise nothing
+    assert.equal(openPage(phone, rows()).el("noBasementBox").hidden, false);
+    assert.equal(openPage(phone, [rows()[1], rows()[2]]).el("noBasementBox").hidden, false);       // a bold A alone
+    assert.equal(openPage(phone, [rows()[0], rows()[2]]).el("noBasementBox").hidden, false);       // a skinny A alone
+    assert.equal(openPage(phone, [L({ id: "old", location: "Raintree" }), rows()[2]]).el("noBasementBox").hidden, true);
+    const page = openPage(phone, rows()), listed = () => ["skinny", "bold", "house"].filter((id) => page.el("tablewrap").innerHTML.includes('data-id="' + id + '"'));
+    assert.deepEqual([listed(), page.dropSays("type"), page.chipSays("type")], [["skinny", "bold", "house"], "", "Type"]);
+    page.check("noBasement", true);
+    assert.deepEqual(listed(), ["bold", "house"]);
+    assert.equal(page.el("count").textContent, "2");
+    assert.deepEqual([page.dropSays("type"), page.chipSays("type")], ["no basements", "No bsmt."]);      // the button and the phone's chip say so
+    page.pressReset();                                                                                     // "Reset all filters"
+    assert.deepEqual([listed(), page.dropSays("type"), page.chipSays("type")], [["skinny", "bold", "house"], "", "Type"]);
+    assert.equal(page.el("noBasement").checked, false);
+    page.check("noBasement", true); page.check("noBasement", false);
+    assert.deepEqual(listed(), ["skinny", "bold", "house"]);
+  }
+});
+
+// one ad for each thing the cards and rows say beyond the ad's words
+function whatThePaperMarks() {
+  const at = (n) => ({ lat: 40.4 + n / 100, lng: -74.5 });
+  return [
+    L(Object.assign({ id: "ext", location: "Jackson 21", phones: ["732-555-0144", "848-555-0155"], texts: ["732-555-0144"],
+                      contact_note: "Extension 102", contact_note_for: "732-555-0144" }, at(0))),
+    L(Object.assign({ id: "ext2", location: "Arlington", phones: ["732-555-0111", "848-555-0122"], contact_note: "Extension 5", contact_note_for: "848-555-0122" }, at(1))),
+    L(Object.assign({ id: "under", location: "Westgate", phones: ["732-555-0177", "848-555-0188"], contact_note: "Prefer text" }, at(2))),
+    L(Object.assign({ id: "hoa", location: "Fairways", type: "House", utilities_included: [], landlord_pays_also: ["HOA"], phones: ["732-555-0166"] }, at(3))),
+    L(Object.assign({ id: "both", location: "Enclave", type: "House", utilities_included: ["Gas", "Electric"], landlord_pays_also: ["HOA"], phones: ["732-555-0133"] }, at(4))),
+    L(Object.assign({ id: "light", location: "Brook Hill", basement: true, baths: "3", half_baths: 2, furnishing: "furnished", phones: ["732-555-0199"] }, at(5))),
+    L(Object.assign({ id: "split", location: "Clifton", basement: false, furnishing: "optional", phones: ["732-555-0100"] }, at(6))),
+    L(Object.assign({ id: "dark", location: "Ridge", furnishing: "unfurnished", comments: "Partly furnished.", phones: ["732-555-0105"] }, at(7)))
+  ];
+}
+const inOrder = (html, ...parts) => { let at = -1; for (const part of parts) { const i = html.indexOf(part, at + 1); assert.ok(i > at, "missing, or out of order: " + part + " in " + html); at = i; } };
+
+test("page, table: a note beside one of two numbers is drawn with that number, a note under them after both", () => {
+  const html = openPage(false, whatThePaperMarks()).el("tablewrap").innerHTML;
+  const ext = rowOf(html, "ext"), ext2 = rowOf(html, "ext2"), under = rowOf(html, "under");
+  // "364-1850 x102" over a second number: the extension is the first number's (it was drawn after the second)
+  inOrder(ext, 'href="tel:+17325550144"', 'href="sms:+17325550144"', '<span class="cnote">Extension 102</span>', 'href="tel:+18485550155"');
+  assert.equal(count(ext, "Extension 102"), 1);
+  assert.doesNotMatch(ext, /<\/span><br>/);                       // the note is a line of its own: no empty line after it
+  inOrder(ext2, 'href="tel:+17325550111"', "<br>", 'href="tel:+18485550122"', '<span class="cnote">Extension 5</span>');
+  assert.equal(count(ext2, "<br>"), 1);
+  inOrder(under, 'href="tel:+17325550177"', "<br>", 'href="tel:+18485550188"', '<span class="cnote">Prefer text</span>');
+  assert.equal(count(under, "Prefer text"), 1);
+});
+
+test("page, cards and a phone's List: the note beside its number, what the landlord pays, and what the paper marks", () => {
+  for (const phone of [false, true]) {
+    const page = openPage(phone, whatThePaperMarks());
+    page.showList();
+    const card = (name) => page.card('<h3 class="card__loc">' + name + "</h3>");
+    inOrder(card("Jackson 21"), 'class="call" href="tel:+17325550144"', '<span class="cnote">Extension 102</span>', 'class="call" href="tel:+18485550155"');
+    assert.equal(count(card("Jackson 21"), "Extension 102"), 1);
+    inOrder(card("Arlington"), 'class="call" href="tel:+17325550111"', 'class="call" href="tel:+18485550122"', '<span class="cnote">Extension 5</span>');
+    inOrder(card("Westgate"), 'class="call" href="tel:+17325550177"', 'class="call" href="tel:+18485550188"', '<span class="cnote">Prefer text</span>');
+    assert.match(card("Fairways"), /<span><b>HOA<\/b> included<\/span>/);                    // not "H included", which read as Heat
+    assert.match(card("Enclave"), /<span><b>GE<\/b>, <b>HOA<\/b> included<\/span>/);
+    assert.doesNotMatch(card("Westgate"), /included/);
+    // a skinny A, two half baths and a light box; a split box; a dark box whose words say "Partly furnished" gets no tag
+    assert.match(card("Brook Hill"), phone ? /<b>3<\/b> ba \u00b7 <b>2<\/b> half ba \u00b7 Basement apt\./ : /3<small>ba<\/small>2<small>half ba<\/small>/);
+    if (!phone) assert.match(card("Brook Hill"), /<\/h3> \u00b7 Basement apartment<\/div>/);
+    assert.match(card("Brook Hill"), /<span class="tag">Furnished<\/span>/);
+    assert.match(card("Clifton"), /<span class="tag">Furnished or unfurnished<\/span>/);
+    assert.match(card("Clifton"), phone ? / \u00b7 Apartment(?! \()/ : /<\/h3> \u00b7 Apartment \(not basement\)<\/div>/);
+    assert.doesNotMatch(card("Ridge"), /<span class="tag">Furnished/);
+  }
+});
+
+test("page, cards and a phone's List: each ad is reached the way it asks", () => {
+  for (const phone of [false, true]) {
+    const page = openPage(phone, howToReach());
+    page.showList();
+    const card = (name) => page.card('<h3 class="card__loc">' + name + "</h3>"), links = (name) => [numbersIn(card(name)), textsIn(card(name))];
+    // a phone's row has its one round button first, then every number when the row is open
+    assert.deepEqual(links("Raintree"), phone ? [["7325550111", "7325550111"], ["7325550111"]] : [["7325550111"], ["7325550111"]]);
+    assert.deepEqual(links("Westgate"), phone ? [[], ["7325550122", "7325550122"]] : [[], ["7325550122"]], "Text only: never a call link");
+    assert.deepEqual(links("Arlington"), phone ? [["7325550133", "7325550133"], []] : [["7325550133"], []], "Call only: never a Text link");
+    assert.deepEqual(links("Brook Hill"), phone ? [["7325550144", "8485550155"], ["7325550144", "7325550144"]] : [["7325550144", "8485550155"], ["7325550144"]]);
+    assert.deepEqual(links("Ridge"), phone ? [["7325550166", "7325550166"], []] : [["7325550166"], []]);
+    assert.deepEqual(links("Clifton"), phone ? [["7325550177", "8485550188"], ["8485550188", "8485550188"]] : [["7325550177", "8485550188"], ["8485550188"]]);
+    if (phone) {                                                   // the round button texts where the ad asks for a text, and calls otherwise
+      assert.match(card("Westgate"), /<a class="prow__call" data-text="1" href="sms:\+17325550122"/);
+      assert.match(card("Brook Hill"), /<a class="prow__call" data-text="1" href="sms:\+17325550144"/);
+      assert.match(card("Clifton"), /<a class="prow__call" data-text="1" href="sms:\+18485550188"/);
+      assert.match(card("Arlington"), /<a class="prow__call" href="tel:\+17325550133" data-area=/);
+      assert.match(card("Raintree"), /<a class="prow__call" href="tel:\+17325550111" data-area=/);
+    }
+    for (const [name, note] of [["Westgate", "Text only"], ["Arlington", "Call only"], ["Brook Hill", "Prefer text"]]) assert.ok(card(name).includes('<span class="cnote">' + note + "</span>"), note);
+    for (const name of ["Raintree", "Westgate", "Arlington", "Brook Hill", "Ridge", "Clifton"])
+      for (const a of card(name).match(/<a [^>]*href="sms:[^>]*>/g) || []) { assert.match(a, / data-text="1" /, a); assert.doesNotMatch(a, /data-area/, a); }
+  }
+});
+
+test("page, table: an opened row says the half baths and the furnished mark, and on a phone has every number and what the landlord pays", () => {
+  for (const phone of [false, true]) {
+    const page = openPage(phone, whatThePaperMarks());
+    const light = page.openRow("light");
+    assert.match(light, /<div class="range__val">3 baths and 2 half baths \u00b7 Furnished<\/div>/);
+    assert.match(page.el("tablewrap").innerHTML, /<tr class="r on" tabindex="0" data-id="light">/);
+    assert.match(page.openRow("split"), /<div class="range__val">Furnished or unfurnished<\/div>/);
+    assert.doesNotMatch(page.openRow("dark"), /range__val">[^<]*Furnished/);                   // a dark box: the ad's words say how much
+    const ext = page.openRow("ext"), hoa = page.openRow("hoa"), both = page.openRow("both");
+    if (phone) {
+      inOrder(ext, 'href="tel:+17325550144"', 'href="sms:+17325550144"', '<span class="cnote">Extension 102</span>', 'href="tel:+18485550155"');
+      assert.doesNotMatch(ext, /<br>/);
+      assert.match(hoa, /<div class="range__val">House \u00b7 HOA included<\/div>/);
+      assert.match(both, /<div class="range__val">House \u00b7 Gas, Electric, HOA included<\/div>/);
+      assert.match(light, /<div class="range__val">Basement apt\.<\/div>/);
+    } else {
+      assert.deepEqual(numbersIn(ext), []);                         // a computer's row already has the numbers in its last column
+    }
+  }
+});
+
+test("page, map pop-up: a note beside one of two numbers stays with it, and HOA is said in full", () => {
+  for (const phone of [true, false]) {
+    const rows = whatThePaperMarks(), page = mapOf(phone, rows), pin = (id) => page.pin(rows.find((x) => x.id === id));
+    pin("ext").tap();
+    assertOurMarkup(page.popup().html);
+    assert.equal(count(page.popup().html, "Extension 102"), 1);
+    if (phone) {
+      inOrder(page.popup().html, 'href="tel:+17325550144"', 'href="sms:+17325550144"', '<div class="mpop__facts mpop__own"><span class="mpop__how">Extension 102</span></div>', 'href="tel:+18485550155"');
+    } else {
+      inOrder(page.popup().html, 'href="tel:+17325550144"', "Extension 102");      // the one number a computer's pop-up shows is the note's
+    }
+    pin("ext2").tap();
+    assertOurMarkup(page.popup().html);
+    if (phone) inOrder(page.popup().html, 'href="tel:+17325550111"', 'href="tel:+18485550122"', '<span class="mpop__how">Extension 5</span>');
+    else assert.equal(count(page.popup().html, "Extension 5"), 0);                 // the first number is shown: the extension is not its
+    pin("under").tap();
+    assert.equal(count(page.popup().html, "Prefer text"), 1);
+    assert.doesNotMatch(page.popup().html, /mpop__own/);
+    if (phone) {
+      inOrder(page.popup().html, 'href="tel:+17325550177"', 'href="tel:+18485550188"', '<div class="mpop__facts"><span class="mpop__how">Prefer text</span>');
+      pin("hoa").tap();
+      assert.match(page.popup().html, /<div class="mpop__facts">1 ba \u00b7 HOA included<\/div>/);
+      pin("both").tap();
+      assert.match(page.popup().html, /<div class="mpop__facts">1 ba \u00b7 Gas, Electric, HOA included<\/div>/);
+    }
+  }
+});
+
+test("page: a saved note on an ad that left the list keeps an extension with its own number", () => {
+  const store = S.parseNotes(null);
+  S.setNote(store, AD({ id: "9A199_1001:3", location: "Jackson 21", location_printed: "Jackson 21", phones: ["732-555-0144", "848-555-0155"], texts: ["732-555-0144"],
+                        contact_note: "Extension 102", contact_note_for: "732-555-0144" }), { note: "office hours" }, "Wednesday, Dec. 2, 2026", 1);
+  const page = openPage(false, onePinAndAnother(), { "lr-notes": JSON.stringify(store) });
+  page.pressMine();
+  const gone = page.goneHtml();
+  inOrder(gone, 'href="tel:+17325550144"', 'href="sms:+17325550144"', '<span class="cnote">Extension 102</span>', 'href="tel:+18485550155"');
+  assert.equal(count(gone, "Extension 102"), 1);
+});
+
+test("template: in a phone's map pop-up a number is never broken in two beside its Text link", () => {
+  // Seen in a browser at 320 px: "732-503-" over "9640". The pair wraps as a whole, and the narrowest phones drop the handset.
+  assert.match(templateHtml, /\.mpop \.callpair \{ display: flex; flex-wrap: wrap;/);
+  assert.match(templateHtml, /\.mpop \.callpair a\.mpop__call \{ flex: 1 1 auto; margin-top: 0; white-space: nowrap; \}/);
+  assert.match(templateHtml, /@media \(max-width: 359px\) \{\s*\.mpop \.callpair \{ gap: 6px; \}\s*\.mpop \.callpair a\.mpop__call:first-child svg \{ display: none; \}/);
+});
+
+// ---- the neighbourhood and topic pages' own script (site/pages.js): "Show phone" ----
+/** site/pages.js run against a stand-in for the browser. `button(number, how)` is a "Show phone" button as pages.py
+ *  writes it; `click(el)` is a tap on an element; what the counter was handed is in `counted`. */
+function pagesScript(host) {
+  const heard = [], counted = [];
+  const el = (tag) => {
+    const e = { tagName: tag.toUpperCase(), attrs: {}, className: "", textContent: "", href: "", focus() {},
+      setAttribute: (k, v) => { e.attrs[k] = String(v); }, getAttribute: (k) => (k in e.attrs ? e.attrs[k] : null),
+      replaceWith: (n) => { e.became = n; }, after: (...more) => { e.then = more; },
+      closest: (sel) => (sel === ".phone" && /(^| )phone( |$)/.test(e.className) ? e : null) };
+    return e;
+  };
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, "site", "pages.js"), "utf8"), {
+    document: { currentScript: { getAttribute: () => "sitecode" }, getElementById: () => ({ hidden: false }), createElement: el,
+                head: { appendChild: () => {} }, addEventListener: (type, fn) => { if (type === "click") heard.push(fn); } },
+    window: { addEventListener() {}, goatcounter: { count: (o) => counted.push(o.path) } },
+    location: { hash: "", hostname: host || "lakewoodnjrentals.com", pathname: "/rooms/", search: "" },
+    localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, history: { replaceState() {} },
+    atob: (s) => Buffer.from(s, "base64").toString("latin1")
+  });
+  assert.equal(heard.length, 1);
+  return {
+    counted,
+    click: (target) => heard.forEach((fn) => fn({ target })),
+    button: (number, how) => {
+      const b = el("button");
+      b.className = "phone";
+      b.setAttribute("data-p", Buffer.from(number.split("").reverse().join("")).toString("base64"));
+      b.setAttribute("data-area", "Raintree");
+      if (how) b.setAttribute("data-how", how);
+      return b;
+    }
+  };
+}
+
+test("pages.js: Show phone gives a call link; a number that takes texts a Text link beside it; 'Text only' a Text link alone", () => {
+  const page = pagesScript();
+  const plain = page.button("732-555-0122");
+  page.click(plain);
+  assert.deepEqual([plain.became.tagName, plain.became.className, plain.became.href, plain.became.textContent, plain.became.then],
+                   ["A", "phone", "tel:7325550122", "732-555-0122", undefined]);
+  const both = page.button("732-555-0122", "both");
+  page.click(both);
+  assert.deepEqual([both.became.className, both.became.href], ["phone", "tel:7325550122"]);
+  const beside = both.became.then[1];
+  assert.deepEqual([beside.className, beside.href, beside.textContent, beside.attrs["aria-label"]], ["textto", "sms:+17325550122", "Text", "Text 732-555-0122"]);
+  const only = page.button("732-555-0122", "text");
+  page.click(only);
+  assert.deepEqual([only.became.className, only.became.href, only.became.textContent, only.became.then], ["textto", "sms:+17325550122", "Text 732-555-0122", undefined]);
+  assert.deepEqual(page.counted, []);                                   // showing a number is not a call
+});
+
+test("pages.js: a tap on the shown call link is one call tap under its area; a tap on a Text link is never counted", () => {
+  const page = pagesScript(), both = page.button("732-555-0122", "both"), only = page.button("848-555-0133", "text");
+  page.click(both); page.click(only);
+  page.click(both.became.then[1]);                                      // Text, beside the number
+  page.click(only.became);                                              // Text only
+  assert.deepEqual(page.counted, []);
+  page.click(both.became);
+  assert.deepEqual(page.counted, ["call: Raintree"]);
+  assert.doesNotMatch(page.counted.join(" "), /\d{3}/);
+});
+
+test("how an ad asks to be reached: what the seventh check found", () => {
+  const of = (note, italic) => { const c = S.contactOf({ phones: ["732-555-0101"], texts: italic ? ["732-555-0101"] : [], contact_note: note }); return [c.noCall ? "no call" : "call", c.texts.length ? "text" : "no text", c.first].join(", "); };
+  const say = (want, notes) => notes.forEach((n) => assert.deepEqual([of(n, true), of(n, false)], want, n));
+  const PLAIN = ["call, text, call", "call, no text, call"], NO_TEXT = ["call, no text, call", "call, no text, call"];
+  const TEXTS = ["no call, text, text", "no call, text, text"], ASKED = ["call, text, text", "call, text, text"];
+  // what to do if the call fails is no refusal of calls
+  say(PLAIN, ["Text if i don't answer calls", "Leave message if i don't answer calls", "If i don't answer call landline", "If i don't answer text",
+              "If he doesn't answer text", "When we can't take calls text"]);
+  say(TEXTS, ["Text if interested - no calls", "Text when ready - no calls"]);
+  // a way that fails, with a second line under it
+  say(NO_TEXT, ["Texting disabled call only", "Texts blocked please call", "Texts go to spam please call", "Texts will be ignored call only",
+                "Texts disabled on this line", "Texts unreliable", "Texting isn't reliable", "Texts not delivered", "Texts don't arrive", "Texts bounce", "Texting off"]);
+  say(NO_TEXT, ["Texts not returned", "Texts won't be returned", "Texts and calls not returned", "Texts or calls not returned", "Texts/calls not returned", "Text gets blocked", "Texts will be blocked"]);
+  say(ASKED, ["Text off-hours", "Text off hours", "Text off-hours only"]);
+  say(ASKED, ["WhatsApp not working please text", "WhatsApp not working - text me", "WhatsApp doesn't work prefer text"]);
+  say(PLAIN, ["WhatsApp not working"]);
+  // ways refused together
+  say(NO_TEXT, ["No brokers texts and calls not answered", "Landline texts and calls not answered", "Texts/WhatsApp/calls not answered", "SMS and calls not answered",
+                "Texts + calls not answered", "Texts and calls do not get answered", "Texts and calls ignored", "Texts and calls both not answered",
+                "Sorry texts and calls not answered", "Email only - texts and calls not answered"]);
+  say(TEXTS, ["Only texts and calls not answered", "Please texts and calls not answered", "Text and calls not answered"]);
+  // a text for when the call fails is a call first
+  say(PLAIN, ["Text if i miss your call", "Text if you get voicemail", "Text if you get my machine", "Text if call goes to voicemail", "Text if phone is off", "Text if line is out",
+              "Text when busy", "Text when i don't answer", "Text when i'm unavailable"]);
+  // a refusal that is only sometimes one
+  say(PLAIN, ["Generally don't answer calls", "Typically don't answer calls", "Mostly don't answer calls", "Normally don't answer calls",
+              "May be unable to answer calls", "Might be unable to take calls", "Rarely answer calls", "Don't always answer calls"]);
+  // a message is left with a call
+  say(PLAIN, ["Leave message calls not answered", "Leave a message - calls not answered", "Voicemail only calls not answered", "Calls not answered - leave message"]);
+  say(TEXTS, ["No agents or brokers - no calls", "No agents/brokers no calls", "No real estate agents - no calls", "No brokers, no agents, no calls"]);
+});
+
+test("how an ad asks to be reached: every way of saying that the call fails is a call first", () => {
+  const first = (note) => assert.equal(S.contactOf({ phones: ["732-555-0101"], texts: ["732-555-0101"], contact_note: note }).first, "call", note);
+  for (const who of ["you", "u", "i", "we", "it", "the phone", "my phone", "your call", "line", "phone", "call"]) for (const w of ["if", "when"]) first("Text " + w + " " + who + " goes to voicemail");
+  for (const did of ["go to", "went to", "went straight to", "get", "gets", "got", "reach", "hit", "get my", "get the", "get a"]) for (const w of ["if", "when"]) first("Text " + w + " you " + did + " voicemail");
+  for (const box of ["mailbox", "voicemail", "voice mail", "machine"]) first("Text if you get " + box);
+  for (const who of ["i ", "we ", "you ", "u ", ""]) for (const w of ["if", "when"]) for (const m of ["miss", "missed"]) first("Text " + w + " " + who + m + " your call");
+  for (const c of ["your", "the", "my", "a"]) first("Text if i miss " + c + " call");
+  for (const l of ["phone", "line"]) for (const the of ["the ", "my ", ""]) for (const is of [" is", "'s", ""]) for (const off of ["off", "out", "dead"]) for (const w of ["if", "when"]) first("Text " + w + " " + the + l + is + " " + off);
+  for (const who of ["i am", "we are", "he is", "she is", "line is", "phone is", "it is", "i'm", "we're", ""]) for (const b of ["busy", "unavailable", "unreachable", "unanswered"]) first(("Text when " + who + " " + b).replace("  ", " "));
+  for (const who of ["i don't", "we don't", "he doesn't", "she doesn't", "i can't", "we won't"]) for (const a of ["answer", "pick up"]) first("Text when " + who + " " + a);
+  const none = (note) => assert.equal(S.contactOf({ phones: ["732-555-0101"], texts: ["732-555-0101"], contact_note: note }).texts.length, 0, note);
+  ["Texts not arriving", "Texts undelivered"].forEach(none);
+});
+
+test("how an ad asks to be reached: every word of the lists that say what is refused, asked for and left", () => {
+  const of = (n) => { const c = S.contactOf({ phones: ["732-555-0101"], texts: ["732-555-0101"], contact_note: n }); return (c.noCall ? "no call" : "call") + ", " + (c.texts.length ? "text, " : "no text, ") + c.first; };
+  const say = (want, notes) => notes.forEach((n) => assert.equal(of(n), want, n));
+  const BOTH = "call, no text, call", TEXT = "no call, text, text", CALL = "call, text, call";
+  // two ways refused together, whatever stands before; not where the texts are asked for
+  say(BOTH, ["texts", "texting", "text messages", "text msgs", "sms"].map((w) => "Landline " + w + " and calls not answered"));
+  say(TEXT, ["only", "just", "prefer", "prefers", "preferred", "preferably", "please", "pls", "plz"].map((w) => "Landline " + w + " texts and calls not answered"));
+  // how a way is said not to be taken
+  say(BOTH, ["not answered", "not be answered", "will not be answered", "do not get answered", "does not get answered", "all not answered", "both not answered", "never answered", "are ignored",
+             "will be ignored", "being ignored", "get ignored", "can not be answered", "not being answered", "go unanswered"].map((w) => "Texts and calls " + w));
+  // what to do if one call fails
+  ["i", "we", "he", "she", "they", "you", "u", "nobody", "no one", "somebody", "someone", "owner", "it", "i just", "i still"].forEach((w) => assert.equal(of("Text if " + w + " don't answer calls").slice(0, 10), "call, text", w));
+  say(CALL, ["If", "When", "Whenever", "In case"].map((w) => w + " i don't answer calls leave message"));
+  say(TEXT, ["Calls do not get answered", "Calls does not get answered", "Calls will be ignored"]);
+  say("call, text, text", ["Text whenever i don't answer calls", "Text in case i don't answer calls"]);
+  say(CALL, ["Leave a vm - calls not answered", "Leave a msg - calls not answered"]);
+  // a message is left with a call
+  say(CALL, ["Leave message", "Leave a message", "Leave me a message", "Leave msg", "Leave a msg", "Leave voicemail", "Leave a voice mail", "Leave vm", "Voicemail only", "Voice mail"].map((w) => w + " calls not answered"));
+  // callers who are refused themselves say nothing about when
+  for (const j of ["/", " & ", ", ", " or ", " and "]) for (const w of ["agents", "brokers", "realtors", "solicitors", "telemarketers"]) say(TEXT, ["No " + w + j + "agents - no calls", "No agents" + j + w + " - no calls"]);
+  say(TEXT, ["Text messages calls not answered", "Text message calls not answered"]);
+});
+
+test("how an ad asks to be reached: every when-word and every kind of caller keeps the call link", () => {
+  const call = (note) => assert.equal(S.contactOf({ phones: ["732-555-0101"], texts: [], contact_note: note }).noCall, false, note);
+  for (const w of ["after", "before", "past", "until", "till", "between", "during", "from", "unless", "except", "if", "when", "while", "late", "early", "noon", "midnight", "tonight",
+                   "today", "tomorrow", "overnight", "shabbos", "shabbat", "sabbath", "yom tov", "yontif", "yuntif", "holidays", "chol hamoed", "motzei", "motzai", "weekends",
+                   "weekdays", "night", "nite", "mornings", "evenings", "eves", "afternoons", "hours", "hrs", "lunch", "supper", "dinner", "work",
+                   "sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "fri", "sat"]) call(w + " no calls");
+  for (const w of ["agents", "brokers", "realtors", "solicitors", "telemarketers"]) call(w + " no calls");
+});
+
+test("a spelling of shtiebel half typed is the beginning of the name, however the shul writes it", () => {
+  const data = pagePayload(), streets = S.decodeStreets(data.streets), shuls = S.decodeShuls(data);
+  const place = (q) => { const r = S.placeIntent(q, data.picker, streets, shuls, data.preferred); return r && r.item.name; };
+  for (const q of ["belz shte", "belz shtei", "belz shteib", "belz shteibe", "belz shtib", "belz shtie"]) assert.equal(place(q), "Belz Shtibel - Toms River", q);
+  for (const q of ["gerrer shtib", "gerrer shtibe", "gerrer shtei"]) assert.equal(place(q), "Gerrer Shteibel", q);
 });

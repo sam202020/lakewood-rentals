@@ -149,6 +149,17 @@ class RunTogetherWordsFromDec2(unittest.TestCase):
 
 
 
+class RunTogetherWordsFromDec23(unittest.TestCase):
+    """"Privateentry." and "mintcond." stayed glued: "entry" and "mint" were not in data/words_core.txt."""
+
+    def test_private_entry_and_mint_cond(self):
+        self.assertEqual(segment.fix_glued("Privateentry."), "Private entry.")
+        self.assertEqual(segment.fix_glued("Spacious, mintcond."), "Spacious, mint cond.")
+        self.assertEqual(P.clean_comment("Spacious,mintcond.Completelysep.meters & entrance. Large bedrooms."),
+                         "Spacious, mint condition. Completely separate meters & entrance. Large bedrooms.")
+        self.assertEqual(segment.fix_glued("entryway, minted, mintage"), "entryway, minted, mintage")    # words of their own stay
+
+
 class SpacesAroundNumbers(unittest.TestCase):
     """Owner 2026-12-09: a Brook Hill ad read "short term, minimum2months"."""
 

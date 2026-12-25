@@ -6,6 +6,11 @@ never a guess: the page says "Sept.-Oct. 2026" or "2025" when that is all that i
 
 A renewed ad gets a new code. The build therefore looks for every ad in the listings.json it is about to replace (by its
 code, by its code without the type letters, which the paper redraws, or by what it says) and keeps the date it had.
+
+An advertiser who comes back gets the OLD code back: an ad with a 2022 code can have been out of the paper for years. The code
+then says when the ad was first placed, not since when it has been listed. So each ad also has `seen`, the first list of the
+unbroken run it is in now, as far as the saved lists go. An ad that was missing from the list before says "Back in the list
+since Dec. 9, 2026", and one with an old code that was there when our record began says "Listed since Nov. 18, 2026 or earlier".
 """
 import collections
 import datetime
@@ -18,9 +23,12 @@ import seo
 
 ISSUE_DATES = pathlib.Path(__file__).parent / "data" / "issue_dates.json"
 CODE = re.compile(r"^([^_]*)_+(\d+):\d+$")
+BATCH = re.compile(r"(\d{3,4}):\d+$")        # the batch of a code whose issue does not read
 REAL_CODE = re.compile(r"\d[_:]\d")          # an ad code as printed, not a made-up id ("p2r18")
 WEEK = datetime.timedelta(days=7)
 MAX_OFF = 6                                  # how far an issue may be from what its batch says before the code is a misreading
+UNBROKEN = 3 * WEEK                          # two lists further apart than this: what ran in between is not known
+STALE = 12 * WEEK                            # a code this much older than the run we saw does not date the run
 MONTHS = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."]
 
 
@@ -29,6 +37,11 @@ def day(text):
         return datetime.date.fromisoformat(text)
     except (TypeError, ValueError):
         return None
+
+
+def strings(v):
+    """The texts of a list, whatever a file really holds there."""
+    return [i for i in v if isinstance(i, str)] if isinstance(v, list) else []
 
 
 def numbers(x):
@@ -43,7 +56,7 @@ def ad_print(x):
     and its words (letters and figures only). "" for an ad that lacks one of them."""
     def squash(v):
         return re.sub(r"[^a-z0-9]", "", str(v or "").lower())
-    first = (x.get("phones") or [""])[0]
+    first = (strings(x.get("phones")) or [""])[0]
     place, words = squash(x.get("location_printed") or x.get("location")), squash(x.get("comments"))
     if not (first and place and words):
         return ""
@@ -55,13 +68,21 @@ def match(listings, before):
     the paper sometimes sets a second home under the code of an ad it already lists."""
     found, left = {}, dict(enumerate(before))
 
-    def letterless(x):
-        return re.sub(r"[A-Za-z]", "", x["id"]) if REAL_CODE.search(str(x.get("id") or "")) else ""
+    def code(name):                                  # `id_was`: what the parser called this ad before it read the code right
+        def of(x):
+            v = x.get(name)
+            v = (strings(v) or [""])[0] if isinstance(v, list) else v
+            return v if isinstance(v, str) and REAL_CODE.search(v) else ""
+        return of
 
-    for key in (lambda x: x["id"] if letterless(x) else "", letterless, ad_print):
+    def letterless(name):
+        return lambda x: re.sub(r"[A-Za-z]", "", code(name)(x))
+
+    for key, was in ((code("id"),) * 2, (code("id_was"), code("id")), (letterless("id"),) * 2,
+                     (letterless("id_was"), letterless("id")), (ad_print,) * 2):
         rows = collections.defaultdict(list)
         for j, old in left.items():
-            rows[key(old)].append(j)
+            rows[was(old)].append(j)
         for i, x in enumerate(listings):
             if i not in found and key(x) and rows.get(key(x)):
                 found[i] = left.pop(rows[key(x)].pop(0))
@@ -125,21 +146,40 @@ def label(first, last):
     return str(last.year) if first.year == last.year else f"{first.year}\u2013{last.year}"
 
 
+def since(x):
+    """The whole line the page shows, "" for an ad whose date is not known (search-core.js has the same: listedSince)."""
+    return f"{'Back in the list' if x.get('back') else 'Listed'} since {x['listed_since']}" if x.get("listed_since") else ""
+
+
+def read_day(list_date, dates, top):
+    """The day of a list. One whose printed date does not read is put a week after the last known issue for each issue
+    since (build.py warns about such a date); None when its issue is not known either."""
+    printed = day(seo.iso_date(list_date if isinstance(list_date, str) else ""))
+    last = max(dates, default=None)
+    if printed or not (top and last) or not 0 <= top - last <= 3:
+        return printed or dates.get(top)
+    return dates[last] + WEEK * (top - last)
+
+
 def mark(listings, list_date, previous=None, known=None):
-    """Set on every ad `listed` ([first, last] possible day), `listed_since` (the words for it) and `new_this_week`. Returns
-    the issue dates to remember in listings.json. `previous` is the listings.json being replaced: the list before, or this
-    same list built again, whose answers are kept. Nothing is set when the list's own date does not read."""
+    """Set on every ad `listed` ([first, last] possible day of its first list), `seen` and `back` (the run it is in now),
+    `listed_since` (the words) and `new_this_week`. Returns what the next build must know, for listings.json: `issue_dates`
+    and `listed_on`, the day of this list. `previous` is the listings.json being replaced: the list before, or this same
+    list built again, whose answers are kept."""
     known = known or json.loads(ISSUE_DATES.read_text())
     previous = previous if isinstance(previous, dict) else {}
-    dates = {int(i): day(d) for i, d in {**(previous.get("issue_dates") or {}), **known["dates"]}.items() if day(d)}
-    today, was = day(seo.iso_date(list_date)), day(seo.iso_date(previous.get("list_date")))
+    kept = previous.get("issue_dates")
+    kept = {i: d for i, d in kept.items() if str(i).isdigit()} if isinstance(kept, dict) else {}
+    dates = {int(i): day(d) for i, d in {**kept, **known["dates"]}.items() if day(d)}
+    top, middle = newest_issue(listings)
+    today = read_day(list_date, dates, top)
+    was = day(previous.get("listed_on")) or day(seo.iso_date(previous.get("list_date") if isinstance(previous.get("list_date"), str) else ""))
     for x in listings:
-        for key in ("listed", "listed_since", "new_this_week"):
+        for key in ("listed", "listed_since", "new_this_week", "seen", "back"):
             x.pop(key, None)
     if not today:
-        return {str(i): d.isoformat() for i, d in sorted(dates.items())}
+        return {"issue_dates": {str(i): d.isoformat() for i, d in sorted(dates.items())}}
 
-    top, middle = newest_issue(listings)
     last = max((i for i, d in dates.items() if d <= today), default=None)
     if top and last and last < top <= last + (today - dates[last]).days // 7 + 1:
         dates[top] = today
@@ -148,23 +188,40 @@ def mark(listings, list_date, previous=None, known=None):
         batches[middle] = top
     batches = sorted(batches.items())
 
-    before = [x for x in previous.get("listings") or [] if isinstance(x, dict)] if was and was <= today else []
+    rows = previous.get("listings")
+    before = [x for x in rows if isinstance(x, dict)] if isinstance(rows, list) and was and was <= today else []
     old = match(listings, before)
+    follows = bool(before) and today - was <= UNBROKEN          # the list before is this one's neighbour (or itself)
     for i, x in enumerate(listings):
         issue, batch = numbers(x)
         if issue and abs(issue - interpolate(batches, batch)) > MAX_OFF:
             issue = None                                   # one of the code's two numbers was misread: neither is believed
         when = issue_range(issue, dates) if issue else None
+        batch = BATCH.search(str(x.get("id") or ""))
+        if not numbers(x)[0] and batch and top:            # "RCF916:9": no issue to read, but its batch is of long ago
+            latest = int(interpolate(batches, int(batch.group(1)))) + MAX_OFF
+            if latest < top:
+                when = None, issue_range(latest, dates)[1]
         if i in old:
             kept = old[i].get("listed")
-            when = settle((day(kept[0]), day(kept[1])) if kept else None, when) or (None, was)
+            kept = (day(kept[0]), day(kept[1])) if isinstance(kept, list) and len(kept) == 2 and day(kept[1]) else None
+            when = settle(kept, when) or (None, was)
+            if was < today and when[1] > was:              # it was in the list before, whatever its code says
+                when = min(when[0] or was, was), was
         elif before and was < today and (not when or when[0] == when[1] == was):
             # not in the list before: a code that does not read, or an ad entered after last week's list was made
             when = (min(was + WEEK, today), today)
         if when and when[1] > today:
             when = (min(when[0], today) if when[0] else None), today
+        # the run the ad is in now: carried on from the list before, or begun with this one
+        ran = i in old and follows
+        seen = (day(old[i].get("seen")) or was) if ran else today
+        x["seen"] = seen.isoformat()
+        if ran and old[i].get("back") is True or not ran and follows and when and when[1] < was:
+            x["back"] = True
         if when:
             x["listed"] = [d and d.isoformat() for d in when]
-            x["listed_since"] = label(*when)
             x["new_this_week"] = when[0] is not None and today - when[0] < WEEK
-    return {str(i): d.isoformat() for i, d in sorted(dates.items())}
+            x["listed_since"] = (label(seen, seen) if x.get("back") else
+                                 f"{label(seen, seen)} or earlier" if when[1] < seen - STALE else label(*when))
+    return {"issue_dates": {str(i): d.isoformat() for i, d in sorted(dates.items())}, "listed_on": today.isoformat()}

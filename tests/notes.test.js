@@ -219,6 +219,23 @@ test("sharing: only the shapes the page writes get through from others", async (
   assert.deepEqual(evil.items, { a: { note: "", star: false, t: 0, seen: { phones: ["732-555-0199"] }, by: "" } });
 });
 
+test("sync: how an ad asks to be reached goes along, so a gone 'Text only' ad gets no call link on the other device", async () => {
+  const net = online(), a = device(net), b = device(net);
+  a.items.k = Object.assign(note("small"), { seen: { location: "Ridge", phones: ["732-555-0101", "732-555-0102"], contact: "Text only", contactFor: "732-555-0102", texts: ["732-555-0102", "<b>"], list: "x" } });
+  a.sync.start(); await a.sync.run(); await b.sync.connect(a.sync.secret()); await b.sync.run();
+  assert.deepEqual(b.items.k.seen, { location: "Ridge", list: "x", contact: "Text only", contactFor: "732-555-0102", phones: ["732-555-0101", "732-555-0102"], texts: ["732-555-0102"] });
+  assert.equal(S.seenContact(b.items.k.seen).noCall, true);
+});
+
+test("sync: a note that moved to its ad's right code does not come back under the old one", async () => {
+  const net = online(), a = device(net, { "1A1_1:52": note("small") }), x = { id: "1A1_1:5", id_was: ["1A1_1:52"], location: "Ridge", phones: ["732-555-0101"] };
+  a.sync.start(); await a.sync.run();
+  const store = { v: 1, items: a.items };
+  assert.equal(S.markNotes(store, [x], "", a.sync.forget), true);
+  await a.sync.run(); await a.sync.run();
+  assert.deepEqual(a.texts(), { "1A1_1:5": "small" });
+});
+
 test("sharing: others' notes are put on this week's listings, and the rest go under 'No longer listed'", () => {
   const x = { id: "1A151_1008:9", location: "Ridge", phones: ["732-555-0101"] }, other = Object.assign({}, x, { phones: ["848-555-0000"], location: "Elsewhere" });
   const w = () => [{ title: "L", by: "Dina", items: { "1A151_1008:9": note("small"), "2B_1:1": note("gone") } }];

@@ -18,9 +18,15 @@ MasaRentals.pdf  ──►  parse.py  ──►  listings.json  ──►  build
   (type, bedrooms, baths, location, rent, utilities included, phone numbers,
   description). The PDF is a ruled table: each listing's row is found from the
   cells drawn on the page (a text-based fallback covers a page that has none).
+  It also reads what the paper says with its type and drawings rather than in
+  words: a basement apartment (a skinny A), a furnished unit (a light grey box),
+  a number that takes texts (italics), the note under a number ("Prefer text",
+  "Text only"), and bath counts drawn as shapes (`data/drawn_digits.json`).
 - **`build.py`** — runs the parser against the live PDF (or a local `--pdf`),
   checks the result with `checks.py`, writes `listings.json`, and injects it
-  into `site/template.html` to produce `docs/index.html`.
+  into `site/template.html` to produce `docs/index.html`. The build looks for
+  every ad in the `listings.json` it replaces (`listed.py`), so it can say since
+  when an ad is listed and which ads are new this week.
 - **`checks.py`** — the weekly data-quality gate. *Hard* failures abort the
   build without touching any file (fewer than 60 listings, count down >30%
   from last week, <95% with a location, <98% with a phone, or no apartments,
@@ -70,11 +76,18 @@ npm run test:all          # everything below
 npm run test:search       # node --test tests/search.test.js tests/notes.test.js (also runs python3 for the sample week)
 npm run test:locations    # python3 -m unittest discover -s tests
 RENTAL_PDF=/path/to/MasaRentals.pdf npm run test:all     # also checks the parser on a real PDF
+python3 tools/faults.py --file parse.py                  # breaks the code on purpose, a line at a time: a test must fail
 ```
 
 Tests never depend on this week's list: those that need real listings use the frozen week in `tests/fixtures/week.json`
 (`tests/week_data.py` builds the page data from it with the current code). The weekly list itself is checked by
 `checks.py` during the build. A test that reads `listings.json` would pass one week and block the next refresh.
+
+`tools/faults.json` keeps the single faults that were tried on the code that reads the PDF and says how an ad is reached
+(a word dropped from a list, a condition turned round, a guard taken out). `python3 tools/faults.py` puts each into a copy
+of the repo and runs that file's tests there; a fault that every test passes is a rule no test holds. All of them take
+roughly a quarter of an hour (`--jobs 6`), one file's far less (`--file`, `--name`, `--list`). `tests/test_faults.py` fails when a fault no
+longer fits its line: write it again for the new line, or take it out.
 
 ## Notes
 

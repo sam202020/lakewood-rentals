@@ -12,6 +12,8 @@ never removed (with no listings it says so and points to the nearest ones); phon
 import argparse, base64, hashlib, html, json, pathlib, re, shutil, subprocess
 
 import geo
+import listed
+import parse
 import seo
 import towns
 
@@ -35,11 +37,13 @@ TOPICS = [
     ("short-term", "Short-term rentals", "Listings that offer a short term: by the night, the week or a few months.",
      lambda x, i: i["short"]),
     ("rooms", "Rooms for rent", "A room in a shared house or apartment.", lambda x, i: x.get("type") == "Room"),
-    ("furnished", "Furnished rentals", "Listings that are furnished, or offered with or without furniture.",
-     lambda x, i: i["furnished"] and not re.search(r"\bnot furnished\b", x.get("comments") or "", re.I)),
+    # the page's own rule (LakewoodSearch.enrich, x._furnished): the paper's furnished mark, a grey box, or the ad's words
+    ("furnished", "Furnished rentals", "Listings that are furnished, partly furnished, or offered with or without "
+     "furniture.", lambda x, i: i["furnished"]),
 ]
 
-PHONE = re.compile(r"(?<!\d)(?:\(?\d{3}\)?[-. ]?)?\d{3}[-. ]\d{4}(?!\d)|(?<!\d)\d{10}(?!\d)")
+PHONE = re.compile(r"(?:\+|\b011[-. ])(?!1\b)\d{1,3}(?:[-. ]\d{2,4}){3,4}(?!\d)|(?<!\d)(?:\(?\d{3}\)?[-./ ]?)?\d{3}[-. ]\d{4}(?!\d)|(?<!\d)\d{10}(?!\d)")
+NO_PHONE = re.compile(r"\s*(?:/|sq|per\b|an?\s(?:day|week|month|night)\b)", re.I)      # "$800-1000/mo.", "900-1200 square feet"
 
 
 def esc(text):
@@ -50,39 +54,80 @@ def slug(name):
     return re.sub(r"[^a-z0-9]+", "-", name.lower().replace("&", " and ").replace("+", " plus ")).strip("-")
 
 
-def phone_button(number, area):
-    """The number is stored reversed and base64'd: not readable in the page's text until the button is tapped."""
+def phone_button(number, area, texts=False, no_call=False):
+    """The number is stored reversed and base64'd: not readable in the page's text until the button is tapped.
+    `texts`: the paper prints it in italics, so it can receive texts and gets a text link beside its call link.
+    `no_call`: the ad says "Text only" or "No calls", so it gets a text link and no call link."""
     hidden = base64.b64encode(str(number)[::-1].encode()).decode()
-    return f'<button type="button" class="phone" data-p="{hidden}" data-area="{esc(area)}">Show phone</button>'
+    how = ' data-how="text"' if no_call else ' data-how="both"' if texts else ""
+    label = "Show number (text only)" if no_call else "Show phone"
+    return f'<button type="button" class="phone" data-p="{hidden}" data-area="{esc(area)}"{how}>{label}</button>'
 
 
-def description(text, area):
-    """The ad's own words, escaped, with any phone number written inside them behind a button too."""
+def description(text, area, no_call=False, texts=(), phones=()):
+    """The ad's own words, escaped, with any phone number written inside them behind a button too. `no_call`: the ad
+    says "Text only" or "No calls", so a number in its text gets a text link and no call link, like its other numbers.
+    `texts`: the ad's numbers that take a text. A number written in the words is answered as its own button is: the
+    button after "Call/text" used to become a call link alone, and the same number's own button a call and a text
+    link. Any other number in the words is a call link, as it always was (also one given for WhatsApp: a text link
+    there would be a new rule, and the owner's to make). Every button holds the number as a listing stores it, so it
+    is dialled with its area code however the ad wrote it ("905-0200" was tel:9050200), and shown so once tapped.
+    `phones`: the ad's own numbers. Seven figures that end one of them are that number; any others are 732's, and none at
+    all when they are a price or a size ("$800-1000/mo.", "900-1200 square feet")."""
     out, last = [], 0
     for m in PHONE.finditer(text):
-        out += [esc(text[last:m.start()]), phone_button(m.group(0), area)]
+        digits = re.sub(r"\D", "", m.group(0))
+        if len(digits) == 7:
+            own = [p for p in phones if re.sub(r"\D", "", str(p)).endswith(digits)]
+            if not own and (text[:m.start()].rstrip().endswith("$") or NO_PHONE.match(text, m.end())):
+                continue                                      # a price or a size: it stays in the words
+            number = own[0] if own else f"{parse.LOCAL_AREA_CODE}-{digits[:3]}-{digits[3:]}"
+        elif len(digits) != 10:
+            number = m.group(0)                               # from abroad ("011-972-52-555-1234"): as it is printed
+        else:
+            number = f"{digits[:3]}-{digits[3:6]}-{digits[6:]}"
+        out += [esc(text[last:m.start()]), phone_button(number, area, number in texts, no_call)]
         last = m.end()
     return "".join(out) + esc(text[last:])
 
 
 def listing_html(x, i):
-    facts = [x.get("type") or "Rental"]
+    # "Basement apartment" or "Apartment (not basement)", as the main page says it; every other type as before
+    facts = [(i.get("kind") if x.get("type") == "Apartment" else None) or x.get("type") or "Rental"]
     if x.get("bedrooms"):
         facts.append(f"{x['bedrooms']} bed")
     if x.get("baths"):
         facts.append(f"{x['baths']} bath")
-    tags = (["New this week"] if i["isNew"] else []) + i["tags"]
+    if i.get("halfBaths"):                                # the paper draws "3 2/2": three baths and two half baths
+        facts.append(f"{i['halfBaths']} half bath")
+    tags = (["New this week"] if i["isNew"] else []) + ([i["furnishedLabel"]] if i.get("furnishedLabel") else []) + i["tags"]
+    how = i.get("contact") or {}
+    no_call = bool(how.get("noCall"))
+    takes = how.get("texts") or []                        # the ad's numbers that take a text
     parts = [f'<li class="item"><h3>{esc(x["location"])}</h3>',
              f'<p class="facts">{esc(" · ".join(facts))} · <b>{esc(x.get("rent_display") or "Ask for price")}</b></p>']
     if tags:
         parts.append('<p class="tags">' + "".join(f"<span>{esc(t)}</span>" for t in tags) + "</p>")
     if x.get("comments"):
-        parts.append(f'<p class="text">{description(x["comments"], i["area"])}</p>')
-    if x.get("utilities_included"):
-        parts.append(f'<p class="facts">Landlord pays: {esc(", ".join(x["utilities_included"]))}</p>')
+        parts.append(f'<p class="text">{description(x["comments"], i["area"], no_call, takes, x.get("phones") or [])}</p>')
+    pays = list(x.get("utilities_included") or []) + list(x.get("landlord_pays_also") or [])      # "Heat", and "HOA"
+    if pays:
+        parts.append(f'<p class="facts">Landlord pays: {esc(", ".join(pays))}</p>')
     if x.get("listed_since"):
-        parts.append(f'<p class="small">Listed since {esc(x["listed_since"])}</p>')
-    parts.append('<p class="call">' + " ".join(phone_button(p, i["area"]) for p in x.get("phones") or []) + "</p></li>")
+        parts.append(f'<p class="small">{esc(listed.since(x))}</p>')
+    # The note printed with the numbers ("Prefer text", "Text only", "Extension 1"). It is written the way a description
+    # is, so a number inside a note is behind a button too. A note beside one of several numbers ("Extension 102")
+    # follows that number; any other note follows them all.
+    note = f'<span class="how">{description(how["note"], i["area"], no_call, takes, x.get("phones") or [])}</span>' if how.get("note") else ""
+    own = how.get("noteFor") or ""
+    buttons = []
+    for p in x.get("phones") or []:
+        buttons.append(phone_button(p, i["area"], p in (how.get("texts") or []), no_call))
+        if note and own == p:
+            buttons.append(note)
+    if note and note not in buttons:
+        buttons.append(note)
+    parts.append('<p class="call">' + " ".join(buttons) + "</p></li>")
     return "".join(parts)
 
 
@@ -146,7 +191,15 @@ Always confirm details with the landlord. <a href="{esc(data["source_site"])}" r
 
 
 def listing_hash(rows):
-    keep = [[x["id"], x["location"], x.get("rent_display"), x.get("comments"), x.get("phones")] for x in rows]
+    """What a page says about its listings, so its date in the sitemap moves only when that changes. The first five are
+    as they always were; the rest are added only where a listing has them, so a list read without them hashes as before."""
+    keep = []
+    for x in rows:
+        row = [x["id"], x["location"], x.get("rent_display"), x.get("comments"), x.get("phones")]
+        more = {k: x[k] for k in ("basement", "bedrooms_max", "den", "half_baths", "furnishing", "contact_note", "texts",
+                                  "contact_note_for", "landlord_pays_also")
+                if x.get(k) not in (None, "", [], False) or (k == "basement" and k in x)}
+        keep.append(row + ([more] if more else []))
     return hashlib.sha256(json.dumps(sorted(keep, key=lambda r: r[0]), ensure_ascii=False).encode()).hexdigest()[:16]
 
 
@@ -161,7 +214,9 @@ def groups_from_node(data):
 
 def load_state(out_dir):
     try:
-        return json.loads((out_dir / STATE_NAME).read_text())
+        state = json.loads((out_dir / STATE_NAME).read_text())
+        # half a character (valid in JSON, in no file) in a page's name stopped every later build
+        return json.loads(json.dumps(state, ensure_ascii=False).encode("utf-16-le", "surrogatepass").decode("utf-16-le", "ignore"))
     except (OSError, ValueError):
         return {}
 
@@ -210,7 +265,9 @@ def build(data, out_dir):
     def keep(path, shown, **extra):
         h = listing_hash(shown)
         before = old.get(path) or {}
-        state[path] = dict(extra, hash=h, lastmod=before["lastmod"] if before.get("hash") == h else today)
+        # a page whose listings did not change keeps its date; one left without a date (built while the list's own
+        # date did not read as a day) gets this list's
+        state[path] = dict(extra, hash=h, lastmod=(before.get("lastmod") if before.get("hash") == h else "") or today)
 
     live = [(p, v) for p, v in places.items() if v["rows"] and v["kind"] == "area"]
     for path, p in places.items():

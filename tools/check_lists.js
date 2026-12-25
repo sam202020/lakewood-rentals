@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Prints a WARN line for listings that are in neither the Neighborhood nor the Street list, grouped exactly as the
-// page groups them. Reads the page data (JSON) on standard input; build.py runs it after every build.
+// Prints a WARN line for listings that are in neither the Neighborhood nor the Street list, grouped exactly as the page
+// groups them.
+// Reads the page data (JSON) on standard input; build.py runs it after every build.
 const S = require("../site/search-core.js");
 const data = JSON.parse(require("fs").readFileSync(0, "utf8"));
 const listings = S.enrich(data.listings || []);

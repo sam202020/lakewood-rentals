@@ -627,9 +627,7 @@ class Dec9ListPlaces(unittest.TestCase):
     def test_other_spellings_find_the_saved_place(self):
         self.at("Glen Area", self.places["glen avenue"]["lat"], self.places["glen avenue"]["lng"])
         self.at("Saratoga off the 70", self.places["saratoga"]["lat"], self.places["saratoga"]["lng"])
-        g = geo.resolve("Wilson / Yesodei Ct.", self.places)    # Wilson is not placed yet: the pin is Yesodei Court
-        self.assertEqual(g["unknown"], ["wilson"])
-        self.assertLess(geo.haversine_miles(g["lat"], g["lng"], 40.06676, -74.20152), 0.02)
+        # "Wilson / Yesodei Ct." was unknown here until 2026-12-16: see WilsonAvenue below
 
 
 if __name__ == "__main__":
@@ -1211,3 +1209,60 @@ class Dec23ListPlaces(unittest.TestCase):
         self.assertLess(e["lat"], corner[0])
         self.assertLess(e["lng"], corner[1])
         self.assertEqual(geo.standard_location("Village Park", "", self.places, geo.load_street_index())[0], None)   # a neighbourhood: shown as printed
+
+
+class WilsonAvenue(unittest.TestCase):
+    """'Wilson / Yesodei Ct.' (Dec. 9 and Dec. 16, 2026 lists). Wilson is Wilson Avenue: a Township street on the tax map, one
+    block west of Yesodei Court, that no map shows; the ad is one of the 18 new townhouses between the two streets (Planning
+    Board file SD 2605). Found 2026-12-16 (the owner did not know the name) and saved on the owner's say-so. Google Maps has
+    no Wilson Avenue, so both points are APPROXIMATE (worked out from the parcel outline and the approved plan)."""
+
+    YESODEI = (40.06676, -74.20152)          # the saved Yesodei Court point (Google Maps)
+    HOMES = (40.06787, -74.2018)             # the middle of the 18 new townhouses
+
+    @classmethod
+    def setUpClass(cls):
+        cls.places = geo.load_places()
+        cls.index = geo.load_street_index()
+
+    def test_the_ad_is_pinned_at_the_new_townhouses(self):
+        for printed in ("Wilson / Yesodei Ct.", "Yesodei Ct. / Wilson", "Wilson Ave. / Yesodei Ct.", "Wilson Avenue / Yesodei Court"):
+            g = geo.resolve(printed, self.places)
+            self.assertEqual(g["unknown"], [], printed)
+            self.assertEqual(g["spread"], 0, printed)            # one saved point, not the average of the two streets
+            self.assertLess(geo.haversine_miles(g["lat"], g["lng"], *self.HOMES), 0.01, printed)
+            self.assertGreater(g["lat"], self.YESODEI[0], printed)                        # north of the older Yesodei Court homes
+            self.assertLess(geo.haversine_miles(g["lat"], g["lng"], *self.YESODEI), 0.15, printed)
+            self.assertGreater(geo.haversine_miles(g["lat"], g["lng"], 40.10404, -74.14868), 3, printed)   # not Wilson Drive, Howell
+
+    def test_wilson_alone_is_wilson_avenue(self):
+        e = self.places["wilson avenue"]
+        for printed in ("Wilson", "Wilson Ave.", "Wilson Avenue", "Wilson Area"):
+            g = geo.resolve(printed, self.places)
+            self.assertEqual(g["unknown"], [], printed)
+            self.assertEqual((g["lat"], g["lng"]), (e["lat"], e["lng"]), printed)
+        self.assertTrue(geo.plausible(e["lat"], e["lng"]))
+        self.assertLess(e["lng"], self.YESODEI[1])                                        # west of Yesodei Court ...
+        self.assertLess(geo.haversine_miles(e["lat"], e["lng"], *self.YESODEI), 0.12)     # ... by about a block
+        self.assertLess(geo.haversine_miles(e["lat"], e["lng"], *self.HOMES), 0.03)       # beside the new homes
+        for key in ("wilson avenue", "wilson yesodei ct"):                                # Google has no Wilson Avenue to check against
+            self.assertEqual(self.places[key]["source"], "manual", key)
+            self.assertIn("APPROXIMATE", self.places[key]["note"], key)
+
+    def test_the_title_is_the_two_streets(self):
+        title = lambda printed: geo.standard_location(printed, "", self.places, self.index)[0]
+        self.assertEqual(title("Wilson / Yesodei Ct."), "Wilson Avenue & Yesodei Court, Lakewood")
+        self.assertEqual(title("Wilson Ave. / Yesodei Ct."), "Wilson Avenue & Yesodei Court, Lakewood")
+        self.assertEqual(title("Wilson"), "Wilson Avenue, Lakewood")
+        self.assertEqual(title("Yesodei Ct."), "Yesodei Court, Lakewood")                 # the other Yesodei Court ads are untouched
+        g = geo.resolve("Yesodei Ct.", self.places)
+        self.assertEqual((g["lat"], g["lng"]), self.YESODEI)
+
+    def test_the_drop_down_offers_the_street_and_not_the_pair(self):
+        names = [p["name"] for p in geo.picker_entries(self.places)]
+        self.assertEqual([n for n in names if "Wilson" in n], ["Wilson Avenue"])
+        self.assertIn("Yesodei Court", names)
+        # not in streets.json, so the saved place is what typing "wilson" finds
+        self.assertNotIn("wilson avenue", self.index, 'streets.json now has Wilson Avenue: set "hide": true on the place '
+                         '(CLAUDE.md, "Wilson Avenue") and turn this check round')
+        self.assertFalse(self.places["wilson avenue"].get("hide"))

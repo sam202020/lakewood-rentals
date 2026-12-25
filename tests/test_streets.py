@@ -164,6 +164,12 @@ class MergeIntoPage(unittest.TestCase):
         streets, _ = geo.streets_for_page(self.data, self.picker)
         self.assertTrue(self.flags(streets)["East 7th Street"])   # picker has "E 7th Street"
 
+    def test_a_place_that_is_a_street_itself_claims_only_that_street(self):
+        """"Cedar Court" claimed Lakewood's Cedar Street, which was then never offered: "cedar street" led to Manchester."""
+        data = dict(self.data, streets=[street("Cedar Street", 40.09, -74.2), street("Cedar Court", 40.0905, -74.2), street("Clover Street", 40.0905, -74.2003)])
+        flags = self.flags(geo.streets_for_page(data, self.picker + [{"name": "Cedar Court", "lat": 40.09, "lng": -74.2}])[0])
+        self.assertEqual(flags, {"Cedar Street": False, "Cedar Court": True, "Clover Street": True})
+
     def test_other_streets_are_kept_unflagged(self):
         streets, _ = geo.streets_for_page(self.data, self.picker)
         flags = self.flags(streets)

@@ -39,11 +39,20 @@
     var t = e.target.closest && e.target.closest(".phone");
     if (!t) return;
     if (t.tagName === "BUTTON") {                       // reveal the number as a call link
-      var number = atob(t.getAttribute("data-p")).split("").reverse().join("");
-      var a = document.createElement("a");
-      a.className = "phone"; a.href = "tel:" + number.replace(/[^0-9+]/g, ""); a.textContent = number;
+      var number = atob(t.getAttribute("data-p")).split("").reverse().join(""), how = t.getAttribute("data-how");
+      var dial = number.replace(/[^0-9+]/g, ""), a = document.createElement("a"), txt = null;
+      a.className = "phone"; a.href = "tel:" + dial; a.textContent = number;
       a.setAttribute("data-area", t.getAttribute("data-area") || "unknown");
-      t.replaceWith(a); a.focus();
+      // a number that takes texts gets a text link beside it; an ad that says "Text only" gets the text link alone.
+      // A text link is not a call link: it has its own class, so the counter below never hears it.
+      if (how === "text" || how === "both") {
+        txt = document.createElement("a");
+        txt.className = "textto"; txt.href = "sms:" + (dial.length === 10 ? "+1" : "") + dial;
+        txt.textContent = how === "text" ? "Text " + number : "Text";
+        if (how === "both") txt.setAttribute("aria-label", "Text " + number);
+      }
+      if (how === "text") { t.replaceWith(txt); txt.focus(); }
+      else { t.replaceWith(a); if (txt) a.after(" ", txt); a.focus(); }
     } else if (flag() !== "t" && window.goatcounter && window.goatcounter.count) {
       window.goatcounter.count({ path: "call: " + (t.getAttribute("data-area") || "unknown"), title: "Call tap", event: true });
     }

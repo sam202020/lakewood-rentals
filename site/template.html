@@ -563,6 +563,17 @@
   .card .call:hover { background: var(--accent-soft); }
   :root:root .card .call { color: var(--accent-ink); }
   .card__calls { padding-top: 0; }
+  /* a number that takes texts: its call link and its text link, joined into one button of two halves */
+  .callpair { display: inline-flex; flex: 0 0 auto; }
+  .card .callpair .call:first-child, .gone .callpair .call:first-child { border-radius: 7px 0 0 7px; }
+  .card .callpair .call + .call, .gone .callpair .call + .call { margin-left: -1px; border-radius: 0 7px 7px 0; }
+  /* how the ad asks to be reached ("Prefer text", "Text only", "Extension 1"): the paper prints it under the number */
+  .cnote { align-self: center; font-size: 12.5px; font-weight: 700; color: var(--ink); }
+  .tbl .cnote { display: block; font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+  .tbl td.ty { white-space: nowrap; }                    /* "Basement apt." stays on one line */
+  .tbl .callpair { display: inline; }
+  .tbl .callpair .call + .call { margin-left: 7px; font-weight: 600; }
+  .mpop__how { font-weight: 700; color: #1c1f1d; }
   /* map pins: a rent pill, or a hollow dot when the list gives no rent */
   .pin--dot span { font-size: 0; padding: 0; width: 13px; height: 13px; border-width: 2px; background: var(--card); border-color: var(--accent); }
   .pin--dot.pin--on span { width: 20px; height: 20px; background: var(--accent); border-color: #fff; border-width: 3px; }
@@ -664,6 +675,7 @@
     .prow.card--on .card__desc { white-space: normal; color: var(--ink); font-size: 15px; line-height: 1.55; }
     .prow.card--on .card__loc { white-space: normal; }
     .prow__call { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; }
+    .prow__more .cnote { font-size: 14px; }
     .prow__more { grid-column: 1 / -1; display: none; flex-direction: column; gap: 10px; padding-top: 10px; }
     .prow.card--on .prow__more { display: flex; }
     .prow .card__calls .call, .showmap { min-height: 44px; font-size: 14px; }
@@ -688,6 +700,9 @@
     .tbl tr.detail td { padding: 12px; }
     .tbl .detail__txt { flex-basis: 100%; }
     .tbl .detail__in .call { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border: 1px solid var(--accent); border-radius: 8px; background: var(--card); font-size: 14px; }
+    .tbl .detail__in .callpair { display: inline-flex; gap: 6px; }
+    .tbl .detail__in .callpair .call + .call { margin-left: 0; font-weight: 700; }
+    .tbl .detail__in .cnote { font-size: 14px; color: var(--ink); }
     .tbl .showmap { min-height: 44px; }
 
     /* the switch that is always on screen */
@@ -724,9 +739,20 @@
     .mpop__desc { margin-top: 2px; overflow-wrap: anywhere; }
     .mpop a.mpop__call { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; margin-top: 8px;
       border: 1px solid #1E5C3F; border-radius: 8px; font-size: 15px; text-decoration: none; }
-    .mpop__row + .mpop__more a.mpop__call:first-child { margin-top: 2px; }      /* the row above has its own padding */
-    .mpop__more a.mpop__call + div { margin-top: 8px; }                         /* the numbers come first; what the ad says follows */
+    .mpop .callpair { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }      /* a number's call link and, beside it, its text link */
+    .mpop .callpair a.mpop__call { flex: 1 1 auto; margin-top: 0; white-space: nowrap; }      /* a number is never broken in two: with no room for both, Text goes under it */
+    .mpop .callpair a.mpop__call + a.mpop__call { flex: 0 0 auto; padding: 0 14px; }
+    .mpop__row + .mpop__more > a.mpop__call:first-child, .mpop__row + .mpop__more > .callpair:first-child { margin-top: 2px; }      /* the row above has its own padding */
+    .mpop__more > a.mpop__call + div, .mpop__more > .callpair + div { margin-top: 8px; }      /* the numbers come first; what the ad says follows */
+    .mpop__more > a.mpop__call + div.mpop__own, .mpop__more > .callpair + div.mpop__own { margin-top: 3px; }      /* "Extension 102": the number above it */
     .mpop__more .mpop__note { margin-top: 10px; }
+  }
+  /* The narrowest phones (320 px): a pop-up is about 200 px wide inside, and a number and its Text link fit on one line
+     only without the handset drawn before the number (measured: 134 + 83 px with it, 196 px of room). */
+  @media (max-width: 359px) {
+    .mpop .callpair { gap: 6px; }
+    .mpop .callpair a.mpop__call:first-child svg { display: none; }
+    .mpop .callpair a.mpop__call + a.mpop__call { padding: 0 8px; }
   }
   @media (max-width: 860px) and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .prow__call { color: #10231A; } }
   :root[data-theme="dark"] .prow__call { color: #10231A; }
@@ -882,7 +908,8 @@
   <aside class="filters" id="filters" data-open="false" aria-label="Filters">
     <div class="fgroup fdrop" data-drop="type">
       <button type="button" class="fdrop__btn" aria-expanded="false"><span class="fdrop__name">Type</span><span class="fdrop__val"></span></button>
-      <div class="fdrop__panel"><div class="chips" id="typeChips"></div></div>
+      <div class="fdrop__panel"><div class="chips" id="typeChips"></div>
+        <label class="check" id="noBasementBox"><input type="checkbox" id="noBasement"> No basement apartments</label></div>
     </div>
 
     <div class="fgroup fdrop" data-drop="beds">
@@ -1035,6 +1062,8 @@
     t.className = "toast"; t.setAttribute("role", "status"); t.textContent = text;
     document.body.appendChild(t); setTimeout(function () { t.remove(); }, 8000);
   }
+  var MOVED = [];                                                    // old keys of notes that went to another one before the engine was there
+  function noteMoved(key) { if (SYNC) SYNC.forget(key); else MOVED.push(key); }
   var SYNC = null, OTHERSGONE = [];                                  // SYNC: the engine of notes-sync.js, null where the page offers no syncing
   function keptText() {
     if (!notesKept) return "This browser is not saving notes.";
@@ -1060,7 +1089,7 @@
       if (first) { localStorage.setItem("lr-probe", "1"); localStorage.removeItem("lr-probe"); }
       notesKept = true;
     } catch (e) { notesKept = false; }
-    if (LakewoodSearch.markNotes(NOTES, L, DATA.list_date) && first && notesKept) writeNotes();
+    if (LakewoodSearch.markNotes(NOTES, L, DATA.list_date, noteMoved) && first && notesKept) writeNotes();
   }
   readNotes(true);
   var STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg>';
@@ -1199,7 +1228,7 @@
         return '<div class="gone__item"><div class="gone__what"><b>' + (g.star && !g.by ? "\u2605 " : "") + esc(String(s.location || "Listing")) + "</b>" + (facts ? " \u00b7 " + facts : "") +
           (s.list ? "<small>Last on the list of " + esc(LakewoodSearch.shortListDate(s.list)) + "</small>" : "") +
           (g.by ? othersLines({ _others: [g] }) : g.note ? '<div class="mynote"><b>My note:</b> <bdi>' + esc(g.note) + "</bdi></div>" : "") + "</div>" +
-          '<div class="gone__act">' + (s.phones || []).map(function (p) { return '<a class="call" data-nocount="1" href="' + telHref(String(p)) + '">' + esc(String(p)) + "</a>"; }).join("") +
+          '<div class="gone__act">' + contactLinks({ phones: Array.isArray(s.phones) ? s.phones : [] }, LakewoodSearch.seenContact(s), "call", 0, ' data-nocount="1"').join("") + contactNote(LakewoodSearch.seenContact(s)) +
           (g.by ? "" : '<button type="button" class="softbtn" data-gonedel="' + esc(g.key) + '">Delete</button>') + "</div></div>";
       }).join("");
     fine.parentNode.insertBefore(goneEl, fine);
@@ -1242,6 +1271,7 @@
     });
     try { ACCOUNT = JSON.parse(readItem("lr-account")); } catch (e) { ACCOUNT = null; }
     if (!ACCOUNT || typeof ACCOUNT.session !== "string") ACCOUNT = null;
+    MOVED.forEach(function (k) { SYNC.forget(k); });
     othersNow();
   }
   // notes changed from outside: repaint only what differs (a whole redraw would take the keyboard away)
@@ -1249,7 +1279,7 @@
     function look(x) { return x._note + "|" + x._star + "|" + JSON.stringify(x._others || []); }
     var was = {}, typing = typingIn();
     L.forEach(function (x) { was[x.id] = look(x); });
-    LakewoodSearch.markNotes(NOTES, L, DATA.list_date); othersNow();
+    LakewoodSearch.markNotes(NOTES, L, DATA.list_date, noteMoved); othersNow();
     if (S.mine && !typing) { render(); return; }
     L.forEach(function (x) {
       if (was[x.id] === look(x)) return;
@@ -1340,7 +1370,7 @@
   function unhook(remove) {
     SYNC.disconnect(); othersNow();
     if (remove) { NOTES = LakewoodSearch.parseNotes(null); writeNotes(); }
-    LakewoodSearch.markNotes(NOTES, L, DATA.list_date);
+    LakewoodSearch.markNotes(NOTES, L, DATA.list_date, noteMoved);
     dlg.close(); render();
   }
   /** Before notes are removed from this device, whatever is not online yet has to get there. */
@@ -1600,6 +1630,9 @@
   };
   document.getElementById("inclCall").onchange = function (e) { S.inclCall = e.target.checked; render(); };
   document.getElementById("furnished").onchange = function (e) { S.furnished = e.target.checked; render(); };
+  document.getElementById("noBasement").onchange = function (e) { S.noBasement = e.target.checked; render(); };
+  // offered only when the paper's mark was read: with no apartment marked either way the box could promise nothing
+  document.getElementById("noBasementBox").hidden = !L.some(function (x) { return x.basement === true || x.basement === false; });
   document.getElementById("shortterm").onchange = function (e) { S.shortterm = e.target.checked; render(); };
   var age55Btn = document.getElementById("age55Btn");
   function setAge55(on) { S.age55 = on; age55Btn.setAttribute("aria-pressed", on ? "true" : "false"); render(); }
@@ -1614,6 +1647,7 @@
     setOrigin(null); closeSugg();
     document.getElementById("inclCall").checked = true;
     document.getElementById("furnished").checked = false;
+    document.getElementById("noBasement").checked = false;
     document.getElementById("shortterm").checked = false;
     document.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
     bedChips.children[0].setAttribute("aria-pressed", "true");
@@ -1716,9 +1750,9 @@
   /** Keyword suggestions for what was typed: the word itself and related words people use, each with how many listings say it.
    *  ("pool" -> pool, swimming pool, inground pool). Only words that some listing mentions are offered. */
   function keywordRows(text) {
-    var t = LakewoodSearch.normalizeQuery(text).trim();
+    var t = LakewoodSearch.queryTerms(text).join(" ");               // the words as the search reads them ("basement." is basement)
     if (t.replace(/[^a-z0-9]/g, "").length < 2) return [];
-    var seen = {}, counts = {}, rows = [];
+    var seen = Object.create(null), counts = Object.create(null), rows = [];     // keyed by what was typed: "constructor" is a word like any other
     function count(term) {
       var st = LakewoodSearch.defaultState(); st.q = term;
       return L.filter(function (x) { return LakewoodSearch.match(x, st); }).length;
@@ -1796,7 +1830,7 @@
     setOrigin(null, "", true);
   }
   function setPreview(item, typo) {
-    var o = { lat: item.lat, lng: item.lng, paths: item.kind === "street" ? item.paths : null, shul: item.kind === "shul", name: item.name, preview: true, key: item.kind + ":" + item.name + (typo ? "?" : "") };
+    var o = { lat: item.lat, lng: item.lng, paths: item.kind === "street" ? item.paths : null, shul: item.kind === "shul", name: item.name, preview: true, key: item.kind + ":" + item.name + (typo ? "?" : ""), item: item };
     if (S.origin && S.origin.preview && S.origin.key === o.key) return;
     var keepWithin = S.maxMiles;
     setOrigin(o, item.name, true);
@@ -1826,11 +1860,14 @@
       paintSugg();
       sugg.children[active].scrollIntoView({ block: "nearest" });
     } else if (e.key === "Enter") {
-      var hit = open && active >= 0 ? items[active] : null;
+      var hit = open && active >= 0 ? items[active] : null, rest = "";
+      // "press Enter to keep it": the place the line under the box names, whatever the drop-down's first row is and
+      // also when it has no row; the words typed beside the place ("raintree pool") stay in the box as the search
+      if (!hit && S.origin && S.origin.preview && S.origin.item) { hit = S.origin.item; rest = S.q; }
       // Enter on an exact name, or when no listing mentions what was typed, takes the best suggestion
       if (!hit && open && items.length &&
-          items[0].kind !== "hint" && items[0].kind !== "keyword" && (items[0].name.toLowerCase() === q.value.trim().toLowerCase() || lastCount === 0 || (S.origin && S.origin.preview))) hit = items[0];
-      if (hit) { e.preventDefault(); pickPlace(hit); } else closeSugg();
+          items[0].kind !== "hint" && items[0].kind !== "keyword" && (items[0].name.toLowerCase() === q.value.trim().toLowerCase() || lastCount === 0)) hit = items[0];
+      if (hit) { e.preventDefault(); pickPlace(hit); if (rest) { q.value = rest; S.q = rest; render(); } } else closeSugg();
     } else if (e.key === "Escape") {
       if (open) closeSugg(); else if (q.value) { q.value = ""; kwOnlyFor = ""; applyIntent(); render(); }
     } else if (e.key === "Backspace" && !q.value && S.origin) {
@@ -1868,7 +1905,7 @@
   function refreshDrops() {
     var shortType = function (t) { return t.replace(" / Attached", ""); };
     var v = {
-      type: S.types.size ? Array.from(S.types).map(shortType).join(", ") : "",
+      type: Array.from(S.types).map(shortType).concat(S.noBasement ? ["no basements"] : []).join(", "),
       beds: S.beds ? S.beds + "+" : "",
       rent: S.rent < 7000 ? "≤ $" + S.rent.toLocaleString() : "",
       utils: S.utils.size > 2 ? S.utils.size + " selected" : Array.from(S.utils).join(", "),
@@ -1882,7 +1919,7 @@
     var chip = {                                                  // phone chips show the choice in place of their name
       beds: v.beds ? v.beds + " bd" : "Beds",
       rent: v.rent ? "\u2264 $" + (S.rent / 1000) + "k" : "Rent",                  // short, so the chips stay on one line
-      type: S.types.size > 1 ? S.types.size + " types" : v.type || "Type"
+      type: S.types.size > 1 ? S.types.size + " types" : S.types.size ? shortType(Array.from(S.types)[0]) : S.noBasement ? "No bsmt." : "Type"
     };
     pchips.forEach(function (b) {
       var k = b.getAttribute("data-group");
@@ -2007,7 +2044,39 @@
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
   function telHref(p) { return "tel:+1" + p.replace(/\D/g, ""); }
+  function smsHref(p) { return "sms:+1" + p.replace(/\D/g, ""); }
   function areaAttr(x) { return ' data-area="' + esc(LakewoodSearch.callArea(x)) + '"'; }
+  function textIcon(n) {
+    return '<svg width="' + n + '" height="' + n + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>';
+  }
+  /** The links that reach an ad's numbers the way the ad asks (`ct`, from LakewoodSearch.contactOf): one entry per number.
+   *  A call link, with a text link beside it when the paper prints the number in italics ("can receive texts"); a text
+   *  link alone when the ad says "Text only" or "No calls". `cls` is the links' class, `icon` their icons' size (0: none),
+   *  `attrs` what each call link also carries. A text link is never counted: only call links are (see the counter).
+   *  A note printed beside one of several numbers ("Extension 102", `ct.noteFor`) comes straight after that number's
+   *  links, drawn by `own` (the cards' and tables' note unless given); a note about every number is contactNote's. */
+  function contactLinks(x, ct, cls, icon, attrs, own) {
+    return (x.phones || []).map(function (p) {
+      p = String(p);
+      var call = ct.noCall ? "" : '<a class="' + cls + '" href="' + telHref(p) + '"' + attrs + ">" + (icon ? phoneIcon(icon) + " " : "") + esc(p) + "</a>";
+      var text = ct.texts.indexOf(p) === -1 ? "" : '<a class="' + cls + '" data-text="1" href="' + smsHref(p) + '" aria-label="Text ' + esc(p) + '">' +
+        (icon ? textIcon(icon) + " " : "") + (ct.noCall ? "Text " + esc(p) : "Text") + "</a>";
+      return (call && text ? '<span class="callpair">' + call + text + "</span>" : call + text) +
+        (ct.note && ct.noteFor === p ? (own || noteSpan)(ct.note) : "");
+    });
+  }
+  function noteSpan(note) { return '<span class="cnote">' + esc(note) + "</span>"; }
+  /** The round button of a phone's row: it texts when the ad asks for a text and calls otherwise. */
+  function firstContact(x, ct, cls, icon) {
+    var p = ct.first === "text" ? ct.texts[0] : (x.phones || [])[0], about = " about " + esc(x.location || "this listing") + '">';
+    if (!p) return "";
+    return ct.first === "text"
+      ? '<a class="' + cls + '" data-text="1" href="' + smsHref(p) + '" aria-label="Text ' + esc(p) + about + textIcon(icon) + "</a>"
+      : '<a class="' + cls + '" href="' + telHref(p) + '"' + areaAttr(x) + ' aria-label="Call ' + esc(p) + about + phoneIcon(icon) + "</a>";
+  }
+  /** The note printed with an ad's numbers ("Prefer text", "Text only"), to draw after them all. Nothing when the note is
+   *  beside one of several numbers: contactLinks has drawn it there. */
+  function contactNote(ct) { return ct.note && !ct.noteFor ? noteSpan(ct.note) : ""; }
 
   function phoneIcon(n) {
     return '<svg width="' + n + '" height="' + n + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 4h4l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 2 6a2 2 0 0 1 2-2z"/></svg>';
@@ -2036,43 +2105,40 @@
       ? '<div class="card__price"><b class="tnum">$' + wk[1] + '</b><span>per week</span></div>'
       : '<span class="card__ask">' + (x.rent_display === "Call to discuss" ? "Ask for price" : "Contact for rent") + "</span>";
 
+    var ct = LakewoodSearch.contactOf(x), kind = esc(LakewoodSearch.typeLabel(x, phone)), furn = LakewoodSearch.furnishedLabel(x);
     var big = '<div class="big">' + esc(x.bedrooms || "?") + "<small>bd</small>" +
-              (x.baths ? esc(x.baths) + "<small>ba</small>" : "") + "</div>";
+              (x.baths ? esc(x.baths) + "<small>ba</small>" : "") + (x.half_baths ? esc(String(x.half_baths)) + "<small>half ba</small>" : "") + "</div>";
     var meta = [];
     var listedIn = LakewoodSearch.placeLabel(x, S.origin && S.origin.name);
     if (typeof x._dist === "number")
       meta.push(listedIn ? '<span class="card__dist">' + esc(listedIn) + "</span>"
         : x._dist < 0.15 ? '<span class="card__dist">Right here</span>'
         : '<span class="card__dist"><b>' + (x._dist < 10 ? x._dist.toFixed(1) : Math.round(x._dist)) + "</b> mi away</span>");
-    if (x.utilities_included && x.utilities_included.length)
-      meta.push("<span><b>" + x.utilities_included.map(function (u) { return u[0]; }).join("") + "</b> included</span>");
+    var pays = LakewoodSearch.paysList(x, true);                 // "GEW", and what else the We-pay cell names: "HOA"
+    if (pays.length) meta.push("<span><b>" + pays.map(esc).join("</b>, <b>") + "</b> included</span>");
 
-    var tags = (x._new ? ['<span class="tag newtag">New this week</span>'] : []).concat(x._furnished ? ['<span class="tag">Furnished</span>'] : []);
+    var tags = (x._new ? ['<span class="tag newtag">New this week</span>'] : []).concat(furn ? ['<span class="tag">' + furn + "</span>"] : []);
     if (x.negotiable) tags.push('<span class="tag">Negotiable</span>');
     x._tags.forEach(function (t) { tags.push('<span class="tag' + (t[1] ? " flag" : "") + '">' + esc(t[0]) + "</span>"); });
 
     var since = sinceLine(x);
-    var calls = (x.phones || []).map(function (p) {
-      return '<a class="call" href="' + telHref(p) + '"' + areaAttr(x) + '>' +
-        phoneIcon(14) + " " +
-        esc(p) + "</a>";
-    }).join("");
+    var calls = contactLinks(x, ct, "call", 14, areaAttr(x)).join("") + contactNote(ct);
     if (!calls) calls = '<span class="range__val">No phone listed &mdash; see PDF</span>';
 
     if (phone) {
       d.className += " prow";
-      var first = (x.phones || [])[0];
       var short = x.rent != null ? '<b class="prow__price tnum">$' + x.rent.toLocaleString() + "</b>"
         : wk ? '<b class="prow__price tnum">$' + wk[1] + "<small>/week</small></b>" : price;
-      var facts = "<b>" + esc(x.bedrooms || "?") + "</b> bd" + (x.baths ? " \u00b7 <b>" + esc(x.baths) + "</b> ba" : "") + " \u00b7 " +
-        esc(x.type.replace(" / Attached", "")) + (typeof x._dist === "number" ? " \u00b7 " + meta.shift() : "");
+      var facts = "<b>" + esc(x.bedrooms || "?") + "</b> bd" + (x.baths ? " \u00b7 <b>" + esc(x.baths) + "</b> ba" : "") +
+        (x.half_baths ? " \u00b7 <b>" + esc(String(x.half_baths)) + "</b> half ba" : "") + " \u00b7 " +
+        kind + (typeof x._dist === "number" ? " \u00b7 " + meta.shift() : "");
       var extra = tags.slice(x._new ? 1 : 0);
       d.innerHTML =
         '<div class="prow__main"><div class="prow__top">' + short + (x._new ? '<span class="tag newtag">New</span>' : "") + starBtn(x) + "</div>" +
         '<div class="prow__facts">' + facts + "</div>" +
         '<h3 class="card__loc">' + esc(x.location || "Location in PDF") + "</h3>" +
         '<p class="card__desc">' + esc(x.comments) + "</p>" + noteLine(x) + "</div>" +
-        (first ? '<a class="prow__call" href="' + telHref(first) + '"' + areaAttr(x) + ' aria-label="Call ' + esc(first) + " about " + esc(x.location || "this listing") + '">' + phoneIcon(22) + "</a>" : "") +
+        firstContact(x, ct, "prow__call", 22) +
         '<div class="prow__more">' + (meta.length ? '<div class="card__meta">' + meta.join("") + "</div>" : "") +
         (extra.length ? '<div class="tags">' + extra.join("") + "</div>" : "") + since +
         '<div class="card__calls">' + calls + (onMapToo ? '<button type="button" class="showmap" data-showmap="' + esc(x.id) + '">Show on map</button>' : "") + "</div>" +
@@ -2082,7 +2148,7 @@
 
     d.innerHTML =
       '<div class="card__top">' + big + '<div class="card__tr">' + price + starBtn(x) + "</div></div>" +
-      '<div class="card__nb"><h3 class="card__loc">' + esc(x.location || "Location in PDF") + "</h3> · " + esc(x.type.replace(" / Attached", "")) + "</div>" +
+      '<div class="card__nb"><h3 class="card__loc">' + esc(x.location || "Location in PDF") + "</h3> · " + kind + "</div>" +
       (meta.length ? '<div class="card__meta">' + meta.join("") + "</div>" : "") +
       (tags.length ? '<div class="tags">' + tags.join("") + "</div>" : "") +
       '<p class="card__desc">' + esc(x.comments) + "</p>" + since + noteLine(x) +
@@ -2105,7 +2171,7 @@
     lastCount = rows.length;
     // tell the visitor when related words are being matched too ("boy" also finds bochur, guys, men ...)
     var rel = [];
-    LakewoodSearch.normalizeQuery(S.q).split(/\s+/).forEach(function (w) {
+    LakewoodSearch.queryTerms(S.q).forEach(function (w) {            // the words as the search reads them ("basement." is basement)
       LakewoodSearch.relatedWords(w).slice(0, 6).forEach(function (r) { if (rel.indexOf(r) === -1) rel.push(r); });
     });
     var relEl = document.getElementById("related");
@@ -2255,23 +2321,33 @@
    *  and every number), and in the pop-up of a spot that several listings share the picked listing opens in its row. */
   function popupHtml(g, selId) {
     var phone = isPhone();
-    function line(x) { return esc(x.type) + " · " + esc(x.bedrooms || "?") + " bd · " + (x.rent != null ? "$" + x.rent.toLocaleString() : esc(x.rent_display || "Call")); }
+    function line(x) { return esc(x.type === "Apartment" ? LakewoodSearch.typeLabel(x, true) : x.type) + " · " + esc(x.bedrooms || "?") + " bd · " + (x.rent != null ? "$" + x.rent.toLocaleString() : esc(x.rent_display || "Call")); }
     function note(x) { return (x._note ? '<div class="mpop__note"><b>My note:</b> ' + esc(x._note) + "</div>" : "") + (x._others || []).map(function (o) {
       return '<div class="mpop__note mpop__note--other"><b>' + (o.star ? "\u2605 " : "") + esc(o.by) + (o.note ? ":</b> " + esc(o.note) : " saved this</b>") + "</div>"; }).join(""); }
-    function call(x, p) { return '<a class="mpop__call" href="' + telHref(p) + '"' + areaAttr(x) + ">" + (phone ? phoneIcon(15) + " " : "") + esc(p) + "</a>"; }
+    function how(ct) { return ct.note ? '<span class="mpop__how">' + esc(ct.note) + "</span>" : ""; }      // "Prefer text", "Text only", "Extension 1"
+    function own(note) { return '<div class="mpop__facts mpop__own"><span class="mpop__how">' + esc(note) + "</span></div>"; }      // a note beside one of several numbers
+    function one(x) {           // a computer's short pop-up: the one number to try first, the way the ad asks
+      var ct = LakewoodSearch.contactOf(x), p = ct.first === "text" ? ct.texts[0] : (x.phones || [])[0];
+      if (!p) return "";
+      var link = ct.first === "text" ? '<a class="mpop__call" data-text="1" href="' + smsHref(p) + '">Text ' + esc(p) + "</a>"
+                                     : '<a class="mpop__call" href="' + telHref(p) + '"' + areaAttr(x) + ">" + esc(p) + "</a>";
+      return "<br>" + link + (ct.note && (!ct.noteFor || ct.noteFor === p) ? " · " + how(ct) : "");      // not another number's extension
+    }
     function more(x) {          // the numbers first, straight under the listing's name: they show however little room the map leaves the pop-up
-      var facts = [x.baths ? esc(x.baths) + " ba" : "", x.utilities_included && x.utilities_included.length ? esc(x.utilities_included.join(", ")) + " included" : ""].filter(Boolean).join(" · ");
+      var ct = LakewoodSearch.contactOf(x);
+      var pays = LakewoodSearch.paysList(x);
+      var facts = [ct.noteFor ? "" : how(ct), x.baths ? esc(x.baths) + " ba" : "", x.half_baths ? esc(String(x.half_baths)) + " half ba" : "", pays.length ? esc(pays.join(", ")) + " included" : ""].filter(Boolean).join(" · ");
       return '<div class="mpop__more">' +
-        ((x.phones || []).map(function (p) { return call(x, p); }).join("") || '<div class="mpop__facts">No phone listed — see PDF</div>') +
+        (contactLinks(x, ct, "mpop__call", 15, areaAttr(x), own).join("") || '<div class="mpop__facts">No phone listed — see PDF</div>') +
         (facts ? '<div class="mpop__facts">' + facts + "</div>" : "") +
         (x.comments ? '<div class="mpop__desc">' + esc(x.comments) + "</div>" : "") +
         (x.listed_since ? '<div class="mpop__facts">' + esc(LakewoodSearch.listedSince(x)) + "</div>" : "") + note(x) + "</div>";
     }
     var foot = "<small>Approximate area</small></div>";
     if (g.rows.length === 1) {
-      var x = g.rows[0], ph = (x.phones || [])[0];
+      var x = g.rows[0];
       return '<div class="mpop"><b>' + (x._star ? "\u2605 " : "") + esc(x.location || "Location in PDF") + "</b><br>" + line(x) +
-        (phone ? more(x) : note(x) + (ph ? "<br>" + call(x, ph) : "")) + foot;
+        (phone ? more(x) : note(x) + one(x)) + foot;
     }
     return '<div class="mpop"><b>' + g.rows.length + " listings in this area</b>" +
       g.rows.map(function (x) {
@@ -2562,23 +2638,28 @@
       if (i === split && split > 0) h += '<tr class="kwrow kwdivider"><td colspan="' + cols + '">' + (rows.length - split) + " other listings</td></tr>";
       var wk = /^\$([\d,]+)\/week$/.exec(x.rent_display || ""), on = x.id === selectedId;
       var rent = x.rent != null ? "<b>$" + x.rent.toLocaleString() + "</b>" : wk ? "$" + wk[1] + LakewoodSearch.PER_WEEK : '<span class="ask">Ask</span>';
-      var phones = (x.phones || []).map(function (p) { return '<a class="call" href="' + telHref(p) + '"' + areaAttr(x) + '>' + esc(p) + "</a>"; }).join("<br>") || "&ndash;";
-      var type = esc(x.type.replace(" / Attached", "")), first = (x.phones || [])[0];
-      var sizes = '<td class="n">' + esc(x.bedrooms || "–") + '</td><td class="n">' + esc(x.baths || "–") + '</td><td class="n">' + rent + "</td>";
+      var ct = LakewoodSearch.contactOf(x);
+      // one number to a line; a note beside one of several numbers is a line of its own under that number, so no break follows it
+      var links = contactLinks(x, ct, "call", 0, areaAttr(x));
+      var phones = (links.map(function (h, i) { return h + (i + 1 < links.length && ct.noteFor !== String(x.phones[i]) ? "<br>" : ""); }).join("") + contactNote(ct)) || "&ndash;";
+      var type = esc(LakewoodSearch.typeLabel(x, true));
+      var halfBa = x.half_baths ? (x.baths ? x.baths + " baths and " : "") + x.half_baths + " half baths" : "";      // the paper prints "3 2/2"
+      var sizes = '<td class="n">' + esc(x.bedrooms || "–") + '</td><td class="n"' + (halfBa ? ' title="' + esc(halfBa) + '"' : "") + ">" +
+        esc(LakewoodSearch.bathsLabel(x, true) || "–") + '</td><td class="n">' + rent + "</td>";
       h += '<tr class="r' + (on ? " on" : "") + '" tabindex="0" data-id="' + esc(x.id) + '">';
       if (phone) {
         var away = typeof x._dist === "number" ? (LakewoodSearch.placeLabel(x, S.origin && S.origin.name) || (x._dist < 0.15 ? "Right here" : (x._dist < 10 ? x._dist.toFixed(1) : Math.round(x._dist)) + " mi")) + " · " : "";
         h += '<td class="where"><b><span class="starmark" data-starmark="' + esc(x.id) + '"' + (x._star ? "" : " hidden") + ">\u2605 </span>" + esc(x.location || "") + "</b><small>" + (x._new ? '<span class="tag newtag">New</span>' : "") + away + type +
           (x.comments ? " · " + esc(x.comments) : "") + "</small>" + noteLine(x) + "</td>" + sizes + "<td>" +
-          (first ? '<a class="tcall" href="' + telHref(first) + '"' + areaAttr(x) + ' aria-label="Call ' + esc(first) + " about " + esc(x.location || "this listing") + '">' + phoneIcon(19) + "</a>" : "&ndash;") + "</td></tr>";
+          (firstContact(x, ct, "tcall", 19) || "&ndash;") + "</td></tr>";
       } else {
-        h += "<td>" + starBtn(x) + "<b>" + esc(x.location || "") + "</b>" + (x._new ? ' <span class="tag newtag">New</span>' : "") + "</td><td>" + type + "</td>" + sizes +
+        h += "<td>" + starBtn(x) + "<b>" + esc(x.location || "") + "</b>" + (x._new ? ' <span class="tag newtag">New</span>' : "") + '</td><td class="ty">' + type + "</td>" + sizes +
           '<td class="note"><span>' + esc(x.comments) + "</span>" + noteLine(x) + "</td><td>" + phones + "</td></tr>";
       }
       if (on) {
-        var tg = (x._furnished ? ["Furnished"] : []).concat(x._tags.map(function (t) { return t[0]; })).join(" · ");
+        var tg = [halfBa, LakewoodSearch.furnishedLabel(x)].filter(Boolean).concat(x._tags.map(function (t) { return t[0]; })).join(" · ");
         h += '<tr class="detail"><td colspan="' + cols + '"><div class="detail__in"><div class="detail__txt">' + esc(x.comments) +
-          (phone ? '<div class="range__val">' + type + (x.utilities_included && x.utilities_included.length ? " · " + esc(x.utilities_included.join(", ")) + " included" : "") + "</div>" : "") +
+          (phone ? '<div class="range__val">' + type + (LakewoodSearch.paysList(x).length ? " · " + esc(LakewoodSearch.paysList(x).join(", ")) + " included" : "") + "</div>" : "") +
           (tg ? '<div class="range__val">' + esc(tg) + "</div>" : "") + sinceLine(x) + '</div>' + (phone ? phones.replace(/<br>/g, "") : "") +
           (typeof x.lat === "number" && MAPPED ? '<button type="button" class="showmap" data-showmap="' + esc(x.id) + '">Show on map</button>' : "") +
           (phone ? '<button type="button" class="softbtn" data-star="' + esc(x.id) + '" aria-pressed="' + (x._star ? "true" : "false") + '">' + (x._star ? "\u2605 Saved" : "\u2606 Save") + "</button>" : "") +

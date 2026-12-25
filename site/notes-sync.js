@@ -69,8 +69,10 @@ var LakewoodNotes = (function () {
     if (!e || typeof e !== "object") return null;
     if (name.slice(0, 2) === "m:") return { v: e.v === undefined ? null : e.v, t: +e.t || 0 };
     var s = e.seen && typeof e.seen === "object" ? e.seen : {}, seen = {};
-    ["location", "printed", "type", "bedrooms", "baths", "rent", "list"].forEach(function (f) { if (typeof s[f] === "string" || typeof s[f] === "number") seen[f] = String(s[f]).slice(0, 300); });
-    seen.phones = (Array.isArray(s.phones) ? s.phones : []).filter(function (p) { return typeof p === "string" && /^[\d\s().+-]{7,20}$/.test(p); }).slice(0, 3);
+    ["location", "printed", "type", "bedrooms", "baths", "rent", "list", "contact", "contactFor"].forEach(function (f) { if (typeof s[f] === "string" || typeof s[f] === "number") seen[f] = String(s[f]).slice(0, 300); });
+    function numbers(v) { return (Array.isArray(v) ? v : []).filter(function (p) { return typeof p === "string" && /^[\d\s().+-]{7,20}$/.test(p); }).slice(0, 3); }
+    seen.phones = numbers(s.phones);
+    if (numbers(s.texts).length) seen.texts = numbers(s.texts);          // the numbers that take texts; with `contact` ("Text only") they say how to reach the ad
     var out = { note: typeof e.note === "string" ? e.note.slice(0, NOTE_MAX) : "", star: e.star === true, t: +e.t || 0, seen: seen };
     if (name.slice(0, 2) === "w:") out.by = typeof e.by === "string" ? e.by.slice(0, 40) : "";
     return out;
