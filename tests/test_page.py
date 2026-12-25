@@ -3,6 +3,7 @@ import json
 import pathlib
 import re
 import sys
+import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -45,8 +46,27 @@ class Page(unittest.TestCase):
         self.assertIn('localStorage.setItem("lr-notes"', script)
         self.assertIn("<b>My note:</b>", script)
         self.assertIn('a.hasAttribute("data-nocount")', script)        # a call from a saved, gone listing is never counted
-        for sent in ("fetch(", "XMLHttpRequest", "sendBeacon"):         # the page has no way to send a note anywhere
+        # one way out, to the notes service, and only through ask(): notes are sent only once the visitor turns that on (owner, 2026-12-24)
+        for sent in ("XMLHttpRequest", "sendBeacon", "WebSocket"):
             self.assertNotIn(sent, script)
+        self.assertEqual(re.findall(r"\bfetch\(([^,]*),", script), ['DATA.notes.url + "\\/v1\\/" + id'])
+
+    def test_syncing_is_offered_only_with_a_proper_service_address(self):
+        def read(text):
+            with tempfile.TemporaryDirectory() as d:
+                f = pathlib.Path(d) / "notes.json"
+                f.write_text(text)
+                return build.notes_service(f)
+        self.assertEqual(read('{"service": "https://notes.example.com/", "signin": true}'), {"url": "https://notes.example.com", "signin": True})
+        self.assertEqual(read('{"service": "https://notes.example.com", "signin": "yes"}')["signin"], False)
+        for off in ('{"service": ""}', "{}", "[]", "not json", '{"service": "http://notes.example.com"}', '{"service": "https://x.com/a?b"}', '{"service": "javascript:alert(1)"}'):
+            self.assertIsNone(read(off), off)
+        self.assertIsNone(build.notes_service("/nowhere/notes.json"))
+
+    def test_the_private_link_leaves_the_address_before_the_visit_counter_loads(self):
+        script = self.page.split('<script id="payload"', 1)[1]
+        self.assertLess(script.index("if (opened) takeLink();"), script.index("gc.zgo.at"))
+        self.assertNotRegex(script, r"countEvent\([^)]*(note|list|sync|share|sign)")
 
     def test_it_is_a_complete_document_in_standards_mode_with_a_language_an_icon_and_a_heading(self):
         self.assertTrue(self.page.startswith('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">'))

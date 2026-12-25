@@ -505,8 +505,9 @@ A visitor can star a listing and write a note on it. Owner's choices: a note on 
 device only** (no sign-in, no server), a listing that leaves the list keeps its note under **"No longer listed"**, plus a
 **"My notes" filter**, the note shown in the list, **"Copy all my notes"** and a **star** with no text.
 
-- **Nothing about stars or notes ever leaves the browser.** No counter event for them, and a call tapped on a "No longer listed"
-  entry is not counted (`data-nocount`). `tests/test_page.py` checks the page has no `fetch`, `XMLHttpRequest` or `sendBeacon`.
+- **Nothing about stars or notes leaves the browser unless the visitor turns on syncing, sharing or signing in** (next section). No
+  counter event for any of it, and a call tapped on a "No longer listed" entry is not counted (`data-nocount`). `tests/test_page.py`
+  checks that the page has one `fetch` only, to the notes service.
 - The visitor's text is always **"My note"**: the table's "Notes" column is the ad's own text.
 - Stored as one item, `localStorage["lr-notes"]` = `{v: 1, items: {<key>: {note, star, t, seen}}}`. The pure functions are in
   `site/search-core.js` (`noteKey`, `parseNotes`, `noteFor`, `setNote`, `markNotes`, `goneNotes`, `notesText`); the page only
@@ -521,7 +522,27 @@ device only** (no sign-in, no server), a listing that leaves the list keeps its 
 - The "My notes" chip is in the results bar and shows only once something is saved. "Reset all filters" switches it off and
   never deletes anything. Deleting a gone note takes two taps (`confirm()` does not work everywhere).
 - Phone table rows are too tight for a star button: they show a star mark, and the Save button is in the opened row.
-- Not built: editing a gone listing's note, starred-first sorting, notes shared between devices (would need accounts and a server).
+- Not built: editing a gone listing's note, starred-first sorting.
+
+## Notes on other devices, sharing, and signing in (owner, 2026-12-24)
+
+**Links and sharing are on** (owner, 2026-12-24): the service runs at `notes.lakewoodnjrentals.com` in the owner's Cloudflare account, address in
+`data/notes.json` (empty = the page offers none of it). **Email sign-in is built but off** (`"signin": false`) until an email service and two
+secrets are set up. Steps: `notes-service/README.md`. A change to `notes-service/` is live only after `wrangler deploy`, not with the site. Owner's choices: a **private link** with no account is the main way, with a
+reminder to send it to oneself after the first star or note; **email sign-in is optional**, never required, so that someone who forgot the
+link can still get in and so the owner knows who comes; other emails need their **own box, unticked**.
+
+- `site/notes-sync.js` keeps, combines and exchanges (no page parts in it); the template draws; `notes-service/` stores.
+- **The service must never be able to read a note of someone who has not signed in.** The key is after `#` in the link and is taken out of the address before
+  the visit counter loads. For a signed-in visitor the service keeps the key, and the sign-in box says so: keep that sentence true.
+- `lr-notes` keeps its shape. `lr-sync` holds the rest: what was last exchanged, name, shared lists. `lr-account` is the sign-in.
+- **Only a deletion made on purpose is passed on** (`forget`). A note that is just missing here comes back.
+- Two edits of one note keep both texts. The note being typed in is never changed under the visitor's hands (`typing`).
+- **A shared list has one record per person and listing**, so people never overwrite each other; the owner's own notes stay private unless ticked
+  ("Show in ...") or the list takes all. Three keys, one way: owner, may add, may read.
+- "My notes" shows even with nothing saved once the service is on: it is how a new computer gets to the sign-in.
+- What others share is untrusted: `tidy` lets only known shapes through, and it is drawn with `esc()`.
+- Syncing was tried on the live service (2026-12-24). Not tried yet: real emails, real phones, Safari.
 
 ## The built page and the tests (launch review, 2026-11-26)
 

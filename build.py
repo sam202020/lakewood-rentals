@@ -23,6 +23,7 @@ ROOT = pathlib.Path(__file__).parent
 DATA = ROOT / "listings.json"
 TEMPLATE = ROOT / "site" / "template.html"
 SEARCH_CORE = ROOT / "site" / "search-core.js"
+NOTES_SYNC = ROOT / "site" / "notes-sync.js"
 LEAFLET_CSS = ROOT / "site" / "leaflet.css"     # Leaflet 1.9.4 (BSD-2), inlined because artifact pages may not load stylesheets
 OUT = ROOT / "docs" / "index.html"
 STREETS = ROOT / "streets.json"      # built by tools/build_streets.py; optional
@@ -35,6 +36,18 @@ def counter_code(path=ROOT / "data" / "analytics.json"):
     except (OSError, ValueError, AttributeError):
         return ""
     return code if re.fullmatch(r"[a-z0-9][a-z0-9-]{0,62}", code) else ""
+
+
+def notes_service(path=ROOT / "data" / "notes.json"):
+    """Where visitors' notes can be synced and shared: {"url", "signin"}, or None (off) if unset or not a plain https address."""
+    try:
+        o = json.loads(pathlib.Path(path).read_text())
+        url = str(o.get("service", "")).strip().rstrip("/")
+    except (OSError, ValueError, AttributeError):
+        return None
+    if not re.fullmatch(r"https://[a-z0-9.-]+|http://(127\.0\.0\.1|localhost):\d+", url):
+        return None
+    return {"url": url, "signin": o.get("signin") is True}
 
 
 def previous_build():
@@ -130,6 +143,7 @@ def make_data(listings, list_date, places, centers, seen):
         data["shuls"] = [[s["name"], s["lat"], s["lng"], s["town"], s["address"]] + ([s["aka"]] if s["aka"] else [])
                          for s in shuls]
     data["counter"] = counter_code()          # anonymous visit / call-tap counts ("" = off)
+    data["notes"] = notes_service()           # syncing and sharing visitors' notes (None = off)
     return data
 
 
@@ -176,6 +190,8 @@ def render_page(data):
     )
     body = body.replace(
         "/*__SEARCH_CORE__*/", SEARCH_CORE.read_text()
+    ).replace(
+        "/*__NOTES_SYNC__*/", NOTES_SYNC.read_text()
     ).replace(
         "/*__DATA__*/null", embed_json(data)       # last, so nothing in the data is ever treated as a placeholder
     )

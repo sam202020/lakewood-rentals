@@ -1,0 +1,5 @@
+{
+  "_note": "Syncing and sharing of visitors' notes (site/notes-sync.js, notes-service/). 'service' is the address of the notes service, e.g. https://notes.lakewoodnjrentals.com; empty = the page offers neither, and notes stay on the visitor's device only. 'signin': true also offers signing in by email (the service then needs its email settings, see notes-service/README.md). Not a secret: it appears in the page.",
+  "service": "https://notes.lakewoodnjrentals.com",
+  "signin": false
+}

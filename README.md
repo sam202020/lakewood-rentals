@@ -58,11 +58,16 @@ Listings that can't be placed still show, but sort last by distance.
 Visitors can sort by distance from a neighborhood or from their browser location
 (which never leaves their device).
 
+## Visitors' notes on other devices
+
+Stars and notes stay in the visitor's browser. `site/notes-sync.js` and the service in `notes-service/` can also sync them by private
+link, share a list, and offer an optional email sign-in. On when `data/notes.json` names the service (`signin` switches the email part); see `notes-service/README.md`.
+
 ## Tests
 
 ```bash
 npm run test:all          # everything below
-npm run test:search       # node --test tests/search.test.js (also runs python3 for the sample week)
+npm run test:search       # node --test tests/search.test.js tests/notes.test.js (also runs python3 for the sample week)
 npm run test:locations    # python3 -m unittest discover -s tests
 RENTAL_PDF=/path/to/MasaRentals.pdf npm run test:all     # also checks the parser on a real PDF
 ```

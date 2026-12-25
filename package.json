@@ -4,7 +4,7 @@
   "private": true,
   "description": "Searchable index of the Masa U'Matan weekly Lakewood rental list. No dependencies: the site is built by build.py.",
   "scripts": {
-    "test:search": "node --test tests/search.test.js",
+    "test:search": "node --test tests/search.test.js tests/notes.test.js",
     "test:locations": "python3 -m unittest discover -s tests",
     "test:all": "npm run -s test:search && npm run -s test:locations"
   }

@@ -392,7 +392,7 @@ var LakewoodSearch = (function () {
     if (S.furnished && !x._furnished) return false;
     if (S.shortterm && !x._short) return false;
     if (S.age55 && !x._age55) return false;
-    if (S.mine && !x._mine) return false;
+    if (S.mine && !x._mine && !(x._others && x._others.length)) return false;
     if (x.rent == null) { if (!S.inclCall) return false; }
     else if (S.rent < NO_RENT_CAP && x.rent > S.rent) return false;
     // Distance limit: needs search() to have set _dist; listings we could not
@@ -1019,6 +1019,13 @@ var LakewoodSearch = (function () {
    *  that was switched off (`flag` is what localStorage "skipgc" holds: "t" means do not count). */
   function countsHere(host, flag) { return PUBLIC_HOSTS.indexOf(String(host || "").toLowerCase()) !== -1 && flag !== "t"; }
 
+  /** May this copy of the page sync and share notes? The public site, or a copy on one's own computer with the service there too. */
+  function syncsHere(host, url) {
+    host = String(host || "").toLowerCase();
+    if (/^https:/.test(url || "")) return PUBLIC_HOSTS.indexOf(host) !== -1;
+    return /^http:/.test(url || "") && (host === "localhost" || host === "127.0.0.1");
+  }
+
   /** "#nocount" switches this device off, "#count" back on. */
   function countSwitch(hash) { return hash === "#nocount" ? "off" : hash === "#count" ? "on" : null; }
 
@@ -1044,7 +1051,7 @@ var LakewoodSearch = (function () {
   }
 
   // ---- the visitor's own notes and stars (owner, 2026-12-09) ----
-  // Kept in the visitor's browser only and never sent anywhere. The page reads and writes one stored text; everything
+  // Kept in the visitor's browser, and sent nowhere unless they turn on syncing or sharing (notes-sync.js). The page reads and writes one stored text; everything
   // here works on the parsed `store`: {v: 1, items: {<key>: {note, star, t, seen}}}.
   var NOTE_MAX = 2000;
 
@@ -1126,6 +1133,21 @@ var LakewoodSearch = (function () {
       if (JSON.stringify(s) !== JSON.stringify(e.seen)) { e.seen = s; changed = true; }
     });
     return changed;
+  }
+
+  /** Give each listing the notes and stars other people put on it in a shared list (`_others`: [{by, title, note, star}]).
+   *  `writers`: [{title, by, items}] (LakewoodNotes others()). Returns the ones whose listing is no longer on the list. */
+  function markOthers(writers, listings) {
+    listings.forEach(function (x) { x._others = []; });
+    var gone = [];
+    writers.forEach(function (w) {
+      listings.forEach(function (x) {
+        var e = noteFor(w, x);
+        if (e) x._others.push({ by: w.by, title: w.title, note: e.note.trim(), star: e.star });
+      });
+      goneNotes(w, listings).forEach(function (g) { g.by = w.by; g.title = w.title; gone.push(g); });
+    });
+    return gone;
   }
 
   /** Entries whose listing is no longer on the list, newest first: [{key, note, star, t, seen}]. */
@@ -1211,6 +1233,8 @@ var LakewoodSearch = (function () {
     TYPE_ORDER: TYPE_ORDER,
     COLUMN_SORTS: COLUMN_SORTS,
     countsHere: countsHere,
+    syncsHere: syncsHere,
+    markOthers: markOthers,
     dayOf: dayOf,
     visitKind: visitKind,
     countSwitch: countSwitch,
