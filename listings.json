@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T20:01:20+00:00",
+  "generated_at": "2026-12-25T01:03:15+00:00",
   "list_date": "Wednesday, Dec. 23, 2026",
   "source_url": "https://masaumatan.com/MasaRentals.pdf",
   "source_site": "https://masaumatan.com",
@@ -14726,6 +14726,10 @@
     ]
   ],
   "counter": "lakewoodnjrentals",
+  "notes": {
+    "url": "https://notes.lakewoodnjrentals.com",
+    "signin": false
+  },
   "issue_dates": {
     "1011": "2022-12-21",
     "1015": "2023-01-18",

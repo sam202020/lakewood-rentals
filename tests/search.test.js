@@ -904,7 +904,7 @@ function openPage(phone, listings, saved, how) {
   Object.assign(page, { getElementById: el, body: (els.body = element()), documentElement: element(), activeElement: null, addEventListener: hears(heardByPage),
                         querySelector: () => element(), querySelectorAll: () => [], createElement: element, createDocumentFragment: element });
   sandbox = vm.createContext({
-    LakewoodSearch: S, console, setTimeout, clearTimeout, Date: Clock,
+    LakewoodSearch: S, LakewoodNotes: require("../site/notes-sync.js"), crypto: globalThis.crypto, console, setTimeout, clearTimeout, Date: Clock,
     LF: whatever({ map: () => MAP, marker, layerGroup, divIcon: (o) => o, setOptions: (o, options) => Object.assign(o.options, options), Browser: { any3d: !cannotFly },
                    tileLayer: () => { const tiles = whatever({ addTo: () => tiles, on: (type, fn) => { if (type === "tileload" && !noPictures) fn(); return tiles; } }); return tiles; } }),
     document: page,
