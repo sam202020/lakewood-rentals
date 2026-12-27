@@ -1338,8 +1338,19 @@
       '<a class="softbtn" href="mailto:?subject=' + encodeURIComponent(subject) + "&amp;body=" + both + '">Email</a>' + btn("copy", "Copy link") + "</div>" +
       '<label class="field">The link<input readonly id="nLink" value="' + esc(url) + '"></label>';
   }
+  /** Who is signed in, and the ways out. Shown wherever a signed-in visitor would look for them, notes or not. */
+  function accountPart() {
+    return !ACCOUNT ? "" : "<h3>Signed in as " + esc(ACCOUNT.email) + "</h3><p>On any computer, press \u201cMy notes\u201d on this site and sign in with this address.</p>" +
+      '<label class="pickrow"><input type="checkbox" id="nNews2"' + (ACCOUNT.news ? " checked" : "") + "><span>Email me news and offers from this site</span></label>" +
+      '<div class="ndlg__row">' + btn("out", "Sign out") + btn("forget", "Delete my account") + "</div>";
+  }
   // "My notes" on a device that has none: how to begin, and how to get at the ones saved elsewhere
   function emptyView() {
+    if (SYNC.on() || ACCOUNT) {                                      // signed in, or opened by link, before anything was saved
+      show("My notes", "<p>Nothing is saved yet. Press the \u2606 star on a listing, or open one and write a note. It will show here and on your other devices.</p>" +
+        '<div class="ndlg__row">' + btn("devices", "My devices", true) + "</div>" + accountPart());
+      return;
+    }
     show("My notes", "<p>Nothing is saved on this device yet. Press the \u2606 star on a listing, or open one and write a note.</p><h3>Saved notes on another device?</h3>" +
       (DATA.notes.signin ? "<p>Sign in with the email address you used there, or open your private link on this device.</p>" +
         '<div class="ndlg__row">' + btn("signin", "Sign in with email", true) + "</div>" : "<p>Open your private link on this device. To get the link, press \u201cMy notes\u201d on the other one.</p>"));
@@ -1348,18 +1359,15 @@
     var n = Object.keys(NOTES.items).length;
     if (!SYNC.on()) {
       show("Your notes on your other devices", "<p>Make a private link and open it on your phone or another computer. From then on they show the same stars and notes.</p>" +
-        '<div class="ndlg__row">' + btn("on", "Make my private link", true) + (DATA.notes.signin ? btn("signin", "Sign in with email") : "") + "</div>" +
-        '<p class="quiet">A locked copy of your ' + (n === 1 ? "note" : "notes") + " is kept online. With a private link, only the link opens it" + (DATA.notes.signin ? "; signing in is optional, and lets you get to your notes from any computer without the link" : "") + ".</p>");
+        '<div class="ndlg__row">' + btn("on", "Make my private link", true) + (DATA.notes.signin && !ACCOUNT ? btn("signin", "Sign in with email") : "") + "</div>" +
+        '<p class="quiet">A locked copy of your ' + (n === 1 ? "note" : "notes") + " is kept online. With a private link, only the link opens it" + (DATA.notes.signin ? "; signing in is optional, and lets you get to your notes from any computer without the link" : "") + ".</p>" + accountPart());
       return;
     }
     var url = base() + LakewoodNotes.linkHash("notes", "o", SYNC.secret());
     show("Send the link to yourself", "<p>Open this link once on each of your devices. <b>Do it now or save it:</b> " + (ACCOUNT ? "without it you would have to sign in" : "without it, your notes cannot be opened anywhere else") + ".</p>" +
       senders(url, "My notes on Lakewood NJ Area Rentals. This is my private link:", "My rental notes (private link)") +
       '<div class="ndlg__qr">' + LakewoodNotes.qrSvg(url) + '</div><p class="quiet">Or point your phone\u2019s camera at the code. Anyone with this link can read and change your notes, so keep it to yourself. To show someone your notes, use \u201cShare with someone\u201d.</p>' +
-      (ACCOUNT ? "<h3>Signed in as " + esc(ACCOUNT.email) + "</h3><p>On any computer, press \u201cMy notes\u201d on this site and sign in with this address.</p>" +
-          '<label class="pickrow"><input type="checkbox" id="nNews2"' + (ACCOUNT.news ? " checked" : "") + "><span>Email me news and offers from this site</span></label>" +
-          '<div class="ndlg__row">' + btn("out", "Sign out") + btn("forget", "Delete my account") + "</div>"
-        : DATA.notes.signin ? "<h3>Afraid of losing the link?</h3><div class=\"ndlg__row\">" + btn("signin", "Also sign in with email") + "</div>" : "") +
+      (ACCOUNT ? accountPart() : DATA.notes.signin ? "<h3>Afraid of losing the link?</h3><div class=\"ndlg__row\">" + btn("signin", "Also sign in with email") + "</div>" : "") +
       "<h3>Stop syncing</h3><div class=\"ndlg__row\">" + (ACCOUNT ? "" : btn("off", "Disconnect this device")) + btn("erase", "Delete the online copy") + "</div>");
   }
   function turnOn() { SYNC.start(); devicesView(); return (ACCOUNT ? tie(null) : syncNow()).catch(function () {}).then(function () { if (SYNC.status() !== "ok") fail("Your notes are saved here, but the online copy could not be made yet. Keep this page open until you are connected."); }); }
@@ -1474,7 +1482,7 @@
 
   var ACTS = {
     close: function () { dlg.close(); },
-    on: turnOn, signin: signinView,
+    on: turnOn, signin: signinView, devices: devicesView,
     copy: function () {
       function byHand() { var i = document.getElementById("nLink"); i.focus(); i.select(); fail("Select the link above and copy it."); }
       try { navigator.clipboard.writeText(LINKS.url).then(function () { toast("Link copied."); }, byHand); } catch (e) { byHand(); }

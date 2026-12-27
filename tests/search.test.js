@@ -923,7 +923,7 @@ function openPage(phone, listings, saved, how) {
                         createElement: () => { const e = element(); made.push(e); return e; },
                         createDocumentFragment: element });
   sandbox = vm.createContext({
-    LakewoodSearch: S, LakewoodNotes: require("../site/notes-sync.js"), crypto: globalThis.crypto, console, setTimeout, clearTimeout, Date: Clock,
+    LakewoodSearch: S, LakewoodNotes: require("../site/notes-sync.js"), crypto: globalThis.crypto, AbortController, fetch: () => Promise.reject(new Error("offline")), console, setTimeout, clearTimeout, Date: Clock,
     LF: whatever({ map: () => MAP, marker, layerGroup, divIcon: (o) => o, setOptions: (o, options) => Object.assign(o.options, options), Browser: { any3d: !cannotFly },
                    tileLayer: () => { const tiles = whatever({ addTo: () => tiles, on: (type, fn) => { if (type === "tileload" && !noPictures) fn(); return tiles; } }); return tiles; } }),
     document: page,
@@ -4450,4 +4450,14 @@ test("a spelling of shtiebel half typed is the beginning of the name, however th
   const place = (q) => { const r = S.placeIntent(q, data.picker, streets, shuls, data.preferred); return r && r.item.name; };
   for (const q of ["belz shte", "belz shtei", "belz shteib", "belz shteibe", "belz shtib", "belz shtie"]) assert.equal(place(q), "Belz Shtibel - Toms River", q);
   for (const q of ["gerrer shtib", "gerrer shtibe", "gerrer shtei"]) assert.equal(place(q), "Gerrer Shteibel", q);
+});
+
+// ---- "My notes" for a signed-in visitor who has saved nothing yet (2026-12-27: it told them to sign in again) ----
+test("my notes: signed in with nothing saved, the box says who is signed in and how to leave", () => {
+  const box = (saved) => { const p = openPage(false, S.enrich([]), saved); p.pressMine(); return String(p.el("ndlgBody").innerHTML); };
+  const inside = box({ "lr-account": JSON.stringify({ session: "s", email: "dina@example.com", news: false }) });
+  assert.match(inside, /Signed in as dina@example\.com/); assert.doesNotMatch(inside, /data-n="signin"/);
+  for (const act of ["devices", "out", "forget"]) assert.ok(inside.includes('data-n="' + act + '"'), act);
+  const outside = box({});
+  assert.match(outside, /Saved notes on another device/); assert.doesNotMatch(outside, /Signed in as|data-n="out"/);
 });
