@@ -988,8 +988,10 @@ device only** (no sign-in, no server), a listing that leaves the list keeps its 
 ## Notes on other devices, sharing, and signing in (owner, 2026-12-24)
 
 **Links and sharing are on** (owner, 2026-12-24): the service runs at `notes.lakewoodnjrentals.com` in the owner's Cloudflare account, address in
-`data/notes.json` (empty = the page offers none of it). **Email sign-in is built but off** (`"signin": false`) until an email service and two
-secrets are set up. Steps: `notes-service/README.md`. A change to `notes-service/` is live only after `wrangler deploy`, not with the site. Owner's choices: a **private link** with no account is the main way, with a
+`data/notes.json` (empty = the page offers none of it). **Email sign-in is on too** (`"signin": true`; owner, 2026-12-27): the codes
+go out through Resend (free plan, 100 emails a day) from `signin@lakewoodnjrentals.com`, with four DNS records at Cloudflare (`send`, `rsend`,
+`resend._domainkey`, `_dmarc`: keep them) and two secrets only the owner has. **Never change `ACCOUNT_KEY`**: signing in would no longer open
+saved notes. Steps: `notes-service/README.md`. A change to `notes-service/` is live only after `wrangler deploy`, not with the site. Owner's choices: a **private link** with no account is the main way, with a
 reminder to send it to oneself after the first star or note; **email sign-in is optional**, never required, so that someone who forgot the
 link can still get in and so the owner knows who comes; other emails need their **own box, unticked**.
 
@@ -1005,7 +1007,8 @@ link can still get in and so the owner knows who comes; other emails need their 
 - What others share is untrusted: `tidy` lets only known shapes through, and it is drawn with `esc()`.
 - `tidy` also carries `contact`, `contactFor` and `texts`, so a "Text only" ad that left the list gets no call link on another device. **A note
   that moves to its ad's right code (`id_was`) is `forget`-ed under the old one** (`noteMoved`), or it would come back from the online copy.
-- Syncing was tried on the live service (2026-12-24). Not tried yet: real emails, real phones, Safari.
+- Tried on the live service: syncing (2026-12-24), between the owner's phone and computer (2026-12-25), a sign-in from start to end with Resend's
+  test inbox, and a code to a real Gmail inbox, not spam (2026-12-27). Not tried yet: Safari on an iPhone.
 
 ## The built page and the tests (launch review, 2026-11-26)
 

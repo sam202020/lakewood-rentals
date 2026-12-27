@@ -3,7 +3,7 @@
 Keeps locked copies of visitors' stars and notes, so they can be opened on another device, shared by link, or (optional) reached by
 signing in with an email address. A Cloudflare Worker (`worker.mjs`, `accounts.mjs`) with a D1 database (`schema.sql`).
 The page's side is `site/notes-sync.js`. **On when `data/notes.json` names the service.**
-Done 2026-12-24: steps 1 to 5 below. Not done: 6 to 8 (email sign-in).
+All steps below are done: 1 to 5 on 2026-12-24, 6 to 8 (email sign-in) on 2026-12-27.
 
 ## What it holds
 
@@ -33,7 +33,7 @@ Run these in this folder (versions after 4.172.1 need Node 22.19 or newer). The 
 4. `npx wrangler@4.172.1 deploy` (makes `notes.lakewoodnjrentals.com`; the site itself stays on GitHub Pages).
 5. Set `"service": "https://notes.lakewoodnjrentals.com"` in `data/notes.json`, build, try it on real phones, then publish.
 
-Email sign-in, when wanted:
+Email sign-in (done 2026-12-27, with Resend):
 
 6. An email service, with the domain verified there (it gives DNS records to add at Cloudflare). Either Resend (free: 100 emails a day) and
    `npx wrangler@4.172.1 secret put RESEND_KEY`; or Cloudflare Email Service (needs the $5 a month Workers plan) by adding
