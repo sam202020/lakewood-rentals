@@ -46,6 +46,9 @@ class SeoText(unittest.TestCase):
         block = re.search(r'<script type="application/ld\+json">(.*?)</script>', tags, re.S).group(1)
         data = json.loads(block)
         self.assertEqual((data["@type"], data["name"], data["url"]), ("WebSite", "Lakewood NJ Area Rentals", seo.SITE_URL))
+        # the domain, as Google's backup name, is the last one and is the site's own
+        self.assertEqual(data["alternateName"], ["Lakewood NJ Rentals", "lakewoodnjrentals.com"])
+        self.assertEqual(seo.SITE_URL, f"https://{data['alternateName'][-1]}/")
         self.assertEqual(data["dateModified"], "2026-11-25")
         self.assertNotIn("ItemList", block)             # no list of listings (plan 5.2)
         # text from the PDF cannot close the script block

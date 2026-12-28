@@ -11,6 +11,8 @@ import re
 
 SITE_URL = "https://lakewoodnjrentals.com/"        # must match docs/CNAME (tested)
 SITE_NAME = "Lakewood NJ Area Rentals"
+# Other names offered to Google for the site name in results, best first, the bare domain last as Google advises.
+ALTERNATE_NAMES = ["Lakewood NJ Rentals", "lakewoodnjrentals.com"]
 SHARE_TITLE = "Lakewood NJ Area Rentals: apartments, houses and rooms"
 IMAGE_URL = SITE_URL + "og.png"
 IMAGE_ALT = "Lakewood NJ Area Rentals. Search by neighborhood, street or shul."
@@ -71,7 +73,8 @@ def json_ld(count, list_date):
     """Structured data: only what the site is called and where it lives (schema.org WebSite), which is what Google
     uses for the site name in results. No list of listings: Google has no rental result to feed, and the listings
     change every week (plan section 5.2)."""
-    data = {"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME, "url": SITE_URL,
+    data = {"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME,
+            "alternateName": ALTERNATE_NAMES, "url": SITE_URL,
             "description": description(count, list_date), "inLanguage": "en-US"}
     day = iso_date(list_date)
     if day:

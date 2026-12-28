@@ -786,7 +786,8 @@ picture `docs/og.png` is committed; redraw it with `python3 tools/build_og_image
 
 Added 2026-12-08 (the rest of plan §5.2):
 - `seo.head_tags()` also writes two `theme-color` tags (the top bar's colour, light and dark; the theme switch repaints them) and one
-  `application/ld+json` block: schema.org `WebSite` with the name, address, description and list date. **No `ItemList` of listings**
+  `application/ld+json` block: schema.org `WebSite` with the name, address, description and list date, and since 2026-12-27
+  `alternateName` ("Lakewood NJ Rentals", then the domain; owner): Google's results showed the bare domain as the site name. **No `ItemList` of listings**
   (Google has no rental result to feed; revisit with the §5.3 pages).
 - `build.py` writes `docs/404.html` from `seo.not_found_page()`: self-contained, `noindex`, absolute links back to `/`.
 - **No quoted string in the page's script may start with a slash.** Google's crawler read the rent suffixes as links and tried
