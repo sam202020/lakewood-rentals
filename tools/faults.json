@@ -5736,6 +5736,36 @@
    "name": "the weekly rent beside a monthly one is not shown",
    "old": "if (x.rent != null && x.rent_week)",
    "new": "if (false)"
+  },
+  {
+   "file": "site/template.html",
+   "name": "a text tap is not heard",
+   "old": "e.target.closest('a[href^=\"tel:\"], a[href^=\"sms:\"]')",
+   "new": "e.target.closest('a[href^=\"tel:\"]')"
+  },
+  {
+   "file": "site/template.html",
+   "name": "a text tap is filed as a call",
+   "old": "(text ? \"text: \" : \"call: \")",
+   "new": "\"call: \""
+  },
+  {
+   "file": "site/template.html",
+   "name": "a Text link beside a number carries no area",
+   "old": "smsHref(p) + '\"' + attrs + ' aria",
+   "new": "smsHref(p) + '\"' + ' aria"
+  },
+  {
+   "file": "site/pages.js",
+   "name": "a search page's text tap is not heard",
+   "old": "closest(\".phone, .textto\")",
+   "new": "closest(\".phone\")"
+  },
+  {
+   "file": "site/pages.js",
+   "name": "a search page's text tap is filed as a call",
+   "old": "(text ? \"text: \" : \"call: \")",
+   "new": "\"call: \""
   }
  ]
 }

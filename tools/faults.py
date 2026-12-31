@@ -30,7 +30,7 @@ import tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FILE = ROOT / "tools" / "faults.json"
 NODE, PY = "node --test tests/search.test.js", sys.executable + " -m unittest -f "
-TESTS = {"site/search-core.js": NODE, "site/template.html": NODE, "parse.py": PY + "tests.test_parser",
+TESTS = {"site/search-core.js": NODE, "site/template.html": NODE, "site/pages.js": NODE, "parse.py": PY + "tests.test_parser",
          "build.py": PY + "tests.test_checks", "pages.py": PY + "tests.test_pages",
          "listed.py": PY + "tests.test_listed", "geo.py": PY + "tests.test_geo tests.test_streets"}
 QUICK = {NODE: NODE.replace("--test ", '--test --test-name-pattern="how an ad asks" ')}       # tried first: one second, and most of that file's faults end there

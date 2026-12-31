@@ -492,7 +492,7 @@ test("the computer's switch reads Table | Map, and Cards only when there is no m
   assert.match(templateHtml, /if \(!MAPPED\) \{\s*modeToggle\.querySelector\('\[data-mode="cards"\]'\)\.textContent = "Cards";/);
 });
 
-test("template: phone rows, table call buttons and map pop-ups all file a call tap", () => {
+test("template: phone rows, table call buttons and map pop-ups all file a call or text tap", () => {
   // every call link is written by one of two functions, and each puts the listing's area on it for the counter
   assert.match(templateHtml, /'<a class="' \+ cls \+ '" href="' \+ telHref\(p\) \+ '"' \+ attrs \+ ">"/);                 // contactLinks
   assert.match(templateHtml, /'<a class="' \+ cls \+ '" href="' \+ telHref\(p\) \+ '"' \+ areaAttr\(x\) \+ ' aria-label="Call '/);   // firstContact
@@ -503,10 +503,10 @@ test("template: phone rows, table call buttons and map pop-ups all file a call t
   assert.equal([...templateHtml.matchAll(/contactLinks\(/g)].length, 5);      // those four and the function itself: no use this test does not see
   assert.equal(uses.filter((a) => a === "areaAttr(x)").length, 3);
   assert.equal(uses.filter((a) => a.includes('data-nocount="1"')).length, 1);      // a listing that has left the list is never counted
-  // a text link is not a call: the counter hears only tel: links, and no text link is one
-  assert.match(templateHtml, /e\.target\.closest\('a\[href\^="tel:"\]'\)/);
+  // text links are counted too, as text taps (owner, 2026-12-31): each carries what the call link beside it does
+  assert.match(templateHtml, /e\.target\.closest\('a\[href\^="tel:"\], a\[href\^="sms:"\]'\)/);
   assert.equal(count(templateHtml, `href="' + smsHref(p) + '"`), 3);              // contactLinks, firstContact, the short pop-up
-  assert.doesNotMatch(templateHtml, /href="' \+ smsHref\(p\) \+ '"' \+ (?:areaAttr|attrs)/);
+  assert.equal([...templateHtml.matchAll(/data-text="1" href="' \+ smsHref\(p\) \+ '"' \+ (?:areaAttr\(x\)|attrs) \+/g)].length, 3);
 });
 
 // ---- the map's pop-ups (owner, 2026-12-13: on a phone, tapping a listing in a spot that several share showed nothing) ----
@@ -875,7 +875,7 @@ function openPage(phone, listings, saved, how) {
       pop.parts = [...pop.html.matchAll(/<(button|a)\b([^>]*)>/g)].map(([, tag, text]) => {
         const has = {}, part = { pop, drawn: pop.drawn, own: [], addEventListener: (type, fn) => part.own.push(fn), focus: () => { page.activeElement = part; },
           getAttribute: (n) => (n in has ? has[n] : null), hasAttribute: (n) => n in has, top: rowsTop, getBoundingClientRect: () => ({ top: part.top, bottom: part.top }),
-          closest: (sel) => ((sel === "[data-pick]" ? "data-pick" in has : sel === "[data-shul]" ? "data-shul" in has : sel === 'a[href^="tel:"]' && tag === "a" && /^tel:/.test(has.href)) ? part : null) };
+          closest: (sel) => ((sel === "[data-pick]" ? "data-pick" in has : sel === "[data-shul]" ? "data-shul" in has : sel === 'a[href^="tel:"], a[href^="sms:"]' && tag === "a" && /^(tel|sms):/.test(has.href)) ? part : null) };
         for (const [, name, value] of text.matchAll(/ ([a-zA-Z-]+)="([^"]*)"/g)) has[name] = unescaped(value);
         return part;
       });
@@ -4053,12 +4053,12 @@ test("page, table: a number in italics gets a Text link beside its call link; 'T
     assert.match(rowOf(html, "prefer"), /3\u2009\u00b2\u2044\u2082/);                                   // "3 2/2", as the paper prints it
     for (const a of html.match(/<a [^>]*href="sms:[^>]*>/g)) {
       assert.match(a, / data-text="1" /, a);
-      assert.doesNotMatch(a, /data-area/, a);                                                            // a text link carries nothing to count
+      assert.match(a, / data-area="/, a);                                                                // what its tap is filed under
     }
   }
 });
 
-test("page, map pop-up: a tap on a Text link is never counted, a call still is; 'Text only' offers no number to call", () => {
+test("page, map pop-up: a tap on a Text link is a text tap, on a number a call tap; 'Text only' offers no number to call", () => {
   for (const phone of [true, false]) {
     const rows = howToReach(), page = mapOf(phone, rows), start = page.counted.length;
     const pin = (id) => page.pin(rows.find((x) => x.id === id));
@@ -4067,7 +4067,7 @@ test("page, map pop-up: a tap on a Text link is never counted, a call still is; 
     assert.deepEqual([numbersIn(page.popup().html), textsIn(page.popup().html)], [[], ["7325550122"]]);
     assert.match(page.popup().html, /Text only/);
     page.tapText("7325550122");
-    assert.equal(page.counted.length, start, "a text is not a call tap");
+    assert.deepEqual(page.counted.slice(start), ["text: Westgate"], "a text is not a call tap");
     assert.ok(page.popup(), "the pop-up stays");
     pin("prefer").tap();
     assertOurMarkup(page.popup().html);
@@ -4076,19 +4076,18 @@ test("page, map pop-up: a tap on a Text link is never counted, a call still is; 
       assert.deepEqual([numbersIn(page.popup().html), textsIn(page.popup().html)], [["7325550144", "8485550155"], ["7325550144"]]);
       assert.match(page.popup().html, /Prefer text<\/span> · 3 ba · 2 half ba/);
       page.tapText("7325550144");
-      assert.equal(page.counted.length, start);
       page.tapCall("8485550155");
-      assert.deepEqual(page.counted.slice(start), ["call: Brook Hill"]);
+      assert.deepEqual(page.counted.slice(start), ["text: Westgate", "text: Brook Hill", "call: Brook Hill"]);
     } else {                                                       // a computer's short pop-up: the one number to try first
       assert.deepEqual([numbersIn(page.popup().html), textsIn(page.popup().html)], [[], ["7325550144"]]);
       page.tapText("7325550144");
-      assert.equal(page.counted.length, start);
+      assert.deepEqual(page.counted.slice(start), ["text: Westgate", "text: Brook Hill"]);
     }
     pin("callonly").tap();
     assert.deepEqual([numbersIn(page.popup().html), textsIn(page.popup().html)], [["7325550133"], []]);
     pin("italic").tap();
     assert.deepEqual([numbersIn(page.popup().html), textsIn(page.popup().html)], phone ? [["7325550111"], ["7325550111"]] : [["7325550111"], []]);
-    assert.doesNotMatch(page.counted.join(" "), /text|sms|\d{3}/i);
+    assert.doesNotMatch(page.counted.join(" "), /sms|\d{3}/i);                 // never a number
   }
 });
 
@@ -4110,7 +4109,7 @@ test("page, phone map: for 0.8 s after a row jumped, its Text link takes no tap 
   page.tapText("7325550122", 0, 400);                               // 0.9 s after the pick the visitor means it
   assert.equal(has("mpop--moved"), false);
   assert.equal(reached(), "sms:+17325550122");
-  assert.deepEqual(page.counted.filter((c) => /^call/.test(c)), []);      // and a text is never a call tap
+  assert.deepEqual(page.counted.filter((c) => /^(call|text)/.test(c)), ["text: Raintree"]);      // one text tap: those that reached nothing are not counted
 });
 
 test("page: a saved note on a 'Text only' ad that left the list offers a Text link and no call link", () => {
@@ -4125,7 +4124,7 @@ test("page: a saved note on a 'Text only' ad that left the list offers a Text li
   assert.match(gone, /No longer listed \(2\)/);
   assert.deepEqual([numbersIn(gone), textsIn(gone)], [["7325550133"], ["7325550122"]]);
   assert.match(gone, /<span class="cnote">Text only<\/span>/);
-  for (const a of gone.match(/<a [^>]*href="tel:[^>]*>/g)) assert.match(a, /data-nocount="1"/);          // a gone listing is never counted
+  for (const a of gone.match(/<a [^>]*href="(?:tel|sms):[^>]*>/g)) assert.match(a, /data-nocount="1"/);  // a gone listing is never counted
 });
 
 test("the page's data says nothing about HUD: the column is not read, and the page has no word for it", () => {
@@ -4233,7 +4232,7 @@ test("page, cards and a phone's List: each ad is reached the way it asks", () =>
     }
     for (const [name, note] of [["Westgate", "Text only"], ["Arlington", "Call only"], ["Brook Hill", "Prefer text"]]) assert.ok(card(name).includes('<span class="cnote">' + note + "</span>"), note);
     for (const name of ["Raintree", "Westgate", "Arlington", "Brook Hill", "Ridge", "Clifton"])
-      for (const a of card(name).match(/<a [^>]*href="sms:[^>]*>/g) || []) { assert.match(a, / data-text="1" /, a); assert.doesNotMatch(a, /data-area/, a); }
+      for (const a of card(name).match(/<a [^>]*href="sms:[^>]*>/g) || []) { assert.match(a, / data-text="1" /, a); assert.match(a, / data-area="/, a); }
   }
 });
 
@@ -4313,7 +4312,7 @@ function pagesScript(host) {
     const e = { tagName: tag.toUpperCase(), attrs: {}, className: "", textContent: "", href: "", focus() {},
       setAttribute: (k, v) => { e.attrs[k] = String(v); }, getAttribute: (k) => (k in e.attrs ? e.attrs[k] : null),
       replaceWith: (n) => { e.became = n; }, after: (...more) => { e.then = more; },
-      closest: (sel) => (sel === ".phone" && /(^| )phone( |$)/.test(e.className) ? e : null) };
+      closest: (sel) => (sel === ".phone, .textto" && /(^| )(phone|textto)( |$)/.test(e.className) ? e : null) };
     return e;
   };
   vm.runInNewContext(fs.readFileSync(path.join(ROOT, "site", "pages.js"), "utf8"), {
@@ -4356,14 +4355,14 @@ test("pages.js: Show phone gives a call link; a number that takes texts a Text l
   assert.deepEqual(page.counted, []);                                   // showing a number is not a call
 });
 
-test("pages.js: a tap on the shown call link is one call tap under its area; a tap on a Text link is never counted", () => {
+test("pages.js: a tap on the shown call link is one call tap under its area; a tap on a Text link one text tap", () => {
   const page = pagesScript(), both = page.button("732-555-0122", "both"), only = page.button("848-555-0133", "text");
   page.click(both); page.click(only);
   page.click(both.became.then[1]);                                      // Text, beside the number
   page.click(only.became);                                              // Text only
-  assert.deepEqual(page.counted, []);
+  assert.deepEqual(page.counted, ["text: Raintree", "text: Raintree"]);
   page.click(both.became);
-  assert.deepEqual(page.counted, ["call: Raintree"]);
+  assert.deepEqual(page.counted.slice(2), ["call: Raintree"]);
   assert.doesNotMatch(page.counted.join(" "), /\d{3}/);
 });
 

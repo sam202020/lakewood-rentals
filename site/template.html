@@ -1016,7 +1016,7 @@
           To list your property, or once a unit is rented, contact Masa U&rsquo;Matan at 732-364-9392. Updated <span id="genAt">&mdash;</span>.
           <button class="themebtn" id="themebtn" type="button">Light / dark</button><span id="kickerDate" hidden></span></p>
           <p id="notesPromise">Your notes and stars are saved only on this phone or computer and are never sent anywhere.</p>
-          <p><span id="countLine" hidden>Visits (new or returning), call taps, map opens and the neighborhoods, bedrooms and types picked are counted anonymously, without cookies. What you type is not sent.</span>
+          <p><span id="countLine" hidden>Visits (new or returning), taps on call and text buttons, map opens and the neighborhoods, bedrooms and types picked are counted anonymously, without cookies. What you type is not sent.</span>
           <b id="countNote" hidden>Not counting this device (add #count to the address to count it again).</b></p>
         </div>
       </div>
@@ -1991,7 +1991,7 @@
     try { localStorage.setItem("lr-theme", next); } catch (e) {}
   };
 
-  // ---- anonymous counts (GoatCounter, no cookies): visits, new or returning, choices, call taps and map opens; public site only ----
+  // ---- anonymous counts (GoatCounter, no cookies): visits, new or returning, choices, call and text taps and map opens; public site only ----
   var countEvent = function () {};
   // A device that opened the site with #nocount is never counted (the owner switches off each of theirs); #count undoes it.
   (function () {
@@ -2025,12 +2025,13 @@
       };
       document.head.appendChild(sc);
     }
-    // one listener for every call link (cards, table rows, map pop-ups); capture, because inside a map pop-up Leaflet can stop
+    // one listener for every call and text link (cards, table rows, map pop-ups); capture, because inside a map pop-up Leaflet can stop
     // a tap on its way up (on a phone, the second of two quick taps)
     document.addEventListener("click", function (e) {
-      var a = e.target.closest && e.target.closest('a[href^="tel:"]');
+      var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="sms:"]');
       if (!a || a.hasAttribute("data-nocount") || flag() === "t" || !(window.goatcounter && window.goatcounter.count)) return;
-      window.goatcounter.count({ path: "call: " + (a.getAttribute("data-area") || "unknown"), title: "Call tap", event: true });
+      var text = a.hasAttribute("data-text");
+      window.goatcounter.count({ path: (text ? "text: " : "call: ") + (a.getAttribute("data-area") || "unknown"), title: text ? "Text tap" : "Call tap", event: true });
     }, true);
     // other events (the map being opened, a choice made). The counter script loads on its own time, so wait a little for it; a device
     // that is not counted, or a copy of the page that is not the public site, never gets the script and sends nothing.
@@ -2060,14 +2061,14 @@
   /** The links that reach an ad's numbers the way the ad asks (`ct`, from LakewoodSearch.contactOf): one entry per number.
    *  A call link, with a text link beside it when the paper prints the number in italics ("can receive texts"); a text
    *  link alone when the ad says "Text only" or "No calls". `cls` is the links' class, `icon` their icons' size (0: none),
-   *  `attrs` what each call link also carries. A text link is never counted: only call links are (see the counter).
+   *  `attrs` what each link also carries for the counter: its area, or that it is not to be counted.
    *  A note printed beside one of several numbers ("Extension 102", `ct.noteFor`) comes straight after that number's
    *  links, drawn by `own` (the cards' and tables' note unless given); a note about every number is contactNote's. */
   function contactLinks(x, ct, cls, icon, attrs, own) {
     return (x.phones || []).map(function (p) {
       p = String(p);
       var call = ct.noCall ? "" : '<a class="' + cls + '" href="' + telHref(p) + '"' + attrs + ">" + (icon ? phoneIcon(icon) + " " : "") + esc(p) + "</a>";
-      var text = ct.texts.indexOf(p) === -1 ? "" : '<a class="' + cls + '" data-text="1" href="' + smsHref(p) + '" aria-label="Text ' + esc(p) + '">' +
+      var text = ct.texts.indexOf(p) === -1 ? "" : '<a class="' + cls + '" data-text="1" href="' + smsHref(p) + '"' + attrs + ' aria-label="Text ' + esc(p) + '">' +
         (icon ? textIcon(icon) + " " : "") + (ct.noCall ? "Text " + esc(p) : "Text") + "</a>";
       return (call && text ? '<span class="callpair">' + call + text + "</span>" : call + text) +
         (ct.note && ct.noteFor === p ? (own || noteSpan)(ct.note) : "");
@@ -2079,7 +2080,7 @@
     var p = ct.first === "text" ? ct.texts[0] : (x.phones || [])[0], about = " about " + esc(x.location || "this listing") + '">';
     if (!p) return "";
     return ct.first === "text"
-      ? '<a class="' + cls + '" data-text="1" href="' + smsHref(p) + '" aria-label="Text ' + esc(p) + about + textIcon(icon) + "</a>"
+      ? '<a class="' + cls + '" data-text="1" href="' + smsHref(p) + '"' + areaAttr(x) + ' aria-label="Text ' + esc(p) + about + textIcon(icon) + "</a>"
       : '<a class="' + cls + '" href="' + telHref(p) + '"' + areaAttr(x) + ' aria-label="Call ' + esc(p) + about + phoneIcon(icon) + "</a>";
   }
   /** The note printed with an ad's numbers ("Prefer text", "Text only"), to draw after them all. Nothing when the note is
@@ -2337,7 +2338,7 @@
     function one(x) {           // a computer's short pop-up: the one number to try first, the way the ad asks
       var ct = LakewoodSearch.contactOf(x), p = ct.first === "text" ? ct.texts[0] : (x.phones || [])[0];
       if (!p) return "";
-      var link = ct.first === "text" ? '<a class="mpop__call" data-text="1" href="' + smsHref(p) + '">Text ' + esc(p) + "</a>"
+      var link = ct.first === "text" ? '<a class="mpop__call" data-text="1" href="' + smsHref(p) + '"' + areaAttr(x) + ">Text " + esc(p) + "</a>"
                                      : '<a class="mpop__call" href="' + telHref(p) + '"' + areaAttr(x) + ">" + esc(p) + "</a>";
       return "<br>" + link + (ct.note && (!ct.noteFor || ct.noteFor === p) ? " · " + how(ct) : "");      // not another number's extension
     }

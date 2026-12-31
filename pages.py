@@ -181,7 +181,7 @@ def render(path, title, summary, body, data):
 Always confirm details with the landlord. <a href="{esc(data["source_site"])}" rel="noopener">masaumatan.com</a> &middot;
 <a href="{esc(data["source_url"])}" rel="noopener">original PDF&nbsp;list</a>.</p>
 <p>To list your property, or once a unit is rented, contact Masa U&rsquo;Matan at 732-364-9392.</p>
-<p id="countLine" hidden>Visits (new or returning) and call taps are counted anonymously, without cookies.</p>
+<p id="countLine" hidden>Visits (new or returning) and taps on call and text buttons are counted anonymously, without cookies.</p>
 <p id="countNote" hidden><b>Not counting this device (add #count to the address to count it again).</b></p>
 </footer>
 <script src="/pages.js" data-counter="{esc(data.get("counter") or "")}" defer></script>

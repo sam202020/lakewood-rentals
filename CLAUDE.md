@@ -184,9 +184,8 @@ uses it. It needs only `page.chars`, `page.rects` and `page.curves`, so tests ru
   note comes after all the numbers. How to reach the ad stays one answer for the whole ad: "Text only" beside one of two numbers
   means no call link on either. **The note is not searched** (its "no" and "prefer" made "no basement" and "prefer single" find
   the wrong ads, and "Extension 55" a 55+ listing).
-  **A tap on a Text link is never counted** (the counter hears `a[href^="tel:"]` only; on the search pages the Text link has its own
-  class). So the "Call tap" count reads lower than before for ads that lead with Text; counting text taps would be a new event and
-  needs the owner's say-so (and a line in the fine print).
+  **A tap on a Text link is counted as a "Text tap"**, apart from the call taps (owner, 2026-12-31; see "Visit, call-tap and map-open
+  counts"). Every Text link carries what the call link beside it does: `data-area`, or `data-nocount` on a "No longer listed" ad.
 - **The bedrooms cell can hold more than one figure**: "2 or 3" and a 2 over a 3 are `bedrooms` "2–3" (`bedrooms_num` 2,
   `bedrooms_max` 3), "3+" is "3+", "2+ DEN" is "2+" with `den`. In small type these ran into the code and the baths: "U1179_1059:5" +
   "2" + "or" was read as code `...:52` with 3 bedrooms, and a stacked "2 / 3" as 2 bedrooms, 3 baths. A range passes the bedrooms
@@ -824,7 +823,7 @@ pinned inside its borders), `55-plus/`, `choson-kallah/`, `short-term/`, `rooms/
   routine's `git add docs` keeps it); do not delete it.
 - Phone numbers are never readable in the HTML: a "Show phone" button (`site/pages.js`) puts them there, including numbers
   written inside a description. All listing text goes through `html.escape`.
-- `site/pages.js` repeats the main page's counting rules (`#nocount`, public site only; visits new or returning and call taps, not the
+- `site/pages.js` repeats the main page's counting rules (`#nocount`, public site only; visits new or returning, call and text taps, not the
   "picked" choices); `tests/test_pages.py` keeps the hosts, the counter script and the new-or-returning functions in step.
   Search Console and the sitemap: `docs/sitemap.xml` lists every page with its own date (changes only when its listings do).
 - Look at them without downloading the PDF: `python3 pages.py --out preview`, then serve that folder.
@@ -953,8 +952,10 @@ page says nothing about counting. `build.py` puts it in the page (`counter`). Ru
 - **The owner does not want to be counted:** a device that opens the site with `#nocount` stores GoatCounter's `skipgc` flag and is never counted
   (`#count` undoes it; private windows and cleared browser data forget it). Never test the live site in a way that counts.
 - Events: one "Call tap" per tap on a call link (cards, table, map pop-ups), filed as `call: <area>` (`callArea`). Never send a phone number, a
-  street address, names or search text. A tap is not a completed call. **A tap on a Text link is not counted at all** (2026-12-23; see
-  "What the paper says with its type"): about a quarter of the ads lead with Text on a phone, so call taps read lower from then on.
+  street address, names or search text. A tap is not a completed call.
+- **Text taps** (owner, 2026-12-31): one "Text tap" per tap on a Text link, filed as `text: <area>`, by the same rules. About a quarter
+  of the ads lead with Text on a phone. Text links came on 2026-12-23 and their taps were not counted until this went live, so call taps
+  read low in between; to compare with earlier weeks, add the two.
 - **Map opens** (owner, 2026-12-08): one "Map opened" event per visit, the first time the map is built (`ensureMap`), filed as `map: phone`
   (a tap on Map) or `map: computer` (choosing Map: the cards with the map beside them). Purpose: the share of visits that use the map decides
   whether Leaflet should load with the page (now), in the background after the list, or only on tap. Compare with visits after a few
@@ -1097,7 +1098,7 @@ Ask the owner before acting on any of these.
   matches no crossing. Its `places.json` entry is `"list_only": true` with the printed text as `aka`: it puts the listing in the Street list
   and is never a typed suggestion (the same flag the 55+ row uses).
 - **Masa U'Matan:** talk to them before promoting the site or taking money.
-- **From the parser work of 2026-12-23, for the owner to decide:** whether to count taps on Text links (now uncounted); whether
+- **From the parser work of 2026-12-23, for the owner to decide:** whether
   an ad that comes back after weeks away should be tagged new (it says "Back in the list since ..." and is not tagged); whether to show the paper's HUD mark (a lawyer's
   question first); whether ids should stop following the redrawn type letters (it would move every visitor's notes); whether the
   "Albert area" row set across the cells is an ad to leave out, like the "FREE" entry; whether the small drawn "²⁄₂" after a
