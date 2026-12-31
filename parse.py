@@ -769,7 +769,8 @@ def row_marks(page, cells):
 
 RENT_FIGURE = re.compile(r"(\d[\d,]{2,5})(?:\W*(?:per|a)?\W*(week|wk|mo))?", re.I)
 RENT_WORDS = ("neg", "week", "wk", "weekly", "mo", "month", "monthly", "per", "free",
-              "flexible", "unfurnished")      # the last two have been looked at: the page does not show them
+              "flexible",                     # looked at: the page does not show it
+              "unfurnished")                  # see rent_is_unfurnished
 
 
 def read_rent(text):
@@ -788,6 +789,12 @@ def read_rent(text):
     odd = [w for w in re.findall(r"[A-Za-z]{2,}", re.sub(r"\(cid:\d+\)", " ", text))
            if not re.fullmatch("(?:" + "|".join(RENT_WORDS) + ")+", w, re.I)]        # "NEG" and the unit may be glued together
     return month, week, odd
+
+
+def rent_is_unfurnished(text):
+    """Does the rent cell say its one rent is the unfurnished price ("3900" over "Unfurnished", Dec. 30, 2026 list, on an ad
+    offered both ways)? With two figures it is not known which one the word is about, so nothing is said."""
+    return len(RENT_FIGURE.findall(text)) == 1 and bool(re.search(r"unfurnished", text, re.I))
 
 
 def _printed_once(words):
@@ -1006,6 +1013,8 @@ def parse_row(words, page_no=0, row_no=0, marks=None):
     }
     if rent_num and rent_week:
         x["rent_week"] = rent_week                   # "700/wk 1750/Mo": the page shows the month's rent, and this beside it
+    if rent_is_unfurnished(rent_txt):
+        x["rent_for"] = "unfurnished"                # "3900 Unfurnished": furnished, the home may cost more
     if pays_also:
         x["landlord_pays_also"] = pays_also          # "HOA" in the We-pay cell: not one of the four utilities
     # ---- what the page's fonts and drawings add (row_marks) ----

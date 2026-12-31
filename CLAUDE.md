@@ -239,7 +239,9 @@ uses it. It needs only `page.chars`, `page.rects` and `page.curves`, so tests ru
 - **The rent cell** (`read_rent`, 2026-12-31): a rent can be printed by the week, "500/wk" (published as $500 a month on Dec. 30: only the
   word "week" was known). With both rents ("700/wk" over "1750/Mo") `rent` is the month's and `rent_week` the week's, shown as the tag
   "Or $700 a week". A word in the cell beside a figure that is not in `RENT_WORDS` is a build `WARN`: a unit nobody knew must not pass
-  in silence again. "Flexible" and "Unfurnished" (under $3,900 on an ad offered both ways) are known and not shown.
+  in silence again. "Flexible" is known and not shown.
+  "Unfurnished" under the one rent (Lakewood Commons, $3,900, offered both ways) is `rent_for`, shown as the tag "Rent is for unfurnished"
+  unless the ad is unfurnished only (owner, 2026-12-31). With two figures in the cell nothing is said.
 - **An ad can be printed twice in the same spot** ("Newly Newly renovated, renovated,"): `_printed_once` reads each word of the
   description once per place.
 - **The We-pay cell holds the legend's letters, or now and then a word** (`read_wepay`). G, E, W, H count only when the cell holds
@@ -265,8 +267,8 @@ uses it. It needs only `page.chars`, `page.rects` and `page.curves`, so tests ru
   whatever builds, and a page that says less is better than one that calls every apartment a basement. The Type filter's
   **No basement apartments** box is offered only when the list carries the mark, and it also leaves out an apartment the paper
   marks neither way (13 apartments in 14 are basements, so an unread one is not shown as "not a basement").
-- **Tests from real rows:** `tests/fixtures/pdf_rows.json` holds 24 real rows as the parser meets them (22 of the Dec. 16, 2026
-  list, two of Dec. 23: words, characters with fonts, drawings); `tests/test_parser.py` puts them on a stand-in page (`PdfPage`)
+- **Tests from real rows:** `tests/fixtures/pdf_rows.json` holds 28 real rows as the parser meets them (22 of the Dec. 16, 2026
+  list, two of Dec. 23, four of Dec. 30: words, characters with fonts, drawings); `tests/test_parser.py` puts them on a stand-in page (`PdfPage`)
   and runs the real parser. Add a row with `python3 tools/pdf_row_fixture.py MasaRentals.pdf name=page,id` (`--list PAGE` shows
   a page's rows), then assert what the PDF shows: look at the row in the PDF itself, do not copy the parser's answer (The
   Reserve's suite turned out to be a skinny A).

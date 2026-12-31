@@ -4540,3 +4540,12 @@ test("an ad with a weekly and a monthly rent shows the month's, with the week's 
   assert.deepEqual([tags(both), tags(week), tags(month)], [["Or $700 a week"], [], []]);
   assert.equal(S.rentLabel(week), "$500/wk");
 });
+
+test("a rent the paper gives as the unfurnished price says so, on an ad that is offered furnished too", () => {
+  const ad = (more) => S.enrich([L(Object.assign({ id: "a", rent: 3900, rent_display: "$3,900/mo" }, more))])[0]._tags.map((t) => t[0]);
+  const TAG = "Rent is for unfurnished";
+  assert.ok(ad({ rent_for: "unfurnished", furnishing: "optional" }).includes(TAG));
+  assert.ok(ad({ rent_for: "unfurnished" }).includes(TAG));                                  // the paper's box could not be read
+  assert.ok(!ad({ rent_for: "unfurnished", furnishing: "unfurnished" }).includes(TAG));      // offered one way only: nothing to tell apart
+  assert.ok(!ad({ furnishing: "optional" }).includes(TAG));
+});

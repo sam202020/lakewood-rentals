@@ -197,7 +197,7 @@ def listing_hash(rows):
     for x in rows:
         row = [x["id"], x["location"], x.get("rent_display"), x.get("comments"), x.get("phones")]
         more = {k: x[k] for k in ("basement", "bedrooms_max", "den", "half_baths", "furnishing", "contact_note", "texts",
-                                  "contact_note_for", "landlord_pays_also")
+                                  "contact_note_for", "landlord_pays_also", "rent_week", "rent_for")
                 if x.get(k) not in (None, "", [], False) or (k == "basement" and k in x)}
         keep.append(row + ([more] if more else []))
     return hashlib.sha256(json.dumps(sorted(keep, key=lambda r: r[0]), ensure_ascii=False).encode()).hexdigest()[:16]

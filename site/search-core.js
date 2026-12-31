@@ -799,6 +799,8 @@ var LakewoodSearch = (function () {
       });
       if (x.den) x._tags.push(["Den", false]);                     // the bedrooms cell says "2+ DEN"
       if (x.rent != null && x.rent_week) x._tags.push(["Or $" + x.rent_week.toLocaleString("en-US") + " a week", false]);   // "700/wk 1750/Mo"
+      // "3900 Unfurnished" on an ad that is offered furnished too: furnished, it may cost more
+      if (x.rent_for === "unfurnished" && x.furnishing !== "unfurnished") x._tags.push(["Rent is for unfurnished", false]);
     });
     return listings;
   }

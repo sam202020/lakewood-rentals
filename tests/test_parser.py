@@ -1579,6 +1579,14 @@ class Dec30Rows(unittest.TestCase):
             month, week, odd = P.read_rent(cell)
             self.assertEqual(((month, week), odd), (want, []), cell)
 
+    def test_a_rent_printed_as_the_unfurnished_price_says_so(self):
+        x = listing_of("rent_unfurnished")                              # "3900" over "Unfurnished", box split corner to corner
+        self.assertEqual((x["rent"], x["furnishing"], x["rent_for"]), (3900, "optional", "unfurnished"))
+        self.assertNotIn("rent_for", listing_of("rent_week_and_month"))
+        for cell, want in (("3900Unfurnished", True), ("3900UNFURNISHED", True), ("500/wkUnfurnished", True), ("3900", False),
+                           ("Unfurnished", False), ("4500Furnished", False), ("4500Furnished3900Unfurnished", False)):
+            self.assertEqual(P.rent_is_unfurnished(cell), want, cell)
+
     def test_a_rent_cell_with_words_nobody_has_looked_at_is_reported(self):
         self.assertEqual(P.read_rent("150/night")[2], ["night"])
         page = PdfPage("rent_a_week")

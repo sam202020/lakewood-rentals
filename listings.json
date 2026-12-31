@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T09:23:03+00:00",
+  "generated_at": "2026-12-31T18:01:52+00:00",
   "list_date": "Wednesday, Dec. 30, 2026",
   "source_url": "https://masaumatan.com/MasaRentals.pdf",
   "source_site": "https://masaumatan.com",
@@ -7363,6 +7363,7 @@
       ],
       "furnished": true,
       "comments": "Furnished or unfurnished, end unit, short or long term.",
+      "rent_for": "unfurnished",
       "texts": [
         "732-691-7054"
       ],

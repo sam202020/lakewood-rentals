@@ -10,12 +10,12 @@
   "lastmod": "2026-12-30"
  },
  "furnished/": {
-  "hash": "138cc693df0ee4a9",
+  "hash": "b3977183c94e49c9",
   "kind": "topic",
   "lastmod": "2026-12-30"
  },
  "neighborhoods/": {
-  "hash": "0d5d36d16cac00da",
+  "hash": "b96fd1124df05410",
   "kind": "index",
   "lastmod": "2026-12-30"
  },
@@ -191,7 +191,7 @@
   "town": "Howell"
  },
  "neighborhoods/hope/": {
-  "hash": "fc43dffd669de455",
+  "hash": "c7ef2e03584e4e74",
   "kind": "area",
   "lastmod": "2026-12-30",
   "lat": 40.10374,

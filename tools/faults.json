@@ -5808,6 +5808,30 @@
    "name": "nearest to me: far away is no matter",
    "old": "if (far > FAR_AWAY)",
    "new": "if (false)"
+  },
+  {
+   "file": "parse.py",
+   "name": "an unfurnished price is not marked",
+   "old": "if rent_is_unfurnished(rent_txt):",
+   "new": "if False:"
+  },
+  {
+   "file": "parse.py",
+   "name": "an unfurnished price is guessed between two figures",
+   "old": "len(RENT_FIGURE.findall(text)) == 1 and bool(",
+   "new": "bool("
+  },
+  {
+   "file": "site/search-core.js",
+   "name": "an unfurnished price is not said",
+   "old": "if (x.rent_for === \"unfurnished\" && x.furnishing",
+   "new": "if (false && x.furnishing"
+  },
+  {
+   "file": "site/search-core.js",
+   "name": "an unfurnished-only ad says its rent is for unfurnished",
+   "old": " && x.furnishing !== \"unfurnished\") x._tags",
+   "new": ") x._tags"
   }
  ]
 }
