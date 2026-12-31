@@ -944,7 +944,7 @@ function openPage(phone, listings, saved, how) {
   const call = (digits) => part("call link for " + digits, (p) => p.getAttribute("href") === "tel:+1" + digits);
   const text = (digits) => part("text link for " + digits, (p) => p.getAttribute("href") === "sms:+1" + digits);
   return {
-    el, store, counted, moves: () => moved, cutFlights: () => { cut = true; }, wait: (ms) => later(ms),
+    el, store, counted, navigator: sandbox.navigator, moves: () => moved, cutFlights: () => { cut = true; }, wait: (ms) => later(ms),
     strayMoveIn: (ms) => { stray = ms; }, atStrayMove: () => atStray,               // another move of the map ends `ms` into the next flight
     mapMoved: () => { tell("moveend"); later(); },                                  // the visitor has dragged the map, or zoomed
     // the map has changed size: the phone was turned, the browser's bars came or went
@@ -2328,6 +2328,78 @@ test("newest first: the default order follows the issue number in each ad's code
   assert.equal(S.newestIssue(rows), 1057);              // one stray high number does not become "this week"
   const order = S.sortRows(rows.filter((x) => x.id !== "f_9999:1"), "default").map((x) => x.id);
   assert.deepEqual(order, ["b_1057:1", "c_1057:2", "e_1057:3", "d_1056:4", "a_1036:1", "p3r21"]);   // no code number: last
+});
+
+// ids "<issue>_<batch>:<n>"; `miles` north of the middle of Lakewood (0.0145 of a degree is about a mile), or no pin at all
+const placedAt = (id, miles, more) => L(Object.assign({ id, lat: miles === null ? null : S.LAKEWOOD_CENTER[0] + miles * 0.0145, lng: miles === null ? null : S.LAKEWOOD_CENTER[1] }, more));
+const listOrder = (rows, state) => S.search(rows, Object.assign(S.defaultState(), state)).map((x) => x.id);
+
+test("the page's own order: this week's new ads first, then list by list, and within a list nearest the middle of Lakewood first", () => {
+  const rows = S.enrich([
+    placedAt("1A182_1063:1", 1), placedAt("1A182_1063:2", 4), placedAt("1A182_1064:3", 2),         // last week's, in two batches
+    placedAt("1A183_1064:4", 5), placedAt("1A183_1065:5", null), placedAt("1A183_1065:6", 3), placedAt("1A183_1065:7", 0.5),
+    placedAt("1A100_900:1", 0.1)]);                                                                 // years old, in the very middle
+  assert.deepEqual(listOrder(rows), ["1A183_1065:7", "1A183_1065:6", "1A183_1064:4", "1A183_1065:5",   // no pin: last of its list
+    "1A182_1063:1", "1A182_1064:3", "1A182_1063:2", "1A100_900:1"]);
+});
+
+test("the page's own order: an ad new this week leads though its code is last week's, and a picked place is what near means", () => {
+  const rows = S.enrich([placedAt("1A183_1065:1", 1, { new_this_week: true }), placedAt("1A183_1065:2", 3, { new_this_week: true }),
+    placedAt("1A183_1065:3", 2, { new_this_week: false }), placedAt("1A182_1064:4", 2, { new_this_week: true })]);
+  assert.deepEqual(listOrder(rows), ["1A183_1065:1", "1A183_1065:2", "1A182_1064:4", "1A183_1065:3"]);
+  const origin = { lat: S.LAKEWOOD_CENTER[0] + 4 * 0.0145, lng: S.LAKEWOOD_CENTER[1], name: "your location" };
+  assert.deepEqual(listOrder(rows, { origin }), ["1A183_1065:2", "1A183_1065:1", "1A182_1064:4", "1A183_1065:3"]);
+  assert.deepEqual(listOrder(rows, { origin, sort: "distance" }), ["1A183_1065:2", "1A183_1065:3", "1A182_1064:4", "1A183_1065:1"]);
+});
+
+test("the page's own order: a code whose issue does not read, or reads too high, goes with the batch before it", () => {
+  const ids = ["1A183_1065:1", "1A183_1065:2", "1A183_1065:3", "1A182_1063:1", "1A182_1063:2", "1A182_1063:3", "1A181_1061:1"];
+  const old = { new_this_week: false };
+  const rows = S.enrich(ids.map((id) => placedAt(id, 1, old)).concat([placedAt("RCF_1062:9", 2, old), placedAt("1A999_1063:8", 2, old), placedAt("p2r18", 0, old)]));
+  assert.deepEqual(rows.slice(7).map((x) => x._week), [1181, 1182, null]);
+  assert.equal(listOrder(rows).pop(), "p2r18");
+});
+
+// the visitor chooses "Nearest to me" in the Sort menu, or presses the button; `where` is what the browser answers (null: refused)
+function askLocation(how, where) {
+  const near = placedAt("1A183_1065:1", 0.2), far = placedAt("1A183_1065:2", 5), page = openPage(true, [near, far]);
+  let asked = 0;
+  page.navigator.geolocation = { getCurrentPosition: (yes, no) => { asked++; where ? yes({ coords: { latitude: where[0], longitude: where[1] } }) : no({ code: 1 }); } };
+  const sort = page.el("sort"), first = () => /data-id="([^"]+)"/.exec(page.el("tablewrap").innerHTML)[1];
+  assert.equal(first(), near.id);
+  assert.equal(asked, 0, "never asked unless the visitor wants it");
+  if (how === "menu") { sort.value = "distance"; sort.onchange({ target: sort }); } else page.el("locateBtn").onclick();
+  assert.equal(asked, 1);
+  return { page, sort, first, near, far };
+}
+
+test("nearest to me: the Sort menu and the button ask for the location, and the list is then sorted from it", () => {
+  for (const how of ["menu", "button"]) {
+    const { page, sort, first, near, far } = askLocation(how, [S.LAKEWOOD_CENTER[0] + 5 * 0.0145, S.LAKEWOOD_CENTER[1]]);
+    assert.equal(first(), far.id, how);
+    assert.equal(page.near(), "your location");
+    assert.equal(sort.value, "distance");
+    assert.match(page.under(), /your location is not saved/);
+    assert.equal(page.el("newOpt").textContent, "New, then nearest");
+    assert.ok(!/40\.1/.test(JSON.stringify(page.store) + page.counted.join()), "the location is kept and counted nowhere");
+    page.clearNear();
+    assert.equal(first(), near.id);
+    assert.equal(sort.value, "default");
+    assert.equal(page.el("newOpt").textContent, "Newest first");
+  }
+});
+
+test("nearest to me: refused, or far from Lakewood, the list keeps its order and the page says why", () => {
+  const { page, sort, first, near } = askLocation("menu", null);
+  assert.equal(first(), near.id);
+  assert.equal(sort.value, "default");
+  assert.equal(page.near(), "");
+  assert.match(page.under(), /get your location/);
+  const brooklyn = askLocation("menu", [40.63, -73.99]);
+  assert.equal(brooklyn.first(), brooklyn.near.id);
+  assert.equal(brooklyn.sort.value, "default");
+  assert.equal(brooklyn.page.near(), "");
+  assert.match(brooklyn.page.under(), /about 3\d miles from Lakewood/);
 });
 
 test("newest first on this week's list: about a batch of new ads, all at the top", () => {

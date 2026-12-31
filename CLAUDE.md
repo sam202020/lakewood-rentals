@@ -873,13 +873,23 @@ normal; the header shows which type is on top. A listing without the value
 Only real places: description words that slip into a location ("KITCHENETTE. PRIVATE") are never kept (`geo.looks_like_description`), and a variant
 such as "Outside Brookwd 1" counts under its neighbourhood (Brookwood 1, through its `aka` in places.json) - never as "outside ..." of its own.
 
-## Default order is newest first (owner, 2026-11-26)
+## Default order is newest first (owner, 2026-11-26), and nearest first within a week (owner, 2026-12-31)
+
+**The order now** (`newestThenNearest`): this week's new ads, then list by list (`x._week`, the issue in the code; `weekOf` for a code
+whose issue does not read), and within one list **nearest first**: to the picked place or the visitor's location if there is one, else to
+the middle of Lakewood (`LAKEWOOD_CENTER`, the map's own middle). Ads with no pin come last in their list. Not by rent: 9 of the 25
+new ads of Dec. 30 give one. With a place picked, the Sort menu calls it "New, then nearest" (short: a phone cuts off more).
+`newestFirst` (batch, then list order) is still what settles ties, here and in every other sort.
+- **The visitor's own location** is asked for only when they want it: the target button by the search box, or **"Nearest to me"** in the Sort
+  menu (it was a greyed-out "Distance (pick a neighborhood first)"). Both sort by distance alone. It is never saved, sent or
+  counted. More than 25 miles from Lakewood (`FAR_AWAY`) it is not used, and the page says so. Refused, the order stays.
+
+How the codes tell an ad's age:
 
 An ad's code has two numbers that say when it was placed (`11TT81_1061:7`). **The digits before the underscore, letters left out
 (1181), are the issue of the paper**, up by exactly one with every list. **The number before the colon (1061) is the batch it was
 entered in** (`issueNumber`, a name from before this was understood): about twenty ads each, so a week's new ads sit in one to three
-batches. Both stay while the ad runs. The default order is newest batch first, list order within a batch, ads without a code last
-(`newestFirst`); ties in every other sort are newest first too (in nearest-first, listings at the same spot that name the picked
+batches. Both stay while the ad runs. `newestFirst` is newest batch first, list order within a batch, ads without a code last; ties in every other sort are newest first too (in nearest-first, listings at the same spot that name the picked
 place come before the others, then newest).
 - **Known:** an ad's id carries its type letters as printed, and the paper sometimes redraws them (`1A176_1056:1` became
   `1AA176_1056:1` when its box changed on Dec. 23). The id changes, so a visitor's note on that ad is left under "No longer listed".

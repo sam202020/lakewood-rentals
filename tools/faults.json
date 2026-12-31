@@ -5766,6 +5766,48 @@
    "name": "a search page's text tap is filed as a call",
    "old": "(text ? \"text: \" : \"call: \")",
    "new": "\"call: \""
+  },
+  {
+   "file": "site/search-core.js",
+   "name": "own order: new ads not first",
+   "old": "return (b._new ? 1 : 0) - (a._new ? 1 : 0) || (b._week || 0)",
+   "new": "return (b._week || 0)"
+  },
+  {
+   "file": "site/search-core.js",
+   "name": "own order: not list by list",
+   "old": "(b._week || 0) - (a._week || 0) ||\n",
+   "new": "\n"
+  },
+  {
+   "file": "site/search-core.js",
+   "name": "own order: by the middle of Lakewood though a place is picked",
+   "old": "var da = typeof a._dist === \"number\" ? a._dist : a._mid, db = typeof b._dist === \"number\" ? b._dist : b._mid;",
+   "new": "var da = a._mid, db = b._mid;"
+  },
+  {
+   "file": "site/search-core.js",
+   "name": "own order: an ad with no pin first",
+   "old": "pa !== pb ? (pa ? -1 : 1) : pa ? da - db",
+   "new": "pa !== pb ? (pa ? 1 : -1) : pa ? da - db"
+  },
+  {
+   "file": "site/search-core.js",
+   "name": "own order: an issue that reads too high is believed",
+   "old": "p !== null && p <= newest ? p : null",
+   "new": "p"
+  },
+  {
+   "file": "site/template.html",
+   "name": "nearest to me: the menu does not ask",
+   "old": "e.target.value = S.sort; locate(); return;",
+   "new": "return;"
+  },
+  {
+   "file": "site/template.html",
+   "name": "nearest to me: far away is no matter",
+   "old": "if (far > FAR_AWAY)",
+   "new": "if (false)"
   }
  ]
 }

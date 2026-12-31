@@ -443,6 +443,32 @@ var LakewoodSearch = (function () {
   /** Newest first: later batch first, then the list's own order; a listing without a code number goes last. */
   function newestFirst(a, b) { return (b._issue || 0) - (a._issue || 0) || a._i - b._i; }
 
+  // ---- the page's own order: the newest list first, and within one list nearest first (owner, 2026-12-31) ----
+  // Nearest to the picked place or the visitor's own location when there is one, else to the middle of Lakewood.
+  // Not by rent: about two new ads in three give none.
+  var LAKEWOOD_CENTER = [40.0979, -74.2179];
+  /** Which list each ad was placed for, higher is newer, as a function of the ad. The issue in its code; for a code whose issue
+   *  does not read (or reads higher than the newest one) the issue of the nearest batch before it; null when neither is known.
+   *  With no issue in the codes at all, the batch stands in for it. */
+  function weekOf(listings) {
+    var newest = highestShared(listings, paperIssue);
+    if (newest === null) return issueNumber;
+    function sound(x) { var p = paperIssue(x); return p !== null && p <= newest ? p : null; }
+    var known = listings.filter(function (x) { return sound(x) !== null; });
+    return function (x) {
+      var own = sound(x), b = issueNumber(x), best = null;
+      if (own !== null || b === null) return own;
+      known.forEach(function (k) { var kb = issueNumber(k); if (kb !== null && kb <= b && (best === null || kb > issueNumber(best))) best = k; });
+      return best && sound(best);
+    };
+  }
+  function newestThenNearest(a, b) {
+    var da = typeof a._dist === "number" ? a._dist : a._mid, db = typeof b._dist === "number" ? b._dist : b._mid;
+    var pa = typeof da === "number", pb = typeof db === "number";
+    return (b._new ? 1 : 0) - (a._new ? 1 : 0) || (b._week || 0) - (a._week || 0) ||
+      (pa !== pb ? (pa ? -1 : 1) : pa ? da - db : 0) || newestFirst(a, b);
+  }
+
   // ---- what the paper says with its type, not its words (parse.py row_marks) ----
   /** The kind of home, as a visitor reads it. The paper prints a skinny A for a basement apartment and a bold A for an
    *  apartment that is not one. `short` is for the table's narrow column. */
@@ -729,8 +755,10 @@ var LakewoodSearch = (function () {
       PHRASES.forEach(function (p) { if (sure.indexOf(p.text) !== -1) out._concepts[p.concept] = true; });
       return out;
     }
+    var week = weekOf(listings);
     listings.forEach(function (x, i) {
       x._i = i;
+      x._week = week(x);
       x._issue = issueNumber(x);
       // New by its code: in one of the batches this week's issue is in, and not placed for another issue of the paper.
       // An ad in those batches that still carries last week's issue is not new: on the lists of Nov. 25 to Dec. 23,
@@ -742,6 +770,7 @@ var LakewoodSearch = (function () {
                            : newest !== null && x._issue !== null && x._issue >= newest;
       // The build knows more than the code says: which ads were in the list before (listed.py). Its word goes first.
       x._new = typeof x.new_this_week === "boolean" ? x.new_this_week : byCode;
+      x._mid = hasCoords(x) ? distanceMiles(LAKEWOOD_CENTER[0], LAKEWOOD_CENTER[1], x.lat, x.lng) : null;
       x._baths = bathCount(x);
       x._vocab = vocab;
       // The words to search: the ad's own, and what else its We-pay cell names ("HOA"). The note under the number ("No
@@ -834,7 +863,7 @@ var LakewoodSearch = (function () {
     return i < 0 ? n : (i - first + n) % n;                       // anything else ("Other") goes last
   }
 
-  /** Sort rows in place by `mode` and return them. Modes: "default" (newest first), "distance", a column with a direction
+  /** Sort rows in place by `mode` and return them. Modes: "default" (newest list first, nearest first within it), "distance", a column with a direction
    *  ("price-asc", "beds-desc", "baths-desc", "loc" / "loc-desc"), or a type on top ("type-house"). Ties are newest first. */
   function sortRows(rows, mode) {
     var m = /^(price|beds|baths|loc)(?:-(asc|desc))?$/.exec(mode || ""), t = TYPE_MODES.indexOf(mode);
@@ -852,7 +881,7 @@ var LakewoodSearch = (function () {
         var d = typeof va === "string" ? va.localeCompare(vb, undefined, { numeric: true, sensitivity: "base" }) : va - vb;
         return (m[2] === "desc" ? -d : d) || newestFirst(a, b);
       }
-      return newestFirst(a, b);
+      return newestThenNearest(a, b);
     });
     return rows;
   }
@@ -1711,6 +1740,7 @@ var LakewoodSearch = (function () {
     groupByPoint: groupByPoint,
     pathMiles: pathMiles,
     originMiles: originMiles,
+    LAKEWOOD_CENTER: LAKEWOOD_CENTER,
     crossing: crossing,
     activeFilterCount: activeFilterCount,
     TAGRULES: TAGRULES,

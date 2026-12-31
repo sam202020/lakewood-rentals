@@ -1001,7 +1001,7 @@
           </div>
           <label class="sort">Sort
             <select id="sort" aria-label="Sort">
-              <option value="default">Newest first</option>
+              <option value="default" id="newOpt">Newest first</option>
               <option value="price-asc">Rent: low to high</option>
               <option value="price-desc">Rent: high to low</option>
               <option value="beds-desc">Most bedrooms</option>
@@ -1014,7 +1014,7 @@
               <option value="type-house">Houses on top</option>
               <option value="type-room">Rooms on top</option>
               <option value="type-townhouse">Townhouses on top</option>
-              <option value="distance" id="distOpt" disabled>Distance (pick a neighborhood first)</option>
+              <option value="distance" id="distOpt">Nearest to me (asks for your location)</option>
             </select>
           </label>
         </div>
@@ -1511,6 +1511,32 @@ var LakewoodSearch = (function () {
   /** Newest first: later batch first, then the list's own order; a listing without a code number goes last. */
   function newestFirst(a, b) { return (b._issue || 0) - (a._issue || 0) || a._i - b._i; }
 
+  // ---- the page's own order: the newest list first, and within one list nearest first (owner, 2026-12-31) ----
+  // Nearest to the picked place or the visitor's own location when there is one, else to the middle of Lakewood.
+  // Not by rent: about two new ads in three give none.
+  var LAKEWOOD_CENTER = [40.0979, -74.2179];
+  /** Which list each ad was placed for, higher is newer, as a function of the ad. The issue in its code; for a code whose issue
+   *  does not read (or reads higher than the newest one) the issue of the nearest batch before it; null when neither is known.
+   *  With no issue in the codes at all, the batch stands in for it. */
+  function weekOf(listings) {
+    var newest = highestShared(listings, paperIssue);
+    if (newest === null) return issueNumber;
+    function sound(x) { var p = paperIssue(x); return p !== null && p <= newest ? p : null; }
+    var known = listings.filter(function (x) { return sound(x) !== null; });
+    return function (x) {
+      var own = sound(x), b = issueNumber(x), best = null;
+      if (own !== null || b === null) return own;
+      known.forEach(function (k) { var kb = issueNumber(k); if (kb !== null && kb <= b && (best === null || kb > issueNumber(best))) best = k; });
+      return best && sound(best);
+    };
+  }
+  function newestThenNearest(a, b) {
+    var da = typeof a._dist === "number" ? a._dist : a._mid, db = typeof b._dist === "number" ? b._dist : b._mid;
+    var pa = typeof da === "number", pb = typeof db === "number";
+    return (b._new ? 1 : 0) - (a._new ? 1 : 0) || (b._week || 0) - (a._week || 0) ||
+      (pa !== pb ? (pa ? -1 : 1) : pa ? da - db : 0) || newestFirst(a, b);
+  }
+
   // ---- what the paper says with its type, not its words (parse.py row_marks) ----
   /** The kind of home, as a visitor reads it. The paper prints a skinny A for a basement apartment and a bold A for an
    *  apartment that is not one. `short` is for the table's narrow column. */
@@ -1797,8 +1823,10 @@ var LakewoodSearch = (function () {
       PHRASES.forEach(function (p) { if (sure.indexOf(p.text) !== -1) out._concepts[p.concept] = true; });
       return out;
     }
+    var week = weekOf(listings);
     listings.forEach(function (x, i) {
       x._i = i;
+      x._week = week(x);
       x._issue = issueNumber(x);
       // New by its code: in one of the batches this week's issue is in, and not placed for another issue of the paper.
       // An ad in those batches that still carries last week's issue is not new: on the lists of Nov. 25 to Dec. 23,
@@ -1810,6 +1838,7 @@ var LakewoodSearch = (function () {
                            : newest !== null && x._issue !== null && x._issue >= newest;
       // The build knows more than the code says: which ads were in the list before (listed.py). Its word goes first.
       x._new = typeof x.new_this_week === "boolean" ? x.new_this_week : byCode;
+      x._mid = hasCoords(x) ? distanceMiles(LAKEWOOD_CENTER[0], LAKEWOOD_CENTER[1], x.lat, x.lng) : null;
       x._baths = bathCount(x);
       x._vocab = vocab;
       // The words to search: the ad's own, and what else its We-pay cell names ("HOA"). The note under the number ("No
@@ -1902,7 +1931,7 @@ var LakewoodSearch = (function () {
     return i < 0 ? n : (i - first + n) % n;                       // anything else ("Other") goes last
   }
 
-  /** Sort rows in place by `mode` and return them. Modes: "default" (newest first), "distance", a column with a direction
+  /** Sort rows in place by `mode` and return them. Modes: "default" (newest list first, nearest first within it), "distance", a column with a direction
    *  ("price-asc", "beds-desc", "baths-desc", "loc" / "loc-desc"), or a type on top ("type-house"). Ties are newest first. */
   function sortRows(rows, mode) {
     var m = /^(price|beds|baths|loc)(?:-(asc|desc))?$/.exec(mode || ""), t = TYPE_MODES.indexOf(mode);
@@ -1920,7 +1949,7 @@ var LakewoodSearch = (function () {
         var d = typeof va === "string" ? va.localeCompare(vb, undefined, { numeric: true, sensitivity: "base" }) : va - vb;
         return (m[2] === "desc" ? -d : d) || newestFirst(a, b);
       }
-      return newestFirst(a, b);
+      return newestThenNearest(a, b);
     });
     return rows;
   }
@@ -2779,6 +2808,7 @@ var LakewoodSearch = (function () {
     groupByPoint: groupByPoint,
     pathMiles: pathMiles,
     originMiles: originMiles,
+    LAKEWOOD_CENTER: LAKEWOOD_CENTER,
     crossing: crossing,
     activeFilterCount: activeFilterCount,
     TAGRULES: TAGRULES,
@@ -3895,7 +3925,11 @@ if (typeof module !== "undefined" && module.exports) module.exports = LakewoodNo
   var age55Btn = document.getElementById("age55Btn");
   function setAge55(on) { S.age55 = on; age55Btn.setAttribute("aria-pressed", on ? "true" : "false"); render(); }
   age55Btn.onclick = function () { setAge55(!S.age55); };
-  document.getElementById("sort").onchange = function (e) { S.sort = e.target.value; render(); };
+  document.getElementById("sort").onchange = function (e) {
+    // "Nearest to me": with no place picked the browser is asked where the visitor is; until it answers the order stays
+    if (e.target.value === "distance" && !S.origin) { e.target.value = S.sort; locate(); return; }
+    S.sort = e.target.value; render();
+  };
 
   document.getElementById("reset").onclick = function () {
     var keepSort = S.sort;
@@ -3928,7 +3962,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = LakewoodNo
       nearChip = document.getElementById("nearChip"), nearLabel = document.getElementById("nearLabel"),
       nearRow = document.getElementById("nearRow"), nearStatus = document.getElementById("nearStatus"),
       withinWrap = document.getElementById("withinWrap"), withinSel = document.getElementById("withinSel"),
-      distOpt = document.getElementById("distOpt"), sortSel = document.getElementById("sort");
+      distOpt = document.getElementById("distOpt"), newOpt = document.getElementById("newOpt"), sortSel = document.getElementById("sort");
   var items = [], active = -1;
   // Phones have room for fewer words in the box.
   function setPlaceholder() {
@@ -4064,12 +4098,14 @@ if (typeof module !== "undefined" && module.exports) module.exports = LakewoodNo
     S.origin = origin; if (typeof mapOrigin === "function") mapOrigin(origin, label);
     var on = !!origin;
     nearChip.hidden = !on || !!(origin && origin.preview); nearLabel.textContent = on ? label : "";
-    withinWrap.hidden = !on; distOpt.disabled = !on;
-    distOpt.textContent = on ? "Distance: nearest first" : "Distance (pick a neighborhood first)";
+    withinWrap.hidden = !on;
+    distOpt.textContent = on ? "Distance: nearest first" : "Nearest to me (asks for your location)";
+    newOpt.textContent = on ? "New, then nearest" : "Newest first";
     if (on) { S.sort = "distance"; sortSel.value = "distance"; }
     else { S.maxMiles = 0; withinSel.value = "0"; if (S.sort === "distance") { S.sort = "default"; sortSel.value = "default"; } }
     nearStatus.textContent = on
       ? (origin.paths ? "Nearest first \u00b7 distances are to the closest point on the street"
+                      : origin.me ? "Distances are from where you are now \u00b7 your location is not saved"
                       : origin.shul ? "Nearest first \u00b7 distances are to the shul"
                       : "Nearest first \u00b7 distances are to the middle of each neighborhood") : "";
     nearRow.hidden = !on;
@@ -4134,16 +4170,22 @@ if (typeof module !== "undefined" && module.exports) module.exports = LakewoodNo
   });
   document.getElementById("nearClear").onclick = function () { setOrigin(null); q.focus(); };
   withinSel.onchange = function () { S.maxMiles = +withinSel.value; render(); };
-  document.getElementById("locateBtn").onclick = function () {
+  // The visitor's own location, only when they ask for it (the button, or "Nearest to me" in the Sort menu); the browser
+  // asks them too. It is used on this page and kept nowhere. From far away "nearest" says nothing about where to live.
+  var FAR_AWAY = 25;                                              // miles from the middle of Lakewood
+  function locate() {
     if (!navigator.geolocation) { say("Your browser can\u2019t share a location. Pick a neighborhood instead."); return; }
     say("Finding your location\u2026");
     navigator.geolocation.getCurrentPosition(function (pos) {
+      var at = pos.coords, mid = LakewoodSearch.LAKEWOOD_CENTER, far = LakewoodSearch.distanceMiles(mid[0], mid[1], at.latitude, at.longitude);
+      if (far > FAR_AWAY) { say("You are about " + Math.round(far) + " miles from Lakewood, so your location can\u2019t sort this list. Pick a neighborhood instead."); return; }
       q.value = ""; S.q = ""; closeSugg();
-      setOrigin({ lat: pos.coords.latitude, lng: pos.coords.longitude }, "your location");
+      setOrigin({ lat: at.latitude, lng: at.longitude, me: true }, "your location");
     }, function () {
       say("Couldn\u2019t get your location (blocked or unavailable). Pick a neighborhood instead.");
     }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
-  };
+  }
+  document.getElementById("locateBtn").onclick = locate;
 
 
   // ---- computer layout: filter drop-downs under the search box ----
@@ -4483,7 +4525,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = LakewoodNo
   var MAP = null, pinLayer = null, originLayer = null, areaCircle = null, streetLayer = null, labelLayer = null;
   var pins = [], selectedId = null, lastFitKey = null, canvas = null, touched = false, lastGroups = null;
   var resultsEl = document.getElementById("results"), mapPane = document.getElementById("mappane");
-  var LAKEWOOD_CENTER = [40.0979, -74.2179];
+  var LAKEWOOD_CENTER = LakewoodSearch.LAKEWOOD_CENTER;
 
   function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
 
