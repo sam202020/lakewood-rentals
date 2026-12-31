@@ -2734,7 +2734,70 @@
   "note": "Printed 'Wilson / Yesodei Ct.' (the spellings with Ave. or Avenue, in either order, find this point too): a brand-new townhouse among the 18 built between Wilson Avenue and Yesodei Court (Planning Board file SD 2605, Block 821; see 'wilson avenue'). APPROXIMATE: the centre of the 18 homes, worked out from the state parcel outline and the approved plan (every home is within about 225 ft of it); which of the 18 is advertised is not known. Google Maps, checked 2026-12-16: no Wilson Avenue, woods in the satellite picture; the nearest address it knows, 136 Yesodei Ct (one of the 18, 'not precise'), is at 40.0677014,-74.2015303, 0.02 mi from this point. Not a suggestion of its own: the drop-down offers Wilson Avenue and Yesodei Court.",
   "aka": [
    "Wilson Ave / Yesodei Ct",
-   "Wilson Avenue / Yesodei Court"
+   "Wilson Avenue / Yesodei Court",
+   "Wilson / Yesodei"
   ]
+ },
+ "royal grove": {
+  "name": "Royal Grove",
+  "lat": 40.0965,
+  "lng": -74.31301,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-31: neighbourhood 'Royal Grove', Jackson (40.0964963,-74.3130082); its shul, Khal Shaarei Ish - Royal Grove, 518 E Veterans Hwy, is 0.4 mi south. Dec. 30, 2026 list printed 'Royal Grove Jksn.', 'Short walk to Royal Grove Shul'.",
+  "aka": [
+   "Royal Grove Jackson"
+  ]
+ },
+ "melissa lee drive": {
+  "name": "Melissa Lee Drive",
+  "lat": 40.08598,
+  "lng": -74.28439,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-31: Melissa Lee Dr, Jackson Township 08527 (40.0859806,-74.284393). Dec. 30, 2026 list printed 'Melissa Lee/Jksn.'. A street: offered from streets.json (its whole line), so this saved point is not a suggestion of its own.",
+  "aka": [
+   "Melissa Lee",
+   "Melissa Lee Dr",
+   "Melissa Lee Jackson"
+  ],
+  "hide": true
+ },
+ "pearl laurel": {
+  "name": "Pearl Street & Laurel Avenue",
+  "lat": 40.08984,
+  "lng": -74.20439,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-31: intersection 'Laurel Ave & Pearl St', Lakewood 08701 (40.0898366,-74.204394). Dec. 30, 2026 list printed 'Pearl/Laurel'. Hidden: offered as a place it took over the typed street names (\"pearl street\", \"w county line\"); it pins the listing and gives its title.",
+  "aka": [
+   "Pearl St / Laurel Ave"
+  ],
+  "hide": true
+ },
+ "princeton 8th": {
+  "name": "Princeton Avenue & 8th Street",
+  "lat": 40.09872,
+  "lng": -74.20926,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-31: intersection 'Princeton Ave & 8th St', Lakewood 08701 (40.0987241,-74.2092581). Dec. 30, 2026 list printed 'Princeton & 8th'."
+ },
+ "park 7th": {
+  "name": "Park Avenue & East 7th Street",
+  "lat": 40.09817,
+  "lng": -74.20533,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-31: intersection 'E 7th St & Park Ave', Lakewood 08701 (40.0981706,-74.205334), what Google gives for 'Park Ave & 7th St'. Owner: 7th Street is west of the tracks, E 7th runs east from Park Ave. Dec. 30, 2026 list printed 'Park & 7th' and 'Park & 7th/Ridge'.",
+  "aka": [
+   "Park & E.7th"
+  ]
+ },
+ "county ln hope": {
+  "name": "County Line Road & Hope Chapel Road",
+  "lat": 40.11083,
+  "lng": -74.23916,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-31: intersection 'Hope Chapel Rd & W County Line Rd', Lakewood 08701 (40.1108345,-74.2391609), the only place the two roads meet. Dec. 30, 2026 list printed 'County Ln./Hope' and 'W. Cnty. Ln./Hope'. Hidden: offered as a place it took over the typed street names (\"pearl street\", \"w county line\"); it pins the listing and gives its title.",
+  "aka": [
+   "W. County Ln. / Hope"
+  ],
+  "hide": true
  }
 }

@@ -57,3 +57,5 @@ environment learning environ-ment environments
 optionally approximately stainless steel washer dryer separate bedroom bedrooms basement backyard apartment apartments
 # Dec. 23, 2026 list
 soundproof soundproofed soundproofing soundprf discount comfortable restrictions providence chassidishe
+# Dec. 30, 2026 list ("begining" is how an ad spells it: a word that is known is not split)
+upstairs downstairs nearby lakewood whitesville surrounded begining

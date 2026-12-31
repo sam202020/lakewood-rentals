@@ -5,17 +5,17 @@
   "lastmod": "2026-12-30"
  },
  "choson-kallah/": {
-  "hash": "a549f07c6bc79832",
+  "hash": "b0d4a7b2a4e8a839",
   "kind": "topic",
   "lastmod": "2026-12-30"
  },
  "furnished/": {
-  "hash": "bbb28f915dbd8be0",
+  "hash": "138cc693df0ee4a9",
   "kind": "topic",
   "lastmod": "2026-12-30"
  },
  "neighborhoods/": {
-  "hash": "7f46b4e823d7941a",
+  "hash": "0d5d36d16cac00da",
   "kind": "index",
   "lastmod": "2026-12-30"
  },
@@ -182,7 +182,7 @@
   "town": "Jackson"
  },
  "neighborhoods/heritage-point/": {
-  "hash": "5531e6f2bbc71f06",
+  "hash": "6c3c3a7f96fed32e",
   "kind": "area",
   "lastmod": "2026-12-30",
   "lat": 40.14523,
@@ -191,7 +191,7 @@
   "town": "Howell"
  },
  "neighborhoods/hope/": {
-  "hash": "53cb383d9a481a62",
+  "hash": "fc43dffd669de455",
   "kind": "area",
   "lastmod": "2026-12-30",
   "lat": 40.10374,
@@ -200,7 +200,7 @@
   "town": "Lakewood"
  },
  "neighborhoods/howell/": {
-  "hash": "390122d83e46f17d",
+  "hash": "39aa47ac41cab51f",
   "kind": "town",
   "lastmod": "2026-12-30",
   "lat": 40.15,
@@ -209,7 +209,7 @@
   "town": "Howell"
  },
  "neighborhoods/jackson-21/": {
-  "hash": "efeea6dc7f70674b",
+  "hash": "2221eb50a4be6788",
   "kind": "area",
   "lastmod": "2026-12-30",
   "lat": 40.1353,
@@ -218,7 +218,7 @@
   "town": "Jackson"
  },
  "neighborhoods/jackson/": {
-  "hash": "f7ca9ed7d8b7cdc8",
+  "hash": "c0a42bb5885db760",
   "kind": "town",
   "lastmod": "2026-12-30",
   "lat": 40.1,
@@ -254,9 +254,9 @@
   "town": "Lakewood"
  },
  "neighborhoods/miller/": {
-  "hash": "2179015b86a4621b",
+  "hash": "7c562eb14e3de2cf",
   "kind": "area",
-  "lastmod": "2026-12-23",
+  "lastmod": "2026-12-30",
   "lat": 40.09714,
   "lng": -74.24621,
   "name": "Miller",
@@ -353,7 +353,7 @@
   "town": "Howell"
  },
  "neighborhoods/ridge/": {
-  "hash": "8ea03470275ce874",
+  "hash": "294daba8f3bd28e9",
   "kind": "area",
   "lastmod": "2026-12-30",
   "lat": 40.09788,
@@ -362,7 +362,7 @@
   "town": "Lakewood"
  },
  "neighborhoods/robin-estates/": {
-  "hash": "1ffd35bb68d81a32",
+  "hash": "73709cbc80553c95",
   "kind": "area",
   "lastmod": "2026-12-30",
   "lat": 40.11989,
@@ -425,7 +425,7 @@
   "town": "Jackson"
  },
  "neighborhoods/toms-river/": {
-  "hash": "efb6bec82641968f",
+  "hash": "f33a58044e1863aa",
   "kind": "town",
   "lastmod": "2026-12-30",
   "lat": 39.98,
@@ -452,7 +452,7 @@
   "town": "Lakewood"
  },
  "neighborhoods/westgate/": {
-  "hash": "d2518482f4987b82",
+  "hash": "ce7924e7f5347188",
   "kind": "area",
   "lastmod": "2026-12-30",
   "lat": 40.08734,
@@ -466,7 +466,7 @@
   "lastmod": "2026-12-30"
  },
  "short-term/": {
-  "hash": "25ae1502b8ef965d",
+  "hash": "07ac8285f7c055c0",
   "kind": "topic",
   "lastmod": "2026-12-30"
  }

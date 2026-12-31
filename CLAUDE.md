@@ -237,6 +237,12 @@ uses it. It needs only `page.chars`, `page.rects` and `page.curves`, so tests ru
   banner's words** (`clean_comment`: a web or e-mail address, "Visit us", "Luxury Living", and "CALL OR TEXT" in the banner's
   capitals only: cut at those words in any case, an ad's own "Call or text 347-..." lost that sentence and all after it). An
   address that begins with "www." is cut too where its full stops got their spaces back ("www. name. com").
+- **The rent cell** (`read_rent`, 2026-12-31): a rent can be printed by the week, "500/wk" (published as $500 a month on Dec. 30: only the
+  word "week" was known). With both rents ("700/wk" over "1750/Mo") `rent` is the month's and `rent_week` the week's, shown as the tag
+  "Or $700 a week". A word in the cell beside a figure that is not in `RENT_WORDS` is a build `WARN`: a unit nobody knew must not pass
+  in silence again. "Flexible" and "Unfurnished" (under $3,900 on an ad offered both ways) are known and not shown.
+- **An ad can be printed twice in the same spot** ("Newly Newly renovated, renovated,"): `_printed_once` reads each word of the
+  description once per place.
 - **The We-pay cell holds the legend's letters, or now and then a word** (`read_wepay`). G, E, W, H count only when the cell holds
   nothing else. "HOA" (the Fairways house, Dec. 16 and 23) was read letter by letter as H, so the page said the landlord pays the
   heat. A word that `WEPAY_ALSO` names is stored in `landlord_pays_also` (["HOA"]) and shown after the utilities: "HOA included"
@@ -1081,6 +1087,12 @@ Ask the owner before acting on any of these.
   Google's Cabinfield Cir. "Wilson" is Wilson Avenue, by Yesodei Court (see its section). **Not settled:** "Off Massachusetts" with "Payne
   Avenue (the Loop)" in the description is pinned at the middle of Massachusetts Avenue, 1.2 mi south of Payne Avenue (the pin uses
   the printed location only).
+- **Dec. 30 list (worked through 2026-12-31, all 220 rows read against the PDF, each place checked on Google Maps):** saved Royal Grove
+  and Melissa Lee Drive (Jackson) and the corners Pearl & Laurel, Princeton & 8th, Park & E. 7th and County Line & Hope Chapel (the only
+  place those two roads meet, so "W. County Ln. / Hope" is the same corner). Spelled out in `parse.py`: "Belz Shl. 2" is Belz Shlav Beis,
+  "Vine Pk." is Vine Park. **Not settled: "Oakley Hills" (Jackson)**: Google Maps has no such place, so the ad is only pinned as
+  "Jackson" and the build keeps warning. Ask the owner, then save it. The run had published two rents wrong with no warning
+  (see "The rent cell").
 - **A corner the street data cannot find:** OpenStreetMap names the block of 9th Street at Princeton plain "9th Street", so "Princeton & E.9th"
   matches no crossing. Its `places.json` entry is `"list_only": true` with the printed text as `aka`: it puts the listing in the Street list
   and is never a typed suggestion (the same flag the 55+ row uses).

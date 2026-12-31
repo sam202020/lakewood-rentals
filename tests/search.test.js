@@ -4461,3 +4461,11 @@ test("my notes: signed in with nothing saved, the box says who is signed in and 
   const outside = box({});
   assert.match(outside, /Saved notes on another device/); assert.doesNotMatch(outside, /Signed in as|data-n="out"/);
 });
+
+test("an ad with a weekly and a monthly rent shows the month's, with the week's as a tag", () => {
+  const [both, week, month] = S.enrich([L({ id: "both", rent: 1750, rent_display: "$1,750/mo", rent_week: 700 }),
+    L({ id: "week", rent: null, rent_display: "$500/week" }), L({ id: "month", rent: 1750, rent_display: "$1,750/mo" })]);
+  const tags = (x) => x._tags.map((t) => t[0]).filter((t) => /week/.test(t));
+  assert.deepEqual([tags(both), tags(week), tags(month)], [["Or $700 a week"], [], []]);
+  assert.equal(S.rentLabel(week), "$500/wk");
+});

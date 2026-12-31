@@ -5700,6 +5700,42 @@
    "name": "a street claims the streets of its first word",
    "old": "if place and _street_word(place[\"name\"]) not in (None, _street_word(s[0])):",
    "new": "if False:"
+  },
+  {
+   "file": "parse.py",
+   "name": "a rent printed /wk is a month's",
+   "old": "weekly = bool(re.search(r\"week|wk\", text, re.I))",
+   "new": "weekly = bool(re.search(r\"week\", text, re.I))"
+  },
+  {
+   "file": "parse.py",
+   "name": "an ad with two rents shows the first",
+   "old": "if len(figures) > 1 and weekly and",
+   "new": "if False and"
+  },
+  {
+   "file": "parse.py",
+   "name": "an ad set twice is read twice",
+   "old": "if w[\"x0\"] >= COMMENTS_X - 2 and spot in seen:",
+   "new": "if False:"
+  },
+  {
+   "file": "parse.py",
+   "name": "an unknown word in the rent cell is not reported",
+   "old": "if rent_odd and (rent_num or rent_week):",
+   "new": "if False:"
+  },
+  {
+   "file": "parse.py",
+   "name": "a real word that ends in a glued one is broken",
+   "old": "return word if word.lower() in segment.vocabulary() else",
+   "new": "return"
+  },
+  {
+   "file": "site/search-core.js",
+   "name": "the weekly rent beside a monthly one is not shown",
+   "old": "if (x.rent != null && x.rent_week)",
+   "new": "if (false)"
   }
  ]
 }

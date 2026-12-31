@@ -1560,5 +1560,50 @@ class EveryWordOfTheParsersLists(unittest.TestCase):
         self.assertNotIn("texts", x)
 
 
+class Dec30Rows(unittest.TestCase):
+    """Rows of the Dec. 30, 2026 list that were published wrong for a day; what they say was read in the PDF itself."""
+
+    def test_a_rent_a_week_is_not_shown_as_a_months(self):
+        x = listing_of("rent_a_week")                                   # printed "500/wk"
+        self.assertEqual((x["rent"], x["rent_display"], x["rent_period"]), (None, "$500/week", "week"))
+        self.assertNotIn("rent_week", x)
+
+    def test_an_ad_with_a_weekly_and_a_monthly_rent_keeps_both(self):
+        x = listing_of("rent_week_and_month")                           # "700/wk" over "1750/Mo"
+        self.assertEqual((x["rent"], x["rent_display"], x["rent_period"], x["rent_week"]), (1750, "$1,750/mo", "month", 700))
+
+    def test_how_a_rent_cell_is_read(self):
+        for cell, want in (("3500NEG.", (3500, None)), ("500/wk", (None, 500)), ("600week", (None, 600)), ("450perweekNEG.", (None, 450)),
+                           ("1750/Mo700/wk", (1750, 700)), ("700/week1,750/month", (1750, 700)), ("1300/mo", (1300, None)),
+                           ("(cid:2)", (None, None)), ("", (None, None)), ("Flexible", (None, None))):
+            month, week, odd = P.read_rent(cell)
+            self.assertEqual(((month, week), odd), (want, []), cell)
+
+    def test_a_rent_cell_with_words_nobody_has_looked_at_is_reported(self):
+        self.assertEqual(P.read_rent("150/night")[2], ["night"])
+        page = PdfPage("rent_a_week")
+        next(w for w in page._words if w["text"] == "/wk")["text"] = "/night"
+        del P.ODD[:]
+        self.assertEqual(len(P._parse_page_by_cells(page, page.cells, 1)), 1)
+        self.assertEqual(len(P.ODD), 1)
+        self.assertIn("500/night", P.ODD[0][1])
+
+    def test_an_ad_set_twice_in_the_same_spot_is_read_once(self):
+        self.assertEqual(listing_of("set_twice")["comments"], "Newly renovated, 2000 square feet right near R\u2019 Jacobovits\u2019s Shul.")
+
+    def test_a_word_printed_twice_in_two_places_stays(self):
+        self.assertEqual(len(P._printed_once(words(("very", 400, 10), ("very", 420, 10), ("very", 400, 17)))), 3)
+
+    def test_whole_words_are_not_broken(self):
+        for raw, want in (("Beautiful new upgraded townhouse.", "Beautiful new upgraded townhouse."), ("Westgate upstairs unit.", "Westgate upstairs unit."),
+                          ("Finished basement. 4 shuls nearby.", "Finished basement. 4 shuls nearby."), ("Finished attic. (Lakewood)", "Finished attic. (Lakewood)"),
+                          ("Beautiful condition ,built in sukkah porch.", "Beautiful condition, built in sukkah porch.")):
+            self.assertEqual(P.clean_comment(raw), want)
+
+    def test_locations(self):
+        for raw, want in (("BelzShl.2/VinePk.", "Belz Shlav Beis / Vine Park"), ("OakleyHillsJacksn", "Oakley Hills, Jackson")):
+            self.assertEqual(P.clean_loc(raw)[0], want)
+
+
 if __name__ == "__main__":
     unittest.main()

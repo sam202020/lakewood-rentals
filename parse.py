@@ -94,6 +94,7 @@ PLACE_NAMES = [
     (r"heart\s*of\s*ridge",                                 "Heart of Ridge"),
     (r"bent\s*hook\.?(?:\s*[,/]?\s*(?:t\.?\s?r\.?|toms\s*river))?",   "Bent Hook, Toms River"),
     (r"belz\s*shlav\s*(?:alef|aleph)",                       "Belz Shlav Aleph"),
+    (r"belz\s*shl\.?\s*2",                                  "Belz Shlav Beis"),     # "Belz Shl. 2/Vine Pk.", Dec. 30, 2026 list
     # PLP = Pine Lake Park, a community in Manchester Township.
     # Always shown with its township, whether or not the PDF says "Manchester".
     (r"(?:plp|pine\s*lake\s*park)(?:\s*[/,]?\s*manch(?:ester|\.))?", "Pine Lake Park, Manchester"),
@@ -124,6 +125,9 @@ ABBREVIATIONS = [
     (r"\bNew\s+Cent\.(?=\s|/|,|$)",       "New Central", re.I),    # "Central / New Cent.", Dec. 23, 2026 list
     (r"\bAv\.(?=\s|/|,|$)",              "Ave.",       0),        # "Carlton / Central Av."
     (r"\bJcksn\.?(?=\s|/|,|$)",          "Jackson",    re.I),     # "Robin Estate Jcksn."
+    (r"\bVine\s+Pk\.?(?=\s|/|,|$)",      "Vine Park",  re.I),     # Dec. 30, 2026 list
+    # Google Maps has no Oakley Hills; until the owner says where it is, the town is read apart, so the ad is in Jackson's list
+    (r"\bOakley\s+Hills\s+Jacksn\.?$",   "Oakley Hills, Jackson", re.I),
     # a misprint in the PDF (owner, 2026-12-09): the street is Clearstream Road in Jackson
     (r"\bClearsteam\b",                 "Clearstream", re.I),
     # the PDF glues "off" to the name before it ("Danieloff Marc Dr." is "Daniel off Marc Dr."); 5+ letters first, so
@@ -199,6 +203,12 @@ DESCRIPTION_TYPOS = [
 ]
 
 
+def _unglue(m):
+    """"newkitchen" -> "new kitchen", but a real word that ends in one of the glued words ("townhouse") stays whole."""
+    word = m.group(1) + m.group(2)
+    return word if word.lower() in segment.vocabulary() else m.group(1) + " " + m.group(2)
+
+
 def clean_comment(s, cut=True):
     """An ad's text as the page prints it. `cut=False` leaves out the two cuts at the end (where a display ad bled in, and
     the length), for reading what the words say of the ad's own number."""
@@ -219,13 +229,14 @@ def clean_comment(s, cut=True):
     s = re.sub(r"(?<=[A-Za-z]{2}[.,;:])(?=[A-Za-z0-9])", " ", s)   # "Av.imm." -> "Av. imm."
     s = abbrev.expand(s)                                      # "Av. imm." -> "Available immediately" (Masa U'Matan charges by the word)
     for w in _GLUE:
-        s = re.sub(r"(?<=[a-z])(" + w + r")\b", r" \1", s, flags=re.I)
+        s = re.sub(r"\b([A-Za-z]*[a-z])(" + w + r")\b", _unglue, s, flags=re.I)
     s = re.sub(r"\bun furnished\b", "unfurnished", s, flags=re.I)
     for wrong, right in DESCRIPTION_TYPOS:
         s = re.sub(wrong, right, s)
     s = re.sub(r"\s*&\s*", " & ", s)
     s = re.sub(r"\s+", " ", s).strip()
     s = re.sub(r"\s+([.,;:])", r"\1", s)
+    s = re.sub(r"(?<=[A-Za-z]),(?=[A-Za-z])", ", ", s)        # "condition ,built in" -> "condition, built in"
     if not cut:
         return s
     # Cut where a neighbouring display ad has bled into the text. (By now a space follows every full stop: "www. name. com".)
@@ -756,12 +767,49 @@ def row_marks(page, cells):
     return out
 
 
+RENT_FIGURE = re.compile(r"(\d[\d,]{2,5})(?:\W*(?:per|a)?\W*(week|wk|mo))?", re.I)
+RENT_WORDS = ("neg", "week", "wk", "weekly", "mo", "month", "monthly", "per", "free",
+              "flexible", "unfurnished")      # the last two have been looked at: the page does not show them
+
+
+def read_rent(text):
+    """The rent cell -> (rent a month, rent a week, words nobody has looked at yet). "500/wk" is a rent a week; "700/wk
+    1750/Mo" (Dec. 30, 2026 list) gives both. A figure with no unit is a month's rent, unless the cell says week."""
+    month = week = None
+    weekly = bool(re.search(r"week|wk", text, re.I))
+    figures = [(int(n.replace(",", "")), unit.lower()) for n, unit in RENT_FIGURE.findall(text)]
+    if len(figures) > 1 and weekly and any(u == "mo" for _, u in figures):
+        month = next(n for n, u in figures if u == "mo")
+        week = next((n for n, u in figures if u in ("week", "wk")), None)
+    elif figures and weekly:
+        week = figures[0][0]
+    elif figures:
+        month = figures[0][0]
+    odd = [w for w in re.findall(r"[A-Za-z]{2,}", re.sub(r"\(cid:\d+\)", " ", text))
+           if not re.fullmatch("(?:" + "|".join(RENT_WORDS) + ")+", w, re.I)]        # "NEG" and the unit may be glued together
+    return month, week, odd
+
+
+def _printed_once(words):
+    """The description's words, each once: the paper sometimes sets a whole ad twice in the same spot ("Newly Newly
+    renovated, renovated,", Dec. 30, 2026 list), which the eye reads as one."""
+    seen, out = set(), []
+    for w in words:
+        spot = (w["text"], round(w["x0"], 1), round(w["top"], 1))
+        if w["x0"] >= COMMENTS_X - 2 and spot in seen:
+            continue
+        seen.add(spot)
+        out.append(w)
+    return out
+
+
 def parse_row(words, page_no=0, row_no=0, marks=None):
     """One listing from the words lying inside its row. `words` are pdfplumber word dicts
     (text, x0, x1, top, bottom); `marks` is the row's dict from row_marks, when the page's fonts were read.
     Returns a listing dict, or None if it is not a listing."""
     if any(w["text"] in ("Telephone", "Location") for w in words):
         return None                                           # header row
+    words = _printed_once(words)
     marks = marks or {}
     code, type_letters, br_extra, bed_tail = "", "", "", ""
     cols = {k: [] for k in ("br", "baths", "loc", "rent", "wepay", "hud", "phone", "comments")}
@@ -858,11 +906,7 @@ def parse_row(words, page_no=0, row_no=0, marks=None):
     # rent
     rent_txt = "".join(w["text"] for w in sorted(cols["rent"], key=lambda w: (round(w["top"]), w["x0"])))
     call_to_discuss = any("(cid" in w["text"] for w in cols["rent"])
-    rent_num = None
-    mnum = re.search(r"\d[\d,]{2,5}", rent_txt)
-    if mnum:
-        rent_num = int(mnum.group().replace(",", ""))
-    weekly = bool(re.search(r"week", rent_txt, re.I))
+    rent_num, rent_week, rent_odd = read_rent(rent_txt)
     free = any(re.match(r"FREE", w["text"]) for w in phone_chunks) or bool(re.search(r"FREE", rent_txt))
     negotiable = bool(re.search(r"NEG", rent_txt, re.I))
     wepay, pays_also, wepay_word = read_wepay("".join(w["text"] for w in cols["wepay"]))
@@ -905,6 +949,9 @@ def parse_row(words, page_no=0, row_no=0, marks=None):
     cell, odd, half_baths = (read_bedrooms(marks["bedrooms"]) if marks.get("bedrooms") else None), [], 0
     if marks.get("bedrooms") and cell is None:
         odd.append(f"the bedrooms cell reads {' '.join(marks['bedrooms'])!r}")
+    if rent_odd and (rent_num or rent_week):
+        odd.append(f"the rent cell reads {rent_txt!r}: check that the page's rent is right (then add the word to "
+                   "parse.RENT_WORDS, or teach read_rent what it means)")
     if wepay_word:
         odd.append(f"the We-pay cell says {wepay_word!r}, which is none of the legend's letters, so it is not shown (if the "
                    "landlord pays it, add the word to parse.WEPAY_ALSO)")
@@ -926,13 +973,13 @@ def parse_row(words, page_no=0, row_no=0, marks=None):
         phones = find_phones(re.sub(r"\s+", "", " ".join(w["text"] for w in cols["comments"])))
     if not (type_letters or br or baths):
         return None                                           # an ad banner, not a listing
-    if free and not rent_num:
+    if free and not rent_num and not rent_week:
         return None                                           # "FREE": a charity ad (owner: not a rental)
     if not loc and not comments and not phones:
         return None
     umap = {"G": "Gas", "E": "Electric", "W": "Water", "H": "Heat"}
-    rent_display = (f"${rent_num:,}/week" if weekly and rent_num else
-                    f"${rent_num:,}/mo" if rent_num else
+    rent_display = (f"${rent_num:,}/mo" if rent_num else
+                    f"${rent_week:,}/week" if rent_week else
                     "Call to discuss" if call_to_discuss else "Contact for rent")
     if prefix is not None and code and type_letters and not CODE_RE.match(code):
         code = prefix["text"] + type_letters + code                 # "1" + "HH" + "096_902:17"
@@ -948,8 +995,8 @@ def parse_row(words, page_no=0, row_no=0, marks=None):
         "bedrooms_num": br_num,
         "baths": baths,
         "location": loc,
-        "rent": None if weekly else rent_num,
-        "rent_period": "week" if weekly and rent_num else "month",
+        "rent": rent_num,
+        "rent_period": "week" if rent_week and not rent_num else "month",
         "negotiable": negotiable,
         "rent_display": rent_display,
         "landlord_pays": wepay,
@@ -957,6 +1004,8 @@ def parse_row(words, page_no=0, row_no=0, marks=None):
         "furnished": says_furnished(comments),
         "comments": comments,
     }
+    if rent_num and rent_week:
+        x["rent_week"] = rent_week                   # "700/wk 1750/Mo": the page shows the month's rent, and this beside it
     if pays_also:
         x["landlord_pays_also"] = pays_also          # "HOA" in the We-pay cell: not one of the four utilities
     # ---- what the page's fonts and drawings add (row_marks) ----

@@ -630,6 +630,46 @@ class Dec9ListPlaces(unittest.TestCase):
         # "Wilson / Yesodei Ct." was unknown here until 2026-12-16: see WilsonAvenue below
 
 
+class Dec30ListPlaces(unittest.TestCase):
+    """Names first printed in the Dec. 30, 2026 list, each checked on Google Maps on 2026-12-31."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.places = geo.load_places()
+
+    def test_new_places(self):
+        for printed, lat, lng in (("Royal Grove Jackson", 40.0965, -74.31301), ("Melissa Lee / Jackson", 40.08598, -74.28439),
+                                  ("Pearl / Laurel", 40.08984, -74.20439), ("Princeton & 8th", 40.09872, -74.20926),
+                                  ("Park & 7th", 40.09817, -74.20533), ("County Ln. / Hope", 40.11083, -74.23916),
+                                  ("W. County Ln. / Hope", 40.11083, -74.23916), ("Wilson / Yesodei", 40.06787, -74.2018)):
+            g = geo.resolve(printed, self.places)
+            self.assertEqual((g["unknown"], g["spread"]), ([], 0), printed)
+            self.assertLess(geo.haversine_miles(g["lat"], g["lng"], lat, lng), 0.02, printed)
+
+    def test_a_corner_does_not_take_over_its_streets_names(self):
+        """Offered as places, these two were what typing "pearl street" and "w county line" found (seen 2026-12-31)."""
+        names = [p["name"] for p in geo.picker_entries(self.places)]
+        for corner in ("Pearl Street & Laurel Avenue", "County Line Road & Hope Chapel Road"):
+            self.assertNotIn(corner, names)
+        self.assertIn("Royal Grove", names)
+
+    def test_belz_shlav_2_and_vine_park(self):
+        self.assertEqual(geo.resolve("Belz Shlav Beis / Vine Park", self.places)["unknown"], [])
+
+    def test_a_name_google_does_not_have_is_only_put_in_its_town(self):
+        g = geo.resolve("Oakley Hills, Jackson", self.places)
+        if "oakley hills" not in self.places:                    # until the owner says where it is
+            self.assertEqual((g["precision"], g["unknown"]), ("town", ["oakley hills"]))
+
+    def test_titles(self):
+        index = geo.load_street_index()
+        for printed, title in (("Princeton & 8th", "Princeton Avenue & 8th Street, Lakewood"), ("Melissa Lee / Jackson", "Melissa Lee Drive, Jackson"),
+                               ("Pearl / Laurel", "Pearl Street & Laurel Avenue, Lakewood"),
+                               ("County Ln. / Hope", "County Line Road & Hope Chapel Road, Lakewood"),
+                               ("Park & 7th", "Park Avenue & East 7th Street, Lakewood")):
+            self.assertEqual(geo.standard_location(printed, "", self.places, index)[0], title, printed)
+
+
 if __name__ == "__main__":
     unittest.main()
 

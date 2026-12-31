@@ -769,6 +769,7 @@ var LakewoodSearch = (function () {
         if (r[1].test(x.comments || "")) x._tags.push([r[0], r[2]]);
       });
       if (x.den) x._tags.push(["Den", false]);                     // the bedrooms cell says "2+ DEN"
+      if (x.rent != null && x.rent_week) x._tags.push(["Or $" + x.rent_week.toLocaleString("en-US") + " a week", false]);   // "700/wk 1750/Mo"
     });
     return listings;
   }

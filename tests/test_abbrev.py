@@ -191,5 +191,17 @@ class InTheParser(unittest.TestCase):
         self.assertGreater(len(P.clean_comment(raw)), 300)
 
 
+class Dec30List(unittest.TestCase):
+    def test_shorthand_first_met_in_the_dec_30_list(self):
+        for raw, want in (("Upgr. SP. Min. 1 yr lease.", "Upgraded SP. Minimum 1 year lease."), ("Lease 2 yrs.", "Lease 2 years."),
+                          ("Hi ceilings. Av. beg. Jan.", "Hi ceilings. Available beginning January."),
+                          ("Best neighborhood! Av. im", "Best neighborhood! Available immediately"),
+                          ("Study. Unf. bsmt. Best block!", "Study. Unfinished basement. Best block!"),
+                          ("Av. Jan. long term opt.", "Available January long term optional."), ("Opt. furnished.", "Optionally furnished."),
+                          ("New appl., plenty parking.", "New appliances, plenty parking."), ("Abv.-ground studio", "Above-ground studio"),
+                          ("3 mo. min. 2 baths", "3 months minimum. 2 baths"), ("Large ig. pool.", "Large in-ground pool.")):
+            self.assertEqual(E(raw), want, raw)
+
+
 if __name__ == "__main__":
     unittest.main()
