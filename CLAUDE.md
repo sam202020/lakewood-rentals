@@ -1091,8 +1091,8 @@ Ask the owner before acting on any of these.
 - **Dec. 30 list (worked through 2026-12-31, all 220 rows read against the PDF, each place checked on Google Maps):** saved Royal Grove
   and Melissa Lee Drive (Jackson) and the corners Pearl & Laurel, Princeton & 8th, Park & E. 7th and County Line & Hope Chapel (the only
   place those two roads meet, so "W. County Ln. / Hope" is the same corner). Spelled out in `parse.py`: "Belz Shl. 2" is Belz Shlav Beis,
-  "Vine Pk." is Vine Park. **Not settled: "Oakley Hills" (Jackson)**: Google Maps has no such place, so the ad is only pinned as
-  "Jackson" and the build keeps warning. Ask the owner, then save it. The run had published two rents wrong with no warning
+  "Vine Pk." is Vine Park. **"Oakley Hills" (Jackson)** is Claridge Drive, Dunbarton Road and Ashford Road, east of Harmony Farms: Google
+  Maps does not have the name, neighborhoods.com outlines it as "Oakley Hill" (owner, 2026-12-31). The run had published two rents wrong with no warning
   (see "The rent cell").
 - **A corner the street data cannot find:** OpenStreetMap names the block of 9th Street at Princeton plain "9th Street", so "Princeton & E.9th"
   matches no crossing. Its `places.json` entry is `"list_only": true` with the printed text as `aka`: it puts the listing in the Street list

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T09:08:54+00:00",
+  "generated_at": "2026-12-31T09:23:03+00:00",
   "list_date": "Wednesday, Dec. 30, 2026",
   "source_url": "https://masaumatan.com/MasaRentals.pdf",
   "source_site": "https://masaumatan.com",
@@ -918,8 +918,8 @@
       ],
       "contact_note": "Prefer text",
       "furnishing": "unfurnished",
-      "lat": 40.12839,
-      "lng": -74.3115,
+      "lat": 40.12849,
+      "lng": -74.30985,
       "geo": "town",
       "geo_unknown": [],
       "geo_unverified": [],
@@ -2189,8 +2189,8 @@
       "areas": [
         "Jackson"
       ],
-      "lat": 40.12839,
-      "lng": -74.3115,
+      "lat": 40.12849,
+      "lng": -74.30985,
       "geo": "town",
       "geo_unknown": [],
       "geo_unverified": [],
@@ -5522,8 +5522,8 @@
         "732-508-0131"
       ],
       "furnishing": "unfurnished",
-      "lat": 40.12839,
-      "lng": -74.3115,
+      "lat": 40.12849,
+      "lng": -74.30985,
       "geo": "town",
       "geo_unknown": [],
       "geo_unverified": [],
@@ -7250,8 +7250,8 @@
         "917-748-5868"
       ],
       "furnishing": "unfurnished",
-      "lat": 40.12839,
-      "lng": -74.3115,
+      "lat": 40.12849,
+      "lng": -74.30985,
       "geo": "town",
       "geo_unknown": [],
       "geo_unverified": [],
@@ -7479,15 +7479,12 @@
         "908-342-9695"
       ],
       "furnishing": "unfurnished",
-      "lat": 40.12839,
-      "lng": -74.3115,
-      "geo": "town",
-      "geo_unknown": [
-        "oakley hills"
-      ],
+      "lat": 40.13231,
+      "lng": -74.24881,
+      "geo": "place",
+      "geo_unknown": [],
       "geo_unverified": [],
       "geo_spread": 0,
-      "geo_area_miles": 2.4,
       "seen": "2026-12-30",
       "listed": [
         "2026-12-30",
@@ -9955,8 +9952,8 @@
     },
     "jackson": {
       "name": "Jackson",
-      "lat": 40.12839,
-      "lng": -74.3115
+      "lat": 40.12849,
+      "lng": -74.30985
     },
     "jackson 21": {
       "name": "Jackson 21",
@@ -11048,6 +11045,11 @@
       "lat": 40.06787,
       "lng": -74.2018
     },
+    "oakley hills": {
+      "name": "Oakley Hills",
+      "lat": 40.13231,
+      "lng": -74.24881
+    },
     "royal grove": {
       "name": "Royal Grove",
       "lat": 40.0965,
@@ -11758,8 +11760,8 @@
     },
     {
       "name": "Jackson",
-      "lat": 40.12839,
-      "lng": -74.3115
+      "lat": 40.12849,
+      "lng": -74.30985
     },
     {
       "name": "Jackson 21",
@@ -12025,6 +12027,15 @@
       "lat": 40.066,
       "lng": -74.2089,
       "town": "Lakewood"
+    },
+    {
+      "name": "Oakley Hills",
+      "lat": 40.13231,
+      "lng": -74.24881,
+      "town": "Jackson",
+      "aka": [
+        "Oakley Hill"
+      ]
     },
     {
       "name": "Oakwood Hollow Lane",

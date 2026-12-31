@@ -656,10 +656,14 @@ class Dec30ListPlaces(unittest.TestCase):
     def test_belz_shlav_2_and_vine_park(self):
         self.assertEqual(geo.resolve("Belz Shlav Beis / Vine Park", self.places)["unknown"], [])
 
-    def test_a_name_google_does_not_have_is_only_put_in_its_town(self):
-        g = geo.resolve("Oakley Hills, Jackson", self.places)
-        if "oakley hills" not in self.places:                    # until the owner says where it is
-            self.assertEqual((g["precision"], g["unknown"]), ("town", ["oakley hills"]))
+    def test_oakley_hills_is_where_neighborhoods_com_outlines_it(self):
+        """The owner, 2026-12-31. Google Maps does not have the name, only the streets."""
+        for printed in ("Oakley Hills, Jackson", "Oakley Hills", "Oakley Hill, Jackson"):
+            g = geo.resolve(printed, self.places)
+            self.assertEqual(g["unknown"], [], printed)
+            for lat, lng in ((40.133375, -74.2484444), (40.1341692, -74.2504881), (40.1328084, -74.2518328)):   # Google's Claridge, Dunbarton, Ashford
+                self.assertLess(geo.haversine_miles(g["lat"], g["lng"], lat, lng), 0.2, printed)
+        self.assertIn("Oakley Hills", [p["name"] for p in geo.picker_entries(self.places)])
 
     def test_titles(self):
         index = geo.load_street_index()

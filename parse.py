@@ -126,7 +126,7 @@ ABBREVIATIONS = [
     (r"\bAv\.(?=\s|/|,|$)",              "Ave.",       0),        # "Carlton / Central Av."
     (r"\bJcksn\.?(?=\s|/|,|$)",          "Jackson",    re.I),     # "Robin Estate Jcksn."
     (r"\bVine\s+Pk\.?(?=\s|/|,|$)",      "Vine Park",  re.I),     # Dec. 30, 2026 list
-    # Google Maps has no Oakley Hills; until the owner says where it is, the town is read apart, so the ad is in Jackson's list
+    # the town is read apart from the name, so the ad is in Jackson's list too (Dec. 30, 2026 list)
     (r"\bOakley\s+Hills\s+Jacksn\.?$",   "Oakley Hills, Jackson", re.I),
     # a misprint in the PDF (owner, 2026-12-09): the street is Clearstream Road in Jackson
     (r"\bClearsteam\b",                 "Clearstream", re.I),

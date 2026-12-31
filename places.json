@@ -2738,6 +2738,16 @@
    "Wilson / Yesodei"
   ]
  },
+ "oakley hills": {
+  "name": "Oakley Hills",
+  "lat": 40.13231,
+  "lng": -74.24881,
+  "source": "manual",
+  "note": "Owner, 2026-12-31: the neighbourhood neighborhoods.com outlines as 'Oakley Hill', Jackson; the pin is that page's centre point. Google Maps has no place of that name; it puts 51 Claridge Dr (40.133375,-74.2484444), 11 Dunbarton Rd (40.1341692,-74.2504881) and 28 Ashford Rd (40.1328084,-74.2518328) inside the outline. Dec. 30, 2026 list printed 'Oakley Hills Jacksn'.",
+  "aka": [
+   "Oakley Hill"
+  ]
+ },
  "royal grove": {
   "name": "Royal Grove",
   "lat": 40.0965,
