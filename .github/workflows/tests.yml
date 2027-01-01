@@ -1,0 +1,41 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      # Some Python tests run Node, so both jobs need both languages.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - run: python3 -m pip install -r requirements.txt
+      - run: npm run test:locations
+
+  node:
+    name: Node tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      # The Node tests run Python to build their sample week of listings.
+      - run: python3 -m pip install -r requirements.txt
+      - run: npm run test:search
