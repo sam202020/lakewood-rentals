@@ -8,8 +8,11 @@ const groups = S.listGroups(data, listings, S.decodeStreets(data.streets), S.dec
 
 const info = {};
 listings.forEach((x) => {
+  const how = S.contactOf(x);      // the way the ad asks to be reached: its note, and which numbers take a text
   info[x.id] = { tags: x._tags.map((t) => t[0]), isNew: x._new, age55: x._age55, furnished: x._furnished,
-                 short: x._short, area: S.callArea(x) };
+                 short: x._short, area: S.callArea(x), kind: S.typeLabel(x), furnishedLabel: S.furnishedLabel(x),
+                 halfBaths: x.half_baths | 0,
+                 contact: { note: how.note, noCall: how.noCall, texts: how.texts, noteFor: how.noteFor } };
 });
 process.stdout.write(JSON.stringify({
   order: S.sortRows(listings.slice(), "default").map((x) => x.id),      // newest first, as on the main page

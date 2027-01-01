@@ -100,7 +100,9 @@ def _poss(m, ctx):                             # "Poss. furnished" -> Possibly f
     return _case(word, m.group(0), ctx) + _stop(m, ctx)
 
 
-def _opt(m, ctx):                              # "Opt. furnished" -> Optionally furnished
+def _opt(m, ctx):                              # "Opt. furnished" -> Optionally furnished ; "long term opt." -> optional
+    if ctx.text[m.end():].strip() == "":
+        return _case("optional", m.group(0), ctx) + "."
     return _case("optionally", m.group(0), ctx) + _stop(m, ctx, never_ends=True)
 
 
@@ -141,24 +143,33 @@ RULES = [
      lambda m, c: f"{m.group(1)}-minute"),
     (re.compile(r"(?<![A-Za-z])(\d+)\s*mos?" + DOT + E, re.I), _num_unit("month", "months")),
     (re.compile(B + r"ft" + DOT + E, re.I), _make("feet")),
+    (re.compile(r"(?<![A-Za-z\d])(\d+)\s*yrs?" + DOT + E, re.I), _num_unit("year", "years")),        # "Min. 1 yr lease"
+    (re.compile(B + r"min\.(?=\s+\d+\s*(?:yr|year|mo))", re.I), _make("minimum", never_ends=True)),
     (re.compile(B + r"min" + DOT + E, re.I), _make("minimum")),
     # availability (these never end a sentence)
     (re.compile(B + r"Av(?:ail)?\." + r"(?=\s)", re.I), _make("available", never_ends=True)),
     (re.compile(B + r"imm" + DOT + E, re.I), _make("immediately")),
+    (re.compile(r"(?<=\bAv\. )im$", re.I), _make("immediately")),                 # "Av. im", cut off by the cell's edge
+    (re.compile(B + r"beg\." + r"(?=\s+(?:" + "|".join(list(MONTHS) + list(MONTHS.values())) + r")\b)", re.I),
+     _make("beginning", never_ends=True)),                                        # "Av. beg. Jan."
     # state of the unit
     (re.compile(B + r"unfurn" + DOT + E, re.I), _make("unfurnished", soft=True)),
     (re.compile(B + r"furn" + DOT + E, re.I), _make("furnished", soft=True)),
     (re.compile(B + r"unfin" + DOT + E, re.I), _make("unfinished", soft=True)),
+    (re.compile(B + r"unf\.(?=\s+(?:bsmt|basemt|basement))", re.I), _make("unfinished", never_ends=True)),
     (re.compile(B + r"fin\." + E, re.I), _make("finished", soft=True)),
     (re.compile(B + r"cond" + r"\." + E, re.I), _make("condition")),
     (re.compile(B + r"Upgr" + DOT + E, re.I), _make("upgraded", never_ends=True)),
+    (re.compile(B + r"Soundprf" + DOT + E, re.I), _make("soundproofing")),         # "Upgradedsoundprf.", Dec. 23, 2026 list
     (re.compile(B + r"beaut" + r"\." + E, re.I), _make("beautiful", never_ends=True)),
     (re.compile(B + r"Perf" + r"\." + E, re.I), _make("perfect", never_ends=True)),
     (re.compile(B + r"Opt" + r"\." + E, re.I), _opt),
     (re.compile(B + r"Poss" + r"\." + E, re.I), _poss),
     (re.compile(B + r"(?:Inc|Incl)" + r"\." + E, re.I), _inc),
     (re.compile(B + r"approx" + DOT + E, re.I), _make("approximately", never_ends=True)),
-    (re.compile(B + r"appli" + r"\." + E, re.I), _make("appliances")),
+    (re.compile(B + r"appli?" + r"\." + E, re.I), _make("appliances")),
+    (re.compile(B + r"abv\.?-(?=ground\b)", re.I), lambda m, c: _case("above-", m.group(0), c)),
+    (re.compile(B + r"ig\.(?=\s+pool\b)", re.I), _make("in-ground", never_ends=True)),
     # shouted initials
     (re.compile(r"(?<![A-Za-z/])LR\s*/\s*DR" + DOT + E, re.I), _make("living room/dining room")),
     (re.compile(r"(?<![A-Za-z/])LR" + DOT + E), _make("living room")),

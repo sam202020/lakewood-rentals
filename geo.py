@@ -37,7 +37,7 @@ MAX_MILES_FROM_LAKEWOOD = 20
 
 
 # Misspellings / short forms in the PDF that should resolve like the real name.
-ALIASES = {"jacksn": "jackson", "jksn": "jackson", "hwl": "howell", "prospct": "prospect",
+ALIASES = {"jacksn": "jackson", "jksn": "jackson", "jcksn": "jackson", "hwl": "howell", "prospct": "prospect",
            "somerst": "somerset", "hearthstn": "hearthstone", "brookwd": "brookwood",
            "sholom": "shalom", "lutsk": "lutzk", "howl": "howell"}
 
@@ -287,7 +287,8 @@ def standard_location(location, comments, places, index=None):
     added = []
     for cand in description_streets(comments):
         hit = _street_part(cand, places, t or "Lakewood", index) or _saved_street_pair(cand, places, t or "Lakewood")
-        if hit and hit["name"] not in [s["name"] for s in streets]:
+        # a street that is one side of a corner already in the title ("Laurel Avenue & Ocean Avenue") is not added again
+        if hit and hit["name"] not in [n for s in streets for n in [s["name"]] + s["name"].split(" & ")]:
             streets.append(hit)
             added.append(hit["name"])
     if not streets:
@@ -424,6 +425,13 @@ def _base(name):
 _ADDRESS = re.compile(r"^\d{1,5}[A-Za-z]?\s+(?:[NSEW]\.?\s+)?[A-Za-z]")
 
 
+def _street_word(name):
+    """The street word a name ends in ("Court"), None for a name without one ("Clover")."""
+    last = re.sub(r"\(.*?\)", " ", name).split()[-1:]
+    word = _SUFFIX.get(last[0].lower().rstrip("."), last[0]) if last else ""
+    return word if word in _STREET_WORDS else None
+
+
 def looks_like_address(text):
     """True for '957 W. County Ln.' or '22 Enclave Blvd', not for '13th & Princeton', '55+Community' or 'Jackson 21'."""
     return bool(_ADDRESS.match(str(text or "").strip()))
@@ -524,6 +532,8 @@ def streets_for_page(data, picker, near_miles=0.6):
     keep = []
     for s in data["streets"]:
         place = names.get(_base(s[0]))
+        if place and _street_word(place["name"]) not in (None, _street_word(s[0])):
+            place = None                       # "Cedar Court" is a street itself, and not Cedar Street
         dup = bool(place and any(haversine_miles(place["lat"], place["lng"], la, ln) <= near_miles
                                  for la, ln in _street_points(data, s)))
         # a duplicate of an owner-defined neighbourhood is kept (flag 1) so intersections can still use its

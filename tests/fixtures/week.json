@@ -185,7 +185,6 @@
    "negotiable": false,
    "rent_display": "$1,900/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "848-373-6317"
    ],
@@ -216,7 +215,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "443-604-6936"
    ],
@@ -242,7 +240,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-991-8646",
     "631-402-3543"
@@ -269,7 +266,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "347-860-5192"
    ],
@@ -295,7 +291,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "845-596-9553"
    ],
@@ -321,7 +316,6 @@
    "negotiable": false,
    "rent_display": "$3,500/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "917-769-9261"
    ],
@@ -347,7 +341,6 @@
    "negotiable": false,
    "rent_display": "$3,650/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-575-7361"
    ],
@@ -373,7 +366,6 @@
    "negotiable": false,
    "rent_display": "$3,300/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "347-377-2614"
    ],
@@ -399,7 +391,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "718-218-3309"
    ],
@@ -430,7 +421,6 @@
    "negotiable": false,
    "rent_display": "$4,000/mo",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "718-619-6460"
    ],
@@ -461,7 +451,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "435-203-7182"
    ],
@@ -493,7 +482,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "732-905-7710"
    ],
@@ -524,7 +512,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "848-240-5577"
    ],
@@ -555,7 +542,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "917-946-1450"
    ],
@@ -586,7 +572,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "732-503-2000"
    ],
@@ -612,7 +597,6 @@
    "negotiable": false,
    "rent_display": "$3,200/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "848-448-1936"
    ],
@@ -638,7 +622,6 @@
    "negotiable": false,
    "rent_display": "$3,400/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "917-744-8888"
    ],
@@ -664,7 +647,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "303-903-8787"
    ],
@@ -690,7 +672,6 @@
    "negotiable": false,
    "rent_display": "$4,200/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-232-8916"
    ],
@@ -716,7 +697,6 @@
    "negotiable": false,
    "rent_display": "$3,500/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-992-3200"
    ],
@@ -742,7 +722,6 @@
    "negotiable": false,
    "rent_display": "$3,200/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "347-628-6565"
    ],
@@ -768,7 +747,6 @@
    "negotiable": false,
    "rent_display": "$3,475/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "347-661-7300"
    ],
@@ -794,7 +772,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-905-0200"
    ],
@@ -821,7 +798,6 @@
    "negotiable": false,
    "rent_display": "$3,250/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "845-842-6153"
    ],
@@ -847,7 +823,6 @@
    "negotiable": true,
    "rent_display": "$3,300/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-567-1420"
    ],
@@ -873,7 +848,6 @@
    "negotiable": false,
    "rent_display": "$2,850/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "832-309-7714"
    ],
@@ -899,7 +873,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "917-731-1537"
    ],
@@ -925,7 +898,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-575-7609"
    ],
@@ -952,7 +924,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "718-223-7472"
    ],
@@ -978,7 +949,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "917-373-2324"
    ],
@@ -1004,7 +974,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "323-500-3755",
     "323-997-0970"
@@ -1031,7 +1000,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-552-7835"
    ],
@@ -1057,7 +1025,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-569-4271"
    ],
@@ -1083,7 +1050,6 @@
    "negotiable": false,
    "rent_display": "$3,200/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-966-4165"
    ],
@@ -1111,7 +1077,6 @@
    "negotiable": false,
    "rent_display": "$4,900/mo",
    "landlord_pays": "H",
-   "accepts_hud": false,
    "phones": [
     "646-463-4944"
    ],
@@ -1138,7 +1103,6 @@
    "negotiable": false,
    "rent_display": "$2,500/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-475-3655"
    ],
@@ -1164,7 +1128,6 @@
    "negotiable": false,
    "rent_display": "$2,000/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-597-2957"
    ],
@@ -1190,7 +1153,6 @@
    "negotiable": false,
    "rent_display": "$3,450/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "848-240-7631"
    ],
@@ -1216,7 +1178,6 @@
    "negotiable": false,
    "rent_display": "$4,700/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-616-9579"
    ],
@@ -1242,7 +1203,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "917-584-3165"
    ],
@@ -1268,7 +1228,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "805-900-0683"
    ],
@@ -1294,7 +1253,6 @@
    "negotiable": false,
    "rent_display": "$4,650/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-547-7458"
    ],
@@ -1325,7 +1283,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "848-210-7192"
    ],
@@ -1356,7 +1313,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "718-614-7163"
    ],
@@ -1387,7 +1343,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "732-573-8405"
    ],
@@ -1418,7 +1373,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "917-474-5462"
    ],
@@ -1444,7 +1398,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-367-6332"
    ],
@@ -1472,7 +1425,6 @@
    "negotiable": false,
    "rent_display": "$2,200/mo",
    "landlord_pays": "W",
-   "accepts_hud": false,
    "phones": [
     "732-300-9923"
    ],
@@ -1503,7 +1455,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "732-850-0717"
    ],
@@ -1529,7 +1480,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "848-362-1432"
    ],
@@ -1560,7 +1510,6 @@
    "negotiable": false,
    "rent_display": "$1,400/mo",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "732-639-8723"
    ],
@@ -1586,7 +1535,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-552-5561",
     "732-664-6119"
@@ -1618,7 +1566,6 @@
    "negotiable": false,
    "rent_display": "$1,800/mo",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "845-641-4961"
    ],
@@ -1644,7 +1591,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "848-326-8565"
    ],
@@ -1675,7 +1621,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "848-448-1258"
    ],
@@ -1706,7 +1651,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "917-588-3820"
    ],
@@ -1737,7 +1681,6 @@
    "negotiable": false,
    "rent_display": "$1,400/mo",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "201-522-7323"
    ],
@@ -1768,7 +1711,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "732-416-4843"
    ],
@@ -1794,7 +1736,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "347-893-3755"
    ],
@@ -1825,7 +1766,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "848-220-6157"
    ],
@@ -1851,7 +1791,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-569-2962"
    ],
@@ -1882,7 +1821,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "718-344-8775"
    ],
@@ -1908,7 +1846,6 @@
    "negotiable": false,
    "rent_display": "$1,100/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-534-0839"
    ],
@@ -1939,7 +1876,6 @@
    "negotiable": false,
    "rent_display": "$750/mo",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "732-279-5484"
    ],
@@ -1970,7 +1906,6 @@
    "negotiable": false,
    "rent_display": "$750/mo",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "347-545-2245"
    ],
@@ -2001,7 +1936,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "347-443-1149"
    ],
@@ -2027,7 +1961,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "347-786-2126"
    ],
@@ -2053,7 +1986,6 @@
    "negotiable": false,
    "rent_display": "$2,500/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "201-726-5404"
    ],
@@ -2080,7 +2012,6 @@
    "negotiable": false,
    "rent_display": "$2,700/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "848-225-7459"
    ],
@@ -2106,7 +2037,6 @@
    "negotiable": true,
    "rent_display": "$3,500/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "347-224-5101",
     "347-743-4400"
@@ -2133,7 +2063,6 @@
    "negotiable": false,
    "rent_display": "$3,400/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "848-488-4232"
    ],
@@ -2159,7 +2088,6 @@
    "negotiable": false,
    "rent_display": "$5,000/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "917-620-3820"
    ],
@@ -2186,7 +2114,6 @@
    "negotiable": false,
    "rent_display": "$3,900/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "718-285-2287"
    ],
@@ -2212,7 +2139,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "347-756-2656"
    ],
@@ -2238,7 +2164,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "347-756-2656"
    ],
@@ -2264,7 +2189,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "347-756-2656"
    ],
@@ -2290,7 +2214,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "848-210-6502"
    ],
@@ -2316,7 +2239,6 @@
    "negotiable": false,
    "rent_display": "$2,900/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "917-600-1012"
    ],
@@ -2342,7 +2264,6 @@
    "negotiable": false,
    "rent_display": "$4,600/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "216-946-0060"
    ],
@@ -2369,7 +2290,6 @@
    "negotiable": false,
    "rent_display": "$3,100/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "917-862-9504",
     "718-781-6491"
@@ -2396,7 +2316,6 @@
    "negotiable": false,
    "rent_display": "$3,100/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-334-8173"
    ],
@@ -2422,7 +2341,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "929-225-4364"
    ],
@@ -2448,7 +2366,6 @@
    "negotiable": false,
    "rent_display": "$3,200/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "848-226-5920"
    ],
@@ -2474,7 +2391,6 @@
    "negotiable": false,
    "rent_display": "$4,500/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "917-653-4945"
    ],
@@ -2500,7 +2416,6 @@
    "negotiable": false,
    "rent_display": "$3,200/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "201-726-5404"
    ],
@@ -2526,7 +2441,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "516-855-7224"
    ],
@@ -2552,7 +2466,6 @@
    "negotiable": false,
    "rent_display": "$3,700/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "848-986-6055"
    ],
@@ -2578,7 +2491,6 @@
    "negotiable": false,
    "rent_display": "$5,500/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-994-8000"
    ],
@@ -2604,7 +2516,6 @@
    "negotiable": false,
    "rent_display": "$5,400/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-994-8000"
    ],
@@ -2630,7 +2541,6 @@
    "negotiable": false,
    "rent_display": "$4,000/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-503-6464"
    ],
@@ -2657,7 +2567,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-232-8916"
    ],
@@ -2683,7 +2592,6 @@
    "negotiable": false,
    "rent_display": "$3,900/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "917-733-0143"
    ],
@@ -2709,7 +2617,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "678-595-4179"
    ],
@@ -2735,7 +2642,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "848-226-2545"
    ],
@@ -2761,7 +2667,6 @@
    "negotiable": false,
    "rent_display": "$3,250/mo",
    "landlord_pays": "",
-   "accepts_hud": true,
    "phones": [
     "732-569-1263"
    ],
@@ -2787,7 +2692,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "718-635-1399"
    ],
@@ -2818,7 +2722,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "973-494-6166"
    ],
@@ -2849,7 +2752,6 @@
    "negotiable": false,
    "rent_display": "Contact for rent",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "347-786-4671"
    ],
@@ -2880,7 +2782,6 @@
    "negotiable": false,
    "rent_display": "$1,500/mo",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "732-600-8417"
    ],
@@ -2906,7 +2807,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "845-608-5900"
    ],
@@ -2937,7 +2837,6 @@
    "negotiable": false,
    "rent_display": "$1,700/mo",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "347-353-6895"
    ],
@@ -2968,7 +2867,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "732-948-6030"
    ],
@@ -2995,7 +2893,6 @@
    "negotiable": false,
    "rent_display": "$1,500/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "848-389-1543"
    ],
@@ -3026,7 +2923,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "848-525-2721"
    ],
@@ -3052,7 +2948,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "845-826-1612"
    ],
@@ -3083,7 +2978,6 @@
    "negotiable": false,
    "rent_display": "$1,700/mo",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "848-986-6055"
    ],
@@ -3109,7 +3003,6 @@
    "negotiable": false,
    "rent_display": "$1,650/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "347-543-2195",
     "718-854-6829"
@@ -3136,7 +3029,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "848-240-6590"
    ],
@@ -3167,7 +3059,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "206-643-5353"
    ],
@@ -3193,7 +3084,6 @@
    "negotiable": false,
    "rent_display": "$1,850/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-600-8417"
    ],
@@ -3219,7 +3109,6 @@
    "negotiable": false,
    "rent_display": "$2,200/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "347-563-0558"
    ],
@@ -3245,7 +3134,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "718-915-9822"
    ],
@@ -3276,7 +3164,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "732-779-7859"
    ],
@@ -3307,7 +3194,6 @@
    "negotiable": false,
    "rent_display": "$875/mo",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "732-597-3983"
    ],
@@ -3338,7 +3224,6 @@
    "negotiable": false,
    "rent_display": "$1,650/mo",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "732-833-3775"
    ],
@@ -3369,7 +3254,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "347-564-8087"
    ],
@@ -3400,7 +3284,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "347-514-4293"
    ],
@@ -3431,7 +3314,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "732-861-4227"
    ],
@@ -3462,7 +3344,6 @@
    "negotiable": false,
    "rent_display": "$2,000/mo",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "347-385-2102"
    ],
@@ -3493,7 +3374,6 @@
    "negotiable": false,
    "rent_display": "$650/mo",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "213-332-8893"
    ],
@@ -3519,7 +3399,6 @@
    "negotiable": false,
    "rent_display": "$600/week",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-364-4647"
    ],
@@ -3545,7 +3424,6 @@
    "negotiable": false,
    "rent_display": "Contact for rent",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "216-903-0365"
    ],
@@ -3571,7 +3449,6 @@
    "negotiable": false,
    "rent_display": "$2,400/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-534-1065"
    ],
@@ -3597,7 +3474,6 @@
    "negotiable": false,
    "rent_display": "$3,300/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-600-1284"
    ],
@@ -3623,7 +3499,6 @@
    "negotiable": false,
    "rent_display": "$4,000/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "917-559-2493",
     "773-558-7328"
@@ -3650,7 +3525,6 @@
    "negotiable": false,
    "rent_display": "$3,600/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-581-6164"
    ],
@@ -3676,7 +3550,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "908-910-0714"
    ],
@@ -3702,7 +3575,6 @@
    "negotiable": false,
    "rent_display": "$4,000/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "848-210-3635"
    ],
@@ -3728,7 +3600,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "347-743-9103"
    ],
@@ -3754,7 +3625,6 @@
    "negotiable": false,
    "rent_display": "$4,000/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "908-216-8764"
    ],
@@ -3780,7 +3650,6 @@
    "negotiable": false,
    "rent_display": "$3,650/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "347-527-3395"
    ],
@@ -3806,7 +3675,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "718-541-4413",
     "908-463-3393"
@@ -3833,7 +3701,6 @@
    "negotiable": false,
    "rent_display": "Contact for rent",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-428-9614"
    ],
@@ -3859,7 +3726,6 @@
    "negotiable": false,
    "rent_display": "$3,350/mo",
    "landlord_pays": "",
-   "accepts_hud": true,
    "phones": [
     "513-301-1330"
    ],
@@ -3885,7 +3751,6 @@
    "negotiable": false,
    "rent_display": "$4,200/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-634-7357"
    ],
@@ -3912,7 +3777,6 @@
    "negotiable": false,
    "rent_display": "$2,450/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "848-986-0512"
    ],
@@ -3938,7 +3802,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "646-379-0487"
    ],
@@ -3964,7 +3827,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "248-943-9632"
    ],
@@ -3990,7 +3852,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "917-696-1441"
    ],
@@ -4016,7 +3877,6 @@
    "negotiable": false,
    "rent_display": "$5,500/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "917-674-4954"
    ],
@@ -4047,7 +3907,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "732-668-4551"
    ],
@@ -4078,7 +3937,6 @@
    "negotiable": false,
    "rent_display": "$1,200/mo",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "917-246-7793"
    ],
@@ -4109,7 +3967,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "732-850-0717"
    ],
@@ -4140,7 +3997,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "732-905-1030",
     "732-732-3905"
@@ -4172,7 +4028,6 @@
    "negotiable": false,
    "rent_display": "$750/mo",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "732-604-7138"
    ],
@@ -4198,7 +4053,6 @@
    "negotiable": false,
    "rent_display": "$2,250/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "718-791-9364"
    ],
@@ -4224,7 +4078,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-905-0200"
    ],
@@ -4250,7 +4103,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-905-0200"
    ],
@@ -4276,7 +4128,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-674-9281"
    ],
@@ -4302,7 +4153,6 @@
    "negotiable": false,
    "rent_display": "$1,800/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "908-839-2176"
    ],
@@ -4333,7 +4183,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "347-765-8306"
    ],
@@ -4364,7 +4213,6 @@
    "negotiable": false,
    "rent_display": "$1,300/mo",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "848-210-0274"
    ],
@@ -4395,7 +4243,6 @@
    "negotiable": false,
    "rent_display": "$2,500/mo",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "732-239-6494"
    ],
@@ -4426,7 +4273,6 @@
    "negotiable": false,
    "rent_display": "$1,250/mo",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "732-370-1217"
    ],
@@ -4457,7 +4303,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "732-616-4137"
    ],
@@ -4483,7 +4328,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "347-512-6747"
    ],
@@ -4519,7 +4363,6 @@
    "negotiable": false,
    "rent_display": "$1,000/mo",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "732-779-1014"
    ],
@@ -4545,7 +4388,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-491-5003"
    ],
@@ -4571,7 +4413,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-703-5634"
    ],
@@ -4597,7 +4438,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "347-414-0343"
    ],
@@ -4623,7 +4463,6 @@
    "negotiable": false,
    "rent_display": "Contact for rent",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "347-578-4165"
    ],
@@ -4649,7 +4488,6 @@
    "negotiable": false,
    "rent_display": "$2,500/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-534-1065"
    ],
@@ -4676,7 +4514,6 @@
    "negotiable": false,
    "rent_display": "$2,400/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "848-342-9693"
    ],
@@ -4703,7 +4540,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-905-0200"
    ],
@@ -4729,7 +4565,6 @@
    "negotiable": false,
    "rent_display": "$3,200/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "615-400-1777"
    ],
@@ -4755,7 +4590,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "718-840-8059"
    ],
@@ -4781,7 +4615,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "929-653-4583"
    ],
@@ -4807,7 +4640,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "848-525-6674"
    ],
@@ -4833,7 +4665,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "347-563-0564"
    ],
@@ -4859,7 +4690,6 @@
    "negotiable": false,
    "rent_display": "$3,200/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-600-1755"
    ],
@@ -4885,7 +4715,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "845-304-1885"
    ],
@@ -4911,7 +4740,6 @@
    "negotiable": false,
    "rent_display": "$3,000/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "718-541-4413",
     "908-463-3393"
@@ -4940,7 +4768,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "E",
-   "accepts_hud": false,
    "phones": [
     "732-814-4645"
    ],
@@ -4966,7 +4793,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-766-3100"
    ],
@@ -4992,7 +4818,6 @@
    "negotiable": false,
    "rent_display": "$3,000/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-267-1764"
    ],
@@ -5018,7 +4843,6 @@
    "negotiable": false,
    "rent_display": "$6,500/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "848-240-5204"
    ],
@@ -5044,7 +4868,6 @@
    "negotiable": false,
    "rent_display": "$3,500/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-795-2067"
    ],
@@ -5070,7 +4893,6 @@
    "negotiable": true,
    "rent_display": "$4,900/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-921-8180"
    ],
@@ -5096,7 +4918,6 @@
    "negotiable": false,
    "rent_display": "$3,600/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "248-416-6792"
    ],
@@ -5122,7 +4943,6 @@
    "negotiable": false,
    "rent_display": "$3,400/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "845-637-0464"
    ],
@@ -5149,7 +4969,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": true,
    "phones": [
     "848-251-4447"
    ],
@@ -5175,7 +4994,6 @@
    "negotiable": false,
    "rent_display": "$3,600/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "347-628-6565"
    ],
@@ -5201,7 +5019,6 @@
    "negotiable": false,
    "rent_display": "$4,500/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "347-628-6565"
    ],
@@ -5228,7 +5045,6 @@
    "negotiable": false,
    "rent_display": "$3,300/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-551-4480"
    ],
@@ -5255,7 +5071,6 @@
    "negotiable": false,
    "rent_display": "$3,550/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-364-1850"
    ],
@@ -5286,7 +5101,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "732-864-4219"
    ],
@@ -5317,7 +5131,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "732-228-0146"
    ],
@@ -5343,7 +5156,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "323-559-0691"
    ],
@@ -5369,7 +5181,6 @@
    "negotiable": false,
    "rent_display": "Contact for rent",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "216-903-0365"
    ],
@@ -5400,7 +5211,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "848-373-4552"
    ],
@@ -5426,7 +5236,6 @@
    "negotiable": true,
    "rent_display": "$1,300/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-508-0131"
    ],
@@ -5453,7 +5262,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "718-637-1560"
    ],
@@ -5479,7 +5287,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-668-8790"
    ],
@@ -5505,7 +5312,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-800-1626"
    ],
@@ -5536,7 +5342,6 @@
    "negotiable": false,
    "rent_display": "$1,800/mo",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "347-585-8625"
    ],
@@ -5562,7 +5367,6 @@
    "negotiable": false,
    "rent_display": "$2,900/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-730-7872"
    ],
@@ -5588,7 +5392,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "347-457-4119"
    ],
@@ -5614,7 +5417,6 @@
    "negotiable": false,
    "rent_display": "$1,800/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "347-683-7991"
    ],
@@ -5640,7 +5442,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "848-367-3901"
    ],
@@ -5671,7 +5472,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "347-303-7606"
    ],
@@ -5697,7 +5497,6 @@
    "negotiable": false,
    "rent_display": "$2,000/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "917-748-4676"
    ],
@@ -5728,7 +5527,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "732-581-7406"
    ],
@@ -5754,7 +5552,6 @@
    "negotiable": false,
    "rent_display": "$2,300/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-814-2652"
    ],
@@ -5785,7 +5582,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "848-240-5812"
    ],
@@ -5811,7 +5607,6 @@
    "negotiable": false,
    "rent_display": "$2,500/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "929-237-1872"
    ],
@@ -5842,7 +5637,6 @@
    "negotiable": false,
    "rent_display": "$1,600/mo",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "732-691-7648"
    ],
@@ -5868,7 +5662,6 @@
    "negotiable": false,
    "rent_display": "$1,800/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "347-277-2676"
    ],
@@ -5894,7 +5687,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-800-2913"
    ],
@@ -5920,7 +5712,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "848-210-0227"
    ],
@@ -5946,7 +5737,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "848-299-2914"
    ],
@@ -5977,7 +5767,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "848-221-0017"
    ],
@@ -6008,7 +5797,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "908-836-3068"
    ],
@@ -6039,7 +5827,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "845-558-2190"
    ],
@@ -6070,7 +5857,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "347-457-4119"
    ],
@@ -6101,7 +5887,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "516-474-7339"
    ],
@@ -6132,7 +5917,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "908-783-3610"
    ],
@@ -6163,7 +5947,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "917-721-5102"
    ],
@@ -6194,7 +5977,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "848-525-2552"
    ],
@@ -6220,7 +6002,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "848-992-0359"
    ],
@@ -6251,7 +6032,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "440-477-3373"
    ],
@@ -6282,7 +6062,6 @@
    "negotiable": false,
    "rent_display": "$1,150/mo",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "732-363-9290"
    ],
@@ -6313,7 +6092,6 @@
    "negotiable": false,
    "rent_display": "$850/mo",
    "landlord_pays": "GEWH",
-   "accepts_hud": false,
    "phones": [
     "347-545-2245"
    ],
@@ -6339,7 +6117,6 @@
    "negotiable": false,
    "rent_display": "$2,900/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "832-309-7714"
    ],
@@ -6365,7 +6142,6 @@
    "negotiable": false,
    "rent_display": "$3,500/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "917-589-9548"
    ],
@@ -6391,7 +6167,6 @@
    "negotiable": false,
    "rent_display": "$4,300/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-232-3130"
    ],
@@ -6417,7 +6192,6 @@
    "negotiable": false,
    "rent_display": "$2,475/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-814-0855"
    ],
@@ -6443,7 +6217,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "845-274-3853"
    ],
@@ -6469,7 +6242,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "718-734-8112"
    ],
@@ -6495,7 +6267,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "848-224-5878"
    ],
@@ -6522,7 +6293,6 @@
    "negotiable": false,
    "rent_display": "$3,400/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "917-580-1167"
    ],
@@ -6548,7 +6318,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-674-9281"
    ],
@@ -6574,7 +6343,6 @@
    "negotiable": false,
    "rent_display": "$2,850/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "908-216-1998"
    ],
@@ -6600,7 +6368,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "516-870-8478"
    ],
@@ -6626,7 +6393,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "347-786-2126"
    ],
@@ -6652,7 +6418,6 @@
    "negotiable": false,
    "rent_display": "Call to discuss",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "516-582-3913"
    ],
@@ -6679,7 +6444,6 @@
    "negotiable": false,
    "rent_display": "$4,500/mo",
    "landlord_pays": "",
-   "accepts_hud": false,
    "phones": [
     "732-800-2913"
    ],

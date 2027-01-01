@@ -563,6 +563,17 @@
   .card .call:hover { background: var(--accent-soft); }
   :root:root .card .call { color: var(--accent-ink); }
   .card__calls { padding-top: 0; }
+  /* a number that takes texts: its call link and its text link, joined into one button of two halves */
+  .callpair { display: inline-flex; flex: 0 0 auto; }
+  .card .callpair .call:first-child, .gone .callpair .call:first-child { border-radius: 7px 0 0 7px; }
+  .card .callpair .call + .call, .gone .callpair .call + .call { margin-left: -1px; border-radius: 0 7px 7px 0; }
+  /* how the ad asks to be reached ("Prefer text", "Text only", "Extension 1"): the paper prints it under the number */
+  .cnote { align-self: center; font-size: 12.5px; font-weight: 700; color: var(--ink); }
+  .tbl .cnote { display: block; font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+  .tbl td.ty { white-space: nowrap; }                    /* "Basement apt." stays on one line */
+  .tbl .callpair { display: inline; }
+  .tbl .callpair .call + .call { margin-left: 7px; font-weight: 600; }
+  .mpop__how { font-weight: 700; color: #1c1f1d; }
   /* map pins: a rent pill, or a hollow dot when the list gives no rent */
   .pin--dot span { font-size: 0; padding: 0; width: 13px; height: 13px; border-width: 2px; background: var(--card); border-color: var(--accent); }
   .pin--dot.pin--on span { width: 20px; height: 20px; background: var(--accent); border-color: #fff; border-width: 3px; }
@@ -664,6 +675,7 @@
     .prow.card--on .card__desc { white-space: normal; color: var(--ink); font-size: 15px; line-height: 1.55; }
     .prow.card--on .card__loc { white-space: normal; }
     .prow__call { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; }
+    .prow__more .cnote { font-size: 14px; }
     .prow__more { grid-column: 1 / -1; display: none; flex-direction: column; gap: 10px; padding-top: 10px; }
     .prow.card--on .prow__more { display: flex; }
     .prow .card__calls .call, .showmap { min-height: 44px; font-size: 14px; }
@@ -688,6 +700,9 @@
     .tbl tr.detail td { padding: 12px; }
     .tbl .detail__txt { flex-basis: 100%; }
     .tbl .detail__in .call { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border: 1px solid var(--accent); border-radius: 8px; background: var(--card); font-size: 14px; }
+    .tbl .detail__in .callpair { display: inline-flex; gap: 6px; }
+    .tbl .detail__in .callpair .call + .call { margin-left: 0; font-weight: 700; }
+    .tbl .detail__in .cnote { font-size: 14px; color: var(--ink); }
     .tbl .showmap { min-height: 44px; }
 
     /* the switch that is always on screen */
@@ -724,9 +739,20 @@
     .mpop__desc { margin-top: 2px; overflow-wrap: anywhere; }
     .mpop a.mpop__call { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; margin-top: 8px;
       border: 1px solid #1E5C3F; border-radius: 8px; font-size: 15px; text-decoration: none; }
-    .mpop__row + .mpop__more a.mpop__call:first-child { margin-top: 2px; }      /* the row above has its own padding */
-    .mpop__more a.mpop__call + div { margin-top: 8px; }                         /* the numbers come first; what the ad says follows */
+    .mpop .callpair { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }      /* a number's call link and, beside it, its text link */
+    .mpop .callpair a.mpop__call { flex: 1 1 auto; margin-top: 0; white-space: nowrap; }      /* a number is never broken in two: with no room for both, Text goes under it */
+    .mpop .callpair a.mpop__call + a.mpop__call { flex: 0 0 auto; padding: 0 14px; }
+    .mpop__row + .mpop__more > a.mpop__call:first-child, .mpop__row + .mpop__more > .callpair:first-child { margin-top: 2px; }      /* the row above has its own padding */
+    .mpop__more > a.mpop__call + div, .mpop__more > .callpair + div { margin-top: 8px; }      /* the numbers come first; what the ad says follows */
+    .mpop__more > a.mpop__call + div.mpop__own, .mpop__more > .callpair + div.mpop__own { margin-top: 3px; }      /* "Extension 102": the number above it */
     .mpop__more .mpop__note { margin-top: 10px; }
+  }
+  /* The narrowest phones (320 px): a pop-up is about 200 px wide inside, and a number and its Text link fit on one line
+     only without the handset drawn before the number (measured: 134 + 83 px with it, 196 px of room). */
+  @media (max-width: 359px) {
+    .mpop .callpair { gap: 6px; }
+    .mpop .callpair a.mpop__call:first-child svg { display: none; }
+    .mpop .callpair a.mpop__call + a.mpop__call { padding: 0 8px; }
   }
   @media (max-width: 860px) and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .prow__call { color: #10231A; } }
   :root[data-theme="dark"] .prow__call { color: #10231A; }
@@ -762,6 +788,7 @@
   .thsort span { font-size: 9px; opacity: .45; letter-spacing: 0; }
   .thsort:hover, .thsort.on { color: var(--accent-ink); } .thsort.on span { opacity: 1; }
   .thsort:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .since { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
   .tag.newtag { background: var(--accent); color: #fff; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tag.newtag { color: #10231A; } }
   :root[data-theme="dark"] .tag.newtag { color: #10231A; }
@@ -804,7 +831,39 @@
   .gone .call { background: none; color: var(--accent-ink); border: 1px solid var(--accent); padding: 6px 11px; font-size: 13px; }
   :root:root .gone .call { color: var(--accent-ink); }
   .mpop__note { margin-top: 5px; padding: 3px 7px; background: #F5EBDD; border-left: 3px solid #9A5B12; border-radius: 0 4px 4px 0; overflow-wrap: anywhere; white-space: pre-line; }
+  /* ---- the notes on other devices, and shared (owner, 2026-12-24) ---- */
+  .mynote--other { background: var(--accent-soft); border-left-color: var(--accent); }
+  .mynote--other b { color: var(--accent-ink); }
+  .mpop__note--other { background: #E6F0EA; border-left-color: #1F6B4A; }
+  .sharebar { flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .sharebar[hidden], .nudge[hidden] { display: none; }
+  .linkbtn { font: inherit; font-size: 14px; background: none; border: 0; padding: 6px 4px; color: var(--accent-ink); text-decoration: underline; cursor: pointer; }
+  .notebox label.check { font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--ink); }
+  .nudge { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 1900; width: max-content; max-width: min(560px, calc(100vw - 24px)); box-sizing: border-box;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--rule-strong); background: var(--card); color: var(--ink); font-size: 14px; line-height: 1.4; box-shadow: var(--shadow); }
+  .nudge span { flex: 1 1 220px; }
+  .ndlg { width: min(480px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); box-sizing: border-box; overflow: auto; padding: 20px; border: 1px solid var(--rule-strong); border-radius: 14px; background: var(--card); color: var(--ink); font-size: 15px; line-height: 1.5; }
+  .ndlg::backdrop { background: rgba(0,0,0,.5); }
+  .ndlg h2 { font-size: 19px; line-height: 1.3; margin: 0 32px 8px 0; }
+  .ndlg h3 { font-size: 15px; margin: 18px 0 4px; }
+  .ndlg p { margin: 0 0 12px; }
+  .ndlg small, .ndlg .quiet { font-size: 13px; color: var(--muted); }
+  .ndlg__x { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; font-size: 24px; line-height: 1; border: 0; background: none; color: var(--muted); cursor: pointer; }
+  .ndlg__row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+  .ndlg .softbtn { min-height: 44px; font-size: 14px; display: inline-flex; align-items: center; text-decoration: none; }
+  .ndlg .softbtn--main { background: var(--accent); color: var(--card); }
+  .ndlg .softbtn[disabled] { opacity: .55; cursor: default; }
+  .ndlg label.field { display: block; font-weight: 600; font-size: 14px; margin: 0 0 12px; }
+  .ndlg label.field input { display: block; width: 100%; box-sizing: border-box; font: inherit; font-weight: 400; font-size: 16px; margin-top: 4px; padding: 9px 10px; border: 1px solid var(--rule-strong); border-radius: 8px; background: var(--card); color: var(--ink); }
+  .ndlg fieldset { border: 0; padding: 0; margin: 0 0 12px; }
+  .ndlg legend { font-weight: 600; font-size: 14px; padding: 0; }
+  .ndlg .pickrow { display: flex; align-items: flex-start; gap: 8px; padding: 6px 0; font-size: 14px; }
+  .ndlg .pickrow input { margin: 3px 0 0; flex: none; width: 17px; height: 17px; }
+  .ndlg__picks { max-height: 190px; overflow: auto; border: 1px solid var(--rule); border-radius: 8px; padding: 2px 10px; margin-top: 4px; }
+  .ndlg__qr svg { display: block; width: 180px; height: 180px; border-radius: 8px; }
+  .ndlg__err { color: var(--flag); font-weight: 600; min-height: 1.5em; }
   @media (max-width: 860px) {
+    .nudge { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); width: calc(100vw - 24px); }
     .minebar, .gone { padding-left: 14px; padding-right: 14px; }
     .minebar { margin: 6px 0 8px; }
     .softbtn, .gone .call { min-height: 44px; font-size: 14px; display: inline-flex; align-items: center; }
@@ -849,7 +908,8 @@
   <aside class="filters" id="filters" data-open="false" aria-label="Filters">
     <div class="fgroup fdrop" data-drop="type">
       <button type="button" class="fdrop__btn" aria-expanded="false"><span class="fdrop__name">Type</span><span class="fdrop__val"></span></button>
-      <div class="fdrop__panel"><div class="chips" id="typeChips"></div></div>
+      <div class="fdrop__panel"><div class="chips" id="typeChips"></div>
+        <label class="check" id="noBasementBox"><input type="checkbox" id="noBasement"> No basement apartments</label></div>
     </div>
 
     <div class="fgroup fdrop" data-drop="beds">
@@ -918,7 +978,7 @@
           </div>
           <label class="sort">Sort
             <select id="sort" aria-label="Sort">
-              <option value="default">Newest first</option>
+              <option value="default" id="newOpt">Newest first</option>
               <option value="price-asc">Rent: low to high</option>
               <option value="price-desc">Rent: high to low</option>
               <option value="beds-desc">Most bedrooms</option>
@@ -931,14 +991,17 @@
               <option value="type-house">Houses on top</option>
               <option value="type-room">Rooms on top</option>
               <option value="type-townhouse">Townhouses on top</option>
-              <option value="distance" id="distOpt" disabled>Distance (pick a neighborhood first)</option>
+              <option value="distance" id="distOpt">Nearest to me (asks for your location)</option>
             </select>
           </label>
         </div>
         <div class="related" id="related" hidden></div>
-        <div class="minebar" id="minebar" hidden><span>Your stars and notes are saved on this device only.</span>
+        <div class="minebar" id="minebar" hidden><span id="mineText">Your stars and notes are saved on this device only.</span>
+          <button type="button" class="softbtn" id="syncBtn" hidden>Use on my other devices</button>
+          <button type="button" class="softbtn" id="shareBtn" hidden>Share with someone</button>
           <button type="button" class="softbtn" id="copyNotes">Copy all my notes</button>
-          <textarea class="copybox" id="copyBox" readonly hidden aria-label="All my notes, to copy"></textarea></div>
+          <textarea class="copybox" id="copyBox" readonly hidden aria-label="All my notes, to copy"></textarea>
+          <div class="sharebar" id="sharebar" hidden></div></div>
         <div class="grid" id="grid"></div>
         <div class="tablewrap" id="tablewrap" hidden></div>
         <div class="fineprint" id="fineprint">
@@ -954,8 +1017,8 @@
           <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</span>
           To list your property, or once a unit is rented, contact Masa U&rsquo;Matan at 732-364-9392. Updated <span id="genAt">&mdash;</span>.
           <button class="themebtn" id="themebtn" type="button">Light / dark</button><span id="kickerDate" hidden></span></p>
-          <p>Your notes and stars are saved only on this phone or computer and are never sent anywhere.</p>
-          <p><span id="countLine" hidden>Visits (new or returning), call taps, map opens and the neighborhoods, bedrooms and types picked are counted anonymously, without cookies. What you type is not sent.</span>
+          <p id="notesPromise">Your notes and stars are saved only on this phone or computer and are never sent anywhere.</p>
+          <p><span id="countLine" hidden>Visits (new or returning), taps on call and text buttons, map opens and the neighborhoods, bedrooms and types picked are counted anonymously, without cookies. What you type is not sent.</span>
           <b id="countNote" hidden>Not counting this device (add #count to the address to count it again).</b></p>
         </div>
       </div>
@@ -976,10 +1039,16 @@
 <!-- Leaflet sits here, after the page's markup and not in the head, so it no longer holds up the first paint
      (PageSpeed, Dec. 2026). It must stay before the page script below, which reads it as LF. -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<div class="nudge" id="nudge" role="status" hidden><span id="nudgeText"></span>
+  <button type="button" class="softbtn" id="nudgeGo">Send the link to myself</button><button type="button" class="linkbtn" id="nudgeNo">Not now</button></div>
+<dialog class="ndlg" id="notesDlg" aria-labelledby="ndlgTitle"><button type="button" class="ndlg__x" data-n="close" aria-label="Close">&times;</button><div id="ndlgBody"></div></dialog>
 <script>var LF = window.L;  /* Leaflet; the page script below uses L for the listings */</script>
 <script id="payload" type="application/json">/*__DATA__*/null</script>
 <script>
 /*__SEARCH_CORE__*/
+</script>
+<script>
+/*__NOTES_SYNC__*/
 </script>
 <script>
 (function () {
@@ -987,7 +1056,7 @@
   var DATA = JSON.parse(document.getElementById("payload").textContent) || { listings: [] };
   var L = LakewoodSearch.enrich(DATA.listings || []);
 
-  // ---- the visitor's own stars and notes (owner, 2026-12-09): kept in this browser only and never sent anywhere ----
+  // ---- the visitor's own stars and notes (owner, 2026-12-09): kept in this browser, and sent nowhere unless they turn on syncing or sharing ----
   var NOTES = LakewoodSearch.parseNotes(null), notesKept = true, noteTimer = null, noteOpenId = null, BYID = {};
   L.forEach(function (x) { BYID[x.id] = x; });
   function toast(text) {
@@ -995,7 +1064,16 @@
     t.className = "toast"; t.setAttribute("role", "status"); t.textContent = text;
     document.body.appendChild(t); setTimeout(function () { t.remove(); }, 8000);
   }
-  function keptText() { return notesKept ? "Saved on this device only." : "This browser is not saving notes."; }
+  var MOVED = [];                                                    // old keys of notes that went to another one before the engine was there
+  function noteMoved(key) { if (SYNC) SYNC.forget(key); else MOVED.push(key); }
+  var SYNC = null, OTHERSGONE = [];                                  // SYNC: the engine of notes-sync.js, null where the page offers no syncing
+  function keptText() {
+    if (!notesKept) return "This browser is not saving notes.";
+    if (!SYNC || !SYNC.on()) return SYNC && SYNC.any() ? "Saved on this device." : "Saved on this device only.";
+    return SYNC.settled() ? "Saved and synced." : SYNC.status() === "full" ? "Saved on this device. The online copy is full." :
+      SYNC.status() === "ok" ? "Saved on this device. Syncing\u2026" : "Saved on this device. It will sync when the connection is back.";
+  }
+  function paintKept() { [].forEach.call(document.querySelectorAll(".notebox small"), function (el) { el.textContent = keptText(); }); }
   function writeNotes() {
     clearTimeout(noteTimer); noteTimer = null;
     try {
@@ -1003,7 +1081,7 @@
       else localStorage.removeItem("lr-notes");
       notesKept = true;
     } catch (e) { notesKept = false; }
-    [].forEach.call(document.querySelectorAll(".notebox small"), function (el) { el.textContent = keptText(); });
+    paintKept();
   }
   function writeNotesSoon() { if (!noteTimer) noteTimer = setTimeout(writeNotes, 400); }
   // `first` is the page opening: only then is what is remembered about each listing written back (two open tabs must not answer each other for ever)
@@ -1013,7 +1091,7 @@
       if (first) { localStorage.setItem("lr-probe", "1"); localStorage.removeItem("lr-probe"); }
       notesKept = true;
     } catch (e) { notesKept = false; }
-    if (LakewoodSearch.markNotes(NOTES, L, DATA.list_date) && first && notesKept) writeNotes();
+    if (LakewoodSearch.markNotes(NOTES, L, DATA.list_date, noteMoved) && first && notesKept) writeNotes();
   }
   readNotes(true);
   var STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg>';
@@ -1022,24 +1100,49 @@
     return '<button type="button" class="star" data-star="' + esc(x.id) + '" aria-pressed="' + (x._star ? "true" : "false") + '" aria-label="' + esc(starLabel(x)) +
       '" title="' + (x._star ? "Saved. Click to remove the star" : "Save this listing") + '">' + STAR_SVG + "</button>";
   }
+  function sinceLine(x) {
+    return x.listed_since ? '<p class="since">' + esc(LakewoodSearch.listedSince(x)) + "</p>" : "";
+  }
   function noteLine(x) {
-    return '<div class="mynote" data-noteline="' + esc(x.id) + '"' + (x._note ? "" : " hidden") + "><b>My note:</b> <bdi>" + esc(x._note) + "</bdi></div>";
+    return '<div class="mynote" data-noteline="' + esc(x.id) + '"' + (x._note ? "" : " hidden") + "><b>My note:</b> <bdi>" + esc(x._note) + "</bdi></div>" +
+      (SYNC ? '<div data-others="' + esc(x.id) + '">' + othersLines(x) + "</div>" : "");
+  }
+  // what other people wrote on this listing in a shared list
+  function othersLines(x) {
+    return (x._others || []).map(function (o) {
+      return '<div class="mynote mynote--other" title="' + esc(o.title) + '"><b>' + (o.star ? "\u2605 " : "") + esc(o.by) + (o.note ? ":</b> <bdi>" + esc(o.note) + "</bdi>" : " saved this</b>") + "</div>";
+    }).join("");
+  }
+  // under the note box: which shared lists this listing's note and star are on
+  function shareTicks(x) {
+    if (!SYNC) return "";
+    var key = LakewoodSearch.noteKey(x);
+    return SYNC.lists().filter(function (l) { return l.level !== "r"; }).map(function (l) {
+      return '<label class="check"><input type="checkbox" data-sharepick="' + esc(l.id) + '" data-for="' + esc(x.id) + '"' + (SYNC.picked(l.id, key) ? " checked" : "") + (l.all ? " disabled" : "") + "> " +
+        (l.all ? "Shown in " : "Show in ") + "\u201c" + esc(l.title) + "\u201d" + (l.all ? " (all your notes are)" : "") + "</label>";
+    }).join("");
   }
   function noteBox(x) {
     var e = LakewoodSearch.noteFor(NOTES, x);
     return '<div class="notebox"><label for="note-' + esc(x.id) + '">My note</label>' +
       '<textarea id="note-' + esc(x.id) + '" data-note="' + esc(x.id) + '" rows="2" maxlength="' + LakewoodSearch.NOTE_MAX +
-      '" placeholder="Called? Seen it? Only you see this.">' + esc(e ? e.note : "") + "</textarea><small>" + keptText() + "</small></div>";
+      '" placeholder="Called? Seen it?' + (SYNC && SYNC.lists().length ? "" : " Only you see this.") + '">' + esc(e ? e.note : "") + "</textarea><small>" + keptText() + "</small>" + shareTicks(x) + "</div>";
   }
   // a phone row that is opened gets its note box then (not one box for every row of the list)
   function ensureNoteBox(row, id) {
     var more = row && row.querySelector(".prow__more");
     if (more && !more.querySelector(".notebox") && BYID[id]) more.insertAdjacentHTML("beforeend", noteBox(BYID[id]));
   }
-  function mineCount() { return Object.keys(NOTES.items).length; }
+  function mineCount() {                                              // listings with something saved on them, here or by others on a shared list
+    if (!SYNC) return Object.keys(NOTES.items).length;
+    var keys = {};
+    Object.keys(NOTES.items).forEach(function (k) { keys[k] = 1; });
+    SYNC.others().forEach(function (w) { Object.keys(w.items).forEach(function (k) { keys[k] = 1; }); });
+    return Object.keys(keys).length;
+  }
   function paintMine() {
     var n = mineCount(), b = document.getElementById("mineBtn");
-    b.hidden = !n && !S.mine; b.setAttribute("aria-pressed", S.mine ? "true" : "false");
+    b.hidden = !n && !S.mine && !SYNC;                                // always there where notes can come from another device b.setAttribute("aria-pressed", S.mine ? "true" : "false");
     document.getElementById("mineCount").textContent = n || "";
   }
   // one listing's star and note changed: repaint just those pieces, never the whole list (a redraw would take the keyboard away)
@@ -1053,14 +1156,16 @@
     });
     [].forEach.call(document.querySelectorAll("[data-noteopen" + sel), function (b) { b.textContent = x._note ? "Edit note" : "Add note"; });
     [].forEach.call(document.querySelectorAll("[data-starmark" + sel), function (el) { el.hidden = !x._star; });
+    if (SYNC) [].forEach.call(document.querySelectorAll("[data-others" + sel), function (el) { el.innerHTML = othersLines(x); });
   }
   function saveMine(id, change, soon) {
     var x = BYID[id];
     if (!x) return;
     var e = LakewoodSearch.setNote(NOTES, x, change, DATA.list_date, Date.now());
     x._mine = !!e; x._note = e ? e.note.trim() : ""; x._star = !!(e && e.star);
+    if (SYNC && !e) SYNC.forget(LakewoodSearch.noteKey(x));
     if (soon) writeNotesSoon(); else writeNotes();
-    paintNote(id); paintMine();
+    paintNote(id); paintMine(); syncSoon();
   }
   function copyNotes() {
     var text = LakewoodSearch.notesText(NOTES, L, DATA.list_date), box = document.getElementById("copyBox");
@@ -1072,10 +1177,17 @@
     var id = e.target.getAttribute && e.target.getAttribute("data-note");
     if (id) saveMine(id, { note: e.target.value }, true);
   });
-  document.addEventListener("change", function (e) { if (e.target.getAttribute && e.target.getAttribute("data-note") && noteTimer) writeNotes(); });
+  document.addEventListener("change", function (e) {
+    if (!e.target.getAttribute) return;
+    var id = e.target.getAttribute("data-note"), list = e.target.getAttribute("data-sharepick");
+    if (id && noteTimer) writeNotes();
+    if (id && BYID[id] && BYID[id]._mine) nudge("Note saved.");
+    if (list && SYNC && BYID[e.target.getAttribute("data-for")]) { SYNC.pick(list, LakewoodSearch.noteKey(BYID[e.target.getAttribute("data-for")]), e.target.checked); syncSoon(); }
+  });
   window.addEventListener("pagehide", function () { if (noteTimer) writeNotes(); });
   document.addEventListener("visibilitychange", function () { if (document.hidden && noteTimer) writeNotes(); });
   window.addEventListener("storage", function (e) {                  // another tab of this site changed the notes
+    if (e.key === "lr-sync" && SYNC) { othersNow(); L.forEach(function (x) { paintNote(x.id); }); paintMine(); paintSharing(); return; }
     if (e.key !== "lr-notes" && e.key !== null) return;
     readNotes(false);
     var a = document.activeElement;
@@ -1084,13 +1196,14 @@
   document.addEventListener("click", function (e) {
     var t = e.target.closest && e.target.closest("[data-star], [data-noteopen], [data-gonedel], #copyNotes, #mineBtn");
     if (!t) return;
+    if (t.id === "mineBtn" && SYNC && !mineCount() && !S.mine) { emptyView(); return; }
     if (t.id === "mineBtn") { S.mine = !S.mine; render(); return; }
     if (t.id === "copyNotes") { copyNotes(); return; }
     var id = t.getAttribute("data-star");
     if (id) {
       var none = !mineCount();
       if (BYID[id]) saveMine(id, { star: !BYID[id]._star });
-      if (none && mineCount()) toast("Saved. Your saved listings are under \u2605 My notes.");
+      if (none && mineCount() && !nudge("Saved under \u2605 My notes.")) toast("Saved. Your saved listings are under \u2605 My notes.");
       return;
     }
     id = t.getAttribute("data-noteopen");
@@ -1101,7 +1214,7 @@
       noteOpenId = id; card.insertAdjacentHTML("beforeend", noteBox(BYID[id])); card.querySelector("textarea").focus();
       return;
     }
-    if (t.getAttribute("data-armed")) { delete NOTES.items[t.getAttribute("data-gonedel")]; writeNotes(); render(); return; }
+    if (t.getAttribute("data-armed")) { delete NOTES.items[t.getAttribute("data-gonedel")]; if (SYNC) SYNC.forget(t.getAttribute("data-gonedel")); writeNotes(); render(); syncSoon(); return; }
     t.setAttribute("data-armed", "1"); t.textContent = "Delete for good?";
     setTimeout(function () { t.removeAttribute("data-armed"); t.textContent = "Delete"; }, 4000);
   });
@@ -1109,16 +1222,16 @@
   var goneEl = document.createElement("section");
   goneEl.className = "gone";
   function placeGone() {
-    var gone = S.mine ? LakewoodSearch.goneNotes(NOTES, L) : [];
+    var gone = S.mine ? LakewoodSearch.goneNotes(NOTES, L).concat(OTHERSGONE) : [];
     if (!gone.length) { goneEl.remove(); return; }
     goneEl.innerHTML = "<h2>No longer listed (" + gone.length + ")</h2><p>These are not on this week\u2019s list. Your notes stay here until you delete them.</p>" +
       gone.map(function (g) {
         var s = g.seen, facts = [s.type, s.bedrooms ? s.bedrooms + " bd" : "", s.baths ? s.baths + " ba" : "", s.rent].filter(Boolean).map(esc).join(" \u00b7 ");
-        return '<div class="gone__item"><div class="gone__what"><b>' + (g.star ? "\u2605 " : "") + esc(String(s.location || "Listing")) + "</b>" + (facts ? " \u00b7 " + facts : "") +
+        return '<div class="gone__item"><div class="gone__what"><b>' + (g.star && !g.by ? "\u2605 " : "") + esc(String(s.location || "Listing")) + "</b>" + (facts ? " \u00b7 " + facts : "") +
           (s.list ? "<small>Last on the list of " + esc(LakewoodSearch.shortListDate(s.list)) + "</small>" : "") +
-          (g.note ? '<div class="mynote"><b>My note:</b> <bdi>' + esc(g.note) + "</bdi></div>" : "") + "</div>" +
-          '<div class="gone__act">' + (s.phones || []).map(function (p) { return '<a class="call" data-nocount="1" href="' + telHref(String(p)) + '">' + esc(String(p)) + "</a>"; }).join("") +
-          '<button type="button" class="softbtn" data-gonedel="' + esc(g.key) + '">Delete</button></div></div>';
+          (g.by ? othersLines({ _others: [g] }) : g.note ? '<div class="mynote"><b>My note:</b> <bdi>' + esc(g.note) + "</bdi></div>" : "") + "</div>" +
+          '<div class="gone__act">' + contactLinks({ phones: Array.isArray(s.phones) ? s.phones : [] }, LakewoodSearch.seenContact(s), "call", 0, ' data-nocount="1"').join("") + contactNote(LakewoodSearch.seenContact(s)) +
+          (g.by ? "" : '<button type="button" class="softbtn" data-gonedel="' + esc(g.key) + '">Delete</button>') + "</div></div>";
       }).join("");
     fine.parentNode.insertBefore(goneEl, fine);
   }
@@ -1128,6 +1241,351 @@
 
   // ---- state ----
   var S = LakewoodSearch.defaultState();
+
+  // ---- the notes on the visitor's other devices, and shared with others (owner, 2026-12-24): notes-sync.js does the work ----
+  // Nothing is sent until the visitor makes a link, opens one or signs in. No counter event for any of it.
+  var syncTimer = null, pollTimer = null, quiet = 0, ACCOUNT = null, nudgedNow = false;
+  var opened = LakewoodSearch.syncsHere(location.hostname, DATA.notes && DATA.notes.url) && LakewoodNotes.readLink(location.hash);
+  // a private link is taken out of the address at once, before the visit counter or anything else can see it
+  function takeLink() { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
+  if (opened) takeLink();
+  function typingIn() { var a = document.activeElement, id = a && a.getAttribute && a.getAttribute("data-note"); return id && BYID[id] ? BYID[id] : null; }
+  function othersNow() { OTHERSGONE = SYNC ? LakewoodSearch.markOthers(SYNC.others(), L) : []; }
+  function ask(id, body) {
+    var stop = new AbortController(), t = setTimeout(function () { stop.abort(); }, 15000), text = JSON.stringify(body);
+    return fetch(DATA.notes.url + "\/v1\/" + id, { method: "POST", body: text, signal: stop.signal, credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer", keepalive: text.length < 50000 })
+      .then(function (r) { return r.json().then(function (o) { clearTimeout(t); return { status: r.status, body: o }; }); }, function (e) { clearTimeout(t); throw e; });
+  }
+  function keepItem(name, text) { try { if (text === null) localStorage.removeItem(name); else localStorage.setItem(name, text); return true; } catch (e) { return false; } }
+  function readItem(name) { try { return localStorage.getItem(name); } catch (e) { return null; } }
+  if (LakewoodSearch.syncsHere(location.hostname, DATA.notes && DATA.notes.url) && notesKept && window.crypto && crypto.subtle && window.fetch && window.AbortController) {
+    SYNC = LakewoodNotes.create({
+      load: function () { return readItem("lr-sync"); },
+      save: function (text) { if (!keepItem("lr-sync", text)) throw new Error("full"); },
+      notes: function () { return NOTES.items; },
+      saved: function () { writeNotes(); },
+      typing: function () { var x = typingIn(); return x ? LakewoodSearch.noteKey(x) : null; },
+      post: ask, now: function () { return Date.now(); },
+      changed: function (redraw) { if (redraw) redrawNotes(); paintKept(); paintSharing(); },
+      told: function (what, title) {
+        toast(what === "erased" ? "The online copy of your notes was deleted. The notes on this device are still here." : "\u201c" + title + "\u201d is no longer shared.");
+      }
+    });
+    try { ACCOUNT = JSON.parse(readItem("lr-account")); } catch (e) { ACCOUNT = null; }
+    if (!ACCOUNT || typeof ACCOUNT.session !== "string") ACCOUNT = null;
+    MOVED.forEach(function (k) { SYNC.forget(k); });
+    othersNow();
+  }
+  // notes changed from outside: repaint only what differs (a whole redraw would take the keyboard away)
+  function redrawNotes() {
+    function look(x) { return x._note + "|" + x._star + "|" + JSON.stringify(x._others || []); }
+    var was = {}, typing = typingIn();
+    L.forEach(function (x) { was[x.id] = look(x); });
+    LakewoodSearch.markNotes(NOTES, L, DATA.list_date, noteMoved); othersNow();
+    if (S.mine && !typing) { render(); return; }
+    L.forEach(function (x) {
+      if (was[x.id] === look(x)) return;
+      paintNote(x.id);
+      var e = LakewoodSearch.noteFor(NOTES, x);
+      [].forEach.call(document.querySelectorAll('[data-note="' + cssId(x.id) + '"]'), function (t) { if (t !== document.activeElement) t.value = e ? e.note : ""; });
+    });
+    paintMine();
+  }
+  function syncNow() {
+    clearTimeout(syncTimer); syncTimer = null;
+    if (!SYNC || !SYNC.any()) return Promise.resolve();
+    return SYNC.run().then(function (redraw) { quiet = redraw ? 0 : quiet + 1; pollSoon(); });
+  }
+  function syncSoon() {
+    if (!SYNC || !SYNC.any()) return;
+    quiet = 0; paintKept();
+    clearTimeout(syncTimer); syncTimer = setTimeout(syncNow, 1200);
+  }
+  // while the page is looked at: every 30 seconds, and every 2 minutes once nothing has changed for a while
+  function pollSoon() {
+    clearTimeout(pollTimer);
+    if (SYNC && SYNC.any() && !document.hidden) pollTimer = setTimeout(syncNow, quiet > 10 ? 120000 : 30000);
+  }
+
+  // once, after the first star or note: offer the link while the visitor is still at this computer
+  function nudge(said) {
+    if (!SYNC || SYNC.on() || nudgedNow || readItem("lr-nudged")) return false;
+    nudgedNow = true; keepItem("lr-nudged", "1");
+    document.getElementById("nudgeText").textContent = said + " Want your notes on your other devices too?";
+    document.getElementById("nudge").hidden = false;
+    return true;
+  }
+  document.getElementById("nudgeNo").onclick = function () { document.getElementById("nudge").hidden = true; };
+  document.getElementById("nudgeGo").onclick = function () { document.getElementById("nudge").hidden = true; turnOn(); };
+
+  // ---- the box ----
+  var dlg = document.getElementById("notesDlg"), dbody = document.getElementById("ndlgBody"), LINKS = {}, SHOWN = null;
+  function show(title, html) {
+    SHOWN = title;
+    dbody.innerHTML = '<h2 id="ndlgTitle">' + esc(title) + "</h2>" + html + '<p class="ndlg__err" id="ndlgErr" role="alert"></p>';
+    if (!dlg.open) dlg.showModal();
+    dlg.scrollTop = 0;
+  }
+  function fail(text) { var e = document.getElementById("ndlgErr"); if (e) e.textContent = text; }
+  function field(id) { var e = document.getElementById(id); return e ? e.value.trim() : ""; }
+  function btn(act, label, main) { return '<button type="button" class="softbtn' + (main ? " softbtn--main" : "") + '" data-n="' + act + '">' + label + "</button>"; }
+  var NOLINE = "The notes service could not be reached. Check your connection and try again.";
+  function base() { return location.origin + location.pathname; }
+  /** The ways to send a link: the phone's own share menu, WhatsApp, email, copying. */
+  function senders(url, text, subject) {
+    LINKS = { url: url, text: text, subject: subject };
+    var both = encodeURIComponent(text + "\n" + url);
+    return '<div class="ndlg__row">' + (isPhone() && navigator.share ? btn("native", "Send\u2026", true) : "") +
+      '<a class="softbtn" target="_blank" rel="noopener noreferrer" href="' + (isPhone() ? "whatsapp://send?text=" : "https://wa.me/?text=") + both + '">WhatsApp</a>' +
+      '<a class="softbtn" href="mailto:?subject=' + encodeURIComponent(subject) + "&amp;body=" + both + '">Email</a>' + btn("copy", "Copy link") + "</div>" +
+      '<label class="field">The link<input readonly id="nLink" value="' + esc(url) + '"></label>';
+  }
+  /** Who is signed in, and the ways out. Shown wherever a signed-in visitor would look for them, notes or not. */
+  function accountPart() {
+    return !ACCOUNT ? "" : "<h3>Signed in as " + esc(ACCOUNT.email) + "</h3><p>On any computer, press \u201cMy notes\u201d on this site and sign in with this address.</p>" +
+      '<label class="pickrow"><input type="checkbox" id="nNews2"' + (ACCOUNT.news ? " checked" : "") + "><span>Email me news and offers from this site</span></label>" +
+      '<div class="ndlg__row">' + btn("out", "Sign out") + btn("forget", "Delete my account") + "</div>";
+  }
+  // "My notes" on a device that has none: how to begin, and how to get at the ones saved elsewhere
+  function emptyView() {
+    if (SYNC.on() || ACCOUNT) {                                      // signed in, or opened by link, before anything was saved
+      show("My notes", "<p>Nothing is saved yet. Press the \u2606 star on a listing, or open one and write a note. It will show here and on your other devices.</p>" +
+        '<div class="ndlg__row">' + btn("devices", "My devices", true) + "</div>" + accountPart());
+      return;
+    }
+    show("My notes", "<p>Nothing is saved on this device yet. Press the \u2606 star on a listing, or open one and write a note.</p><h3>Saved notes on another device?</h3>" +
+      (DATA.notes.signin ? "<p>Sign in with the email address you used there, or open your private link on this device.</p>" +
+        '<div class="ndlg__row">' + btn("signin", "Sign in with email", true) + "</div>" : "<p>Open your private link on this device. To get the link, press \u201cMy notes\u201d on the other one.</p>"));
+  }
+  function devicesView() {
+    var n = Object.keys(NOTES.items).length;
+    if (!SYNC.on()) {
+      show("Your notes on your other devices", "<p>Make a private link and open it on your phone or another computer. From then on they show the same stars and notes.</p>" +
+        '<div class="ndlg__row">' + btn("on", "Make my private link", true) + (DATA.notes.signin && !ACCOUNT ? btn("signin", "Sign in with email") : "") + "</div>" +
+        '<p class="quiet">A locked copy of your ' + (n === 1 ? "note" : "notes") + " is kept online. With a private link, only the link opens it" + (DATA.notes.signin ? "; signing in is optional, and lets you get to your notes from any computer without the link" : "") + ".</p>" + accountPart());
+      return;
+    }
+    var url = base() + LakewoodNotes.linkHash("notes", "o", SYNC.secret());
+    show("Send the link to yourself", "<p>Open this link once on each of your devices. <b>Do it now or save it:</b> " + (ACCOUNT ? "without it you would have to sign in" : "without it, your notes cannot be opened anywhere else") + ".</p>" +
+      senders(url, "My notes on Lakewood NJ Area Rentals. This is my private link:", "My rental notes (private link)") +
+      '<div class="ndlg__qr">' + LakewoodNotes.qrSvg(url) + '</div><p class="quiet">Or point your phone\u2019s camera at the code. Anyone with this link can read and change your notes, so keep it to yourself. To show someone your notes, use \u201cShare with someone\u201d.</p>' +
+      (ACCOUNT ? accountPart() : DATA.notes.signin ? "<h3>Afraid of losing the link?</h3><div class=\"ndlg__row\">" + btn("signin", "Also sign in with email") + "</div>" : "") +
+      "<h3>Stop syncing</h3><div class=\"ndlg__row\">" + (ACCOUNT ? "" : btn("off", "Disconnect this device")) + btn("erase", "Delete the online copy") + "</div>");
+  }
+  function turnOn() { SYNC.start(); devicesView(); return (ACCOUNT ? tie(null) : syncNow()).catch(function () {}).then(function () { if (SYNC.status() !== "ok") fail("Your notes are saved here, but the online copy could not be made yet. Keep this page open until you are connected."); }); }
+  function leaveView(act, title) {
+    show(title, "<p>Keep the stars and notes on this device, or remove them? On a computer other people use, remove them.</p>" +
+      '<div class="ndlg__row">' + btn(act + "-remove", "Remove them from here", true) + btn(act + "-keep", "Keep a copy here") + "</div>");
+  }
+  function unhook(remove) {
+    SYNC.disconnect(); othersNow();
+    if (remove) { NOTES = LakewoodSearch.parseNotes(null); writeNotes(); }
+    LakewoodSearch.markNotes(NOTES, L, DATA.list_date, noteMoved);
+    dlg.close(); render();
+  }
+  /** Before notes are removed from this device, whatever is not online yet has to get there. */
+  function safely(remove) {
+    if (!remove) return Promise.resolve();
+    if (!SYNC.on()) return Promise.reject(new Error("later"));
+    return syncNow().then(function () { if (!SYNC.settled()) throw new Error("later"); });
+  }
+
+  // ---- signing in by email (optional) ----
+  function keepAccount(a) { ACCOUNT = a; keepItem("lr-account", a ? JSON.stringify(a) : null); }
+  function signinView() {
+    show("Sign in with email", "<p>We email you a code. No password.</p>" +
+      '<label class="field">Your email address<input type="email" id="nEmail" autocomplete="email" inputmode="email" value="' + esc(ACCOUNT ? ACCOUNT.email : "") + '"></label>' +
+      '<label class="pickrow"><input type="checkbox" id="nNews"><span>Also email me news and offers from this site (optional)</span></label>' +
+      '<div class="ndlg__row">' + btn("send", "Email me a code", true) + "</div>" +
+      '<p class="quiet">We keep your email address so you can sign in, and the key to your notes so any computer can open them. That means the people who run this site could open them too. If you would rather they could not, use the private link without signing in.</p>');
+  }
+  var SIGN = null;
+  function codeView() {
+    show("Type the code", "<p>We sent a 6-digit code to <b>" + esc(SIGN.email) + "</b>. It works for 10 minutes. If you do not see it, look in your spam folder.</p>" +
+      '<label class="field">Code<input id="nCode" inputmode="numeric" autocomplete="one-time-code" maxlength="9"></label>' +
+      '<div class="ndlg__row">' + btn("check", "Sign in", true) + btn("signin", "Use another address") + "</div>");
+    document.getElementById("nCode").focus();
+  }
+  function account(body) {
+    return ask("account", body).then(function (r) { if (r.status === 200) return r.body; var e = new Error(r.body.error); e.told = true; throw e; });
+  }
+  var SAYS = { email: "That does not look like an email address.", often: "Too many codes were asked for. Wait an hour, or use the code you already have.", busy: "No more codes can be sent today. Use the private link, or try tomorrow.",
+               mail: "The email could not be sent. Try again in a few minutes.", code: "That code is not right. Check it and try again.", old: "That code no longer works. Ask for a new one.", "signed out": "You were signed out. Sign in again." };
+  function sayWhy(e) { fail(e && e.told && SAYS[e.message] || NOLINE); }
+  /** Tie the notes on this device to the account's: the account's own link key wins, and what is here is added to it. */
+  function tie(secret) {
+    var got = secret ? SYNC.connect(secret) : Promise.resolve("none");
+    return got.then(function (r) {
+      if (r !== "none") return;
+      return (secret ? account({ do: "keep", session: ACCOUNT.session, secret: null }) : Promise.resolve()).then(function () {
+        return account({ do: "keep", session: ACCOUNT.session, secret: SYNC.start() });
+      }).then(function (k) { return k.secret !== SYNC.secret() ? SYNC.connect(k.secret) : null; });
+    }).then(syncNow);
+  }
+
+  // ---- shared lists ----
+  function shareView() {
+    var items = Object.keys(NOTES.items), name = SYNC.name();
+    show("Share with someone", "<p>They get a link to a list with your stars and notes. Your own notes stay private: only what you choose is on the list.</p>" +
+      '<label class="field">Your name, as they will see it<input id="nName" maxlength="40" autocomplete="given-name" value="' + esc(name) + '"></label>' +
+      '<fieldset><legend>What to share</legend>' +
+      '<label class="pickrow"><input type="radio" name="nWhat" value="all" checked><span>All my stars and notes, and the ones I add later</span></label>' +
+      '<label class="pickrow"><input type="radio" name="nWhat" value="some"><span>Only the ones I choose</span></label>' +
+      '<div class="ndlg__picks" id="nPicks" hidden>' + (items.length ? items.map(function (k) {
+        var e = NOTES.items[k];
+        return '<label class="pickrow"><input type="checkbox" data-key="' + esc(k) + '"><span>' + (e.star ? "\u2605 " : "") + esc(String(e.seen.location || "Listing")) + (e.note.trim() ? " \u00b7 " + esc(e.note.trim().slice(0, 60)) : "") + "</span></label>";
+      }).join("") : "<p>Nothing is saved yet. You can add listings to the list later.</p>") + "</div></fieldset>" +
+      '<div class="ndlg__row">' + btn("share", "Make the link", true) + "</div>");
+  }
+  function listView(id, kind) {
+    var l = SYNC.lists().filter(function (x) { return x.id === id; })[0];
+    if (!l) { dlg.close(); return; }
+    SHOWN = id;
+    var what = '<p class="quiet">' + (l.mine === 1 ? "1 listing" : l.mine + " listings") + " from you, " + l.others + " from others.</p>";
+    if (l.level !== "o") {
+      show(l.title, what + "<p>" + (l.level === "r" ? "You can read this list. The notes show under each listing." : "To add a listing, open it, write a note or star it, and tick \u201cShow in \u201c" + esc(l.title) + "\u201d\u201d.") + "</p>" +
+        '<div class="ndlg__row"><button type="button" class="softbtn" data-n="leave" data-id="' + esc(id) + '">Leave this list</button></div>');
+      return;
+    }
+    kind = kind || "edit";
+    SYNC.links(id).then(function (links) {
+      show(l.title, what + '<fieldset><legend>People with the link can</legend>' +
+        '<label class="pickrow"><input type="radio" name="nKind" data-id="' + esc(id) + '" value="edit"' + (kind === "edit" ? " checked" : "") + "><span>Add their own notes and stars</span></label>" +
+        '<label class="pickrow"><input type="radio" name="nKind" data-id="' + esc(id) + '" value="read"' + (kind === "read" ? " checked" : "") + "><span>Only read</span></label></fieldset>" +
+        senders(base() + links[kind], (SYNC.name() || "Someone") + " shared a list of rentals with you:", "Rentals to look at") +
+        '<p class="quiet">Anyone who gets the link can open the list. Each choice above has its own link, and both keep working until you stop sharing.</p>' +
+        '<div class="ndlg__row"><button type="button" class="softbtn" data-n="stop" data-id="' + esc(id) + '">Stop sharing</button></div>');
+    });
+  }
+  function openLink(link) {
+    opened = link;
+    var n = Object.keys(NOTES.items).length;
+    if (link.kind === "notes") {
+      if (SYNC.secret() === link.secret) { toast("This device already has these notes."); syncNow(); return; }
+      show("Open your notes on this device?", "<p>This is the private link to someone\u2019s saved notes. Go on only if it is <b>your own</b>." +
+        (n ? " The " + (n === 1 ? "note" : n + " stars and notes") + " already on this device will be added to them." : "") + "</p>" +
+        '<div class="ndlg__row">' + btn("connect", "Open my notes", true) + btn("close", "Not now") + "</div>");
+    } else {
+      show("Someone shared a list of rentals with you", "<p>Their stars and notes will show on the listings here. Your own notes stay private.</p>" +
+        (link.level === "e" ? '<label class="field">Your name, so they know which notes are yours<input id="nName" maxlength="40" autocomplete="given-name" value="' + esc(SYNC.name()) + '"></label>' : "") +
+        '<div class="ndlg__row">' + btn("join", "Open the list", true) + btn("close", "Not now") + "</div>");
+    }
+  }
+  function paintSharing() {
+    if (!SYNC) return;
+    var on = SYNC.on(), lists = SYNC.lists(), bar = document.getElementById("sharebar");
+    document.getElementById("mineText").textContent = !on ? "Your stars and notes are saved on this device" + (lists.length ? ", and online where you shared them." : " only.") :
+      SYNC.settled() ? "Your stars and notes are synced with your other devices." : "Saved on this device. " + (SYNC.status() === "ok" ? "Syncing\u2026" : SYNC.status() === "full" ? "The online copy is full." : "Waiting for a connection to sync.");
+    document.getElementById("syncBtn").textContent = on ? "My devices" : "Use on my other devices";
+    bar.hidden = !lists.length;
+    bar.innerHTML = "<span>Shared lists:</span>" + lists.map(function (l) { return '<button type="button" class="softbtn" data-list="' + esc(l.id) + '">' + esc(l.title) + "</button>"; }).join("");
+  }
+  function showMine() { S.mine = !!mineCount(); render(); }
+
+  var ACTS = {
+    close: function () { dlg.close(); },
+    on: turnOn, signin: signinView, devices: devicesView,
+    copy: function () {
+      function byHand() { var i = document.getElementById("nLink"); i.focus(); i.select(); fail("Select the link above and copy it."); }
+      try { navigator.clipboard.writeText(LINKS.url).then(function () { toast("Link copied."); }, byHand); } catch (e) { byHand(); }
+    },
+    native: function () { navigator.share({ title: LINKS.subject, text: LINKS.text, url: LINKS.url }).catch(function () {}); },
+    connect: function () {
+      return SYNC.connect(opened.secret).then(function (r) {
+        if (r === "none") { fail("This link no longer works. Its notes were deleted, or nobody opened them for a year."); return; }
+        return syncNow().then(function () { dlg.close(); showMine(); toast("Your notes are on this device now."); });
+      });
+    },
+    join: function () {
+      if (opened.level === "e") { if (!field("nName")) { fail("Type your name first."); return; } SYNC.setName(field("nName")); }
+      return SYNC.join(opened.level, opened.secret).then(function (r) {
+        if (r.state === "none") { fail("This list is no longer shared."); return; }
+        return syncNow().then(function () { dlg.close(); showMine(); toast(r.state === "have" ? "You already have this list." : "The list is under \u2605 My notes."); });
+      });
+    },
+    share: function () {
+      var some = document.querySelector('input[name="nWhat"][value="some"]').checked, name = field("nName");
+      if (!name) { fail("Type your name first."); return; }
+      var keys = [].map.call(document.querySelectorAll("#nPicks input:checked"), function (i) { return i.getAttribute("data-key"); });
+      SYNC.setName(name);
+      return SYNC.share(name + "\u2019s list", some ? keys : null).then(function (id) {
+        return syncNow().then(function () { listView(id); if (SYNC.status() !== "ok") toast("The list is not online yet. Keep this page open until you are connected."); });
+      });
+    },
+    stop: function (b) { return SYNC.stop(b.getAttribute("data-id")).then(function () { dlg.close(); othersNow(); render(); syncSoon(); toast("The list is no longer shared."); }); },
+    leave: function (b) { return SYNC.leave(b.getAttribute("data-id")).then(function () { dlg.close(); othersNow(); render(); syncSoon(); }); },
+    off: function () { leaveView("off", "Disconnect this device"); },
+    "off-keep": function () { unhook(false); },
+    "off-remove": function () { return safely(true).then(function () { unhook(true); }); },
+    erase: function () {
+      return SYNC.erase().then(function () { return ACCOUNT ? account({ do: "keep", session: ACCOUNT.session, secret: null }).catch(function () {}) : null; })
+        .then(function () { dlg.close(); render(); toast("The online copy was deleted. Your notes are still on this device."); });
+    },
+    send: function () {
+      SIGN = { email: field("nEmail"), news: document.getElementById("nNews").checked };
+      return account({ do: "send", email: SIGN.email }).then(codeView, sayWhy);
+    },
+    check: function () {
+      return account({ do: "check", email: SIGN.email, code: field("nCode"), news: SIGN.news }).then(function (a) {
+        keepAccount({ session: a.session, email: a.email, news: a.news });
+        return tie(a.secret).then(function () { dlg.close(); showMine(); toast("Signed in. Your notes are on this device."); });
+      }).catch(sayWhy);
+    },
+    out: function () { leaveView("out", "Sign out"); },
+    "out-keep": function () { return signOut(false); }, "out-remove": function () { return signOut(true); },
+    forget: function () {
+      return account({ do: "forget", session: ACCOUNT.session }).then(function () { keepAccount(null); devicesView(); toast("Your account and email address were deleted. Your private link still works."); }, sayWhy);
+    }
+  };
+  function signOut(remove) {
+    return safely(remove).then(function () { return account({ do: "out", session: ACCOUNT.session }).catch(function () {}); }).then(function () { keepAccount(null); unhook(remove); });
+  }
+  var SURE = { erase: "Delete it for good?", stop: "Stop for everyone?", leave: "Leave the list?", forget: "Delete the account?" };
+  dlg.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-n]");
+    if (!b) return;
+    var act = b.getAttribute("data-n");
+    if (SURE[act] && !b.getAttribute("data-armed")) {                 // twice for what cannot be undone
+      var label = b.textContent;
+      b.setAttribute("data-armed", "1"); b.textContent = SURE[act];
+      setTimeout(function () { b.removeAttribute("data-armed"); b.textContent = label; }, 4000);
+      return;
+    }
+    fail("");
+    var p = ACTS[act](b);
+    if (p && p.then) { b.disabled = true; p.catch(function () { fail(NOLINE); }).then(function () { b.disabled = false; }); }
+  });
+  dlg.addEventListener("keydown", function (e) {                      // Enter in a box presses the main button
+    if (e.key !== "Enter" || !/^(nEmail|nCode|nName)$/.test(e.target.id)) return;
+    e.preventDefault(); var b = dbody.querySelector(".softbtn--main"); if (b && !b.disabled) b.click();
+  });
+  dlg.addEventListener("change", function (e) {
+    var t = e.target;
+    if (t.name === "nWhat") document.getElementById("nPicks").hidden = t.value !== "some" || !t.checked;
+    if (t.name === "nKind") listView(t.getAttribute("data-id"), t.value);
+    if (t.id === "nNews2" && ACCOUNT) account({ do: "news", session: ACCOUNT.session, news: t.checked }).then(function (r) { ACCOUNT.news = r.news; keepAccount(ACCOUNT); }, function (err) { t.checked = !t.checked; sayWhy(err); });
+  });
+
+  function startNotes() {
+    if (opened && !SYNC) { toast("This browser cannot open saved notes (a private window?)."); return; }
+    if (!SYNC) return;
+    document.getElementById("syncBtn").hidden = document.getElementById("shareBtn").hidden = false;
+    document.getElementById("syncBtn").onclick = devicesView; document.getElementById("shareBtn").onclick = shareView;
+    document.getElementById("sharebar").addEventListener("click", function (e) { var b = e.target.closest("[data-list]"); if (b) listView(b.getAttribute("data-list")); });
+    document.getElementById("notesPromise").textContent = "Your notes and stars are saved only on this phone or computer unless you turn on syncing or sharing. Then a locked copy is kept online" +
+      (DATA.notes.signin ? ", which only your link or your sign-in opens. If you sign in, we also keep your email address." : ", which only your link opens.");
+    window.addEventListener("hashchange", function () { var l = LakewoodNotes.readLink(location.hash); if (l) { takeLink(); openLink(l); } });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) { if (syncTimer) syncNow(); clearTimeout(pollTimer); } else { quiet = 0; syncNow(); } });
+    window.addEventListener("online", syncNow);
+    document.addEventListener("focusout", function (e) { if (e.target.getAttribute && e.target.getAttribute("data-note")) syncSoon(); });
+    paintMine(); paintSharing();
+    if (ACCOUNT) account({ do: "me", session: ACCOUNT.session }).then(function (a) {
+      keepAccount({ session: ACCOUNT.session, email: a.email, news: a.news });
+      if (a.secret && a.secret !== SYNC.secret()) return tie(a.secret);
+    }).catch(function (e) { if (e.told && e.message === "signed out") keepAccount(null); });
+    if (opened) openLink(opened);
+    syncNow();
+  }
 
   // ---- build filter controls ----
   var typeChips = document.getElementById("typeChips");
@@ -1182,11 +1640,18 @@
   };
   document.getElementById("inclCall").onchange = function (e) { S.inclCall = e.target.checked; render(); };
   document.getElementById("furnished").onchange = function (e) { S.furnished = e.target.checked; render(); };
+  document.getElementById("noBasement").onchange = function (e) { S.noBasement = e.target.checked; render(); };
+  // offered only when the paper's mark was read: with no apartment marked either way the box could promise nothing
+  document.getElementById("noBasementBox").hidden = !L.some(function (x) { return x.basement === true || x.basement === false; });
   document.getElementById("shortterm").onchange = function (e) { S.shortterm = e.target.checked; render(); };
   var age55Btn = document.getElementById("age55Btn");
   function setAge55(on) { S.age55 = on; age55Btn.setAttribute("aria-pressed", on ? "true" : "false"); render(); }
   age55Btn.onclick = function () { setAge55(!S.age55); };
-  document.getElementById("sort").onchange = function (e) { S.sort = e.target.value; render(); };
+  document.getElementById("sort").onchange = function (e) {
+    // "Nearest to me": with no place picked the browser is asked where the visitor is; until it answers the order stays
+    if (e.target.value === "distance" && !S.origin) { e.target.value = S.sort; locate(); return; }
+    S.sort = e.target.value; render();
+  };
 
   document.getElementById("reset").onclick = function () {
     var keepSort = S.sort;
@@ -1196,6 +1661,7 @@
     setOrigin(null); closeSugg();
     document.getElementById("inclCall").checked = true;
     document.getElementById("furnished").checked = false;
+    document.getElementById("noBasement").checked = false;
     document.getElementById("shortterm").checked = false;
     document.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
     bedChips.children[0].setAttribute("aria-pressed", "true");
@@ -1218,7 +1684,7 @@
       nearChip = document.getElementById("nearChip"), nearLabel = document.getElementById("nearLabel"),
       nearRow = document.getElementById("nearRow"), nearStatus = document.getElementById("nearStatus"),
       withinWrap = document.getElementById("withinWrap"), withinSel = document.getElementById("withinSel"),
-      distOpt = document.getElementById("distOpt"), sortSel = document.getElementById("sort");
+      distOpt = document.getElementById("distOpt"), newOpt = document.getElementById("newOpt"), sortSel = document.getElementById("sort");
   var items = [], active = -1;
   // Phones have room for fewer words in the box.
   function setPlaceholder() {
@@ -1299,9 +1765,9 @@
   /** Keyword suggestions for what was typed: the word itself and related words people use, each with how many listings say it.
    *  ("pool" -> pool, swimming pool, inground pool). Only words that some listing mentions are offered. */
   function keywordRows(text) {
-    var t = LakewoodSearch.normalizeQuery(text).trim();
+    var t = LakewoodSearch.queryTerms(text).join(" ");               // the words as the search reads them ("basement." is basement)
     if (t.replace(/[^a-z0-9]/g, "").length < 2) return [];
-    var seen = {}, counts = {}, rows = [];
+    var seen = Object.create(null), counts = Object.create(null), rows = [];     // keyed by what was typed: "constructor" is a word like any other
     function count(term) {
       var st = LakewoodSearch.defaultState(); st.q = term;
       return L.filter(function (x) { return LakewoodSearch.match(x, st); }).length;
@@ -1355,12 +1821,14 @@
     S.origin = origin; if (typeof mapOrigin === "function") mapOrigin(origin, label);
     var on = !!origin;
     nearChip.hidden = !on || !!(origin && origin.preview); nearLabel.textContent = on ? label : "";
-    withinWrap.hidden = !on; distOpt.disabled = !on;
-    distOpt.textContent = on ? "Distance: nearest first" : "Distance (pick a neighborhood first)";
+    withinWrap.hidden = !on;
+    distOpt.textContent = on ? "Distance: nearest first" : "Nearest to me (asks for your location)";
+    newOpt.textContent = on ? "New, then nearest" : "Newest first";
     if (on) { S.sort = "distance"; sortSel.value = "distance"; }
     else { S.maxMiles = 0; withinSel.value = "0"; if (S.sort === "distance") { S.sort = "default"; sortSel.value = "default"; } }
     nearStatus.textContent = on
       ? (origin.paths ? "Nearest first \u00b7 distances are to the closest point on the street"
+                      : origin.me ? "Distances are from where you are now \u00b7 your location is not saved"
                       : origin.shul ? "Nearest first \u00b7 distances are to the shul"
                       : "Nearest first \u00b7 distances are to the middle of each neighborhood") : "";
     nearRow.hidden = !on;
@@ -1379,7 +1847,7 @@
     setOrigin(null, "", true);
   }
   function setPreview(item, typo) {
-    var o = { lat: item.lat, lng: item.lng, paths: item.kind === "street" ? item.paths : null, shul: item.kind === "shul", name: item.name, preview: true, key: item.kind + ":" + item.name + (typo ? "?" : "") };
+    var o = { lat: item.lat, lng: item.lng, paths: item.kind === "street" ? item.paths : null, shul: item.kind === "shul", name: item.name, preview: true, key: item.kind + ":" + item.name + (typo ? "?" : ""), item: item };
     if (S.origin && S.origin.preview && S.origin.key === o.key) return;
     var keepWithin = S.maxMiles;
     setOrigin(o, item.name, true);
@@ -1409,11 +1877,14 @@
       paintSugg();
       sugg.children[active].scrollIntoView({ block: "nearest" });
     } else if (e.key === "Enter") {
-      var hit = open && active >= 0 ? items[active] : null;
+      var hit = open && active >= 0 ? items[active] : null, rest = "";
+      // "press Enter to keep it": the place the line under the box names, whatever the drop-down's first row is and
+      // also when it has no row; the words typed beside the place ("raintree pool") stay in the box as the search
+      if (!hit && S.origin && S.origin.preview && S.origin.item) { hit = S.origin.item; rest = S.q; }
       // Enter on an exact name, or when no listing mentions what was typed, takes the best suggestion
       if (!hit && open && items.length &&
-          items[0].kind !== "hint" && items[0].kind !== "keyword" && (items[0].name.toLowerCase() === q.value.trim().toLowerCase() || lastCount === 0 || (S.origin && S.origin.preview))) hit = items[0];
-      if (hit) { e.preventDefault(); pickPlace(hit); } else closeSugg();
+          items[0].kind !== "hint" && items[0].kind !== "keyword" && (items[0].name.toLowerCase() === q.value.trim().toLowerCase() || lastCount === 0)) hit = items[0];
+      if (hit) { e.preventDefault(); pickPlace(hit); if (rest) { q.value = rest; S.q = rest; render(); } } else closeSugg();
     } else if (e.key === "Escape") {
       if (open) closeSugg(); else if (q.value) { q.value = ""; kwOnlyFor = ""; applyIntent(); render(); }
     } else if (e.key === "Backspace" && !q.value && S.origin) {
@@ -1422,16 +1893,22 @@
   });
   document.getElementById("nearClear").onclick = function () { setOrigin(null); q.focus(); };
   withinSel.onchange = function () { S.maxMiles = +withinSel.value; render(); };
-  document.getElementById("locateBtn").onclick = function () {
+  // The visitor's own location, only when they ask for it (the button, or "Nearest to me" in the Sort menu); the browser
+  // asks them too. It is used on this page and kept nowhere. From far away "nearest" says nothing about where to live.
+  var FAR_AWAY = 25;                                              // miles from the middle of Lakewood
+  function locate() {
     if (!navigator.geolocation) { say("Your browser can\u2019t share a location. Pick a neighborhood instead."); return; }
     say("Finding your location\u2026");
     navigator.geolocation.getCurrentPosition(function (pos) {
+      var at = pos.coords, mid = LakewoodSearch.LAKEWOOD_CENTER, far = LakewoodSearch.distanceMiles(mid[0], mid[1], at.latitude, at.longitude);
+      if (far > FAR_AWAY) { say("You are about " + Math.round(far) + " miles from Lakewood, so your location can\u2019t sort this list. Pick a neighborhood instead."); return; }
       q.value = ""; S.q = ""; closeSugg();
-      setOrigin({ lat: pos.coords.latitude, lng: pos.coords.longitude }, "your location");
+      setOrigin({ lat: at.latitude, lng: at.longitude, me: true }, "your location");
     }, function () {
       say("Couldn\u2019t get your location (blocked or unavailable). Pick a neighborhood instead.");
     }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
-  };
+  }
+  document.getElementById("locateBtn").onclick = locate;
 
 
   // ---- computer layout: filter drop-downs under the search box ----
@@ -1451,7 +1928,7 @@
   function refreshDrops() {
     var shortType = function (t) { return t.replace(" / Attached", ""); };
     var v = {
-      type: S.types.size ? Array.from(S.types).map(shortType).join(", ") : "",
+      type: Array.from(S.types).map(shortType).concat(S.noBasement ? ["no basements"] : []).join(", "),
       beds: S.beds ? S.beds + "+" : "",
       rent: S.rent < 7000 ? "≤ $" + S.rent.toLocaleString() : "",
       utils: S.utils.size > 2 ? S.utils.size + " selected" : Array.from(S.utils).join(", "),
@@ -1465,7 +1942,7 @@
     var chip = {                                                  // phone chips show the choice in place of their name
       beds: v.beds ? v.beds + " bd" : "Beds",
       rent: v.rent ? "\u2264 $" + (S.rent / 1000) + "k" : "Rent",                  // short, so the chips stay on one line
-      type: S.types.size > 1 ? S.types.size + " types" : v.type || "Type"
+      type: S.types.size > 1 ? S.types.size + " types" : S.types.size ? shortType(Array.from(S.types)[0]) : S.noBasement ? "No bsmt." : "Type"
     };
     pchips.forEach(function (b) {
       var k = b.getAttribute("data-group");
@@ -1529,7 +2006,7 @@
     try { localStorage.setItem("lr-theme", next); } catch (e) {}
   };
 
-  // ---- anonymous counts (GoatCounter, no cookies): visits, new or returning, choices, call taps and map opens; public site only ----
+  // ---- anonymous counts (GoatCounter, no cookies): visits, new or returning, choices, call and text taps and map opens; public site only ----
   var countEvent = function () {};
   // A device that opened the site with #nocount is never counted (the owner switches off each of theirs); #count undoes it.
   (function () {
@@ -1563,12 +2040,13 @@
       };
       document.head.appendChild(sc);
     }
-    // one listener for every call link (cards, table rows, map pop-ups); capture, because inside a map pop-up Leaflet can stop
+    // one listener for every call and text link (cards, table rows, map pop-ups); capture, because inside a map pop-up Leaflet can stop
     // a tap on its way up (on a phone, the second of two quick taps)
     document.addEventListener("click", function (e) {
-      var a = e.target.closest && e.target.closest('a[href^="tel:"]');
+      var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="sms:"]');
       if (!a || a.hasAttribute("data-nocount") || flag() === "t" || !(window.goatcounter && window.goatcounter.count)) return;
-      window.goatcounter.count({ path: "call: " + (a.getAttribute("data-area") || "unknown"), title: "Call tap", event: true });
+      var text = a.hasAttribute("data-text");
+      window.goatcounter.count({ path: (text ? "text: " : "call: ") + (a.getAttribute("data-area") || "unknown"), title: text ? "Text tap" : "Call tap", event: true });
     }, true);
     // other events (the map being opened, a choice made). The counter script loads on its own time, so wait a little for it; a device
     // that is not counted, or a copy of the page that is not the public site, never gets the script and sends nothing.
@@ -1590,7 +2068,39 @@
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
   function telHref(p) { return "tel:+1" + p.replace(/\D/g, ""); }
+  function smsHref(p) { return "sms:+1" + p.replace(/\D/g, ""); }
   function areaAttr(x) { return ' data-area="' + esc(LakewoodSearch.callArea(x)) + '"'; }
+  function textIcon(n) {
+    return '<svg width="' + n + '" height="' + n + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>';
+  }
+  /** The links that reach an ad's numbers the way the ad asks (`ct`, from LakewoodSearch.contactOf): one entry per number.
+   *  A call link, with a text link beside it when the paper prints the number in italics ("can receive texts"); a text
+   *  link alone when the ad says "Text only" or "No calls". `cls` is the links' class, `icon` their icons' size (0: none),
+   *  `attrs` what each link also carries for the counter: its area, or that it is not to be counted.
+   *  A note printed beside one of several numbers ("Extension 102", `ct.noteFor`) comes straight after that number's
+   *  links, drawn by `own` (the cards' and tables' note unless given); a note about every number is contactNote's. */
+  function contactLinks(x, ct, cls, icon, attrs, own) {
+    return (x.phones || []).map(function (p) {
+      p = String(p);
+      var call = ct.noCall ? "" : '<a class="' + cls + '" href="' + telHref(p) + '"' + attrs + ">" + (icon ? phoneIcon(icon) + " " : "") + esc(p) + "</a>";
+      var text = ct.texts.indexOf(p) === -1 ? "" : '<a class="' + cls + '" data-text="1" href="' + smsHref(p) + '"' + attrs + ' aria-label="Text ' + esc(p) + '">' +
+        (icon ? textIcon(icon) + " " : "") + (ct.noCall ? "Text " + esc(p) : "Text") + "</a>";
+      return (call && text ? '<span class="callpair">' + call + text + "</span>" : call + text) +
+        (ct.note && ct.noteFor === p ? (own || noteSpan)(ct.note) : "");
+    });
+  }
+  function noteSpan(note) { return '<span class="cnote">' + esc(note) + "</span>"; }
+  /** The round button of a phone's row: it texts when the ad asks for a text and calls otherwise. */
+  function firstContact(x, ct, cls, icon) {
+    var p = ct.first === "text" ? ct.texts[0] : (x.phones || [])[0], about = " about " + esc(x.location || "this listing") + '">';
+    if (!p) return "";
+    return ct.first === "text"
+      ? '<a class="' + cls + '" data-text="1" href="' + smsHref(p) + '"' + areaAttr(x) + ' aria-label="Text ' + esc(p) + about + textIcon(icon) + "</a>"
+      : '<a class="' + cls + '" href="' + telHref(p) + '"' + areaAttr(x) + ' aria-label="Call ' + esc(p) + about + phoneIcon(icon) + "</a>";
+  }
+  /** The note printed with an ad's numbers ("Prefer text", "Text only"), to draw after them all. Nothing when the note is
+   *  beside one of several numbers: contactLinks has drawn it there. */
+  function contactNote(ct) { return ct.note && !ct.noteFor ? noteSpan(ct.note) : ""; }
 
   function phoneIcon(n) {
     return '<svg width="' + n + '" height="' + n + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 4h4l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 2 6a2 2 0 0 1 2-2z"/></svg>';
@@ -1619,44 +2129,42 @@
       ? '<div class="card__price"><b class="tnum">$' + wk[1] + '</b><span>per week</span></div>'
       : '<span class="card__ask">' + (x.rent_display === "Call to discuss" ? "Ask for price" : "Contact for rent") + "</span>";
 
+    var ct = LakewoodSearch.contactOf(x), kind = esc(LakewoodSearch.typeLabel(x, phone)), furn = LakewoodSearch.furnishedLabel(x);
     var big = '<div class="big">' + esc(x.bedrooms || "?") + "<small>bd</small>" +
-              (x.baths ? esc(x.baths) + "<small>ba</small>" : "") + "</div>";
+              (x.baths ? esc(x.baths) + "<small>ba</small>" : "") + (x.half_baths ? esc(String(x.half_baths)) + "<small>half ba</small>" : "") + "</div>";
     var meta = [];
     var listedIn = LakewoodSearch.placeLabel(x, S.origin && S.origin.name);
     if (typeof x._dist === "number")
       meta.push(listedIn ? '<span class="card__dist">' + esc(listedIn) + "</span>"
         : x._dist < 0.15 ? '<span class="card__dist">Right here</span>'
         : '<span class="card__dist"><b>' + (x._dist < 10 ? x._dist.toFixed(1) : Math.round(x._dist)) + "</b> mi away</span>");
-    if (x.utilities_included && x.utilities_included.length)
-      meta.push("<span><b>" + x.utilities_included.map(function (u) { return u[0]; }).join("") + "</b> included</span>");
+    var pays = LakewoodSearch.paysList(x, true);                 // "GEW", and what else the We-pay cell names: "HOA"
+    if (pays.length) meta.push("<span><b>" + pays.map(esc).join("</b>, <b>") + "</b> included</span>");
 
-    var tags = (x._new ? ['<span class="tag newtag">New this week</span>'] : []).concat(x._furnished ? ['<span class="tag">Furnished</span>'] : []);
+    var tags = (x._new ? ['<span class="tag newtag">New this week</span>'] : []).concat(furn ? ['<span class="tag">' + furn + "</span>"] : []);
     if (x.negotiable) tags.push('<span class="tag">Negotiable</span>');
     x._tags.forEach(function (t) { tags.push('<span class="tag' + (t[1] ? " flag" : "") + '">' + esc(t[0]) + "</span>"); });
 
-    var calls = (x.phones || []).map(function (p) {
-      return '<a class="call" href="' + telHref(p) + '"' + areaAttr(x) + '>' +
-        phoneIcon(14) + " " +
-        esc(p) + "</a>";
-    }).join("");
+    var since = sinceLine(x);
+    var calls = contactLinks(x, ct, "call", 14, areaAttr(x)).join("") + contactNote(ct);
     if (!calls) calls = '<span class="range__val">No phone listed &mdash; see PDF</span>';
 
     if (phone) {
       d.className += " prow";
-      var first = (x.phones || [])[0];
       var short = x.rent != null ? '<b class="prow__price tnum">$' + x.rent.toLocaleString() + "</b>"
         : wk ? '<b class="prow__price tnum">$' + wk[1] + "<small>/week</small></b>" : price;
-      var facts = "<b>" + esc(x.bedrooms || "?") + "</b> bd" + (x.baths ? " \u00b7 <b>" + esc(x.baths) + "</b> ba" : "") + " \u00b7 " +
-        esc(x.type.replace(" / Attached", "")) + (typeof x._dist === "number" ? " \u00b7 " + meta.shift() : "");
+      var facts = "<b>" + esc(x.bedrooms || "?") + "</b> bd" + (x.baths ? " \u00b7 <b>" + esc(x.baths) + "</b> ba" : "") +
+        (x.half_baths ? " \u00b7 <b>" + esc(String(x.half_baths)) + "</b> half ba" : "") + " \u00b7 " +
+        kind + (typeof x._dist === "number" ? " \u00b7 " + meta.shift() : "");
       var extra = tags.slice(x._new ? 1 : 0);
       d.innerHTML =
         '<div class="prow__main"><div class="prow__top">' + short + (x._new ? '<span class="tag newtag">New</span>' : "") + starBtn(x) + "</div>" +
         '<div class="prow__facts">' + facts + "</div>" +
         '<h3 class="card__loc">' + esc(x.location || "Location in PDF") + "</h3>" +
         '<p class="card__desc">' + esc(x.comments) + "</p>" + noteLine(x) + "</div>" +
-        (first ? '<a class="prow__call" href="' + telHref(first) + '"' + areaAttr(x) + ' aria-label="Call ' + esc(first) + " about " + esc(x.location || "this listing") + '">' + phoneIcon(22) + "</a>" : "") +
+        firstContact(x, ct, "prow__call", 22) +
         '<div class="prow__more">' + (meta.length ? '<div class="card__meta">' + meta.join("") + "</div>" : "") +
-        (extra.length ? '<div class="tags">' + extra.join("") + "</div>" : "") +
+        (extra.length ? '<div class="tags">' + extra.join("") + "</div>" : "") + since +
         '<div class="card__calls">' + calls + (onMapToo ? '<button type="button" class="showmap" data-showmap="' + esc(x.id) + '">Show on map</button>' : "") + "</div>" +
         (x.id === selectedId ? noteBox(x) : "") + "</div>";
       return d;
@@ -1664,10 +2172,10 @@
 
     d.innerHTML =
       '<div class="card__top">' + big + '<div class="card__tr">' + price + starBtn(x) + "</div></div>" +
-      '<div class="card__nb"><h3 class="card__loc">' + esc(x.location || "Location in PDF") + "</h3> · " + esc(x.type.replace(" / Attached", "")) + "</div>" +
+      '<div class="card__nb"><h3 class="card__loc">' + esc(x.location || "Location in PDF") + "</h3> · " + kind + "</div>" +
       (meta.length ? '<div class="card__meta">' + meta.join("") + "</div>" : "") +
       (tags.length ? '<div class="tags">' + tags.join("") + "</div>" : "") +
-      '<p class="card__desc">' + esc(x.comments) + "</p>" + noteLine(x) +
+      '<p class="card__desc">' + esc(x.comments) + "</p>" + since + noteLine(x) +
       '<div class="card__calls">' + calls + '<button type="button" class="softbtn" data-noteopen="' + esc(x.id) + '">' + (x._note ? "Edit note" : "Add note") + "</button></div>" +
       (x.id === noteOpenId ? noteBox(x) : "");
     return d;
@@ -1676,7 +2184,7 @@
   function render() {
     if (S.origin) placeGroupsNow();                                // which listings are listed under the picked place
     if (S.mine && !mineCount()) S.mine = false;                    // nothing saved any more: back to the whole list
-    paintMine();
+    paintMine(); paintSharing();
     document.getElementById("minebar").hidden = !S.mine;
     if (!S.mine) document.getElementById("copyBox").hidden = true;
     var res = LakewoodSearch.searchAll(L, S), rows = res.matches, others = res.others, all = rows.concat(others);
@@ -1687,7 +2195,7 @@
     lastCount = rows.length;
     // tell the visitor when related words are being matched too ("boy" also finds bochur, guys, men ...)
     var rel = [];
-    LakewoodSearch.normalizeQuery(S.q).split(/\s+/).forEach(function (w) {
+    LakewoodSearch.queryTerms(S.q).forEach(function (w) {            // the words as the search reads them ("basement." is basement)
       LakewoodSearch.relatedWords(w).slice(0, 6).forEach(function (r) { if (rel.indexOf(r) === -1) rel.push(r); });
     });
     var relEl = document.getElementById("related");
@@ -1707,7 +2215,7 @@
       lastRows = []; mapRefresh([]);
       tablewrap.hidden = true; grid.hidden = false;
       grid.innerHTML = !S.mine ? '<div class="empty"><b>No matches</b>Try widening the rent range or clearing a filter.</div>'
-        : '<div class="empty"><b>No saved listings to show</b>' + (LakewoodSearch.goneNotes(NOTES, L).length === mineCount()
+        : '<div class="empty"><b>No saved listings to show</b>' + (!L.some(function (x) { return x._mine || (x._others && x._others.length); })
           ? "The listings you saved are not on this week\u2019s list. They are just below." : "Try clearing a filter.") + "</div>";
       grid.appendChild(fine); placeGone();
       return;
@@ -1740,7 +2248,7 @@
   var MAP = null, pinLayer = null, originLayer = null, areaCircle = null, streetLayer = null, labelLayer = null;
   var pins = [], selectedId = null, lastFitKey = null, canvas = null, touched = false, lastGroups = null;
   var resultsEl = document.getElementById("results"), mapPane = document.getElementById("mappane");
-  var LAKEWOOD_CENTER = [40.0979, -74.2179];
+  var LAKEWOOD_CENTER = LakewoodSearch.LAKEWOOD_CENTER;
 
   function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
 
@@ -1837,21 +2345,33 @@
    *  and every number), and in the pop-up of a spot that several listings share the picked listing opens in its row. */
   function popupHtml(g, selId) {
     var phone = isPhone();
-    function line(x) { return esc(x.type) + " · " + esc(x.bedrooms || "?") + " bd · " + (x.rent != null ? "$" + x.rent.toLocaleString() : esc(x.rent_display || "Call")); }
-    function note(x) { return x._note ? '<div class="mpop__note"><b>My note:</b> ' + esc(x._note) + "</div>" : ""; }
-    function call(x, p) { return '<a class="mpop__call" href="' + telHref(p) + '"' + areaAttr(x) + ">" + (phone ? phoneIcon(15) + " " : "") + esc(p) + "</a>"; }
+    function line(x) { return esc(x.type === "Apartment" ? LakewoodSearch.typeLabel(x, true) : x.type) + " · " + esc(x.bedrooms || "?") + " bd · " + (x.rent != null ? "$" + x.rent.toLocaleString() : esc(x.rent_display || "Call")); }
+    function note(x) { return (x._note ? '<div class="mpop__note"><b>My note:</b> ' + esc(x._note) + "</div>" : "") + (x._others || []).map(function (o) {
+      return '<div class="mpop__note mpop__note--other"><b>' + (o.star ? "\u2605 " : "") + esc(o.by) + (o.note ? ":</b> " + esc(o.note) : " saved this</b>") + "</div>"; }).join(""); }
+    function how(ct) { return ct.note ? '<span class="mpop__how">' + esc(ct.note) + "</span>" : ""; }      // "Prefer text", "Text only", "Extension 1"
+    function own(note) { return '<div class="mpop__facts mpop__own"><span class="mpop__how">' + esc(note) + "</span></div>"; }      // a note beside one of several numbers
+    function one(x) {           // a computer's short pop-up: the one number to try first, the way the ad asks
+      var ct = LakewoodSearch.contactOf(x), p = ct.first === "text" ? ct.texts[0] : (x.phones || [])[0];
+      if (!p) return "";
+      var link = ct.first === "text" ? '<a class="mpop__call" data-text="1" href="' + smsHref(p) + '"' + areaAttr(x) + ">Text " + esc(p) + "</a>"
+                                     : '<a class="mpop__call" href="' + telHref(p) + '"' + areaAttr(x) + ">" + esc(p) + "</a>";
+      return "<br>" + link + (ct.note && (!ct.noteFor || ct.noteFor === p) ? " · " + how(ct) : "");      // not another number's extension
+    }
     function more(x) {          // the numbers first, straight under the listing's name: they show however little room the map leaves the pop-up
-      var facts = [x.baths ? esc(x.baths) + " ba" : "", x.utilities_included && x.utilities_included.length ? esc(x.utilities_included.join(", ")) + " included" : ""].filter(Boolean).join(" · ");
+      var ct = LakewoodSearch.contactOf(x);
+      var pays = LakewoodSearch.paysList(x);
+      var facts = [ct.noteFor ? "" : how(ct), x.baths ? esc(x.baths) + " ba" : "", x.half_baths ? esc(String(x.half_baths)) + " half ba" : "", pays.length ? esc(pays.join(", ")) + " included" : ""].filter(Boolean).join(" · ");
       return '<div class="mpop__more">' +
-        ((x.phones || []).map(function (p) { return call(x, p); }).join("") || '<div class="mpop__facts">No phone listed — see PDF</div>') +
+        (contactLinks(x, ct, "mpop__call", 15, areaAttr(x), own).join("") || '<div class="mpop__facts">No phone listed — see PDF</div>') +
         (facts ? '<div class="mpop__facts">' + facts + "</div>" : "") +
-        (x.comments ? '<div class="mpop__desc">' + esc(x.comments) + "</div>" : "") + note(x) + "</div>";
+        (x.comments ? '<div class="mpop__desc">' + esc(x.comments) + "</div>" : "") +
+        (x.listed_since ? '<div class="mpop__facts">' + esc(LakewoodSearch.listedSince(x)) + "</div>" : "") + note(x) + "</div>";
     }
     var foot = "<small>Approximate area</small></div>";
     if (g.rows.length === 1) {
-      var x = g.rows[0], ph = (x.phones || [])[0];
+      var x = g.rows[0];
       return '<div class="mpop"><b>' + (x._star ? "\u2605 " : "") + esc(x.location || "Location in PDF") + "</b><br>" + line(x) +
-        (phone ? more(x) : note(x) + (ph ? "<br>" + call(x, ph) : "")) + foot;
+        (phone ? more(x) : note(x) + one(x)) + foot;
     }
     return '<div class="mpop"><b>' + g.rows.length + " listings in this area</b>" +
       g.rows.map(function (x) {
@@ -2142,24 +2662,29 @@
       if (i === split && split > 0) h += '<tr class="kwrow kwdivider"><td colspan="' + cols + '">' + (rows.length - split) + " other listings</td></tr>";
       var wk = /^\$([\d,]+)\/week$/.exec(x.rent_display || ""), on = x.id === selectedId;
       var rent = x.rent != null ? "<b>$" + x.rent.toLocaleString() + "</b>" : wk ? "$" + wk[1] + LakewoodSearch.PER_WEEK : '<span class="ask">Ask</span>';
-      var phones = (x.phones || []).map(function (p) { return '<a class="call" href="' + telHref(p) + '"' + areaAttr(x) + '>' + esc(p) + "</a>"; }).join("<br>") || "&ndash;";
-      var type = esc(x.type.replace(" / Attached", "")), first = (x.phones || [])[0];
-      var sizes = '<td class="n">' + esc(x.bedrooms || "–") + '</td><td class="n">' + esc(x.baths || "–") + '</td><td class="n">' + rent + "</td>";
+      var ct = LakewoodSearch.contactOf(x);
+      // one number to a line; a note beside one of several numbers is a line of its own under that number, so no break follows it
+      var links = contactLinks(x, ct, "call", 0, areaAttr(x));
+      var phones = (links.map(function (h, i) { return h + (i + 1 < links.length && ct.noteFor !== String(x.phones[i]) ? "<br>" : ""); }).join("") + contactNote(ct)) || "&ndash;";
+      var type = esc(LakewoodSearch.typeLabel(x, true));
+      var halfBa = x.half_baths ? (x.baths ? x.baths + " baths and " : "") + x.half_baths + " half baths" : "";      // the paper prints "3 2/2"
+      var sizes = '<td class="n">' + esc(x.bedrooms || "–") + '</td><td class="n"' + (halfBa ? ' title="' + esc(halfBa) + '"' : "") + ">" +
+        esc(LakewoodSearch.bathsLabel(x, true) || "–") + '</td><td class="n">' + rent + "</td>";
       h += '<tr class="r' + (on ? " on" : "") + '" tabindex="0" data-id="' + esc(x.id) + '">';
       if (phone) {
         var away = typeof x._dist === "number" ? (LakewoodSearch.placeLabel(x, S.origin && S.origin.name) || (x._dist < 0.15 ? "Right here" : (x._dist < 10 ? x._dist.toFixed(1) : Math.round(x._dist)) + " mi")) + " · " : "";
         h += '<td class="where"><b><span class="starmark" data-starmark="' + esc(x.id) + '"' + (x._star ? "" : " hidden") + ">\u2605 </span>" + esc(x.location || "") + "</b><small>" + (x._new ? '<span class="tag newtag">New</span>' : "") + away + type +
           (x.comments ? " · " + esc(x.comments) : "") + "</small>" + noteLine(x) + "</td>" + sizes + "<td>" +
-          (first ? '<a class="tcall" href="' + telHref(first) + '"' + areaAttr(x) + ' aria-label="Call ' + esc(first) + " about " + esc(x.location || "this listing") + '">' + phoneIcon(19) + "</a>" : "&ndash;") + "</td></tr>";
+          (firstContact(x, ct, "tcall", 19) || "&ndash;") + "</td></tr>";
       } else {
-        h += "<td>" + starBtn(x) + "<b>" + esc(x.location || "") + "</b>" + (x._new ? ' <span class="tag newtag">New</span>' : "") + "</td><td>" + type + "</td>" + sizes +
+        h += "<td>" + starBtn(x) + "<b>" + esc(x.location || "") + "</b>" + (x._new ? ' <span class="tag newtag">New</span>' : "") + '</td><td class="ty">' + type + "</td>" + sizes +
           '<td class="note"><span>' + esc(x.comments) + "</span>" + noteLine(x) + "</td><td>" + phones + "</td></tr>";
       }
       if (on) {
-        var tg = (x._furnished ? ["Furnished"] : []).concat(x._tags.map(function (t) { return t[0]; })).join(" · ");
+        var tg = [halfBa, LakewoodSearch.furnishedLabel(x)].filter(Boolean).concat(x._tags.map(function (t) { return t[0]; })).join(" · ");
         h += '<tr class="detail"><td colspan="' + cols + '"><div class="detail__in"><div class="detail__txt">' + esc(x.comments) +
-          (phone ? '<div class="range__val">' + type + (x.utilities_included && x.utilities_included.length ? " · " + esc(x.utilities_included.join(", ")) + " included" : "") + "</div>" : "") +
-          (tg ? '<div class="range__val">' + esc(tg) + "</div>" : "") + '</div>' + (phone ? phones.replace(/<br>/g, "") : "") +
+          (phone ? '<div class="range__val">' + type + (LakewoodSearch.paysList(x).length ? " · " + esc(LakewoodSearch.paysList(x).join(", ")) + " included" : "") + "</div>" : "") +
+          (tg ? '<div class="range__val">' + esc(tg) + "</div>" : "") + sinceLine(x) + '</div>' + (phone ? phones.replace(/<br>/g, "") : "") +
           (typeof x.lat === "number" && MAPPED ? '<button type="button" class="showmap" data-showmap="' + esc(x.id) + '">Show on map</button>' : "") +
           (phone ? '<button type="button" class="softbtn" data-star="' + esc(x.id) + '" aria-pressed="' + (x._star ? "true" : "false") + '">' + (x._star ? "\u2605 Saved" : "\u2606 Save") + "</button>" : "") +
           noteBox(x) + "</div></td></tr>";
@@ -2341,5 +2866,6 @@
   rentVal.textContent = "Any";
 
   render();
+  startNotes();
 })();
 </script>

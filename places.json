@@ -161,7 +161,9 @@
   "aka": [
    "Bais Shalom",
    "BMG Beis Shalom",
-   "BMG Alumni"
+   "BMG Alumni",
+   "Bais Sholom",
+   "Beis Sholom"
   ]
  },
  "beaver crossing": {
@@ -922,7 +924,10 @@
   "label": "Massachusetts Avenue",
   "note": "Checked on Google Maps (Massachusetts Ave); replaced OSM pin 40.05774,-74.22981.",
   "aka": [
-   "Massachusts"
+   "Massachusts",
+   "Massachusetts",
+   "Massachusetts Ave",
+   "Massachusetts Avenue"
   ]
  },
  "meadow run": {
@@ -985,7 +990,10 @@
   "source": "manual",
   "match": "North Apple Street, Lakewood Township, Ocean County, New Jersey, 08701, United States",
   "kind": "highway/residential",
-  "note": "Checked on Google Maps: matches the OSM pin."
+  "note": "Checked on Google Maps: matches the OSM pin.",
+  "aka": [
+   "North Apple"
+  ]
  },
  "negba st": {
   "name": "Negba St",
@@ -1397,7 +1405,10 @@
   "source": "manual",
   "match": "Spruce Street, Spruce Gardens, Lakewood Township, Ocean County, New Jersey, 08701, United ",
   "kind": "highway/residential",
-  "note": "Checked on Google Maps (Spruce St); replaced OSM pin 40.07103,-74.20387."
+  "note": "Checked on Google Maps (Spruce St); replaced OSM pin 40.07103,-74.20387.",
+  "aka": [
+   "Spruce Street"
+  ]
  },
  "squankum": {
   "name": "Squankum",
@@ -1561,7 +1572,10 @@
   "source": "manual",
   "match": "West Kennedy Boulevard, Lakewood Township, Ocean County, New Jersey, 07831, United States",
   "kind": "highway/residential",
-  "note": "Checked on Google Maps (W Kennedy Blvd); replaced OSM pin 40.10816,-74.23164."
+  "note": "Checked on Google Maps (W Kennedy Blvd); replaced OSM pin 40.10816,-74.23164.",
+  "aka": [
+   "West Kennedy"
+  ]
  },
  "westgate": {
   "name": "Westgate",
@@ -2006,7 +2020,11 @@
   "lng": -74.20274,
   "source": "manual",
   "note": "Google Maps, checked 2026-11-26: Laurel Ave (the one by Route 88; Google also lists one farther west). Saved from the Aug. 26 list (owner: every place is kept). A street: offered from streets.json (its whole line), so this saved point is not a suggestion of its own.",
-  "hide": true
+  "hide": true,
+  "aka": [
+   "Laurel",
+   "Laurel Ave"
+  ]
  },
  "linden": {
   "name": "Linden Avenue",
@@ -2520,7 +2538,12 @@
   "lat": 40.11989,
   "lng": -74.2977,
   "source": "manual",
-  "note": "Google Maps, checked 2026-12-16: 'Robin Estates Shul', 578 Bennetts Mills Rd, Jackson (40.1198909,-74.2976993); the neighbourhood is pinned at its shul, as Flair is. Dec. 16, 2026 list (an ad says 'Eruv, 3 Shuls')."
+  "note": "Google Maps, checked 2026-12-16: 'Robin Estates Shul', 578 Bennetts Mills Rd, Jackson (40.1198909,-74.2976993); the neighbourhood is pinned at its shul, as Flair is. Dec. 16, 2026 list (an ad says 'Eruv, 3 Shuls').",
+  "aka": [
+   "Robin Estate",
+   "Robin Estate Jackson",
+   "Robin Estate Jcksn"
+  ]
  },
  "whispering grove": {
   "name": "Whispering Grove",
@@ -2586,5 +2609,205 @@
   "source": "manual",
   "note": "Street address, not a neighbourhood. Owner confirmed 2026-12-16 it lies in Flair (Jackson); uses that neighbourhood's coordinates. Google Maps, checked 2026-12-16: 490 Brewers Bridge Rd, Jackson 08527 is at 40.1119049,-74.2728789, 0.19 mi from the Bais Medrash of Flair. Printed '490 Brewer Bridge'.",
   "neighborhood": "flair"
+ },
+ "martin luther king drive": {
+  "name": "Martin Luther King Drive",
+  "lat": 40.08169,
+  "lng": -74.21109,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-23: Dr Martin Luther King Dr, Lakewood 08701 (40.0816931,-74.211094). Dec. 23, 2026 list printed 'MLK Area'. A street: offered from streets.json (its whole line), so this saved point is not a suggestion of its own.",
+  "aka": [
+   "MLK",
+   "MLK Drive",
+   "MLK Dr",
+   "Martin Luther King",
+   "Martin Luther King Dr"
+  ],
+  "hide": true
+ },
+ "payne avenue": {
+  "name": "Payne Avenue",
+  "lat": 40.07113,
+  "lng": -74.22858,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-23: Payne Ave, Lakewood 08701 (40.071127,-74.2285802). Dec. 23, 2026 list: 'Off Massachusetts', description 'Payne Avenue (the Loop)'. A street: offered from streets.json (its whole line), so this saved point is not a suggestion of its own.",
+  "aka": [
+   "Payne Ave"
+  ],
+  "hide": true
+ },
+ "cov stratford": {
+  "name": "Stratford Place",
+  "lat": 40.10684,
+  "lng": -74.20752,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-23: Stratford Pl, Lakewood 08701 (40.1068352,-74.2075187), 0.15 mi from Coventry Drive. Owner 2026-12-09: 'Cov.:' before a street means Coventry. Dec. 23, 2026 list printed 'Cov.:Stratford'.",
+  "aka": [
+   "Cov.:Stratford",
+   "Stratford Place",
+   "Stratford Pl"
+  ]
+ },
+ "hampshire heights": {
+  "name": "Hampshire Heights",
+  "lat": 40.0784,
+  "lng": -74.18161,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-23: 'Hampshire Heights Shul', 7 Hunter Dr, Lakewood (40.0784018,-74.1816145); the neighbourhood is pinned at its shul, as Cedarwood Hills is. Dec. 23, 2026 list."
+ },
+ "tasha lane": {
+  "name": "Tasha Lane",
+  "lat": 40.15781,
+  "lng": -74.19734,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-23: Tasha Ln, Howell Township 07731 (40.1578114,-74.1973422), 0.8 mi south of Oak Glen. Dec. 23, 2026 list printed 'Tasha / Howell', description 'Near Oak Glen'. A street: offered from streets.json (its whole line), so this saved point is not a suggestion of its own.",
+  "aka": [
+   "Tasha",
+   "Tasha Ln"
+  ],
+  "hide": true
+ },
+ "carlton central": {
+  "name": "Carlton Avenue & Central Avenue",
+  "lat": 40.09048,
+  "lng": -74.23814,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-23: intersection 'Central Ave at Carlton Ave', Lakewood (40.090479,-74.238143). Dec. 23, 2026 list printed 'Carlton / Central Av.'.",
+  "aka": [
+   "Carlton / Central Av.",
+   "Carlton / Central Ave."
+  ]
+ },
+ "grande harmony": {
+  "name": "Grande Harmony",
+  "lat": 40.1455,
+  "lng": -74.30338,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-23: townhouse complex 'Grande Harmony - by JPOrleans', 502 Harmony Rd, Jackson (40.145495,-74.303382). Dec. 23, 2026 list ('Brand new, in Jackson').",
+  "aka": [
+   "Grande Harmony Jackson"
+  ]
+ },
+ "bedford road": {
+  "name": "Bedford Road",
+  "lat": 40.13962,
+  "lng": -74.37273,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-23: Bedford Rd, Jackson Township 08527 (40.1396188,-74.3727275), in the west of Jackson, 8.7 mi from Lakewood. Dec. 23, 2026 list printed 'Bedford Rd. Jackson'. A street: offered from streets.json (its whole line), so this saved point is not a suggestion of its own.",
+  "aka": [
+   "Bedford Rd",
+   "Bedford Rd Jackson",
+   "Bedford Road Jackson"
+  ],
+  "hide": true
+ },
+ "laurel ocean": {
+  "name": "Laurel Avenue & Ocean Avenue",
+  "lat": 40.09066,
+  "lng": -74.20625,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-23: intersection 'Laurel Ave & Ocean Ave', Lakewood 08701 (40.090656,-74.2062509). Ocean Avenue is Route 88 here, so this is the same corner as 'Laurel Ave & Route 88'. Dec. 23, 2026 list printed 'Laurel / Ocean Area'."
+ },
+ "village park": {
+  "name": "Village Park",
+  "lat": 40.10289,
+  "lng": -74.19673,
+  "source": "manual",
+  "note": "Owner 2026-12-23: Village Park is Cabinfield Circle (off Brook Road, southwest of County Line Road). Google Maps, checked 2026-12-23: Cabinfield Cir, Lakewood 08701 (40.1028858,-74.1967287); Google has no place called Village Park. A neighbourhood name: the street itself is offered from streets.json. Dec. 23, 2026 list."
+ },
+ "wilson avenue": {
+  "name": "Wilson Avenue",
+  "lat": 40.06787,
+  "lng": -74.20217,
+  "source": "manual",
+  "note": "Printed 'Wilson / Yesodei Ct.' (Dec. 9 and Dec. 16, 2026 lists). A Lakewood Township street that no map shows: a 50-ft right-of-way on the Township tax map (sheet 110.01) and in the Township street list, running north-south one block (about 230 ft) west of Yesodei Court, between Lakewood Commons (Coles Way) and the Yesodei Court blocks; woods until 2025. Planning Board file SD 2605, 'Yesodei Court & Wilson Avenue' (Block 821 Lot 1, approved 2025-01-07): 18 townhouses, 13 of them facing Wilson Avenue; the applicant's cover letter is headed 'Wilson Ave / Yesodei Ct', and the tax lists address 17 of the 18 homes 101-152 Wilson Avenue (the other is 136 Yesodei Court). Found 2026-12-16 (the owner did not know the name) and saved on the owner's say-so. APPROXIMATE: Google Maps, checked 2026-12-16, has no Wilson Avenue in Lakewood and its satellite picture still shows woods; this point is the middle of the stretch built beside the new homes, worked out from the state parcel outline and the approved plan. Not in streets.json (OpenStreetMap does not have it): when it is, set \"hide\": true here; when Google Maps shows the street, take the point from Google.",
+  "aka": [
+   "Wilson",
+   "Wilson Ave"
+  ]
+ },
+ "wilson yesodei ct": {
+  "name": "Wilson Avenue & Yesodei Court",
+  "lat": 40.06787,
+  "lng": -74.2018,
+  "source": "manual",
+  "note": "Printed 'Wilson / Yesodei Ct.' (the spellings with Ave. or Avenue, in either order, find this point too): a brand-new townhouse among the 18 built between Wilson Avenue and Yesodei Court (Planning Board file SD 2605, Block 821; see 'wilson avenue'). APPROXIMATE: the centre of the 18 homes, worked out from the state parcel outline and the approved plan (every home is within about 225 ft of it); which of the 18 is advertised is not known. Google Maps, checked 2026-12-16: no Wilson Avenue, woods in the satellite picture; the nearest address it knows, 136 Yesodei Ct (one of the 18, 'not precise'), is at 40.0677014,-74.2015303, 0.02 mi from this point. Not a suggestion of its own: the drop-down offers Wilson Avenue and Yesodei Court.",
+  "aka": [
+   "Wilson Ave / Yesodei Ct",
+   "Wilson Avenue / Yesodei Court",
+   "Wilson / Yesodei"
+  ]
+ },
+ "oakley hills": {
+  "name": "Oakley Hills",
+  "lat": 40.13231,
+  "lng": -74.24881,
+  "source": "manual",
+  "note": "Owner, 2026-12-31: the neighbourhood neighborhoods.com outlines as 'Oakley Hill', Jackson; the pin is that page's centre point. Google Maps has no place of that name; it puts 51 Claridge Dr (40.133375,-74.2484444), 11 Dunbarton Rd (40.1341692,-74.2504881) and 28 Ashford Rd (40.1328084,-74.2518328) inside the outline. Dec. 30, 2026 list printed 'Oakley Hills Jacksn'.",
+  "aka": [
+   "Oakley Hill"
+  ]
+ },
+ "royal grove": {
+  "name": "Royal Grove",
+  "lat": 40.0965,
+  "lng": -74.31301,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-31: neighbourhood 'Royal Grove', Jackson (40.0964963,-74.3130082); its shul, Khal Shaarei Ish - Royal Grove, 518 E Veterans Hwy, is 0.4 mi south. Dec. 30, 2026 list printed 'Royal Grove Jksn.', 'Short walk to Royal Grove Shul'.",
+  "aka": [
+   "Royal Grove Jackson"
+  ]
+ },
+ "melissa lee drive": {
+  "name": "Melissa Lee Drive",
+  "lat": 40.08598,
+  "lng": -74.28439,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-31: Melissa Lee Dr, Jackson Township 08527 (40.0859806,-74.284393). Dec. 30, 2026 list printed 'Melissa Lee/Jksn.'. A street: offered from streets.json (its whole line), so this saved point is not a suggestion of its own.",
+  "aka": [
+   "Melissa Lee",
+   "Melissa Lee Dr",
+   "Melissa Lee Jackson"
+  ],
+  "hide": true
+ },
+ "pearl laurel": {
+  "name": "Pearl Street & Laurel Avenue",
+  "lat": 40.08984,
+  "lng": -74.20439,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-31: intersection 'Laurel Ave & Pearl St', Lakewood 08701 (40.0898366,-74.204394). Dec. 30, 2026 list printed 'Pearl/Laurel'. Hidden: offered as a place it took over the typed street names (\"pearl street\", \"w county line\"); it pins the listing and gives its title.",
+  "aka": [
+   "Pearl St / Laurel Ave"
+  ],
+  "hide": true
+ },
+ "princeton 8th": {
+  "name": "Princeton Avenue & 8th Street",
+  "lat": 40.09872,
+  "lng": -74.20926,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-31: intersection 'Princeton Ave & 8th St', Lakewood 08701 (40.0987241,-74.2092581). Dec. 30, 2026 list printed 'Princeton & 8th'."
+ },
+ "park 7th": {
+  "name": "Park Avenue & East 7th Street",
+  "lat": 40.09817,
+  "lng": -74.20533,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-31: intersection 'E 7th St & Park Ave', Lakewood 08701 (40.0981706,-74.205334), what Google gives for 'Park Ave & 7th St'. Owner: 7th Street is west of the tracks, E 7th runs east from Park Ave. Dec. 30, 2026 list printed 'Park & 7th' and 'Park & 7th/Ridge'.",
+  "aka": [
+   "Park & E.7th"
+  ]
+ },
+ "county ln hope": {
+  "name": "County Line Road & Hope Chapel Road",
+  "lat": 40.11083,
+  "lng": -74.23916,
+  "source": "manual",
+  "note": "Google Maps, checked 2026-12-31: intersection 'Hope Chapel Rd & W County Line Rd', Lakewood 08701 (40.1108345,-74.2391609), the only place the two roads meet. Dec. 30, 2026 list printed 'County Ln./Hope' and 'W. Cnty. Ln./Hope'. Hidden: offered as a place it took over the typed street names (\"pearl street\", \"w county line\"); it pins the listing and gives its title.",
+  "aka": [
+   "W. County Ln. / Hope"
+  ],
+  "hide": true
  }
 }

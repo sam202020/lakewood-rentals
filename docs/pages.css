@@ -21,9 +21,10 @@ p { margin: 0 0 8px; overflow-wrap: anywhere; }
 .facts b { color: var(--ink); }
 .tags span { display: inline-block; font-size: 12.5px; border: 1px solid var(--rule); border-radius: 999px; padding: 1px 9px; margin: 0 6px 4px 0; }
 .call { margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.phone { display: inline-block; font: inherit; font-weight: 700; color: var(--accent); background: none; border: 1px solid var(--accent);
+.phone, .textto { display: inline-block; font: inherit; font-weight: 700; color: var(--accent); background: none; border: 1px solid var(--accent);
   border-radius: 8px; padding: 8px 14px; cursor: pointer; text-decoration: none; }
-.text .phone { padding: 0 8px; }
+.text .phone, .text .textto { padding: 0 8px; }
+.how { align-self: center; font-weight: 700; font-size: 14px; }
 .links li { padding: 7px 0; border-bottom: 1px solid var(--rule); }
 .links span { color: var(--muted); font-size: 14px; margin-left: 6px; }
 footer { margin-top: 36px; padding-top: 18px; padding-bottom: 28px; border-top: 1px solid var(--rule); font-size: 13.5px; color: var(--muted); }

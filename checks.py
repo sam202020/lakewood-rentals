@@ -1,6 +1,6 @@
 """Data-quality gate for the weekly rebuild.
 
-check(listings, previous_count) -> (errors, warnings)
+check(listings, previous_count, marks=False) -> (errors, warnings)
 
 * errors   -> the parse almost certainly broke on a new PDF layout. build.py
               aborts without touching listings.json or docs/index.html, so the
@@ -36,7 +36,39 @@ def _rate(listings, pred):
     return sum(1 for x in listings if pred(x)) / len(listings)
 
 
-def check(listings, previous_count=None):
+ALIKE_LEAST = 20      # fewer rows than this prove nothing about a mark being the same on all of them
+# The notes the paper has printed with a phone number, as parse.tidy_contact_note spells them (Dec. 16 and Dec. 23, 2026
+# lists), each looked at on the page: which links the ad gets. "Extension <number>" is known whatever the number.
+KNOWN_NOTES = {"Prefer text", "Text or WhatsApp", "WhatsApp or text", "Text only", "No text", "No calls", "Call only",
+               "Call or text", "Text or voicemail", "Call, leave message", "Text, leave message"}
+
+
+def known_note(note):
+    return note in KNOWN_NOTES or bool(re.fullmatch(r"Extension \d{1,5}", note or ""))
+
+
+def alike_marks(listings):
+    """What was read from the PDF's type, but is the same on every row: [(field, what it would say)]. A bold face whose
+    name does not say bold makes every apartment a basement, a dark box printed a little lighter makes every home
+    furnished, and each row still has its mark. The real lists are mixed (about 1 apartment in 14 is not a basement, a
+    third of the boxes are light, 6 numbers in 7 are in italics). The build leaves such a mark out (drop_alike_marks)."""
+    out = []
+    basements = [x["basement"] for x in listings if x.get("type") == "Apartment" and "basement" in x]
+    if len(basements) >= ALIKE_LEAST and len(set(basements)) == 1:
+        out.append(("basement", "every apartment is " + ("a basement apartment" if basements[0] else "not a basement apartment")
+                    + " (the type letter's font)"))
+    boxes = [x["furnishing"] for x in listings if x.get("furnishing")]
+    if len(boxes) >= ALIKE_LEAST and ("unfurnished" not in boxes or set(boxes) == {"unfurnished"}):
+        out.append(("furnishing", ("no listing is" if "unfurnished" in boxes else "every listing is") + " furnished (the grey box)"))
+    numbers = [x for x in listings if x.get("phones")]
+    if len(numbers) >= ALIKE_LEAST and _rate(numbers, lambda x: x.get("texts")) > 0.97:
+        out.append(("texts", "every number takes texts (italics)"))
+    return out
+
+
+def check(listings, previous_count=None, marks=False):
+    """`marks`: the listings come straight from a PDF (build.py), so they should carry what the paper says with its
+    type and drawings; warn when they do not."""
     errors, warnings = [], []
     n = len(listings)
 
@@ -80,6 +112,38 @@ def check(listings, previous_count=None):
             warnings.append(f"unexpanded abbreviation in location {loc_text!r} ({where}) - add a rule in parse.py")
         elif len(loc_text) > 36 or GLUED_WORD.search(loc_text):
             warnings.append(f"location looks malformed: {loc_text!r} ({where})")
+
+    # What the paper says with its type, not its words (parse.row_marks): a skinny A is a basement apartment, a light
+    # grey box a furnished unit, an italic number one that takes texts, and a small line under a number how to reach it.
+    # If the PDF's fonts or colours change these go missing with no other sign, and the page quietly shows less.
+    apartments = [x for x in listings if x.get("type") == "Apartment"]
+    unread = []
+    if marks:
+        if apartments and _rate(apartments, lambda x: "basement" in x) < 0.9:
+            unread.append("which apartments are basements (skinny or bold A)")
+        if _rate(listings, lambda x: x.get("furnishing")) < 0.9:
+            unread.append("the furnished mark (the grey box)")
+        if _rate(listings, lambda x: x.get("texts")) < 0.3:
+            unread.append("which numbers take texts (italics)")
+        if not any(x.get("contact_note") for x in listings):
+            unread.append("the notes under the phone numbers")
+    if unread:
+        warnings.append(f"not read from the PDF: {'; '.join(unread)} - the page shows the listings without them; "
+                        f"look at parse.row_marks (the PDF's fonts or colours may have changed)")
+    # Read, but all alike: see alike_marks. The build leaves such a mark out of the page.
+    alike = [words for _, words in alike_marks(listings)] if marks else []
+    if marks:
+        # a note worded in a way the page has not met: it is shown, but nobody has looked at how the page reaches the ad
+        new_notes = sorted({f"{x['contact_note']!r} ({x.get('id', '?')})" for x in listings
+                            if x.get("contact_note") and not known_note(x["contact_note"])})
+        if new_notes:
+            warnings.append(f"{len(new_notes)} note(s) printed with a phone number are worded in a way the page has not met: "
+                            f"{', '.join(new_notes[:6])} - check that the page reaches the ad the way it asks "
+                            f"(LakewoodSearch.contactOf: call link, Text link), then add the wording to checks.KNOWN_NOTES")
+    if alike:
+        warnings.append(f"read from the PDF, but all alike: {'; '.join(alike)} - the build leaves such a mark out of the "
+                        f"page; look at a few rows in the PDF itself (a font's name or a grey may have changed; "
+                        f"parse.row_marks)")
 
     # words in the descriptions that are neither known words nor split by segment.py: probably two words glued
     vocab = segment.vocabulary()
