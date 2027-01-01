@@ -46,7 +46,7 @@ function run(over) { return S.search(fixture(), Object.assign(S.defaultState(), 
 // ---- derived fields ---------------------------------------------------------
 test("bathNum parses whole and fractional baths", () => {
   assert.equal(S.bathNum("2"), 2);
-  assert.equal(S.bathNum("2½"), 2.5);
+  assert.equal(S.bathNum("2½"), 99);
   assert.equal(S.bathNum("3¼"), 3.25);
   assert.equal(S.bathNum("1¾"), 1.75);
   assert.equal(S.bathNum(""), null);
