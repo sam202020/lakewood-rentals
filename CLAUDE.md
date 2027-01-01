@@ -874,8 +874,9 @@ site may say; the owner chose the changes below without one.
   the checkboxes that said whether an owner accepted Section 8 vouchers). An ad's own text ("HUD approved") stays as printed.
 - Fine print, on the main page and at the foot of the pages: "Each ad is the advertiser's own text from Masa U'Matan's list, with
   abbreviations spelled out." A second sentence, "To report an ad, write to (address)", shows only when `data/contact.json` has a
-  `report_email` (`build.report_email`, the same way the counter's code works). **The owner chose to give an address and has not named
-  one yet: ask, never make one up.** It is published, so it should be one made for the site, not a private one. Not built: a way to
+  `report_email` (`build.report_email`, the same way the counter's code works). **The address is `report@lakewoodnjrentals.com`**
+  (owner, 2026-12-30): made for the site, set up at Cloudflare, and it forwards to the owner, who tested it on 2026-12-23. It is
+  published, so never put a private address there, and change it only when the owner names another. Not built: a way to
   take a reported ad off the site before the next list (a skip-list the build would read).
 - Before adding a tag, a topic page, a suggested keyword or a filter, ask whether it describes the home or the tenant. Tests:
   `tests/search.test.js` (under "the site's own words never say who a rental is for"), `tests/test_pages.py`, `tests/test_page.py`.
